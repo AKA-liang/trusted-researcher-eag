@@ -39,6 +39,33 @@ class ModelAccessDecision(BaseModel):
     audit_required: bool = True
 
 
+class AccessPurpose(StrEnum):
+    ANALYSIS = "analysis"
+    DISPLAY = "display"
+    EXPORT = "export"
+    LOG = "log"
+
+
+class ContentAccessRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sensitivity: Sensitivity
+    purpose: AccessPurpose
+    member_role: str | None = None
+    can_view_raw: bool = False
+    raw_requested: bool = False
+
+
+class ContentAccessDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    allowed: bool
+    raw_allowed: bool
+    use_projection: bool
+    reason_code: str
+    audit_required: bool = True
+
+
 def decide_model_access(request: ModelAccessRequest) -> ModelAccessDecision:
     """Decide before building a model request; unknown/unsafe cases fail closed."""
 
@@ -65,3 +92,36 @@ def decide_model_access(request: ModelAccessRequest) -> ModelAccessDecision:
     if not request.task_owner_authorized:
         return ModelAccessDecision(allowed=False, reason_code="sensitive_remote_requires_owner_authorization")
     return ModelAccessDecision(allowed=True, reason_code="authorized_minimized_remote_processing")
+
+
+def decide_content_access(request: ContentAccessRequest) -> ContentAccessDecision:
+    """Separate privileged analysis access from ordinary display/export/log access."""
+
+    if request.sensitivity == Sensitivity.PUBLIC:
+        return ContentAccessDecision(
+            allowed=True,
+            raw_allowed=True,
+            use_projection=False,
+            reason_code="public_content",
+        )
+    if request.member_role is None:
+        return ContentAccessDecision(
+            allowed=False,
+            raw_allowed=False,
+            use_projection=False,
+            reason_code="task_membership_required",
+        )
+    if request.purpose == AccessPurpose.ANALYSIS and request.raw_requested:
+        raw_allowed = request.member_role in {"owner", "analyst"} and request.can_view_raw
+        return ContentAccessDecision(
+            allowed=raw_allowed,
+            raw_allowed=raw_allowed,
+            use_projection=False,
+            reason_code="authorized_raw_analysis" if raw_allowed else "raw_analysis_not_authorized",
+        )
+    return ContentAccessDecision(
+        allowed=True,
+        raw_allowed=False,
+        use_projection=True,
+        reason_code="derived_projection_required",
+    )

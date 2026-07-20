@@ -43,6 +43,7 @@ eag-claim-generate = "trusted_researcher.claim_automation.runner:main"
 eag-claim-revalidate = "trusted_researcher.claim_automation.revalidator:main"
 eag-claim-evaluate = "trusted_researcher.claim_automation.evaluator:main"
 eag-claim-repair = "trusted_researcher.claim_automation.repairer:main"
+eag-f5-validate = "trusted_researcher.workflow.f5_validation:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

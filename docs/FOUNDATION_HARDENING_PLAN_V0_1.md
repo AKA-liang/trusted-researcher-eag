@@ -22,7 +22,7 @@ Cursor 纵向验证取得 11 个页面快照、323 个文本块、7 条审阅 Cl
 
 阶段 1.5 的原则是：不扩大到完整五产品报告，先用同一研究任务补齐缺口并回归。只有通过本文件的退出门槛，才进入完整 G06。
 
-实施状态（2026-07-20）：F0 已完成；F1 的本地功能和质量门禁已通过，Docker 浏览器运行时因外部镜像/软件源下载失败尚未实跑；F2 工程、自动门禁和任务所有者授权的 27 条 AI 联网逐项核验已通过，初始 19/27 分类经 8 项修正后为 27/27，详细结果见 `F2_SOURCE_QUALITY_IMPLEMENTATION_REPORT.md`。F3 已完成公开资料范围内的工程、同任务重新锚定、多 Provider 反证、证据审阅、冲突/缺口登记和冻结评测；工作流门禁通过，但证据完整性和外部发布门禁按预期未通过，详见 `F3_COUNTEREVIDENCE_IMPLEMENTATION_REPORT.md`。F4 工程与自动门禁已完成：原始生成的 10 条候选中 9 条通过、1 条进入修复队列，7 条人工基准召回 6 条（85.7%）；F4.1 又以不可变 revision 和显式 repair spec 修复该候选，修复后 10 条通过、基准召回 7/7，证据未变且所有候选仍为 `proposed`。AI 二次盲审不冒充人工盲审，详见 `F4_CLAIM_AUTOMATION_IMPLEMENTATION_REPORT.md` 与 `F4_1_CLAIM_REPAIR_IMPLEMENTATION_REPORT.md`。F5—F6 待执行。
+实施状态（2026-07-20）：F0 已完成；F1 的本地功能和质量门禁已通过，Docker 浏览器运行时因外部镜像/软件源下载失败尚未实跑；F2 工程、自动门禁和任务所有者授权的 27 条 AI 联网逐项核验已通过，初始 19/27 分类经 8 项修正后为 27/27，详细结果见 `F2_SOURCE_QUALITY_IMPLEMENTATION_REPORT.md`。F3 已完成公开资料范围内的工程、同任务重新锚定、多 Provider 反证、证据审阅、冲突/缺口登记和冻结评测；工作流门禁通过，但证据完整性和外部发布门禁按预期未通过，详见 `F3_COUNTEREVIDENCE_IMPLEMENTATION_REPORT.md`。F4 工程与自动门禁已完成：原始生成的 10 条候选中 9 条通过、1 条进入修复队列，7 条人工基准召回 6 条（85.7%）；F4.1 又以不可变 revision 和显式 repair spec 修复该候选，修复后 10 条通过、基准召回 7/7，证据未变且所有候选仍为 `proposed`。F5 的九阶段检查点、幂等恢复、统一 operation/model 观测、敏感级别传播及 display/export/log 派生投影已经通过数据库与对象存储实跑，三处强制中断均恢复且无重复 Artifact，完整结果见 `F5_WORKFLOW_OBSERVABILITY_REDACTION_IMPLEMENTATION_REPORT.md`。F6 待执行。
 
 ## 2. 阶段目标与退出门槛
 
@@ -151,6 +151,8 @@ Cursor 纵向验证取得 11 个页面快照、323 个文本块、7 条审阅 Cl
 ### 工作包 F5：任务恢复、成本观测与敏感数据投影
 
 目标：长任务可恢复，数据按任务保存，敏感信息在分析层和展示层遵守不同权限。
+
+实施状态（2026-07-20）：工程与自动验收通过。acquisition、parsing、claim_generation 三处“输出已保存、检查点未提交”强制中断均在第二次尝试恢复；完成态重放九阶段全部跳过，目标阶段 Artifact 无重复。Provider 故障、部分输出和备用源路径可审计；模型调用均可追溯输入、治理决定和版本。纯合成五类敏感样本在授权 analysis 路径可读原文，在 display/export/log 路径全部使用派生投影，普通事件日志默认脱敏。全量测试 119/119 通过。详见 `F5_WORKFLOW_OBSERVABILITY_REDACTION_IMPLEMENTATION_REPORT.md`。
 
 交付物：
 

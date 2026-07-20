@@ -618,6 +618,7 @@ CANCELLED
 | 2026-07-20 | 借鉴通用网页检索工具的查询分解、页内定位、上游追踪、版本比较和 PDF 分流，但实现为项目内部 ResearchNavigator | 搜索结果与链接文字适合导航，不适合直接作证；F4 需要消费可回放正文块而不是摘要 | Cursor 6/6 主题取得候选块，36 个块和 100 条后续线索可审计；链接文字继续标记为非证据，详见 `RESEARCH_NAVIGATION_IMPLEMENTATION_REPORT.md` |
 | 2026-07-20 | F4 使用小批次结构化生成、确定性门禁和离线重放，模型只能创建 proposed 候选 | 单批 9—10 条长引文输出连续出现 JSON 截断；二次审阅又发现否定/例外词门禁必须逐词落地 | 最终 9 条通过、1 条修复；7 条人工基准召回 6 条（85.7%），引用、回放、数值和状态门禁通过，无候选进入正式 Claim 表；详见 `F4_CLAIM_AUTOMATION_IMPLEMENTATION_REPORT.md` |
 | 2026-07-20 | F4.1 使用显式 repair spec 和追加式 revision 链，禁止静默覆盖候选或证据 | 只保留原始模型 artifact 仍不足以直接展示“原表述—失败—修订—重验”链路；upsert 投影不能充当权威历史 | F4-A007 从 revision 1 的两个失败门禁修复为 revision 2 全通过，证据不变、状态仍 proposed；修复后基准召回 7/7，详见 `F4_1_CLAIM_REPAIR_IMPLEMENTATION_REPORT.md` |
+| 2026-07-20 | F5 采用数据库检查点、内容寻址幂等和源 Artifact/脱敏投影分离；普通事件日志默认使用脱敏 payload | 长任务最危险的窗口是外部结果已保存但检查点尚未提交；覆盖原文或只保留最后一次调用都会破坏可追溯性；敏感数据分析正确性和普通展示安全性需要不同投影 | acquisition、parsing、claim_generation 三处强制中断均恢复且无重复 Artifact；Provider fallback 与模型调用可追踪；五类纯合成敏感模式的 analysis/display/export/log 门禁全部通过；119/119 回归通过，进入 F6，详见 `F5_WORKFLOW_OBSERVABILITY_REDACTION_IMPLEMENTATION_REPORT.md` |
 | 2026-07-19 | 当前 BrowserFetcher 直接采用 Playwright 1.60.0，暂缓 Crawl4AI 适配器 | Crawl4AI 0.9.2 下载文件哈希与索引声明不一致，不能绕过供应链校验；内部契约已隔离具体引擎 | 本地静态/动态门禁已通过；Docker 浏览器定义保留，待外部下载恢复后完成容器烟雾测试 |
 | 2026-07-19 | G01 通过证据审计并升级为 audited-v0.2 | 审计修正了智元日期、来源独立性、样本外推、前三家占比，并发现Omdia报告Total 13,318与厂商行13,368相差50台 | G01可用于内部回归；新增X007和自动算术门禁，外部使用仍需第二位领域审阅者复核 |
 | 2026-07-19 | G08首个公司增长驱动案例选择小米集团 | 四期业绩可拆手机量价、IoT、互联网和汽车，并可核对IFRS利润、经调整净利润、交付与分部经济性 | 用于验证金融语境下的增长桥、利润质量、管理层叙事和反证能力；不输出证券评级或目标价 |

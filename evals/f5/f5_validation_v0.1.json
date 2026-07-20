@@ -1,0 +1,32 @@
+{
+  "version": "f5-validation-v0.1",
+  "workflow_id_prefix": "f5-checkpoint-validation",
+  "interruption_stages": [
+    "acquisition",
+    "parsing",
+    "claim_generation"
+  ],
+  "required_stages": [
+    "planning",
+    "discovery",
+    "acquisition",
+    "parsing",
+    "source_assessment",
+    "claim_generation",
+    "counterevidence",
+    "validation",
+    "report"
+  ],
+  "sensitive_pattern_types": [
+    "email",
+    "phone",
+    "token",
+    "identity_document",
+    "private_code_identifier"
+  ],
+  "policy": {
+    "raw_analysis_roles": ["owner", "analyst"],
+    "ordinary_purposes_use_projection": ["display", "export", "log"],
+    "test_values_are_synthetic": true
+  }
+}

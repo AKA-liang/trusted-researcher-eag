@@ -1,0 +1,994 @@
+{
+  "version": "f5-validation-v0.1",
+  "status": "passed",
+  "spec_sha256": "ab61646ea729f6d11aa1c9084bd7fb65e7084adc0c884c04f2a455465360c224",
+  "acceptance": {
+    "acquisition_interruption_recovers": true,
+    "parsing_interruption_recovers": true,
+    "claim_interruption_recovers": true,
+    "no_duplicate_stage_artifacts": true,
+    "provider_fault_fallback_auditable": true,
+    "model_calls_traceable": true,
+    "raw_analysis_and_redacted_outputs_enforced": true
+  },
+  "interruption_scenarios": [
+    {
+      "task_id": "45152ea3-dd45-4cd0-863d-79715f692e76",
+      "interruption_stage": "acquisition",
+      "assertions": {
+        "interruption_observed": true,
+        "resume_completed": true,
+        "prior_stages_skipped_on_resume": true,
+        "target_attempt_count_is_two": true,
+        "target_artifact_deduplicated": true,
+        "completed_replay_skips_all_stages": true,
+        "completed_replay_creates_no_duplicate": true,
+        "provider_failure_and_fallback_visible": true,
+        "provider_partial_output_preserved": true,
+        "model_trace_complete": true
+      },
+      "checkpoint_attempt_count": 2,
+      "resume_skipped_stages": [
+        "planning",
+        "discovery"
+      ],
+      "replay_skipped_stage_count": 9,
+      "observability": {
+        "task_id": "45152ea3-dd45-4cd0-863d-79715f692e76",
+        "operations": [
+          {
+            "component_type": "browser",
+            "component_name": "synthetic-browser-v0.1",
+            "status": "succeeded",
+            "calls": 2,
+            "latency_ms": 5.645900000672552,
+            "estimated_cost": 0.0,
+            "retry_calls": 1,
+            "error_calls": 0
+          },
+          {
+            "component_type": "model",
+            "component_name": "synthetic-local-model-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 8.86389999868697,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-claim-gates-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.62499999957799,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-parser-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.61170000037237,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-source-assessor-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 8.12430000041786,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-counter-search-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.20490000053542,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-primary",
+            "status": "failed",
+            "calls": 1,
+            "latency_ms": 1.0,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 1
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-secondary",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 1.0,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "degraded",
+            "calls": 1,
+            "latency_ms": 20.4409999987547,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "interrupted",
+            "calls": 1,
+            "latency_ms": 10.286200000337,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 1
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "succeeded",
+            "calls": 8,
+            "latency_ms": 82.86029999908364,
+            "estimated_cost": 0.0,
+            "retry_calls": 1,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "deterministic-planner-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 6.40900000144029,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "synthetic-report-builder-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.95140000041283,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          }
+        ],
+        "models": [
+          {
+            "provider": "local-synthetic",
+            "model": "f5-fixture-v0.1",
+            "calls": 1,
+            "error_calls": 0,
+            "latency_ms": 1.0,
+            "input_tokens": 32,
+            "output_tokens": 16,
+            "estimated_cost": 0.0,
+            "cost_currency": "USD"
+          }
+        ],
+        "checkpoints": [
+          {
+            "stage": "planning",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "0316c87d-f72d-48df-af98-ccd628241099"
+            ],
+            "metrics": {
+              "component_name": "deterministic-planner-v0.1",
+              "component_type": "workflow"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "discovery",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "b37f2ad1-b2ac-410a-8322-e77273801b56",
+              "211dd974-cd18-4dda-851e-bdafafca088c"
+            ],
+            "metrics": {
+              "fallback_used": true,
+              "failed_provider": "synthetic-primary",
+              "selected_provider": "synthetic-secondary",
+              "partial_output_preserved": true
+            },
+            "error_code": null
+          },
+          {
+            "stage": "acquisition",
+            "status": "completed",
+            "attempt_count": 2,
+            "output_artifact_ids": [
+              "e93d3cd1-5e5f-4f8d-8202-970970472da5"
+            ],
+            "metrics": {
+              "component_name": "synthetic-browser-v0.1",
+              "component_type": "browser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "parsing",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "af7edf72-20c8-4e3a-85cb-ba9a88bca4a0"
+            ],
+            "metrics": {
+              "component_name": "synthetic-parser-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "source_assessment",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "2ce82186-e19d-4b36-907f-446297e3e28a"
+            ],
+            "metrics": {
+              "component_name": "synthetic-source-assessor-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "claim_generation",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "aede464d-bb42-4329-b157-6d52986c1791"
+            ],
+            "metrics": {
+              "component_name": "synthetic-local-model-v0.1",
+              "component_type": "model"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "counterevidence",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "7d35998b-8d88-4ee2-9b86-5f31cfbba758"
+            ],
+            "metrics": {
+              "component_name": "synthetic-counter-search-v0.1",
+              "component_type": "provider"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "validation",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "6b66c3b6-f8ff-42e1-815c-f2a1245d8e38"
+            ],
+            "metrics": {
+              "component_name": "synthetic-claim-gates-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "report",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "37e9fa35-c7c3-4afa-b820-dd81ce74ddd3"
+            ],
+            "metrics": {
+              "component_name": "synthetic-report-builder-v0.1",
+              "component_type": "workflow"
+            },
+            "error_code": null
+          }
+        ],
+        "model_trace_complete": true,
+        "invalid_model_input_artifact_count": 0,
+        "incomplete_model_trace_count": 0,
+        "incomplete_model_operation_trace_count": 0
+      }
+    },
+    {
+      "task_id": "ccabcb93-f918-4b68-9fc2-77af8519a885",
+      "interruption_stage": "parsing",
+      "assertions": {
+        "interruption_observed": true,
+        "resume_completed": true,
+        "prior_stages_skipped_on_resume": true,
+        "target_attempt_count_is_two": true,
+        "target_artifact_deduplicated": true,
+        "completed_replay_skips_all_stages": true,
+        "completed_replay_creates_no_duplicate": true,
+        "provider_failure_and_fallback_visible": true,
+        "provider_partial_output_preserved": true,
+        "model_trace_complete": true
+      },
+      "checkpoint_attempt_count": 2,
+      "resume_skipped_stages": [
+        "planning",
+        "discovery",
+        "acquisition"
+      ],
+      "replay_skipped_stage_count": 9,
+      "observability": {
+        "task_id": "ccabcb93-f918-4b68-9fc2-77af8519a885",
+        "operations": [
+          {
+            "component_type": "browser",
+            "component_name": "synthetic-browser-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.15169999926002,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "model",
+            "component_name": "synthetic-local-model-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 10.5141999993066,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-claim-gates-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.54379999994126,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-parser-v0.1",
+            "status": "succeeded",
+            "calls": 2,
+            "latency_ms": 4.837800001041613,
+            "estimated_cost": 0.0,
+            "retry_calls": 1,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-source-assessor-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.57120000100986,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-counter-search-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.26290000016161,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-primary",
+            "status": "failed",
+            "calls": 1,
+            "latency_ms": 1.0,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 1
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-secondary",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 1.0,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "degraded",
+            "calls": 1,
+            "latency_ms": 19.1166999993584,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "interrupted",
+            "calls": 1,
+            "latency_ms": 8.35749999896507,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 1
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "succeeded",
+            "calls": 8,
+            "latency_ms": 80.45540000239274,
+            "estimated_cost": 0.0,
+            "retry_calls": 1,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "deterministic-planner-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.94629999977769,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "synthetic-report-builder-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.0771000005625,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          }
+        ],
+        "models": [
+          {
+            "provider": "local-synthetic",
+            "model": "f5-fixture-v0.1",
+            "calls": 1,
+            "error_calls": 0,
+            "latency_ms": 1.0,
+            "input_tokens": 32,
+            "output_tokens": 16,
+            "estimated_cost": 0.0,
+            "cost_currency": "USD"
+          }
+        ],
+        "checkpoints": [
+          {
+            "stage": "planning",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "b54025af-8c6a-4057-a616-275f657cf646"
+            ],
+            "metrics": {
+              "component_name": "deterministic-planner-v0.1",
+              "component_type": "workflow"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "discovery",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "3efcc5ba-f343-4ef5-9ff6-23a27cb892fd",
+              "d04bd832-b506-4787-8c88-161c5f25eb8b"
+            ],
+            "metrics": {
+              "fallback_used": true,
+              "failed_provider": "synthetic-primary",
+              "selected_provider": "synthetic-secondary",
+              "partial_output_preserved": true
+            },
+            "error_code": null
+          },
+          {
+            "stage": "acquisition",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "225104a2-4afc-4afe-b19f-ed5c4b8eceef"
+            ],
+            "metrics": {
+              "component_name": "synthetic-browser-v0.1",
+              "component_type": "browser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "parsing",
+            "status": "completed",
+            "attempt_count": 2,
+            "output_artifact_ids": [
+              "da60366f-8339-467c-ac58-8b0408f7241e"
+            ],
+            "metrics": {
+              "component_name": "synthetic-parser-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "source_assessment",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "922684f8-d8cf-4a64-9e15-9992035e60eb"
+            ],
+            "metrics": {
+              "component_name": "synthetic-source-assessor-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "claim_generation",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "4de3b469-15d0-40a0-a294-180698e24b54"
+            ],
+            "metrics": {
+              "component_name": "synthetic-local-model-v0.1",
+              "component_type": "model"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "counterevidence",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "aa4236d3-3029-4afb-8035-85829670c427"
+            ],
+            "metrics": {
+              "component_name": "synthetic-counter-search-v0.1",
+              "component_type": "provider"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "validation",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "0ca85daf-e689-4c8e-82cb-8ba267206fe3"
+            ],
+            "metrics": {
+              "component_name": "synthetic-claim-gates-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "report",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "85140487-d312-411b-84da-506c6342f6a3"
+            ],
+            "metrics": {
+              "component_name": "synthetic-report-builder-v0.1",
+              "component_type": "workflow"
+            },
+            "error_code": null
+          }
+        ],
+        "model_trace_complete": true,
+        "invalid_model_input_artifact_count": 0,
+        "incomplete_model_trace_count": 0,
+        "incomplete_model_operation_trace_count": 0
+      }
+    },
+    {
+      "task_id": "faf0e0d4-8dd2-4e13-b96d-9fed39bcd893",
+      "interruption_stage": "claim_generation",
+      "assertions": {
+        "interruption_observed": true,
+        "resume_completed": true,
+        "prior_stages_skipped_on_resume": true,
+        "target_attempt_count_is_two": true,
+        "target_artifact_deduplicated": true,
+        "completed_replay_skips_all_stages": true,
+        "completed_replay_creates_no_duplicate": true,
+        "provider_failure_and_fallback_visible": true,
+        "provider_partial_output_preserved": true,
+        "model_trace_complete": true
+      },
+      "checkpoint_attempt_count": 2,
+      "resume_skipped_stages": [
+        "planning",
+        "discovery",
+        "acquisition",
+        "parsing",
+        "source_assessment"
+      ],
+      "replay_skipped_stage_count": 9,
+      "observability": {
+        "task_id": "faf0e0d4-8dd2-4e13-b96d-9fed39bcd893",
+        "operations": [
+          {
+            "component_type": "browser",
+            "component_name": "synthetic-browser-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.36509999963164,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "model",
+            "component_name": "synthetic-local-model-v0.1",
+            "status": "succeeded",
+            "calls": 2,
+            "latency_ms": 15.11700000082783,
+            "estimated_cost": 0.0,
+            "retry_calls": 1,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-claim-gates-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.85130000015488,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-parser-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.34469999891007,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "parser",
+            "component_name": "synthetic-source-assessor-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.39160000132688,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-counter-search-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.52950000019337,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-primary",
+            "status": "failed",
+            "calls": 1,
+            "latency_ms": 1.0,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 1
+          },
+          {
+            "component_type": "provider",
+            "component_name": "synthetic-secondary",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 1.0,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "degraded",
+            "calls": 1,
+            "latency_ms": 16.6824999996606,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "interrupted",
+            "calls": 1,
+            "latency_ms": 15.3932000011991,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 1
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "checkpoint-engine",
+            "status": "succeeded",
+            "calls": 8,
+            "latency_ms": 75.75220000035188,
+            "estimated_cost": 0.0,
+            "retry_calls": 1,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "deterministic-planner-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 5.04459999865503,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          },
+          {
+            "component_type": "workflow",
+            "component_name": "synthetic-report-builder-v0.1",
+            "status": "succeeded",
+            "calls": 1,
+            "latency_ms": 4.91660000079719,
+            "estimated_cost": 0.0,
+            "retry_calls": 0,
+            "error_calls": 0
+          }
+        ],
+        "models": [
+          {
+            "provider": "local-synthetic",
+            "model": "f5-fixture-v0.1",
+            "calls": 2,
+            "error_calls": 0,
+            "latency_ms": 2.0,
+            "input_tokens": 64,
+            "output_tokens": 32,
+            "estimated_cost": 0.0,
+            "cost_currency": "USD"
+          }
+        ],
+        "checkpoints": [
+          {
+            "stage": "planning",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "ca5daa01-dffa-479c-9e32-c8a8e72f36e3"
+            ],
+            "metrics": {
+              "component_name": "deterministic-planner-v0.1",
+              "component_type": "workflow"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "discovery",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "76d131e2-7163-45ae-ab6d-2f2735ba6236",
+              "76cd4e70-c578-4109-a66c-3330e042c59f"
+            ],
+            "metrics": {
+              "fallback_used": true,
+              "failed_provider": "synthetic-primary",
+              "selected_provider": "synthetic-secondary",
+              "partial_output_preserved": true
+            },
+            "error_code": null
+          },
+          {
+            "stage": "acquisition",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "f6631256-2d48-4439-aefa-49af049cdeeb"
+            ],
+            "metrics": {
+              "component_name": "synthetic-browser-v0.1",
+              "component_type": "browser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "parsing",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "90e3b3a7-7290-4644-8827-4da3ab1d8321"
+            ],
+            "metrics": {
+              "component_name": "synthetic-parser-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "source_assessment",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "4b4f01e0-e8d6-4710-a73b-3ed86a445775"
+            ],
+            "metrics": {
+              "component_name": "synthetic-source-assessor-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "claim_generation",
+            "status": "completed",
+            "attempt_count": 2,
+            "output_artifact_ids": [
+              "77db495d-a7fd-4294-9234-1bcbee5eb811"
+            ],
+            "metrics": {
+              "component_name": "synthetic-local-model-v0.1",
+              "component_type": "model"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "counterevidence",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "0962d100-660e-4990-bd99-24885b227b24"
+            ],
+            "metrics": {
+              "component_name": "synthetic-counter-search-v0.1",
+              "component_type": "provider"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "validation",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "b5e3ecd2-b9e4-4d0d-b810-e5594c505e06"
+            ],
+            "metrics": {
+              "component_name": "synthetic-claim-gates-v0.1",
+              "component_type": "parser"
+            },
+            "error_code": null
+          },
+          {
+            "stage": "report",
+            "status": "completed",
+            "attempt_count": 1,
+            "output_artifact_ids": [
+              "904bcd5d-a739-4713-b4fd-1958c785e515"
+            ],
+            "metrics": {
+              "component_name": "synthetic-report-builder-v0.1",
+              "component_type": "workflow"
+            },
+            "error_code": null
+          }
+        ],
+        "model_trace_complete": true,
+        "invalid_model_input_artifact_count": 0,
+        "incomplete_model_trace_count": 0,
+        "incomplete_model_operation_trace_count": 0
+      }
+    }
+  ],
+  "redaction_scenario": {
+    "task_id": "f417d40e-dc80-4f11-afb2-574cb68ca33e",
+    "source_artifact_id": "a3e360c5-b71d-45a5-8612-73356bf6ba4f",
+    "source_sha256": "593bc247619adece52a77a4597e2d15a8f4733c5cfc8e1e3b5801b3b28d41641",
+    "projection_artifact_ids": {
+      "display": "6e85f0c3-41c5-41dc-9bb7-7b1454287f54",
+      "export": "6e85f0c3-41c5-41dc-9bb7-7b1454287f54",
+      "log": "6e85f0c3-41c5-41dc-9bb7-7b1454287f54"
+    },
+    "assertions": {
+      "authorized_analysis_reads_exact_raw": true,
+      "unauthorized_raw_analysis_denied": true,
+      "display_export_log_use_projection": true,
+      "all_sensitive_literals_absent_from_projections": true,
+      "all_pattern_placeholders_present": true,
+      "source_artifact_not_overwritten": true,
+      "sensitivity_propagates_to_evidence_and_claim": true,
+      "projection_relations_complete": true,
+      "audit_and_operation_metadata_do_not_leak_literals": true
+    },
+    "projection_metadata": [
+      {
+        "audience": "display",
+        "rules_sha256": "53b47c5984a1d8e496954afbe1221cd49cfcb491564b2532af9e6813d11444fb",
+        "source_sha256": "593bc247619adece52a77a4597e2d15a8f4733c5cfc8e1e3b5801b3b28d41641",
+        "projected_sha256": "06cb29884c52a50a994e25c1c7a37656d4b81c60bc22028ce844264fd7e5ba70",
+        "redaction_counts": {
+          "email": 1,
+          "phone": 1,
+          "token": 1,
+          "identity_document": 1,
+          "private_code_identifier": 1
+        },
+        "generator_version": "deterministic-redactor-v0.1.0"
+      },
+      {
+        "audience": "export",
+        "rules_sha256": "53b47c5984a1d8e496954afbe1221cd49cfcb491564b2532af9e6813d11444fb",
+        "source_sha256": "593bc247619adece52a77a4597e2d15a8f4733c5cfc8e1e3b5801b3b28d41641",
+        "projected_sha256": "06cb29884c52a50a994e25c1c7a37656d4b81c60bc22028ce844264fd7e5ba70",
+        "redaction_counts": {
+          "email": 1,
+          "phone": 1,
+          "token": 1,
+          "identity_document": 1,
+          "private_code_identifier": 1
+        },
+        "generator_version": "deterministic-redactor-v0.1.0"
+      },
+      {
+        "audience": "log",
+        "rules_sha256": "53b47c5984a1d8e496954afbe1221cd49cfcb491564b2532af9e6813d11444fb",
+        "source_sha256": "593bc247619adece52a77a4597e2d15a8f4733c5cfc8e1e3b5801b3b28d41641",
+        "projected_sha256": "06cb29884c52a50a994e25c1c7a37656d4b81c60bc22028ce844264fd7e5ba70",
+        "redaction_counts": {
+          "email": 1,
+          "phone": 1,
+          "token": 1,
+          "identity_document": 1,
+          "private_code_identifier": 1
+        },
+        "generator_version": "deterministic-redactor-v0.1.0"
+      }
+    ],
+    "observability": {
+      "task_id": "f417d40e-dc80-4f11-afb2-574cb68ca33e",
+      "operations": [
+        {
+          "component_type": "redaction",
+          "component_name": "deterministic-redactor-v0.1.0",
+          "status": "succeeded",
+          "calls": 3,
+          "latency_ms": 28.42910000072151,
+          "estimated_cost": 0.0,
+          "retry_calls": 0,
+          "error_calls": 0
+        }
+      ],
+      "models": [],
+      "checkpoints": [],
+      "model_trace_complete": true,
+      "invalid_model_input_artifact_count": 0,
+      "incomplete_model_trace_count": 0,
+      "incomplete_model_operation_trace_count": 0
+    }
+  }
+}

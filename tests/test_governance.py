@@ -1,9 +1,12 @@
 import pytest
 
 from trusted_researcher.governance import (
+    AccessPurpose,
+    ContentAccessRequest,
     ModelAccessRequest,
     ModelDeployment,
     Sensitivity,
+    decide_content_access,
     decide_model_access,
 )
 
@@ -80,3 +83,35 @@ def test_approved_private_endpoint_still_requires_raw_authorization() -> None:
         )
     )
     assert not decision.allowed
+
+
+def test_sensitive_raw_analysis_requires_privileged_task_member() -> None:
+    decision = decide_content_access(
+        ContentAccessRequest(
+            sensitivity=Sensitivity.CONFIDENTIAL,
+            purpose=AccessPurpose.ANALYSIS,
+            member_role="viewer",
+            can_view_raw=False,
+            raw_requested=True,
+        )
+    )
+    assert not decision.allowed
+    assert decision.reason_code == "raw_analysis_not_authorized"
+
+
+@pytest.mark.parametrize(
+    "purpose", [AccessPurpose.DISPLAY, AccessPurpose.EXPORT, AccessPurpose.LOG]
+)
+def test_sensitive_ordinary_outputs_require_projection(purpose: AccessPurpose) -> None:
+    decision = decide_content_access(
+        ContentAccessRequest(
+            sensitivity=Sensitivity.CONFIDENTIAL,
+            purpose=purpose,
+            member_role="analyst",
+            can_view_raw=True,
+            raw_requested=False,
+        )
+    )
+    assert decision.allowed
+    assert decision.use_projection
+    assert not decision.raw_allowed

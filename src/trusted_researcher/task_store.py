@@ -78,6 +78,15 @@ class TaskStore:
                 """,
                 (title, task_type, sensitivity, created_by, json.dumps(policy, ensure_ascii=False)),
             ).fetchone()[0]
+            cursor.execute(
+                """
+                INSERT INTO task_member (task_id, principal_id, role, can_view_raw)
+                VALUES (%s, %s, 'owner', true)
+                ON CONFLICT (task_id, principal_id) DO UPDATE SET
+                    role = 'owner', can_view_raw = true
+                """,
+                (task_id, created_by),
+            )
         self.append_event(task_id, "task.created", created_by, {"task_type": task_type})
         return task_id
 
@@ -95,9 +104,29 @@ class TaskStore:
 
     def append_event(self, task_id: UUID, event_type: str, actor_id: str, payload: dict[str, Any]) -> None:
         with self.database.cursor() as cursor:
+            sensitivity = cursor.execute(
+                "SELECT sensitivity FROM research_task WHERE id = %s", (task_id,)
+            ).fetchone()
+            if sensitivity is None:
+                raise KeyError(f"unknown task: {task_id}")
+            stored_payload = payload
+            if sensitivity[0] != "public":
+                # Audit events are an ordinary-log projection. Raw source content remains
+                # available through task artifacts, never through the event stream.
+                from .redaction.projector import POLICY_VERSION, redact_value
+
+                stored_payload, redaction_counts = redact_value(payload)
+                if redaction_counts:
+                    stored_payload = {
+                        **stored_payload,
+                        "_redaction": {
+                            "policy_version": POLICY_VERSION,
+                            "counts": redaction_counts,
+                        },
+                    }
             cursor.execute(
                 "INSERT INTO task_event (task_id, event_type, actor_id, payload) VALUES (%s, %s, %s, %s)",
-                (task_id, event_type, actor_id, json.dumps(payload, ensure_ascii=False)),
+                (task_id, event_type, actor_id, json.dumps(stored_payload, ensure_ascii=False)),
             )
 
     def get_task_context(self, task_id: UUID) -> dict[str, Any]:
@@ -121,6 +150,449 @@ class TaskStore:
             "created_at": row[6],
         }
 
+    def add_task_member(
+        self,
+        *,
+        task_id: UUID,
+        principal_id: str,
+        role: str,
+        can_view_raw: bool,
+    ) -> None:
+        with self.database.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO task_member (task_id, principal_id, role, can_view_raw)
+                VALUES (%s, %s, %s, %s)
+                ON CONFLICT (task_id, principal_id) DO UPDATE SET
+                    role = EXCLUDED.role,
+                    can_view_raw = EXCLUDED.can_view_raw
+                """,
+                (task_id, principal_id, role, can_view_raw),
+            )
+
+    def get_task_member(self, *, task_id: UUID, principal_id: str) -> dict[str, Any] | None:
+        with self.database.cursor() as cursor:
+            row = cursor.execute(
+                """
+                SELECT role, can_view_raw FROM task_member
+                WHERE task_id = %s AND principal_id = %s
+                """,
+                (task_id, principal_id),
+            ).fetchone()
+        return {"role": row[0], "can_view_raw": row[1]} if row else None
+
+    def start_or_resume_workflow(
+        self,
+        *,
+        task_id: UUID,
+        workflow_id: str,
+        spec_sha256: str,
+    ) -> tuple[UUID, str]:
+        with self.database.cursor() as cursor:
+            row = cursor.execute(
+                """
+                INSERT INTO workflow_run (task_id, workflow_id, spec_sha256, status)
+                VALUES (%s, %s, %s, 'running')
+                ON CONFLICT (task_id, workflow_id, spec_sha256) DO UPDATE SET
+                    status = CASE
+                        WHEN workflow_run.status = 'completed' THEN 'completed'
+                        ELSE 'running'
+                    END,
+                    updated_at = now()
+                RETURNING id, status
+                """,
+                (task_id, workflow_id, spec_sha256),
+            ).fetchone()
+        return row[0], row[1]
+
+    def begin_workflow_checkpoint(
+        self,
+        *,
+        task_id: UUID,
+        workflow_run_id: UUID,
+        stage: str,
+        idempotency_key: str,
+        input_sha256: str,
+    ) -> dict[str, Any]:
+        with self.database.transaction():
+            with self.database.cursor() as cursor:
+                workflow = cursor.execute(
+                    "SELECT 1 FROM workflow_run WHERE id = %s AND task_id = %s",
+                    (workflow_run_id, task_id),
+                ).fetchone()
+                if workflow is None:
+                    raise ValueError("workflow run must belong to task")
+                row = cursor.execute(
+                    """
+                    SELECT id, idempotency_key, input_sha256, status, attempt_count,
+                           output_artifact_ids, metrics, error_code
+                    FROM workflow_checkpoint
+                    WHERE workflow_run_id = %s AND stage = %s
+                    FOR UPDATE
+                    """,
+                    (workflow_run_id, stage),
+                ).fetchone()
+                if row:
+                    if row[1] != idempotency_key or row[2] != input_sha256:
+                        raise ValueError("checkpoint input changed for existing workflow stage")
+                    if row[3] == "completed":
+                        return {
+                            "checkpoint_id": row[0],
+                            "status": row[3],
+                            "attempt_count": row[4],
+                            "output_artifact_ids": row[5],
+                            "metrics": row[6],
+                            "error_code": row[7],
+                            "skip": True,
+                        }
+                    row = cursor.execute(
+                        """
+                        UPDATE workflow_checkpoint SET
+                            status = 'running', attempt_count = attempt_count + 1,
+                            error_code = NULL, started_at = now(), updated_at = now(),
+                            completed_at = NULL
+                        WHERE id = %s
+                        RETURNING id, status, attempt_count, output_artifact_ids, metrics, error_code
+                        """,
+                        (row[0],),
+                    ).fetchone()
+                else:
+                    row = cursor.execute(
+                        """
+                        INSERT INTO workflow_checkpoint (
+                            task_id, workflow_run_id, stage, idempotency_key,
+                            input_sha256, status
+                        ) VALUES (%s, %s, %s, %s, %s, 'running')
+                        RETURNING id, status, attempt_count, output_artifact_ids, metrics, error_code
+                        """,
+                        (task_id, workflow_run_id, stage, idempotency_key, input_sha256),
+                    ).fetchone()
+                cursor.execute(
+                    """
+                    UPDATE workflow_run SET current_stage = %s, status = 'running', updated_at = now()
+                    WHERE id = %s AND task_id = %s
+                    """,
+                    (stage, workflow_run_id, task_id),
+                )
+        return {
+            "checkpoint_id": row[0],
+            "status": row[1],
+            "attempt_count": row[2],
+            "output_artifact_ids": row[3],
+            "metrics": row[4],
+            "error_code": row[5],
+            "skip": False,
+        }
+
+    def finish_workflow_checkpoint(
+        self,
+        *,
+        task_id: UUID,
+        workflow_run_id: UUID,
+        checkpoint_id: UUID,
+        status: str,
+        output_artifact_ids: list[UUID],
+        metrics: dict[str, Any],
+        error_code: str | None = None,
+    ) -> None:
+        with self.database.cursor() as cursor:
+            invalid = cursor.execute(
+                """
+                SELECT count(*) FROM unnest(%s::uuid[]) AS requested(id)
+                LEFT JOIN artifact ON artifact.id = requested.id AND artifact.task_id = %s
+                WHERE artifact.id IS NULL
+                """,
+                (output_artifact_ids, task_id),
+            ).fetchone()[0]
+            if invalid:
+                raise ValueError("checkpoint output artifacts must belong to task")
+            updated = cursor.execute(
+                """
+                UPDATE workflow_checkpoint SET
+                    status = %s, output_artifact_ids = %s, metrics = %s,
+                    error_code = %s, updated_at = now(),
+                    completed_at = CASE WHEN %s IN ('completed', 'failed') THEN now() ELSE NULL END
+                WHERE id = %s AND task_id = %s AND workflow_run_id = %s
+                RETURNING id
+                """,
+                (
+                    status,
+                    output_artifact_ids,
+                    json.dumps(metrics, ensure_ascii=False),
+                    error_code,
+                    status,
+                    checkpoint_id,
+                    task_id,
+                    workflow_run_id,
+                ),
+            ).fetchone()
+            if updated is None:
+                raise ValueError("checkpoint must belong to workflow and task")
+            if status in {"interrupted", "failed"}:
+                cursor.execute(
+                    """
+                    UPDATE workflow_run SET status = %s, updated_at = now()
+                    WHERE id = %s AND task_id = %s
+                    """,
+                    (status, workflow_run_id, task_id),
+                )
+
+    def finish_workflow_run(
+        self,
+        *,
+        task_id: UUID,
+        workflow_run_id: UUID,
+        status: str,
+    ) -> None:
+        with self.database.cursor() as cursor:
+            updated = cursor.execute(
+                """
+                UPDATE workflow_run SET status = %s, updated_at = now(),
+                    completed_at = CASE WHEN %s IN ('completed', 'failed') THEN now() ELSE NULL END
+                WHERE id = %s AND task_id = %s
+                RETURNING id
+                """,
+                (status, status, workflow_run_id, task_id),
+            ).fetchone()
+            if updated is None:
+                raise ValueError("workflow run must belong to task")
+
+    def start_operation_run(
+        self,
+        *,
+        task_id: UUID,
+        workflow_run_id: UUID | None,
+        stage: str,
+        component_type: str,
+        component_name: str,
+        operation: str,
+        idempotency_key: str,
+        input_artifact_ids: list[UUID] | None = None,
+        items_in: int | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> tuple[UUID, int]:
+        inputs = input_artifact_ids or []
+        with self.database.transaction():
+            with self.database.cursor() as cursor:
+                invalid = cursor.execute(
+                    """
+                    SELECT count(*) FROM unnest(%s::uuid[]) AS requested(id)
+                    LEFT JOIN artifact ON artifact.id = requested.id AND artifact.task_id = %s
+                    WHERE artifact.id IS NULL
+                    """,
+                    (inputs, task_id),
+                ).fetchone()[0]
+                if invalid:
+                    raise ValueError("operation input artifacts must belong to task")
+                previous = cursor.execute(
+                    """
+                    SELECT id, attempt_no FROM operation_run
+                    WHERE task_id = %s AND idempotency_key = %s
+                    ORDER BY attempt_no DESC LIMIT 1
+                    FOR UPDATE
+                    """,
+                    (task_id, idempotency_key),
+                ).fetchone()
+                attempt_no = previous[1] + 1 if previous else 1
+                operation_run_id = cursor.execute(
+                    """
+                    INSERT INTO operation_run (
+                        task_id, workflow_run_id, stage, component_type, component_name,
+                        operation, idempotency_key, attempt_no, status, retry_of,
+                        input_artifact_ids, items_in, metadata
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'running', %s, %s, %s, %s)
+                    RETURNING id
+                    """,
+                    (
+                        task_id,
+                        workflow_run_id,
+                        stage,
+                        component_type,
+                        component_name,
+                        operation,
+                        idempotency_key,
+                        attempt_no,
+                        previous[0] if previous else None,
+                        inputs,
+                        items_in,
+                        json.dumps(metadata or {}, ensure_ascii=False),
+                    ),
+                ).fetchone()[0]
+        return operation_run_id, attempt_no
+
+    def finish_operation_run(
+        self,
+        *,
+        task_id: UUID,
+        operation_run_id: UUID,
+        status: str,
+        latency_ms: float,
+        output_artifact_ids: list[UUID] | None = None,
+        error_code: str | None = None,
+        items_out: int | None = None,
+        input_tokens: int | None = None,
+        output_tokens: int | None = None,
+        estimated_cost: float | None = None,
+        cost_currency: str | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> None:
+        outputs = output_artifact_ids or []
+        with self.database.cursor() as cursor:
+            invalid = cursor.execute(
+                """
+                SELECT count(*) FROM unnest(%s::uuid[]) AS requested(id)
+                LEFT JOIN artifact ON artifact.id = requested.id AND artifact.task_id = %s
+                WHERE artifact.id IS NULL
+                """,
+                (outputs, task_id),
+            ).fetchone()[0]
+            if invalid:
+                raise ValueError("operation output artifacts must belong to task")
+            updated = cursor.execute(
+                """
+                UPDATE operation_run SET
+                    status = %s, completed_at = now(), latency_ms = %s,
+                    error_code = %s, output_artifact_ids = %s, items_out = %s,
+                    input_tokens = %s, output_tokens = %s, estimated_cost = %s,
+                    cost_currency = %s, metadata = metadata || %s::jsonb
+                WHERE id = %s AND task_id = %s
+                RETURNING id
+                """,
+                (
+                    status,
+                    latency_ms,
+                    error_code,
+                    outputs,
+                    items_out,
+                    input_tokens,
+                    output_tokens,
+                    estimated_cost,
+                    cost_currency,
+                    json.dumps(metadata or {}, ensure_ascii=False),
+                    operation_run_id,
+                    task_id,
+                ),
+            ).fetchone()
+            if updated is None:
+                raise ValueError("operation run must belong to task")
+
+    def observability_summary(self, *, task_id: UUID) -> dict[str, Any]:
+        with self.database.cursor() as cursor:
+            operation_rows = cursor.execute(
+                """
+                SELECT component_type, component_name, status, count(*),
+                       coalesce(sum(latency_ms), 0),
+                       coalesce(sum(estimated_cost), 0),
+                       count(*) FILTER (WHERE attempt_no > 1),
+                       count(*) FILTER (WHERE error_code IS NOT NULL)
+                FROM operation_run WHERE task_id = %s
+                GROUP BY component_type, component_name, status
+                ORDER BY component_type, component_name, status
+                """,
+                (task_id,),
+            ).fetchall()
+            model_rows = cursor.execute(
+                """
+                SELECT provider, model, count(*),
+                       count(*) FILTER (WHERE error_code IS NOT NULL),
+                       coalesce(sum(latency_ms), 0),
+                       coalesce(sum(input_tokens), 0),
+                       coalesce(sum(output_tokens), 0),
+                       coalesce(sum(estimated_cost), 0),
+                       max(cost_currency)
+                FROM model_run WHERE task_id = %s
+                GROUP BY provider, model ORDER BY provider, model
+                """,
+                (task_id,),
+            ).fetchall()
+            checkpoint_rows = cursor.execute(
+                """
+                SELECT stage, status, attempt_count, output_artifact_ids, metrics, error_code
+                FROM workflow_checkpoint WHERE task_id = %s ORDER BY started_at
+                """,
+                (task_id,),
+            ).fetchall()
+            invalid_model_inputs = cursor.execute(
+                """
+                SELECT count(*)
+                FROM model_run
+                CROSS JOIN LATERAL unnest(model_run.input_artifact_ids) AS input_id
+                LEFT JOIN artifact ON artifact.id = input_id AND artifact.task_id = model_run.task_id
+                WHERE model_run.task_id = %s AND artifact.id IS NULL
+                """,
+                (task_id,),
+            ).fetchone()[0]
+            incomplete_model_trace = cursor.execute(
+                """
+                SELECT count(*) FROM model_run
+                WHERE task_id = %s AND (
+                    provider = '' OR model = '' OR purpose = '' OR
+                    prompt_template_sha256 IS NULL OR policy_decision IS NULL
+                )
+                """,
+                (task_id,),
+            ).fetchone()[0]
+            incomplete_model_operation_trace = cursor.execute(
+                """
+                SELECT count(*) FROM operation_run
+                WHERE task_id = %s AND component_type = 'model' AND (
+                    cardinality(input_artifact_ids) = 0 OR
+                    NOT (metadata ? 'governance_decision') OR
+                    NOT (metadata ? 'model_version')
+                )
+                """,
+                (task_id,),
+            ).fetchone()[0]
+        return {
+            "task_id": str(task_id),
+            "operations": [
+                {
+                    "component_type": row[0],
+                    "component_name": row[1],
+                    "status": row[2],
+                    "calls": row[3],
+                    "latency_ms": float(row[4]),
+                    "estimated_cost": float(row[5]),
+                    "retry_calls": row[6],
+                    "error_calls": row[7],
+                }
+                for row in operation_rows
+            ],
+            "models": [
+                {
+                    "provider": row[0],
+                    "model": row[1],
+                    "calls": row[2],
+                    "error_calls": row[3],
+                    "latency_ms": float(row[4]),
+                    "input_tokens": row[5],
+                    "output_tokens": row[6],
+                    "estimated_cost": float(row[7]),
+                    "cost_currency": row[8],
+                }
+                for row in model_rows
+            ],
+            "checkpoints": [
+                {
+                    "stage": row[0],
+                    "status": row[1],
+                    "attempt_count": row[2],
+                    "output_artifact_ids": [str(item) for item in row[3]],
+                    "metrics": row[4],
+                    "error_code": row[5],
+                }
+                for row in checkpoint_rows
+            ],
+            "model_trace_complete": (
+                invalid_model_inputs == 0
+                and incomplete_model_trace == 0
+                and incomplete_model_operation_trace == 0
+            ),
+            "invalid_model_input_artifact_count": invalid_model_inputs,
+            "incomplete_model_trace_count": incomplete_model_trace,
+            "incomplete_model_operation_trace_count": incomplete_model_operation_trace,
+        }
+
     def save_artifact(
         self,
         *,
@@ -132,6 +604,7 @@ class TaskStore:
         sensitivity: str,
         source_url: str | None = None,
         parent_artifact_id: UUID | None = None,
+        access_policy: dict[str, Any] | None = None,
     ) -> tuple[UUID, str, str]:
         digest = hashlib.sha256(data).hexdigest()
         with self.database.cursor() as cursor:
@@ -157,8 +630,8 @@ class TaskStore:
                     """
                     INSERT INTO artifact (
                         id, task_id, artifact_kind, object_key, sha256, content_type,
-                        byte_length, sensitivity, source_url, parent_artifact_id
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        byte_length, sensitivity, source_url, parent_artifact_id, access_policy
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         artifact_id,
@@ -171,6 +644,7 @@ class TaskStore:
                         sensitivity,
                         source_url,
                         parent_artifact_id,
+                        json.dumps(access_policy or {}, ensure_ascii=False),
                     ),
                 )
         except Exception:
@@ -188,6 +662,7 @@ class TaskStore:
         sensitivity: str,
         source_url: str | None = None,
         parent_artifact_id: UUID | None = None,
+        access_policy: dict[str, Any] | None = None,
     ) -> tuple[UUID, str, str]:
         data = (json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n").encode("utf-8")
         return self.save_artifact(
@@ -199,6 +674,7 @@ class TaskStore:
             sensitivity=sensitivity,
             source_url=source_url,
             parent_artifact_id=parent_artifact_id,
+            access_policy=access_policy,
         )
 
     def load_json_artifacts(self, task_id: UUID, artifact_kind: str) -> list[Any]:
@@ -217,6 +693,13 @@ class TaskStore:
                 response.release_conn()
         return values
 
+    def artifact_kind_count(self, *, task_id: UUID, artifact_kind: str) -> int:
+        with self.database.cursor() as cursor:
+            return cursor.execute(
+                "SELECT count(*) FROM artifact WHERE task_id = %s AND artifact_kind = %s",
+                (task_id, artifact_kind),
+            ).fetchone()[0]
+
     def load_artifact_bytes(self, task_id: UUID, artifact_id: UUID) -> bytes:
         with self.database.cursor() as cursor:
             row = cursor.execute(
@@ -232,6 +715,109 @@ class TaskStore:
             response.close()
             response.release_conn()
 
+    def get_artifact_metadata(self, *, task_id: UUID, artifact_id: UUID) -> dict[str, Any]:
+        with self.database.cursor() as cursor:
+            row = cursor.execute(
+                """
+                SELECT artifact_kind, object_key, sha256, content_type, byte_length,
+                       sensitivity, source_url, parent_artifact_id, access_policy
+                FROM artifact WHERE task_id = %s AND id = %s
+                """,
+                (task_id, artifact_id),
+            ).fetchone()
+        if row is None:
+            raise KeyError(f"artifact does not belong to task: {artifact_id}")
+        return {
+            "artifact_kind": row[0],
+            "object_key": row[1],
+            "sha256": row[2],
+            "content_type": row[3],
+            "byte_length": row[4],
+            "sensitivity": row[5],
+            "source_url": row[6],
+            "parent_artifact_id": row[7],
+            "access_policy": row[8],
+        }
+
+    def find_redaction_projection(
+        self,
+        *,
+        task_id: UUID,
+        source_artifact_id: UUID,
+        policy_version: str,
+        audience: str,
+    ) -> UUID | None:
+        with self.database.cursor() as cursor:
+            row = cursor.execute(
+                """
+                SELECT projected_artifact_id FROM redaction_projection
+                WHERE task_id = %s AND source_artifact_id = %s
+                  AND policy_version = %s AND audience = %s
+                """,
+                (task_id, source_artifact_id, policy_version, audience),
+            ).fetchone()
+        return row[0] if row else None
+
+    def record_redaction_projection(
+        self,
+        *,
+        task_id: UUID,
+        source_artifact_id: UUID,
+        projected_artifact_id: UUID,
+        policy_version: str,
+        audience: str,
+        rules_sha256: str,
+        source_sha256: str,
+        projected_sha256: str,
+        redaction_counts: dict[str, int],
+        generator_version: str,
+    ) -> UUID:
+        with self.database.cursor() as cursor:
+            valid = cursor.execute(
+                """
+                SELECT count(*) FROM artifact
+                WHERE task_id = %s AND id IN (%s, %s)
+                """,
+                (task_id, source_artifact_id, projected_artifact_id),
+            ).fetchone()[0]
+            expected = 1 if source_artifact_id == projected_artifact_id else 2
+            if valid != expected:
+                raise ValueError("redaction source and projection must belong to task")
+            row = cursor.execute(
+                """
+                INSERT INTO redaction_projection (
+                    task_id, source_artifact_id, projected_artifact_id,
+                    policy_version, audience, rules_sha256, source_sha256,
+                    projected_sha256, redaction_counts, generator_version
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (task_id, source_artifact_id, policy_version, audience)
+                    DO NOTHING
+                RETURNING id
+                """,
+                (
+                    task_id,
+                    source_artifact_id,
+                    projected_artifact_id,
+                    policy_version,
+                    audience,
+                    rules_sha256,
+                    source_sha256,
+                    projected_sha256,
+                    json.dumps(redaction_counts, ensure_ascii=False),
+                    generator_version,
+                ),
+            ).fetchone()
+            if row:
+                return row[0]
+            return cursor.execute(
+                """
+                SELECT id FROM redaction_projection
+                WHERE task_id = %s AND source_artifact_id = %s
+                  AND policy_version = %s AND audience = %s
+                """,
+                (task_id, source_artifact_id, policy_version, audience),
+            ).fetchone()[0]
+
     def add_evidence_span(
         self,
         *,
@@ -239,11 +825,13 @@ class TaskStore:
         artifact_id: UUID,
         exact_quote: str,
         locator: dict[str, Any],
+        sensitivity: str | None = None,
+        access_policy: dict[str, Any] | None = None,
     ) -> UUID:
         quote_sha256 = hashlib.sha256(exact_quote.encode("utf-8")).hexdigest()
         with self.database.cursor() as cursor:
             artifact = cursor.execute(
-                "SELECT 1 FROM artifact WHERE task_id = %s AND id = %s",
+                "SELECT sensitivity FROM artifact WHERE task_id = %s AND id = %s",
                 (task_id, artifact_id),
             ).fetchone()
             if artifact is None:
@@ -259,12 +847,23 @@ class TaskStore:
                 return existing[0]
             inserted = cursor.execute(
                 """
-                INSERT INTO evidence_span (task_id, artifact_id, exact_quote, quote_sha256, locator)
-                VALUES (%s, %s, %s, %s, %s)
+                INSERT INTO evidence_span (
+                    task_id, artifact_id, exact_quote, quote_sha256, locator,
+                    sensitivity, access_policy
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s)
                 RETURNING id
                 """,
-                (task_id, artifact_id, exact_quote, quote_sha256, json.dumps(locator, ensure_ascii=False)),
+                (
+                    task_id,
+                    artifact_id,
+                    exact_quote,
+                    quote_sha256,
+                    json.dumps(locator, ensure_ascii=False),
+                    sensitivity or artifact[0],
+                    json.dumps(access_policy or {}, ensure_ascii=False),
+                ),
             ).fetchone()[0]
+            return inserted
 
     def add_claim(
         self,
@@ -276,8 +875,15 @@ class TaskStore:
         confidence: float,
         reasoning: str,
         qualifiers: list[str],
+        sensitivity: str | None = None,
+        access_policy: dict[str, Any] | None = None,
     ) -> UUID:
         with self.database.cursor() as cursor:
+            task_sensitivity = cursor.execute(
+                "SELECT sensitivity FROM research_task WHERE id = %s", (task_id,)
+            ).fetchone()
+            if task_sensitivity is None:
+                raise KeyError(f"unknown task: {task_id}")
             existing = cursor.execute(
                 "SELECT id FROM claim WHERE task_id = %s AND external_id = %s",
                 (task_id, external_id),
@@ -286,8 +892,10 @@ class TaskStore:
                 return existing[0]
             return cursor.execute(
                 """
-                INSERT INTO claim (task_id, external_id, statement, status, confidence, reasoning, qualifiers)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO claim (
+                    task_id, external_id, statement, status, confidence, reasoning,
+                    qualifiers, sensitivity, access_policy
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id
                 """,
                 (
@@ -298,6 +906,8 @@ class TaskStore:
                     confidence,
                     reasoning,
                     json.dumps(qualifiers, ensure_ascii=False),
+                    sensitivity or task_sensitivity[0],
+                    json.dumps(access_policy or {}, ensure_ascii=False),
                 ),
             ).fetchone()[0]
 
@@ -311,18 +921,29 @@ class TaskStore:
         confidence: float,
         reasoning: str,
         qualifiers: list[str],
+        sensitivity: str | None = None,
+        access_policy: dict[str, Any] | None = None,
     ) -> UUID:
         with self.database.cursor() as cursor:
+            task_sensitivity = cursor.execute(
+                "SELECT sensitivity FROM research_task WHERE id = %s", (task_id,)
+            ).fetchone()
+            if task_sensitivity is None:
+                raise KeyError(f"unknown task: {task_id}")
             return cursor.execute(
                 """
-                INSERT INTO claim (task_id, external_id, statement, status, confidence, reasoning, qualifiers)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO claim (
+                    task_id, external_id, statement, status, confidence, reasoning,
+                    qualifiers, sensitivity, access_policy
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (task_id, external_id) DO UPDATE SET
                     statement = EXCLUDED.statement,
                     status = EXCLUDED.status,
                     confidence = EXCLUDED.confidence,
                     reasoning = EXCLUDED.reasoning,
-                    qualifiers = EXCLUDED.qualifiers
+                    qualifiers = EXCLUDED.qualifiers,
+                    sensitivity = EXCLUDED.sensitivity,
+                    access_policy = EXCLUDED.access_policy
                 RETURNING id
                 """,
                 (
@@ -333,6 +954,8 @@ class TaskStore:
                     confidence,
                     reasoning,
                     json.dumps(qualifiers, ensure_ascii=False),
+                    sensitivity or task_sensitivity[0],
+                    json.dumps(access_policy or {}, ensure_ascii=False),
                 ),
             ).fetchone()[0]
 
@@ -479,7 +1102,12 @@ class TaskStore:
     ) -> UUID:
         with self.database.cursor() as cursor:
             model_run = cursor.execute(
-                "SELECT 1 FROM model_run WHERE id = %s AND task_id = %s",
+                """
+                SELECT research_task.sensitivity
+                FROM model_run
+                JOIN research_task ON research_task.id = model_run.task_id
+                WHERE model_run.id = %s AND model_run.task_id = %s
+                """,
                 (model_run_id, task_id),
             ).fetchone()
             if model_run is None:
@@ -490,8 +1118,9 @@ class TaskStore:
                     task_id, external_id, model_run_id, statement,
                     source_language_statement, claim_type, subject, temporal_scope,
                     numeric_value, unit, billing_basis, qualifiers, materiality,
-                    model_confidence, status, gate_status, validation
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'proposed', %s, %s)
+                    model_confidence, status, gate_status, validation,
+                    sensitivity, access_policy
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'proposed', %s, %s, %s, %s)
                 ON CONFLICT (task_id, external_id) DO UPDATE SET
                     model_run_id = EXCLUDED.model_run_id,
                     statement = EXCLUDED.statement,
@@ -508,6 +1137,8 @@ class TaskStore:
                     status = 'proposed',
                     gate_status = EXCLUDED.gate_status,
                     validation = EXCLUDED.validation,
+                    sensitivity = EXCLUDED.sensitivity,
+                    access_policy = EXCLUDED.access_policy,
                     updated_at = now()
                 RETURNING id
                 """,
@@ -528,6 +1159,8 @@ class TaskStore:
                     candidate.model_confidence,
                     gate_status,
                     json.dumps(validation, ensure_ascii=False),
+                    model_run[0],
+                    json.dumps({}, ensure_ascii=False),
                 ),
             ).fetchone()[0]
 
