@@ -1,0 +1,413 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "中国人形机器人：商业化已经开始，规模化尚未验证",
+    "description": "截至2026-07-17的证据链研究，严格区分展示、试点、订单、生产、出货、安装、交付、收入与客户ROI。",
+    "generatedAt": "2026-07-19T18:00:00+08:00",
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "layout": "full",
+        "body": "# 中国人形机器人：商业化已经开始，规模化尚未验证"
+      },
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Executive Summary\n\n**结论：截至2026-07-17，在本研究覆盖的公开可核验证据样本中，中国人形机器人已从纯展示跨入早期商业化，主要进展落在本研究六级框架的第3—4级。** 这不是全部厂商的统计平均。少数厂商已经有批量生产、销售量和收入确认；但跨客户复购、长期稳定运行、效率提升、总拥有成本和回收期等第5级证据仍明显不足。\n\n最强的商业化证据来自优必选2025年年报：全尺寸具身人形机器人收入约8.206亿元、销售量1,079台。最强的反向证据来自2026年工信部、国资委实景实训行动：政策仍要求使用方对真实任务成功率、效率、安全可靠性和经济可行性出具验证报告。两者并不矛盾——前者证明少数企业已经跨过“只有试点”，后者说明现有公开样本尚未普遍证明可复制、经济成立的常态部署。\n\n未来三年，商业化更可能集中在可改造的工业和物流任务，如搬运、分拣、上下料、巡检和危险工序辅助；开放家庭中的通用劳动证据更弱。若到2027年底仍看不到使用方披露的复购、无干预运行和ROI，即使产量继续增长，也应下调对2028—2029年广泛规模化的判断。"
+      },
+      {
+        "id": "headline_metrics",
+        "type": "metric-strip",
+        "layout": "full",
+        "cardIds": ["omdia_shipments", "ubtech_revenue", "ubtech_volume"]
+      },
+      {
+        "id": "key_findings_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Key Findings\n\n1. **规模证据出现了，但来源内部和来源之间都有口径问题。** Omdia表1报告2025年Total为13,318台，但厂商行复算为13,368台，相差50台；Counterpoint另给出约16,000台安装量。Omdia的shipment与Counterpoint的installation定义不同，不能求差、拼接或计算同比。\n2. **少数企业已经出现收入确认。** 优必选年报把全尺寸具身人形机器人单独列示为8.206亿元收入和1,079台销售量，证明商业化不再只是签约与演示；但公司仍净亏损约7.898亿元，且不能从总体毛利率推导该产品利润率。\n3. **制造能力领先于客户价值证据。** 智元的5,000台和15,000台下线里程碑、北京中试平台的组装能力都说明供应侧在扩张，但没有充分分解为交付、安装、验收、回款和复购。\n4. **客户侧证据是当前最短板。** 公开材料中能看到机器人进厂、直播和近半年场景运行，却很少看到任务成功率、平均无干预时间、人工接管、有效工时、维护成本和回收期；部分场景材料仍来自厂商或转载，不能视为客户独立验证。\n5. **政策正从“鼓励产业”转向“验证结果”。** 2026专项行动把真实作业、效率、安全和经济性写入验收要求，也鼓励RaaS降低初始投入。这既是催化剂，也是行业尚未完成经济验证的证据。"
+      },
+      {
+        "id": "shipment_chart_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 出货规模集中，但不能替代部署质量\n\nOmdia表1前三家厂商行合计10,368台；若以表中报告Total 13,318台作分母，占77.9%。但同一张表的厂商行合计为13,368台，与报告Total相差50台，因此这里明确保留来源内部不一致，不把77.9%写成无条件精确占比。这张图只回答“供应商出货规模如何分布”，不回答机器人是否已经安装、客户是否验收、是否替代人工或是否盈利。"
+      },
+      {
+        "id": "shipment_chart_block",
+        "type": "chart",
+        "layout": "full",
+        "chartId": "omdia_vendor_shipments_2025"
+      },
+      {
+        "id": "maturity_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 商业化成熟度：公开可核验样本主要处于第3—4级\n\n本研究将商业化拆成六级。在本研究覆盖的头部厂商与公开材料样本中，第3级证据已多次出现，并能证明少数企业在特定口径下进入第4级；但样本并不代表全部厂商，也尚不足以证明行业普遍达到第5级。"
+      },
+      {
+        "id": "maturity_table_block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "maturity_evidence_table"
+      },
+      {
+        "id": "actors_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 主要参与者：应按证据类型而不是宣传声量比较\n\n优必选的优势是上市公司财务可见性和工业场景收入证据；智元的优势是公开生产与第三方出货规模；宇树的优势是价格、可获得性和开发者/科研生态。北京人形与中试平台更像共性基础设施和工程化平台。不同证据回答不同问题，不能合成一个“综合第一”。"
+      },
+      {
+        "id": "actors_table_block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "actor_evidence_table"
+      },
+      {
+        "id": "outlook_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 未来三年：基础情景是“结构化场景扩张，通用性缓慢爬坡”\n\n基础情景下，2026—2027年会出现更多百台级、限定任务的工业与物流部署，RaaS、租赁和按效用付费降低试用门槛；2028—2029年是否跨入可复制规模，取决于使用方是否公开稳定性、效率和经济性，而不是厂商累计下线数字。加速情景需要可靠性、数据闭环、标准和成本同时改善；保守情景则由客户复购不足、维护成本高或安全事件触发。"
+      },
+      {
+        "id": "scenario_table_block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "scenario_table"
+      },
+      {
+        "id": "conditions_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 从第4级走向第5级需要什么\n\n关键条件按优先级排序：\n\n1. **任务可靠性**：真实任务成功率、平均无干预时间、故障恢复和安全停机。\n2. **单位经济性**：每有效工时成本、维护与耗材、场景改造、远程接管和部署服务全部计入TCO。\n3. **连续运行**：换电只是设计能力，还要验证有效工时、可用率和维护窗口。\n4. **数据闭环**：从遥操作和实景数据到模型更新、回归测试和版本治理。\n5. **标准与责任**：通用安全、工业/公共/家庭场景测试、事故责任和保险。\n6. **需求质量**：从政策性采购和研究教育采购中分离出生产性部署、复购和现金回收。"
+      },
+      {
+        "id": "watch_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 应持续跟踪的领先指标\n\n下面的指标比舞台动作、融资估值和计划产能更能判断商业化是否真的升级。"
+      },
+      {
+        "id": "watch_table_block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "watch_indicator_table"
+      },
+      {
+        "id": "risks_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Risks and Falsifiers\n\n- **需求错配**：客户可能更愿意购买更便宜、更可靠的专用自动化设备，而不是完整人形平台。\n- **数据与泛化**：真实数据昂贵、跨本体和跨场景迁移困难，仿真到现实仍有差距。\n- **安全与责任**：标准仍在建设，规模部署前需要测试、认证、保险和事故处置机制。\n- **现金回收**：订单和收入增长不等于高质量现金流；政府相关客户延迟付款已经在年报中形成信用减值。\n- **产能先于需求**：中试线和累计下线快速增长，若客户验收和复购跟不上，可能形成库存、价格战和整合。\n- **预测反证**：如果2027年前出现多家使用方披露六个月以上稳定运行、显著复购和可审计ROI，应上调规模化判断；反之应下调。"
+      },
+      {
+        "id": "conflicts_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 证据冲突：保留口径，不替读者做虚假统一\n\n可信研究的产物不仅是结论，也包括仍未解决的冲突。下面每一项都应进入后续更新队列。"
+      },
+      {
+        "id": "conflicts_table_block",
+        "type": "table",
+        "layout": "full",
+        "tableId": "conflicts_table"
+      },
+      {
+        "id": "recommendations",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Recommended next steps\n\n对准备进入该行业或评估供应商的团队，下一步不应先比较“谁的动作最炫”，而应建立统一试点合同与验收表：先锁定一个高频、可计量任务，记录人工基线，再用成功率、有效工时、人工接管、维护、安全事件和每任务成本做8—12周验证。采购合同应把计划部署、到货、验收、常态运行和付款节点分开。\n\n对研究产品本身，这个Golden Run应成为第一条端到端验收样例：系统必须识别生命周期词汇、保留Omdia与Counterpoint口径冲突，并允许用户从结论下钻到优必选年报页码。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Further questions\n\n1. 2026实景实训行动最终公开了哪些场景、部署数量和应用验证报告？\n2. 智元、宇树等私营企业能否披露交付、安装、客户结构、收入和现金回收的统一口径？\n3. 客户侧能否公开六个月以上的有效工时、平均无干预时间、人工接管和复购？\n4. 国家通用安全及工业、公共、家庭场景标准何时完成并实施？\n5. RaaS价格能否在包含维护、远程接管和场景改造后仍低于人工或专用自动化？"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Caveats and assumptions\n\n- 时间截点为2026-07-17；价格、标准状态、产量和计划部署都可能快速变化。\n- Omdia表1报告Total为13,318台，厂商行复算为13,368台；报告保留二者并记录50台差异。\n- Omdia、Counterpoint和企业的产品范围及生命周期口径不同。\n- 公开客户侧运营数据不足，且样本偏向头部厂商，因此成熟度判断只适用于本研究覆盖的公开样本。\n- 部分场景报道是地方媒体转载或厂商口径，不构成客户独立验证。\n- 优必选财务数据是公司级强证据，但不能外推私营企业或全行业利润。\n- 三年判断采用条件式情景，不给出单点市场规模、收入或证券价格。\n- 本报告不构成证券、期货、基金或其他金融产品的投资建议。"
+      },
+      {
+        "id": "sources_section",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Sources\n\n优先来源包括：[工信部2026实景实训专项行动](https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html)、[优必选2025年年报](https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf)、[Omdia 2026 Market Radar](https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf)、[国家标准计划](https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A)、[IFR行业分析](https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/)、[无锡市政府场景报道](https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml)和[宇树G1产品页](https://www.unitree.com/g1/?trk=public_post-text)。完整来源分级、Claim ID、证据位置和冲突记录见本Golden Run配套文件。"
+      }
+    ],
+    "cards": [
+      {
+        "id": "omdia_shipments",
+        "description": "Omdia报告Total为13,318台，厂商行复算为13,368台；不是安装量，且来源存在50台内部差异。",
+        "dataset": "headline_metrics",
+        "filter": {"metric_id": "omdia_total_shipments"},
+        "metrics": [
+          {"label": "Omdia 2025出货估计（台）", "field": "value", "format": "compact"},
+          {"label": "2024估计（台）", "field": "comparison", "format": "compact"}
+        ],
+        "sourceId": "S013_CARD"
+      },
+      {
+        "id": "ubtech_revenue",
+        "description": "优必选2025年全尺寸具身人形机器人产品及服务收入。",
+        "dataset": "headline_metrics",
+        "filter": {"metric_id": "ubtech_revenue"},
+        "metrics": [
+          {"label": "优必选人形机器人收入（百万元）", "field": "value", "format": "number"},
+          {"label": "占公司收入", "field": "comparison", "format": "percent"}
+        ],
+        "sourceId": "S006_CARD"
+      },
+      {
+        "id": "ubtech_volume",
+        "description": "优必选年报披露的2025年全尺寸具身人形机器人销售量。",
+        "dataset": "headline_metrics",
+        "filter": {"metric_id": "ubtech_sales_volume"},
+        "metrics": [
+          {"label": "优必选2025销售量（台）", "field": "value", "format": "compact"}
+        ],
+        "sourceId": "S006_CARD"
+      }
+    ],
+    "charts": [
+      {
+        "id": "omdia_vendor_shipments_2025",
+        "title": "2025年主要厂商出货量（Omdia口径）",
+        "subtitle": "单位：台；厂商行合计13,368，Omdia报告Total为13,318；部分数字为厂商自报或Omdia估计，不代表安装或收入。",
+        "intent": "comparison",
+        "question": "2025年公开统一口径下主要厂商的出货规模如何分布？",
+        "rationale": "厂商名称较长且需要排序，使用水平条形图。",
+        "comparisonContext": {
+          "grain": "vendor",
+          "unit": "robots shipped",
+          "denominator": "Omdia reported total 13,318 units; vendor rows sum to 13,368"
+        },
+        "type": "horizontalBar",
+        "dataset": "omdia_vendor_shipments",
+        "sourceId": "S013_CHART",
+        "encodings": {
+          "x": {"field": "vendor", "type": "nominal", "aggregate": "none", "label": "厂商"},
+          "y": {"field": "shipments_2025", "type": "quantitative", "aggregate": "none", "format": "number", "label": "2025出货量", "unit": "台"},
+          "tooltip": [
+            {"field": "shipments_2025", "type": "quantitative", "format": "number", "label": "2025出货量"},
+            {"field": "shipments_2024", "type": "quantitative", "format": "number", "label": "2024出货量"},
+            {"field": "focus", "type": "text", "label": "公开定位"}
+          ]
+        },
+        "xAxisTitle": "2025出货量（台）",
+        "yAxisTitle": "厂商",
+        "valueFormat": "number",
+        "unit": "台",
+        "layout": "full",
+        "labels": {"values": "all"},
+        "palette": {"kind": "sequential", "name": "blue"},
+        "settings": {"orientation": "horizontal", "sort": "descending", "showValues": true, "categoryLabelPolicy": "wrap"},
+        "surface": {"surface": "card", "compact": false, "showControls": false, "viewMode": "visualization"}
+      }
+    ],
+    "tables": [
+      {
+        "id": "maturity_evidence_table",
+        "title": "六级商业化成熟度与当前证据",
+        "subtitle": "阶段是分析框架；“有证据”不代表行业内所有企业都达到该级。",
+        "dataset": "maturity_evidence",
+        "sourceId": "S900_MATURITY",
+        "defaultSort": {"field": "level", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "level", "label": "级别", "type": "number"},
+          {"field": "stage", "label": "阶段", "type": "text"},
+          {"field": "acceptance", "label": "判定标准", "type": "text"},
+          {"field": "current_evidence", "label": "当前证据", "type": "text"},
+          {"field": "assessment", "label": "判定", "type": "text"}
+        ]
+      },
+      {
+        "id": "actor_evidence_table",
+        "title": "主要参与者的最强公开证据与缺口",
+        "subtitle": "不做综合排名；按财务、出货、价格、生产和平台能力分别比较。",
+        "dataset": "actor_evidence",
+        "sourceId": "S900_ACTORS",
+        "defaultSort": {"field": "evidence_rank", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "actor", "label": "参与者", "type": "text"},
+          {"field": "position", "label": "公开定位", "type": "text"},
+          {"field": "strongest_evidence", "label": "最强公开证据", "type": "text"},
+          {"field": "evidence_level", "label": "证据层级", "type": "text"},
+          {"field": "main_gap", "label": "主要缺口", "type": "text"},
+          {"field": "evidence_rank", "label": "证据排序", "type": "number"}
+        ]
+      },
+      {
+        "id": "scenario_table",
+        "title": "2026—2029条件式情景",
+        "subtitle": "情景不是单点预测；每种结果均绑定触发条件和反证。",
+        "dataset": "forecast_scenarios",
+        "sourceId": "S900_SCENARIOS",
+        "defaultSort": {"field": "scenario_order", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "scenario", "label": "情景", "type": "text"},
+          {"field": "outcome", "label": "可能结果", "type": "text"},
+          {"field": "triggers", "label": "触发条件", "type": "text"},
+          {"field": "falsifier", "label": "反证条件", "type": "text"},
+          {"field": "confidence", "label": "当前权重", "type": "text"},
+          {"field": "scenario_order", "label": "顺序", "type": "number"}
+        ]
+      },
+      {
+        "id": "watch_indicator_table",
+        "title": "商业化领先指标",
+        "subtitle": "优先采用客户侧、可复核、能与人工或专用自动化比较的指标。",
+        "dataset": "watch_indicators",
+        "sourceId": "S900_WATCH",
+        "defaultSort": {"field": "priority", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "priority", "label": "优先级", "type": "number"},
+          {"field": "indicator", "label": "指标", "type": "text"},
+          {"field": "positive_signal", "label": "积极信号", "type": "text"},
+          {"field": "why", "label": "为什么重要", "type": "text"},
+          {"field": "current_state", "label": "当前公开证据", "type": "text"}
+        ]
+      },
+      {
+        "id": "conflicts_table",
+        "title": "未解决的证据与口径冲突",
+        "subtitle": "这些条目应被系统保存为Conflict对象，而不是在写作阶段被抹平。",
+        "dataset": "conflicts",
+        "sourceId": "S900_CONFLICTS",
+        "defaultSort": {"field": "id", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "id", "label": "冲突ID", "type": "text"},
+          {"field": "topic", "label": "主题", "type": "text"},
+          {"field": "evidence_a", "label": "证据A", "type": "text"},
+          {"field": "evidence_b", "label": "证据B", "type": "text"},
+          {"field": "treatment", "label": "处理方式", "type": "text"}
+        ]
+      }
+    ],
+    "sources": [
+      {"id":"S001","label":"工信部《人形机器人创新发展指导意见》解读","href":"https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html","query":{"engine":"document","url":"https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html","description":"政策目标与产业短板。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["MIIT policy interpretation 2023-11-02"]}},
+      {"id":"S002","label":"工信部、国资委2026实景实训专项行动","href":"https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html","query":{"engine":"document","url":"https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html","description":"真实作业、效率、安全与经济性验证要求。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["MIIT/SASAC action notice 2026"]}},
+      {"id":"S004","label":"国家标准计划20261658-T-604","href":"https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A","query":{"engine":"document","url":"https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A","description":"人形机器人通用安全标准计划状态。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["SAMR standard plan registry"]}},
+      {"id":"S006","label":"优必选2025年年报","href":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","query":{"engine":"document","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","description":"全尺寸人形机器人收入、销售量及公司财务。","executed_at":"2026-07-17","language":"en/zh","filters":["FY2025","PDF p.14, p.25-29, p.261"],"metric_definitions":["Full-size embodied humanoid revenue is company-reported segment revenue in RMB million.","Sales volume is company-reported 2025 full-size embodied humanoid unit volume."],"tables_used":["UBTECH Robotics 2025 Annual Report"]}},
+      {"id":"S009","label":"宇树G1产品页","href":"https://www.unitree.com/g1/?trk=public_post-text","query":{"engine":"document","url":"https://www.unitree.com/g1/?trk=public_post-text","description":"公开价格、规格和行业早期风险提示。","executed_at":"2026-07-17","language":"en/zh","tables_used":["Unitree G1 product page"]}},
+      {"id":"S011","label":"智元第5000台量产下线","href":"https://www.agibot.com/article/231/detail/31.html","query":{"engine":"document","url":"https://www.agibot.com/article/231/detail/31.html","description":"公司生产里程碑。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["AgiBot production announcement 2025-12-08"]}},
+      {"id":"S012","label":"智元第15000台量产下线","href":"https://www.agibot.com/article/231/detail/82.html","query":{"engine":"document","url":"https://www.agibot.com/article/231/detail/82.html","description":"公司生产里程碑，未作为交付或收入。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["AgiBot production announcement 2026-06-28"]}},
+      {"id":"S013","label":"Omdia 2026通用具身智能机器人Market Radar","href":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","query":{"engine":"document","url":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","description":"2024与2025按厂商出货估计；表内Total为13,318台，厂商行复算为13,368台，且智元5,168台在正文被表述为公司主张。","executed_at":"2026-07-19","language":"en","filters":["PDF p.6 Table 1","PDF p.11 AGIBOT Market impact","general-purpose embodied intelligent robot scope"],"metric_definitions":["Shipments are Omdia estimates under a scope that includes bipedal robots and wheeled bases with humanoid upper torsos.","Omdia reports a 2025 Total of 13,318, while the vendor rows sum to 13,368; both values are retained and the 50-unit mismatch is disclosed.","The report states that AGIBOT claimed shipment of 5,168 units."],"tables_used":["Omdia Market Radar Table 1"]}},
+      {"id":"S014","label":"Counterpoint 2025全球安装量估计","href":"https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace","query":{"engine":"document","url":"https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace","description":"2025全球安装量公开摘要。","executed_at":"2026-07-17","language":"en","tables_used":["Counterpoint insight 2026-01-13"]}},
+      {"id":"S015","label":"IFR中国人形机器人行业判断","href":"https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/","query":{"engine":"document","url":"https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/","description":"真实生产能力、传统机器人比较和采用节奏。","executed_at":"2026-07-19","language":"en","tables_used":["IFR industry analysis 2026-05-05"]}},
+      {"id":"S016","label":"无锡日报经无锡市政府门户转载的实训报道","href":"https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml","query":{"engine":"document","url":"https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml","description":"无锡日报转载材料援引天奇方面称6台机器人在长城汽车物流区近半年；不是长城汽车独立确认。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["Wuxi Daily report republished by Wuxi government portal 2026-03-16"]}},
+      {"id":"S019","label":"RealMirror具身AI平台论文","href":"https://arxiv.org/abs/2509.14687","query":{"engine":"document","url":"https://arxiv.org/abs/2509.14687","description":"真实数据成本、标准化基准和仿真到现实差距。","executed_at":"2026-07-17","language":"en","tables_used":["arXiv:2509.14687"]}},
+      {"id":"S023","label":"优必选Walker S2产品页","href":"https://www.ubtrobot.com/en/humanoid/products/walker-s2","query":{"engine":"document","url":"https://www.ubtrobot.com/en/humanoid/products/walker-s2","description":"自主换电和连续运行产品主张。","executed_at":"2026-07-17","language":"en","tables_used":["UBTECH Walker S2 product page"]}},
+      {"id":"S006_CARD","label":"优必选年报指标的已复核快照查询","href":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","query":{"engine":"sqlite","sql":"SELECT metric_id, value, comparison, unit, period, source_id, definition FROM headline_metrics WHERE source_id = 'S006' ORDER BY metric_id","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","description":"查询从优必选2025年报指定页人工复核后录入的指标快照。","executed_at":"2026-07-17","language":"sql","filters":["source_id=S006","FY2025"],"metric_definitions":["Revenue is RMB million from the full-size embodied humanoid segment.","Sales volume is company-reported units."],"tables_used":["headline_metrics","UBTECH 2025 Annual Report p.14 and p.25-26"]}},
+      {"id":"S013_CARD","label":"Omdia总出货指标的已复核快照查询","href":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","query":{"engine":"sqlite","sql":"SELECT metric_id, value, comparison, unit, period, source_id, definition FROM headline_metrics WHERE metric_id = 'omdia_total_shipments'","url":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","description":"查询Omdia Table 1报告Total快照；厂商行合计13,368台，与报告Total相差50台。","executed_at":"2026-07-19","language":"sql","filters":["metric_id=omdia_total_shipments","period=2025"],"metric_definitions":["Total is Omdia's reported 2025 value of 13,318; vendor rows sum to 13,368 and the mismatch is documented as X007."],"tables_used":["headline_metrics","Omdia Market Radar Table 1","conflicts"]}},
+      {"id":"S013_CHART","label":"Omdia厂商出货表的已复核快照查询","href":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","query":{"engine":"sqlite","sql":"SELECT vendor, shipments_2025, shipments_2024, rank, share_of_omdia_total, focus, definition_note FROM omdia_vendor_shipments ORDER BY shipments_2025 DESC","url":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","description":"查询Omdia Table 1厂商行快照；行合计13,368台，不静默改写为报告Total 13,318台。","executed_at":"2026-07-19","language":"sql","filters":["period=2025","Omdia report scope"],"metric_definitions":["Shipments are units in Omdia Table 1; Other combines Tesla, Figure, Agility and Omdia Others.","Vendor rows sum to 13,368, 50 above Omdia's reported Total; share_of_omdia_total uses the reported 13,318 denominator and must carry this caveat."],"tables_used":["omdia_vendor_shipments","Omdia Market Radar Table 1","conflicts"]}},
+      {"id":"S900_MATURITY","label":"G01商业化成熟度证据查询","query":{"engine":"sqlite","sql":"SELECT level, stage, acceptance, current_evidence, assessment FROM maturity_evidence ORDER BY level ASC","description":"查询由已核验Claim映射到六级分析框架的证据表。","executed_at":"2026-07-17","language":"sql","filters":["as_of=2026-07-17"],"metric_definitions":["Levels are defined in research_spec.yaml and are not an industry standard."],"tables_used":["maturity_evidence","claims.jsonl","research_spec.yaml"]}},
+      {"id":"S900_ACTORS","label":"G01主要参与者证据查询","query":{"engine":"sqlite","sql":"SELECT actor, position, strongest_evidence, evidence_level, main_gap, evidence_rank FROM actor_evidence ORDER BY evidence_rank ASC","description":"查询按公开证据类型整理的参与者表；不构成综合排名。","executed_at":"2026-07-17","language":"sql","filters":["China primary scope","public evidence only"],"tables_used":["actor_evidence","source_registry.json","claims.jsonl"]}},
+      {"id":"S900_SCENARIOS","label":"G01三年条件式情景查询","query":{"engine":"sqlite","sql":"SELECT scenario, outcome, triggers, falsifier, confidence, scenario_order FROM forecast_scenarios ORDER BY scenario_order ASC","description":"查询条件式三年情景及其触发和反证条件。","executed_at":"2026-07-17","language":"sql","filters":["horizon=2026-07-18..2029-07-17","no stock-price forecast"],"metric_definitions":["Confidence is qualitative scenario weight, not statistical probability."],"tables_used":["forecast_scenarios","claims.jsonl"]}},
+      {"id":"S900_WATCH","label":"G01领先指标查询","query":{"engine":"sqlite","sql":"SELECT priority, indicator, positive_signal, why, current_state FROM watch_indicators ORDER BY priority ASC","description":"查询用于更新商业化判断的领先指标。","executed_at":"2026-07-17","language":"sql","filters":["customer-side evidence preferred"],"tables_used":["watch_indicators","claims.jsonl"]}},
+      {"id":"S900_CONFLICTS","label":"G01未解决冲突查询","query":{"engine":"sqlite","sql":"SELECT id, topic, evidence_a, evidence_b, treatment FROM conflicts ORDER BY id ASC","description":"查询保留为未解决状态的证据与口径冲突。","executed_at":"2026-07-17","language":"sql","filters":["unresolved or scope-different conflicts"],"tables_used":["conflicts","conflicts.jsonl"]}},
+      {"id":"S900","label":"G01人工证据综合数据集","query":{"engine":"manual-evidence-synthesis","description":"由source_registry.json、claims.jsonl与conflicts.jsonl中的已核验证据生成；不新增外部事实。","executed_at":"2026-07-17","language":"zh-CN","filters":["as_of=2026-07-17","China primary scope","no stock-price forecast"],"metric_definitions":["Maturity levels are an analyst framework defined in research_spec.yaml, not an industry standard.","Scenario weights are qualitative and conditional, not statistical probabilities."],"tables_used":["source_registry.json","claims.jsonl","conflicts.jsonl","research_spec.yaml"]}}
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-19T18:00:00+08:00",
+    "status": "ready",
+    "datasets": {
+      "headline_metrics": [
+        {"metric_id":"omdia_total_shipments","value":13318,"comparison":2300,"unit":"units","period":"2025","source_id":"S013","definition":"Omdia reported Total; includes biped and wheeled humanoid-upper-torso products. Vendor rows sum to 13,368, 50 above the reported Total."},
+        {"metric_id":"ubtech_revenue","value":820.6,"comparison":0.411,"unit":"RMB million","period":"FY2025","source_id":"S006","definition":"Full-size embodied humanoid products and services revenue"},
+        {"metric_id":"ubtech_sales_volume","value":1079,"comparison":null,"unit":"units","period":"FY2025","source_id":"S006","definition":"Company-reported full-size embodied humanoid sales volume"}
+      ],
+      "omdia_vendor_shipments": [
+        {"vendor":"AGIBOT 智元","shipments_2025":5168,"shipments_2024":600,"rank":1,"share_of_omdia_total":0.388,"focus":"工业、服务与研究；双足和轮式产品","definition_note":"Omdia表格；报告另称该数字由公司主张"},
+        {"vendor":"Unitree 宇树","shipments_2025":4200,"shipments_2024":800,"rank":2,"share_of_omdia_total":0.315,"focus":"科研教育、消费者与开发者生态","definition_note":"Omdia估计"},
+        {"vendor":"UBTECH 优必选","shipments_2025":1000,"shipments_2024":250,"rank":3,"share_of_omdia_total":0.075,"focus":"工业制造与商业服务","definition_note":"Omdia估计；公司年报销售量为1079台"},
+        {"vendor":"Leju 乐聚","shipments_2025":500,"shipments_2024":100,"rank":4,"share_of_omdia_total":0.038,"focus":"教育、物料搬运与生态合作","definition_note":"Omdia估计"},
+        {"vendor":"Engine AI 众擎","shipments_2025":400,"shipments_2024":0,"rank":5,"share_of_omdia_total":0.03,"focus":"通用人形机器人","definition_note":"Omdia估计"},
+        {"vendor":"Fourier 傅利叶","shipments_2025":300,"shipments_2024":0,"rank":6,"share_of_omdia_total":0.023,"focus":"康复与医疗相关场景","definition_note":"Omdia估计"},
+        {"vendor":"其他","shipments_2025":1800,"shipments_2024":550,"rank":7,"share_of_omdia_total":0.135,"focus":"Tesla、Figure、Agility及其他厂商","definition_note":"将Omdia表中Tesla/Figure/Agility各150台与Others 1350台合并；合计1800台"}
+      ],
+      "maturity_evidence": [
+        {"level":1,"stage":"展示","acceptance":"受控环境完成预设动作","current_evidence":"舞台、赛事、工厂演示和产品视频大量存在","assessment":"公开样本普遍达到"},
+        {"level":2,"stage":"试点","acceptance":"进入真实工作环境训练或验证","current_evidence":"汽车、3C、物流场景实训；无锡转载材料援引厂商称6台近半年","assessment":"头部公开样本多次出现"},
+        {"level":3,"stage":"付费订单","acceptance":"有合同、采购或收费数据服务","current_evidence":"优必选小批量采购；无锡报道30万条数据订单","assessment":"已有多种证据"},
+        {"level":4,"stage":"交付与收入","acceptance":"销售量、交付或财务报表收入确认","current_evidence":"优必选2025年1,079台、8.206亿元收入","assessment":"少数厂商达到"},
+        {"level":5,"stage":"可复制部署","acceptance":"跨客户复购，稳定性、效率和经济性经使用方验证","current_evidence":"公开客户侧KPI和复购证据不足；2026专项行动仍要求验证","assessment":"尚不能由公开样本证明普遍达到"},
+        {"level":6,"stage":"广泛规模化","acceptance":"跨行业常态部署，标准、服务网络和经济模型成熟","current_evidence":"安全与测试标准仍在建设，应用验证刚被系统推进","assessment":"公开样本未证明达到"}
+      ],
+      "actor_evidence": [
+        {"actor":"UBTECH 优必选","position":"工业全尺寸人形与多机器人协同","strongest_evidence":"2025年报：8.206亿元分部收入、1,079台销售量","evidence_level":"审计年报/强","main_gap":"产品级利润率、客户ROI和现金回收分解不足","evidence_rank":1},
+        {"actor":"AGIBOT 智元","position":"多产品形态与规模生产","strongest_evidence":"官方15,000台下线；Omdia表收录5,168台且正文注明该数字为公司主张","evidence_level":"厂商主张+分析机构收录/中","main_gap":"交付、安装、收入、客户结构和复购未统一披露","evidence_rank":2},
+        {"actor":"Unitree 宇树","position":"低价硬件、科研教育与开发者生态","strongest_evidence":"G1公开售价13,500美元；Omdia 2025出货4,200台","evidence_level":"产品页+第三方/中强","main_gap":"工业生产性部署、稳定性和ROI证据不足","evidence_rank":3},
+        {"actor":"北京人形/天工","position":"通用平台、中试验证与产业公共能力","strongest_evidence":"9700平方米中试平台和小批量试制能力；2026下半年计划交付","evidence_level":"政府平台报道/中","main_gap":"计划交付尚不能计为已交付，客户经济性待验证","evidence_rank":4},
+        {"actor":"Leju 乐聚","position":"教育、物料搬运与开放生态","strongest_evidence":"Omdia 2025出货估计500台","evidence_level":"第三方估计/中","main_gap":"收入、安装与长期客户KPI不足","evidence_rank":5},
+        {"actor":"Fourier 傅利叶","position":"康复、医疗与开放数据工具链","strongest_evidence":"Omdia 2025出货估计300台及医疗合作","evidence_level":"第三方估计/中","main_gap":"人形产品商业收入与规模部署不足","evidence_rank":6}
+      ],
+      "forecast_scenarios": [
+        {"scenario":"基础情景","outcome":"工业和物流限定任务扩张，出现更多百台级部署；行业局部进入第5级","triggers":"成功率和无干预时间提升；RaaS降低初始成本；使用方开始复购","falsifier":"2027年底仍无客户侧稳定运行和ROI披露","confidence":"最高","scenario_order":1},
+        {"scenario":"加速情景","outcome":"多家厂商形成跨客户复制，2028—2029年进入千台级生产性常态部署","triggers":"标准落地、成本快速下降、模型跨场景泛化、维护网络形成","falsifier":"安全事件、维护成本或人工接管抵消效率收益","confidence":"中低","scenario_order":2},
+        {"scenario":"保守情景","outcome":"产量和展示继续增长，但生产性需求不足，行业进入价格战与整合","triggers":"政策采购占比高、复购低、现金回收恶化、专用自动化更具性价比","falsifier":"出现多家客户可审计的正向ROI和连续复购","confidence":"中","scenario_order":3}
+      ],
+      "watch_indicators": [
+        {"priority":1,"indicator":"客户复购率与扩容","positive_signal":"同一客户从试点扩至多工位、多工厂并再次付款","why":"直接验证可复制需求","current_state":"公开分解很少"},
+        {"priority":2,"indicator":"平均无干预时间与有效工时","positive_signal":"连续多周稳定提升，人工接管下降","why":"决定可用率与真实产能","current_state":"产品能力主张多，客户实测少"},
+        {"priority":3,"indicator":"单位任务成本与回收期","positive_signal":"包含维护、接管、场景改造后仍优于人工或专用自动化","why":"决定经济可行性","current_state":"公开ROI不足"},
+        {"priority":4,"indicator":"交付—安装—验收—收入转化","positive_signal":"厂商按生命周期公开，并与现金回收一致","why":"防止把生产或订单当收入","current_state":"私营公司口径不足"},
+        {"priority":5,"indicator":"生产性客户占比","positive_signal":"研究、教育、展示之外的生产性部署占比上升","why":"判断需求质量","current_state":"总出货通常未分解"},
+        {"priority":6,"indicator":"安全标准和测试报告","positive_signal":"通用与场景标准实施，第三方验证可比","why":"降低规模部署责任风险","current_state":"多项标准仍在起草"},
+        {"priority":7,"indicator":"维护与服务网络","positive_signal":"备件、现场服务、远程运维和SLA标准化","why":"决定停机成本和客户信心","current_state":"公开披露有限"},
+        {"priority":8,"indicator":"应收账款与回款质量","positive_signal":"收入增长同时信用减值和回款周期改善","why":"区分政策订单与健康商业需求","current_state":"优必选已出现政府相关客户延迟付款"}
+      ],
+      "conflicts": [
+        {"id":"X001","topic":"2025全球数量","evidence_a":"Omdia：13,318台shipment","evidence_b":"Counterpoint：约16,000台installation","treatment":"口径不同，并列展示，不计算差额或增长率"},
+        {"id":"X002","topic":"优必选2025数量","evidence_a":"年报：销售量1,079台","evidence_b":"Omdia：出货估计1,000台","treatment":"公司分析用年报，市场比较用Omdia，注明定义差异"},
+        {"id":"X003","topic":"生产与交付","evidence_a":"智元：累计15,000台下线","evidence_b":"Omdia：2025出货5,168台","treatment":"不同时间与生命周期，不把下线写成交付、安装或收入"},
+        {"id":"X004","topic":"成熟度判断","evidence_a":"优必选已有收入和千台级销售","evidence_b":"IFR认为真实生产主要仍为演示或试点","treatment":"按范围解释：少数厂商达到第4级；只判断本研究覆盖的公开样本主要落在第3—4级"},
+        {"id":"X005","topic":"政策目标与实际","evidence_a":"2023指导意见目标2025批量生产","evidence_b":"2026仍系统推进实景验证和常态部署","treatment":"目标不作达成证明，以当前验证要求判断缺口"},
+        {"id":"X006","topic":"24/7能力","evidence_a":"Walker S2产品页主张连续运行","evidence_b":"政策要求验证可靠性和经济性","treatment":"记为设计能力，不记为客户侧可用率"},
+        {"id":"X007","topic":"Omdia表1内部算术一致性","evidence_a":"报告Total：13,318台","evidence_b":"厂商行复算：13,368台","treatment":"保留原值并披露50台差异；任何占比必须注明分母"}
+      ]
+    },
+    "accessIssues": []
+  },
+  "sources": [
+    {"id":"S001","label":"工信部《人形机器人创新发展指导意见》解读","href":"https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html","query":{"engine":"document","url":"https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html","description":"政策目标与产业短板。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["MIIT policy interpretation 2023-11-02"]}},
+    {"id":"S002","label":"工信部、国资委2026实景实训专项行动","href":"https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html","query":{"engine":"document","url":"https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html","description":"真实作业、效率、安全与经济性验证要求。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["MIIT/SASAC action notice 2026"]}},
+    {"id":"S004","label":"国家标准计划20261658-T-604","href":"https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A","query":{"engine":"document","url":"https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A","description":"人形机器人通用安全标准计划状态。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["SAMR standard plan registry"]}},
+    {"id":"S006","label":"优必选2025年年报","href":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","query":{"engine":"document","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","description":"全尺寸人形机器人收入、销售量及公司财务。","executed_at":"2026-07-17","language":"en/zh","filters":["FY2025","PDF p.14, p.25-29, p.261"],"metric_definitions":["Full-size embodied humanoid revenue is company-reported segment revenue in RMB million.","Sales volume is company-reported 2025 full-size embodied humanoid unit volume."],"tables_used":["UBTECH Robotics 2025 Annual Report"]}},
+    {"id":"S009","label":"宇树G1产品页","href":"https://www.unitree.com/g1/?trk=public_post-text","query":{"engine":"document","url":"https://www.unitree.com/g1/?trk=public_post-text","description":"公开价格、规格和行业早期风险提示。","executed_at":"2026-07-17","language":"en/zh","tables_used":["Unitree G1 product page"]}},
+    {"id":"S011","label":"智元第5000台量产下线","href":"https://www.agibot.com/article/231/detail/31.html","query":{"engine":"document","url":"https://www.agibot.com/article/231/detail/31.html","description":"公司生产里程碑。","executed_at":"2026-07-17","language":"zh-CN","tables_used":["AgiBot production announcement 2025-12-08"]}},
+    {"id":"S012","label":"智元第15000台量产下线","href":"https://www.agibot.com/article/231/detail/82.html","query":{"engine":"document","url":"https://www.agibot.com/article/231/detail/82.html","description":"公司生产里程碑，未作为交付或收入。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["AgiBot production announcement 2026-06-28"]}},
+    {"id":"S013","label":"Omdia 2026通用具身智能机器人Market Radar","href":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","query":{"engine":"document","url":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","description":"2024与2025按厂商出货估计；表内Total为13,318台，厂商行复算为13,368台，且智元5,168台在正文被表述为公司主张。","executed_at":"2026-07-19","language":"en","filters":["PDF p.6 Table 1","PDF p.11 AGIBOT Market impact","general-purpose embodied intelligent robot scope"],"metric_definitions":["Shipments are Omdia estimates under a scope that includes bipedal robots and wheeled bases with humanoid upper torsos.","Omdia reports a 2025 Total of 13,318, while the vendor rows sum to 13,368; both values are retained and the 50-unit mismatch is disclosed.","The report states that AGIBOT claimed shipment of 5,168 units."],"tables_used":["Omdia Market Radar Table 1"]}},
+    {"id":"S014","label":"Counterpoint 2025全球安装量估计","href":"https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace","query":{"engine":"document","url":"https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace","description":"2025全球安装量公开摘要。","executed_at":"2026-07-17","language":"en","tables_used":["Counterpoint insight 2026-01-13"]}},
+    {"id":"S015","label":"IFR中国人形机器人行业判断","href":"https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/","query":{"engine":"document","url":"https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/","description":"真实生产能力、传统机器人比较和采用节奏。","executed_at":"2026-07-19","language":"en","tables_used":["IFR industry analysis 2026-05-05"]}},
+    {"id":"S016","label":"无锡日报经无锡市政府门户转载的实训报道","href":"https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml","query":{"engine":"document","url":"https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml","description":"无锡日报转载材料援引天奇方面称6台机器人在长城汽车物流区近半年；不是长城汽车独立确认。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["Wuxi Daily report republished by Wuxi government portal 2026-03-16"]}},
+    {"id":"S019","label":"RealMirror具身AI平台论文","href":"https://arxiv.org/abs/2509.14687","query":{"engine":"document","url":"https://arxiv.org/abs/2509.14687","description":"真实数据成本、标准化基准和仿真到现实差距。","executed_at":"2026-07-17","language":"en","tables_used":["arXiv:2509.14687"]}},
+    {"id":"S023","label":"优必选Walker S2产品页","href":"https://www.ubtrobot.com/en/humanoid/products/walker-s2","query":{"engine":"document","url":"https://www.ubtrobot.com/en/humanoid/products/walker-s2","description":"自主换电和连续运行产品主张。","executed_at":"2026-07-17","language":"en","tables_used":["UBTECH Walker S2 product page"]}},
+    {"id":"S006_CARD","label":"优必选年报指标的已复核快照查询","href":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","query":{"engine":"sqlite","sql":"SELECT metric_id, value, comparison, unit, period, source_id, definition FROM headline_metrics WHERE source_id = 'S006' ORDER BY metric_id","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf","description":"查询从优必选2025年报指定页人工复核后录入的指标快照。","executed_at":"2026-07-17","language":"sql","filters":["source_id=S006","FY2025"],"metric_definitions":["Revenue is RMB million from the full-size embodied humanoid segment.","Sales volume is company-reported units."],"tables_used":["headline_metrics","UBTECH 2025 Annual Report p.14 and p.25-26"]}},
+    {"id":"S013_CARD","label":"Omdia总出货指标的已复核快照查询","href":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","query":{"engine":"sqlite","sql":"SELECT metric_id, value, comparison, unit, period, source_id, definition FROM headline_metrics WHERE metric_id = 'omdia_total_shipments'","url":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","description":"查询Omdia Table 1报告Total快照；厂商行合计13,368台，与报告Total相差50台。","executed_at":"2026-07-19","language":"sql","filters":["metric_id=omdia_total_shipments","period=2025"],"metric_definitions":["Total is Omdia's reported 2025 value of 13,318; vendor rows sum to 13,368 and the mismatch is documented as X007."],"tables_used":["headline_metrics","Omdia Market Radar Table 1","conflicts"]}},
+    {"id":"S013_CHART","label":"Omdia厂商出货表的已复核快照查询","href":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","query":{"engine":"sqlite","sql":"SELECT vendor, shipments_2025, shipments_2024, rank, share_of_omdia_total, focus, definition_note FROM omdia_vendor_shipments ORDER BY shipments_2025 DESC","url":"https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf","description":"查询Omdia Table 1厂商行快照；行合计13,368台，不静默改写为报告Total 13,318台。","executed_at":"2026-07-19","language":"sql","filters":["period=2025","Omdia report scope"],"metric_definitions":["Shipments are units in Omdia Table 1; Other combines Tesla, Figure, Agility and Omdia Others.","Vendor rows sum to 13,368, 50 above Omdia's reported Total; share_of_omdia_total uses the reported 13,318 denominator and must carry this caveat."],"tables_used":["omdia_vendor_shipments","Omdia Market Radar Table 1","conflicts"]}},
+    {"id":"S900_MATURITY","label":"G01商业化成熟度证据查询","query":{"engine":"sqlite","sql":"SELECT level, stage, acceptance, current_evidence, assessment FROM maturity_evidence ORDER BY level ASC","description":"查询由已核验Claim映射到六级分析框架的证据表。","executed_at":"2026-07-17","language":"sql","filters":["as_of=2026-07-17"],"metric_definitions":["Levels are defined in research_spec.yaml and are not an industry standard."],"tables_used":["maturity_evidence","claims.jsonl","research_spec.yaml"]}},
+    {"id":"S900_ACTORS","label":"G01主要参与者证据查询","query":{"engine":"sqlite","sql":"SELECT actor, position, strongest_evidence, evidence_level, main_gap, evidence_rank FROM actor_evidence ORDER BY evidence_rank ASC","description":"查询按公开证据类型整理的参与者表；不构成综合排名。","executed_at":"2026-07-17","language":"sql","filters":["China primary scope","public evidence only"],"tables_used":["actor_evidence","source_registry.json","claims.jsonl"]}},
+    {"id":"S900_SCENARIOS","label":"G01三年条件式情景查询","query":{"engine":"sqlite","sql":"SELECT scenario, outcome, triggers, falsifier, confidence, scenario_order FROM forecast_scenarios ORDER BY scenario_order ASC","description":"查询条件式三年情景及其触发和反证条件。","executed_at":"2026-07-17","language":"sql","filters":["horizon=2026-07-18..2029-07-17","no stock-price forecast"],"metric_definitions":["Confidence is qualitative scenario weight, not statistical probability."],"tables_used":["forecast_scenarios","claims.jsonl"]}},
+    {"id":"S900_WATCH","label":"G01领先指标查询","query":{"engine":"sqlite","sql":"SELECT priority, indicator, positive_signal, why, current_state FROM watch_indicators ORDER BY priority ASC","description":"查询用于更新商业化判断的领先指标。","executed_at":"2026-07-17","language":"sql","filters":["customer-side evidence preferred"],"tables_used":["watch_indicators","claims.jsonl"]}},
+    {"id":"S900_CONFLICTS","label":"G01未解决冲突查询","query":{"engine":"sqlite","sql":"SELECT id, topic, evidence_a, evidence_b, treatment FROM conflicts ORDER BY id ASC","description":"查询保留为未解决状态的证据与口径冲突。","executed_at":"2026-07-17","language":"sql","filters":["unresolved or scope-different conflicts"],"tables_used":["conflicts","conflicts.jsonl"]}},
+    {"id":"S900","label":"G01人工证据综合数据集","query":{"engine":"manual-evidence-synthesis","description":"由source_registry.json、claims.jsonl与conflicts.jsonl中的已核验证据生成；不新增外部事实。","executed_at":"2026-07-17","language":"zh-CN","filters":["as_of=2026-07-17","China primary scope","no stock-price forecast"],"metric_definitions":["Maturity levels are an analyst framework defined in research_spec.yaml, not an industry standard.","Scenario weights are qualitative and conditional, not statistical probabilities."],"tables_used":["source_registry.json","claims.jsonl","conflicts.jsonl","research_spec.yaml"]}}
+  ]
+}

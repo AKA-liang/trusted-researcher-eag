@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-teams-privacy-v0.1",
+  "frozen_at": "2026-07-19",
+  "files": [
+    {
+      "path": "evals/pilots/cursor_teams_privacy_v0.1.json",
+      "sha256": "e064d04c61f2712f6ab50fdd5fbd9cbbf4373810ea3abb387b8ba7620348aa37"
+    },
+    {
+      "path": "evals/pilots/cursor_teams_privacy_review_v0.1.json",
+      "sha256": "03474738258116803797cd6a65dcae3ad3568282b765adef04886999adcf8500"
+    },
+    {
+      "path": "evals/pilots/results/cursor-teams-privacy-v0.1.json",
+      "sha256": "b319be42d9f0bc516962794c8a96cbcf69ee184fe5e0226f5f47ac48424cf19c"
+    },
+    {
+      "path": "evals/pilots/results/cursor-teams-privacy-reviewed-claims.json",
+      "sha256": "973f9bf07cc1ec36d9a6a1e19c805be92b11ba9306aaca1d96a6e0e9ab1e1098"
+    }
+  ],
+  "expected": {
+    "selected_url_count": 12,
+    "successful_page_count": 11,
+    "failed_page_count": 1,
+    "parsed_block_count": 323,
+    "reviewed_claim_count": 7,
+    "evidence_span_count": 8,
+    "evidence_replay_passed": 8,
+    "evidence_replay_total": 8
+  },
+  "dynamic_regressions": [
+    {
+      "url": "https://cursor.com/help/account-and-billing/pricing",
+      "previous_block_count": 0,
+      "expected_next_state": "evidence_usable_or_explicit_failure"
+    },
+    {
+      "url": "https://cursor.com/docs/account/teams/members",
+      "previous_block_count": 0,
+      "expected_next_state": "evidence_usable_or_explicit_failure"
+    },
+    {
+      "url": "https://cursor.com/docs/account/teams/setup",
+      "previous_block_count": 0,
+      "expected_next_state": "evidence_usable_or_explicit_failure"
+    },
+    {
+      "url": "https://cursor.com/docs/account/teams/pricing",
+      "previous_error_code": "RemoteProtocolError",
+      "expected_next_state": "evidence_usable_or_explicit_failure"
+    }
+  ]
+}

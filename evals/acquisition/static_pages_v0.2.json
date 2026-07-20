@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "id": "acquisition-static-pages-v0.2",
+  "frozen_at": "2026-07-19",
+  "sample_count": 24,
+  "samples": [
+    {"id": "G01-S001", "cohort": "G01", "kind": "static_html", "target": "https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html"},
+    {"id": "G01-S002", "cohort": "G01", "kind": "static_html", "target": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html"},
+    {"id": "G01-S003", "cohort": "G01", "kind": "static_html", "target": "https://wap.miit.gov.cn/xwfb/bldhd/art/2025/art_25c6077c819d4a77aa7a900a82bbde45.html"},
+    {"id": "G01-S011", "cohort": "G01", "kind": "static_html", "target": "https://www.agibot.com/article/231/detail/31.html"},
+    {"id": "G01-S012", "cohort": "G01", "kind": "static_html", "target": "https://www.agibot.com/article/231/detail/82.html"},
+    {"id": "G01-S014", "cohort": "G01", "kind": "static_html", "target": "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace"},
+    {"id": "G01-S015", "cohort": "G01", "kind": "static_html", "target": "https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/"},
+    {"id": "G01-S016", "cohort": "G01", "kind": "static_html", "target": "https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml"},
+    {"id": "G01-S017", "cohort": "G01", "kind": "static_html", "target": "https://kfqgw.beijing.gov.cn/ywdt/tt/cxcg/202602/t20260202_4484229.html"},
+    {"id": "G01-S018", "cohort": "G01", "kind": "static_html", "target": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202606/t20260610_4694447.html"},
+    {"id": "G01-S019", "cohort": "G01", "kind": "static_html", "target": "https://arxiv.org/abs/2509.14687"},
+    {"id": "G01-S020", "cohort": "G01", "kind": "static_html", "target": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"},
+    {"id": "G01-S021", "cohort": "G01", "kind": "static_html", "target": "https://www.foxconn.com/en-us/press-center/events/csr-events/1867"},
+    {"id": "G01-S022", "cohort": "G01", "kind": "static_html", "target": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2075"},
+    {"id": "G01-S024", "cohort": "G01", "kind": "static_html", "target": "https://www.digitalchina.gov.cn/2026/szzg/xyzx/202606/t20260610_5332387.htm"},
+    {"id": "G06-02", "cohort": "G06", "kind": "static_html", "target": "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises"},
+    {"id": "G06-07", "cohort": "G06", "kind": "static_html", "target": "https://openai.com/index/codex-flexible-pricing-for-teams/"},
+    {"id": "G06-09", "cohort": "G06", "kind": "static_html", "target": "https://developers.openai.com/codex/pricing"},
+    {"id": "G06-10-v2", "cohort": "G06", "kind": "static_html", "target": "https://code.claude.com/docs/en"},
+    {"id": "G06-11-v2", "cohort": "G06", "kind": "static_html", "target": "https://code.claude.com/docs/en/cli-usage"},
+    {"id": "G06-12-v2", "cohort": "G06", "kind": "static_html", "target": "https://code.claude.com/docs/en/llm-gateway"},
+    {"id": "G06-13", "cohort": "G06", "kind": "static_html", "target": "https://cloud.google.com/products/gemini/pricing"},
+    {"id": "G06-14", "cohort": "G06", "kind": "static_html", "target": "https://docs.cloud.google.com/gemini/docs/codeassist/faqs"},
+    {"id": "G06-15", "cohort": "G06", "kind": "static_html", "target": "https://cloud.google.com/gemini/docs/codeassist/overview"}
+  ]
+}

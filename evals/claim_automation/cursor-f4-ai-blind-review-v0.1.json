@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "generation_id": "cursor-f4-claim-generation-v0.1",
+  "reviewer_type": "ai_secondary_review",
+  "reviewed_without_model_confidence": true,
+  "human_blind_review_completed": false,
+  "allowed_labels": ["supported", "overstated", "missing_qualifier", "insufficient_evidence"],
+  "items": [
+    {
+      "candidate_external_id": "F4-A001",
+      "label": "supported",
+      "notes": "The two prices, seat unit, monthly period, and annual-versus-monthly billing bases are all stated in the cited block."
+    },
+    {
+      "candidate_external_id": "F4-A002",
+      "label": "supported",
+      "notes": "The 5x usage comparison and both Premium price points are directly stated in the cited block."
+    },
+    {
+      "candidate_external_id": "F4-A003",
+      "label": "supported",
+      "notes": "Default team enablement, organization-wide enforcement, and inability for members to disable it are directly stated."
+    },
+    {
+      "candidate_external_id": "F4-A004",
+      "label": "supported",
+      "notes": "The cited vendor statement directly supports the training claim; it remains a vendor policy claim rather than independent verification."
+    },
+    {
+      "candidate_external_id": "F4-A005",
+      "label": "supported",
+      "notes": "Upload, request-lifetime plaintext handling, and possible storage of embeddings and metadata are all present in the cited block."
+    },
+    {
+      "candidate_external_id": "F4-A006",
+      "label": "supported",
+      "notes": "Temporary caching, client-generated encryption keys, request-duration key retention, and non-permanent storage are directly stated; this is a vendor statement."
+    },
+    {
+      "candidate_external_id": "F4-A008",
+      "label": "supported",
+      "notes": "The availability of the SOC 2 Type II attestation report on request is directly stated; the report contents were not independently reviewed."
+    },
+    {
+      "candidate_external_id": "F4-A009",
+      "label": "supported",
+      "notes": "Annual third-party penetration testing and availability of an executive summary on request are directly stated."
+    },
+    {
+      "candidate_external_id": "F4-A010",
+      "label": "supported",
+      "notes": "The cited block supports the indexing data-handling statement; it substantially duplicates F4-A005 and should be clustered before reporting."
+    }
+  ],
+  "excluded_by_deterministic_gate": [
+    {
+      "candidate_external_id": "F4-A007",
+      "gate_status": "repair",
+      "failure_reasons": ["negation_grounded", "qualifiers_grounded"],
+      "notes": "The model added 'unless overridden' and 'without admin opt-in', neither of which is supported by the cited wording."
+    }
+  ],
+  "summary": {
+    "reviewed": 9,
+    "supported": 9,
+    "overstated": 0,
+    "missing_qualifier": 0,
+    "insufficient_evidence": 0,
+    "deterministic_repair_queue": 1
+  }
+}

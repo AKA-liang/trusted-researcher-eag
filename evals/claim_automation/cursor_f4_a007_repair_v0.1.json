@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-f4-a007-repair-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "generation_id": "cursor-f4-claim-generation-v0.1",
+  "candidate_external_id": "F4-A007",
+  "expected_from_revision_no": 1,
+  "expected_failure_reasons": ["negation_grounded", "qualifiers_grounded"],
+  "actor_id": "task-owner-approved-codex",
+  "method": "ai_suggested_user_approved",
+  "rationale": "Remove unsupported exception wording while preserving the cited abuse-detection and non-ZDR boundaries approved by the task owner.",
+  "evidence_immutable": true,
+  "proposed_changes": {
+    "statement": "Cursor 的公开说明显示，Privacy Mode 的零数据留存存在边界：触发滥用检测时，相关数据可能为调查而保存；非 ZDR 模型会被明确标识，或需要管理员主动选择启用。",
+    "source_language_statement": "Cursor's public description states that Privacy Mode's zero data retention has boundaries: if prompts or conversations trigger abuse detectors, data may be stored for investigation and deleted in accordance with retention policies; non-ZDR models will be designated as such or require an admin to opt-in to enable the model for the workspace.",
+    "subject": "Privacy Mode zero data retention boundaries",
+    "qualifiers": [
+      "If prompts or conversations trigger abuse detectors, data may be stored for investigation and deleted in accordance with retention policies.",
+      "Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for the workspace."
+    ]
+  }
+}

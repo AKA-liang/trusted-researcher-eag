@@ -1,0 +1,35 @@
+{
+  "id": "provider-bakeoff-g06-v0.1",
+  "title": "G06 AI 编程工具官方来源召回",
+  "frozen_at": "2026-07-17",
+  "sources": [
+    {"id": "GH-PRICE", "title": "GitHub Copilot plans", "urls": ["https://github.com/features/copilot/plans"], "source_family": "github.com"},
+    {"id": "GH-BILLING", "title": "GitHub Copilot billing documentation", "urls": ["https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises"], "source_family": "github.com"},
+    {"id": "CURSOR-PRICE", "title": "Cursor pricing", "urls": ["https://cursor.com/en-US/pricing", "https://www.cursor.com/en-US/pricing"], "source_family": "cursor.com"},
+    {"id": "CURSOR-DOC-PRICE", "title": "Cursor pricing documentation", "urls": ["https://docs.cursor.com/account/pricing"], "source_family": "cursor.com"},
+    {"id": "CURSOR-CHANGELOG", "title": "Cursor changelog", "urls": ["https://cursor.com/changelog", "https://www.cursor.com/changelog"], "source_family": "cursor.com"},
+    {"id": "CURSOR-SECURITY", "title": "Cursor security", "urls": ["https://www.cursor.com/security", "https://cursor.com/security"], "source_family": "cursor.com"},
+    {"id": "CODEX-PRICE", "title": "Codex flexible pricing for teams", "urls": ["https://openai.com/index/codex-flexible-pricing-for-teams/"], "source_family": "openai.com"},
+    {"id": "CODEX-HELP", "title": "OpenAI Codex help collection", "urls": ["https://help.openai.com/en/collections/14937394-codex"], "source_family": "openai.com"},
+    {"id": "CLAUDE-START", "title": "Claude Code getting started", "urls": ["https://docs.anthropic.com/en/docs/claude-code/getting-started"], "source_family": "anthropic.com"},
+    {"id": "CLAUDE-CLI", "title": "Claude Code CLI usage", "urls": ["https://docs.anthropic.com/en/docs/claude-code/cli-usage"], "source_family": "anthropic.com"},
+    {"id": "CLAUDE-PROXY", "title": "Claude Code LLM gateway configuration", "urls": ["https://docs.anthropic.com/en/docs/claude-code/llm-gateway"], "source_family": "anthropic.com"},
+    {"id": "GEMINI-PRICE", "title": "Gemini for Google Cloud pricing", "urls": ["https://cloud.google.com/products/gemini/pricing"], "source_family": "google.com"},
+    {"id": "GEMINI-FAQ", "title": "Gemini Code Assist FAQ", "urls": ["https://docs.cloud.google.com/gemini/docs/codeassist/faqs"], "source_family": "google.com"},
+    {"id": "GEMINI-OVERVIEW", "title": "Gemini Code Assist overview", "urls": ["https://cloud.google.com/gemini/docs/codeassist/overview"], "source_family": "google.com"}
+  ],
+  "queries": [
+    {"id": "G06-Q01", "text": "GitHub Copilot plans official pricing business enterprise", "gold_source_ids": ["GH-PRICE", "GH-BILLING"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q02", "text": "Cursor official pricing plans", "gold_source_ids": ["CURSOR-PRICE", "CURSOR-DOC-PRICE"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q03", "text": "Cursor official changelog", "gold_source_ids": ["CURSOR-CHANGELOG"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q04", "text": "Cursor security privacy official", "gold_source_ids": ["CURSOR-SECURITY"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q05", "text": "OpenAI Codex pricing teams official", "gold_source_ids": ["CODEX-PRICE"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q06", "text": "OpenAI Codex help documentation", "gold_source_ids": ["CODEX-HELP"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q07", "text": "Claude Code getting started official", "gold_source_ids": ["CLAUDE-START"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q08", "text": "Claude Code CLI usage official", "gold_source_ids": ["CLAUDE-CLI"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q09", "text": "Claude Code LLM gateway proxy official", "gold_source_ids": ["CLAUDE-PROXY"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q10", "text": "Gemini Code Assist official pricing", "gold_source_ids": ["GEMINI-PRICE"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q11", "text": "Gemini Code Assist FAQ official", "gold_source_ids": ["GEMINI-FAQ"], "language": "en", "source_intent": "official"},
+    {"id": "G06-Q12", "text": "Gemini Code Assist overview official", "gold_source_ids": ["GEMINI-OVERVIEW"], "language": "en", "source_intent": "official"}
+  ]
+}

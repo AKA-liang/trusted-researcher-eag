@@ -1,0 +1,64 @@
+{
+  "research_id": "G08",
+  "as_of": "2026-07-19",
+  "currency": "RMB",
+  "financial_unit": "million",
+  "periods": [
+    {
+      "period": "2025Q2",
+      "source_id": "S001",
+      "locator": "PDF p.1, p.9-15, p.26, p.29-30",
+      "financials": {"revenue": 115956.1, "revenue_yoy_pct": 30.5, "gross_profit": 26101.0, "gross_margin_pct": 22.5, "operating_profit": 13436.7, "ifrs_profit": 11873.2, "adjusted_net_profit": 10830.7, "operating_cash_flow": 23545.2, "management_adjusted_operating_cash_flow": 23700.0},
+      "segments": {"smartphone_aiot_revenue": 94692.8, "smartphone_aiot_prior_year_revenue": 82519.0, "smartphone_aiot_gross_margin_pct": 21.6, "ev_ai_new_revenue": 21263.3, "ev_ai_new_prior_year_revenue": 6368.8, "ev_ai_new_gross_margin_pct": 26.4, "ev_ai_new_operating_profit": -300.0},
+      "smartphone": {"revenue": 45520.0, "revenue_yoy_pct": -2.1, "shipments_million": 42.4, "shipments_yoy_pct": 0.6, "asp_rmb": 1073.2, "asp_yoy_pct": -2.7, "gross_margin_pct": 11.5},
+      "iot": {"revenue": 38712.2, "gross_margin_pct": 22.5},
+      "internet": {"revenue": 9097.7, "gross_margin_pct": 75.4},
+      "ev": {"pure_ev_revenue": 20600.0, "deliveries": 81302, "asp_rmb": 253662},
+      "non_ifrs_reconciliation": {"ifrs_profit": 11873.163, "share_based_compensation": 1269.615, "fair_value_adjustment": -2870.108, "acquisition_amortization": 36.002, "fund_investor_liabilities": 253.578, "income_tax_effects": 268.417, "adjusted_net_profit": 10830.667}
+    },
+    {
+      "period": "2025Q3",
+      "source_id": "S002",
+      "locator": "PDF p.1, p.9-16, p.26-27, p.29-30",
+      "financials": {"revenue": 113120.7, "revenue_yoy_pct": 22.3, "gross_profit": 25936.2, "gross_margin_pct": 22.9, "operating_profit": 15110.1, "ifrs_profit": 12256.7, "adjusted_net_profit": 11310.9, "operating_cash_flow": 5473.6, "management_adjusted_operating_cash_flow": 2200.0},
+      "segments": {"smartphone_aiot_revenue": 84110.6, "smartphone_aiot_prior_year_revenue": 82809.4, "smartphone_aiot_gross_margin_pct": 22.1, "ev_ai_new_revenue": 29010.1, "ev_ai_new_prior_year_revenue": 9697.1, "ev_ai_new_gross_margin_pct": 25.5, "ev_ai_new_operating_profit": 700.0},
+      "smartphone": {"revenue": 45969.0, "revenue_yoy_pct": -3.1, "shipments_million": 43.3, "shipments_yoy_pct": 0.5, "asp_rmb": 1062.8, "asp_yoy_pct": -3.6, "gross_margin_pct": 11.1},
+      "iot": {"revenue": 27552.1, "gross_margin_pct": 23.9},
+      "internet": {"revenue": 9380.5, "gross_margin_pct": 76.9},
+      "ev": {"pure_ev_revenue": 28300.0, "deliveries": 108796, "asp_rmb": 260053},
+      "non_ifrs_reconciliation": {"ifrs_profit": 12256.741, "share_based_compensation": 1571.585, "fair_value_adjustment": -4900.532, "acquisition_amortization": 36.002, "fund_investor_liabilities": 1591.846, "income_tax_effects": 755.299, "adjusted_net_profit": 11310.941}
+    },
+    {
+      "period": "2025Q4",
+      "source_id": "S003",
+      "locator": "PDF p.19-25, p.28-36, p.40-41",
+      "financials": {"revenue": 116916.5, "prior_year_revenue": 109005.2, "revenue_yoy_pct": 7.3, "gross_profit": 24362.8, "gross_margin_pct": 20.8, "operating_profit": 6228.7, "ifrs_profit": 6543.8, "adjusted_net_profit": 6349.1, "operating_cash_flow": 614.0, "management_adjusted_operating_cash_flow": 7300.0},
+      "segments": {"smartphone_aiot_revenue": 79700.4, "smartphone_aiot_prior_year_revenue": 92343.5, "smartphone_aiot_gross_margin_pct": 20.0, "ev_ai_new_revenue": 37216.1, "ev_ai_new_prior_year_revenue": 16661.7, "ev_ai_new_gross_margin_pct": 22.7, "ev_ai_new_operating_profit": 1100.0},
+      "smartphone": {"revenue": 44338.8, "prior_year_revenue": 51310.8, "revenue_yoy_pct": -13.6, "shipments_million": 37.7, "prior_year_shipments_million": 42.7, "shipments_yoy_pct": -11.6, "asp_rmb": 1176.0, "prior_year_asp_rmb": 1202.4, "asp_yoy_pct": -2.2, "gross_margin_pct": 8.3, "gross_margin_prior_year_pct": 12.0},
+      "iot": {"revenue": 24596.6, "prior_year_revenue": 30867.9, "revenue_yoy_pct": -20.3, "gross_margin_pct": 20.1, "gross_margin_prior_year_pct": 20.5},
+      "internet": {"revenue": 9886.0, "prior_year_revenue": 9338.6, "revenue_yoy_pct": 5.9, "gross_margin_pct": 76.8, "gross_margin_prior_year_pct": 76.5},
+      "ev": {"pure_ev_revenue": 36300.0, "prior_year_pure_ev_revenue": 16300.0, "deliveries": 145115, "prior_year_deliveries": 69697, "asp_rmb": 249846, "prior_year_asp_rmb": 234322},
+      "non_ifrs_reconciliation": {"ifrs_profit": 6543.789, "share_based_compensation": 1429.755, "fair_value_adjustment": -2047.373, "acquisition_amortization": 36.002, "fund_investor_liabilities": 490.913, "income_tax_effects": -104.016, "adjusted_net_profit": 6349.070}
+    },
+    {
+      "period": "2026Q1",
+      "source_id": "S004",
+      "locator": "PDF p.1-6, p.9-25, p.27, p.36",
+      "financials": {"revenue": 99141.6, "prior_year_revenue": 111293.3, "revenue_yoy_pct": -10.9, "gross_profit": 21810.1, "gross_margin_pct": 22.0, "operating_profit": 5312.6, "ifrs_profit": 4734.6, "adjusted_net_profit": 6072.1, "operating_cash_flow": -1792.0, "management_adjusted_operating_cash_flow": -5200.0},
+      "segments": {"smartphone_aiot_revenue": 79277.2, "smartphone_aiot_prior_year_revenue": 92713.3, "smartphone_aiot_gross_margin_pct": 22.5, "ev_ai_new_revenue": 19864.4, "ev_ai_new_prior_year_revenue": 18580.1, "ev_ai_new_gross_margin_pct": 20.1, "ev_ai_new_operating_profit": -3100.0},
+      "smartphone": {"revenue": 44273.3, "revenue_yoy_pct": -12.5, "shipments_million": 33.8, "shipments_yoy_pct": -19.2, "asp_rmb": 1310.1, "asp_yoy_pct": 8.2, "gross_margin_pct": 10.1},
+      "iot": {"revenue": 24681.2, "gross_margin_pct": 25.2},
+      "internet": {"revenue": 9468.3, "gross_margin_pct": 76.1},
+      "ev": {"pure_ev_revenue": 19000.0, "deliveries": 80856, "asp_rmb": 235116},
+      "non_ifrs_reconciliation": {"ifrs_profit": 4734.577, "share_based_compensation": 1410.743, "fair_value_adjustment": -425.406, "acquisition_amortization": 36.002, "fund_investor_liabilities": 610.649, "income_tax_effects": -294.430, "adjusted_net_profit": 6072.135}
+    }
+  ],
+  "independent_checks": {
+    "2026Q1_ev_monthly_sales": [
+      {"month": "2026-01", "value": 39002, "source_id": "S012"},
+      {"month": "2026-02", "value": 20414, "source_id": "S013"},
+      {"month": "2026-03", "value": 21440, "source_id": "S014"}
+    ],
+    "2026Q1_smartphone": {"company_shipments_million": 33.8, "idc_shipments_million": 33.8, "company_yoy_pct": -19.2, "idc_yoy_pct": -19.1, "source_id": "S009"}
+  }
+}

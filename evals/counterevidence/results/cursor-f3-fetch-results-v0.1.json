@@ -1,0 +1,1302 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "selected_page_count": 30,
+  "successful_page_count": 24,
+  "failed_page_count": 6,
+  "successful_block_count": 5877,
+  "results": [
+    {
+      "status": "success",
+      "url": "https://chatforest.com/builders-log/cursor-teams-pricing-standard-premium-july-2026/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://chatforest.com/builders-log/cursor-teams-pricing-standard-premium-july-2026/",
+        "final_url": "https://chatforest.com/builders-log/cursor-teams-pricing-standard-premium-july-2026/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "448094d93ad40641e023f24e2319becc216b069f72988afd0401e42ed7a88bf2",
+        "raw_artifact_id": "9968fdd3-9ca3-4ca6-a979-13b4cfc39f96",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/9968fdd3-9ca3-4ca6-a979-13b4cfc39f96/f3-page-01-attempt-01.html",
+        "robots_artifact_id": "fb6a585c-21ac-4bf9-9a03-fc7665045400",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "9968fdd3-9ca3-4ca6-a979-13b4cfc39f96",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/9968fdd3-9ca3-4ca6-a979-13b4cfc39f96/f3-page-01-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "448094d93ad40641e023f24e2319becc216b069f72988afd0401e42ed7a88bf2",
+            "block_count_at_route": 67,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 67,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price"
+        ],
+        "counterevidence_claim_ids": [
+          "C001"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q01",
+          "CE-Q02",
+          "CE-Q03"
+        ],
+        "priority_score": 35.5
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.startuphub.ai/ai-news/technology/2026/cursor-teams-upgrades-pricing-for-predictability",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.startuphub.ai/ai-news/technology/2026/cursor-teams-upgrades-pricing-for-predictability",
+        "final_url": "https://www.startuphub.ai/ai-news/technology/2026/cursor-teams-upgrades-pricing-for-predictability",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "463dab11ec57588d5c31a97b9708350b8c24cb06d7ea759a2881ae1cb54cd2e8",
+        "raw_artifact_id": "8ef93e16-5e79-4c48-9546-6036cc8b5682",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/8ef93e16-5e79-4c48-9546-6036cc8b5682/f3-page-02-attempt-01.html",
+        "robots_artifact_id": "69f2f3fa-f567-422a-b31b-7d97c781d99a",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "8ef93e16-5e79-4c48-9546-6036cc8b5682",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/8ef93e16-5e79-4c48-9546-6036cc8b5682/f3-page-02-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "463dab11ec57588d5c31a97b9708350b8c24cb06d7ea759a2881ae1cb54cd2e8",
+            "block_count_at_route": 22,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 22,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price"
+        ],
+        "counterevidence_claim_ids": [
+          "C001"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q01"
+        ],
+        "priority_score": 35.25
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.cloudzero.com/blog/cursor-ai-pricing/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.cloudzero.com/blog/cursor-ai-pricing/",
+        "final_url": "https://www.cloudzero.com/blog/cursor-ai-pricing/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "3a69ca39866e3bbbb557ea2b873a994d335362a743333efe007ed0abb430e1a5",
+        "raw_artifact_id": "655d0b6b-bfc8-4719-ab5a-badfc01ab8da",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/655d0b6b-bfc8-4719-ab5a-badfc01ab8da/f3-page-03-attempt-01.html",
+        "robots_artifact_id": "5301b673-72f4-4723-8d32-77137ceb1e0c",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "655d0b6b-bfc8-4719-ab5a-badfc01ab8da",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/655d0b6b-bfc8-4719-ab5a-badfc01ab8da/f3-page-03-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "3a69ca39866e3bbbb557ea2b873a994d335362a743333efe007ed0abb430e1a5",
+            "block_count_at_route": 229,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 229,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price"
+        ],
+        "counterevidence_claim_ids": [
+          "C001"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q01",
+          "CE-Q02",
+          "CE-Q03",
+          "CE-Q04"
+        ],
+        "priority_score": 34.5
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.finout.io/blog/what-happened-to-cursor-pricing-2026-guide-5-cost-cutting-tips",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.finout.io/blog/what-happened-to-cursor-pricing-2026-guide-5-cost-cutting-tips",
+        "final_url": "https://www.finout.io/blog/what-happened-to-cursor-pricing-2026-guide-5-cost-cutting-tips",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "90a7f0198b7398e598b480e14d75278b697e46473df636a3bb4a1b3abd380724",
+        "raw_artifact_id": "5ddd8c13-886b-49d2-a6de-1a993b007115",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/5ddd8c13-886b-49d2-a6de-1a993b007115/f3-page-04-attempt-01.html",
+        "robots_artifact_id": "91a633fc-8a71-4ee4-aceb-dd445208d1ff",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "5ddd8c13-886b-49d2-a6de-1a993b007115",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/5ddd8c13-886b-49d2-a6de-1a993b007115/f3-page-04-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "90a7f0198b7398e598b480e14d75278b697e46473df636a3bb4a1b3abd380724",
+            "block_count_at_route": 83,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 83,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price"
+        ],
+        "counterevidence_claim_ids": [
+          "C001"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q01",
+          "CE-Q03",
+          "CE-Q04"
+        ],
+        "priority_score": 34.0
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://aicoderscope.com/blog/cursor-teams-june-2026-pricing-standard-premium/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://aicoderscope.com/blog/cursor-teams-june-2026-pricing-standard-premium/",
+        "final_url": "https://aicoderscope.com/blog/cursor-teams-june-2026-pricing-standard-premium/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "cb3ef474928c3551e87df6a773f5c17124058fb43e204383c31bc6b0d70403db",
+        "raw_artifact_id": "f3fe9c1f-3010-491c-853a-67b4ff2665c2",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/f3fe9c1f-3010-491c-853a-67b4ff2665c2/f3-page-05-attempt-01.html",
+        "robots_artifact_id": "9b32578c-08ed-41c8-a2c9-77c67f080051",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "f3fe9c1f-3010-491c-853a-67b4ff2665c2",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/f3fe9c1f-3010-491c-853a-67b4ff2665c2/f3-page-05-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "cb3ef474928c3551e87df6a773f5c17124058fb43e204383c31bc6b0d70403db",
+            "block_count_at_route": 85,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 85,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price"
+        ],
+        "counterevidence_claim_ids": [
+          "C001"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q01",
+          "CE-Q02",
+          "CE-Q03",
+          "CE-Q04"
+        ],
+        "priority_score": 33.75
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026",
+        "final_url": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "c8000a27241298aaa81f2ea103ff48e673bd320aa3343368fc2cfe378bd5891a",
+        "raw_artifact_id": "54ffc637-20c0-4544-b7ea-97e67b2b9fe0",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/54ffc637-20c0-4544-b7ea-97e67b2b9fe0/f3-page-06-attempt-01.html",
+        "robots_artifact_id": "7de2b629-b28f-4163-9b55-39bb022a1d41",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "54ffc637-20c0-4544-b7ea-97e67b2b9fe0",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/54ffc637-20c0-4544-b7ea-97e67b2b9fe0/f3-page-06-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "c8000a27241298aaa81f2ea103ff48e673bd320aa3343368fc2cfe378bd5891a",
+            "block_count_at_route": 160,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 160,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price",
+          "privacy_mode"
+        ],
+        "counterevidence_claim_ids": [
+          "C001",
+          "C002"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q01",
+          "CE-Q02",
+          "CE-Q03",
+          "CE-Q04",
+          "CE-Q07"
+        ],
+        "priority_score": 33.0
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://deploybase.ai/articles/cursor-pricing",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://deploybase.ai/articles/cursor-pricing",
+        "final_url": "https://deploybase.ai/articles/cursor-pricing",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "d28be700a97347d59bb0dfcf4cb2b34959aa82581f89801433b26b5ce7be05cc",
+        "raw_artifact_id": "29731c11-d40d-4b79-8070-6247925780ee",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/29731c11-d40d-4b79-8070-6247925780ee/f3-page-07-attempt-01.html",
+        "robots_artifact_id": "514a5af5-cb10-441f-8da3-225a8b1ff621",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "29731c11-d40d-4b79-8070-6247925780ee",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/29731c11-d40d-4b79-8070-6247925780ee/f3-page-07-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "d28be700a97347d59bb0dfcf4cb2b34959aa82581f89801433b26b5ce7be05cc",
+            "block_count_at_route": 244,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 244,
+        "document_family": "pricing",
+        "counterevidence_dimensions": [
+          "price"
+        ],
+        "counterevidence_claim_ids": [
+          "C001"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q02",
+          "CE-Q04"
+        ],
+        "priority_score": 32.5
+      }
+    },
+    {
+      "status": "failed",
+      "url": "https://felloai.com/cursor-pricing/",
+      "error_code": "browser_error",
+      "dimensions": [
+        "price"
+      ]
+    },
+    {
+      "status": "success",
+      "url": "https://www.truefoundry.com/blog/cursor-security",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.truefoundry.com/blog/cursor-security",
+        "final_url": "https://www.truefoundry.com/blog/cursor-security",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "e961ee547e402f5c85fd1e56e0d8f4df5e78fa2fc3cf40ef714e85542b41a73c",
+        "raw_artifact_id": "730e1ce7-b235-4cf9-beff-cc6bb77abe41",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/730e1ce7-b235-4cf9-beff-cc6bb77abe41/f3-page-09-attempt-01.html",
+        "robots_artifact_id": "de010b19-0fb9-4e81-a765-5faff411c579",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "730e1ce7-b235-4cf9-beff-cc6bb77abe41",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/730e1ce7-b235-4cf9-beff-cc6bb77abe41/f3-page-09-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "e961ee547e402f5c85fd1e56e0d8f4df5e78fa2fc3cf40ef714e85542b41a73c",
+            "block_count_at_route": 204,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 204,
+        "document_family": "security",
+        "counterevidence_dimensions": [
+          "privacy_mode",
+          "retention",
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C002",
+          "C003",
+          "C004",
+          "C005",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q06",
+          "CE-Q07",
+          "CE-Q08",
+          "CE-Q11",
+          "CE-Q14"
+        ],
+        "priority_score": 29.25
+      }
+    },
+    {
+      "status": "failed",
+      "url": "https://homeland.house.gov/wp-content/uploads/2026/04/2026.04.29-Homeland-China-Select-Letter-to-Anysphere-Inc.pdf",
+      "error_code": "browser_error",
+      "dimensions": [
+        "audit"
+      ]
+    },
+    {
+      "status": "failed",
+      "url": "https://markaicode.com/cursor-privacy-mode-keep-code-off-training-data/",
+      "error_code": "browser_error",
+      "dimensions": [
+        "retention",
+        "training"
+      ]
+    },
+    {
+      "status": "success",
+      "url": "https://stevekinney.com/courses/ai-development/cursor-ghost-mode",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://stevekinney.com/courses/ai-development/cursor-ghost-mode",
+        "final_url": "https://stevekinney.com/courses/ai-development/cursor-ghost-mode",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "1e0028768eacde390155628dae7bd6185f1856deb4abd98927307e685d112232",
+        "raw_artifact_id": "28c39ae1-2639-4314-a1dc-81d8357394e2",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/28c39ae1-2639-4314-a1dc-81d8357394e2/f3-page-12-attempt-01.html",
+        "robots_artifact_id": "06e773da-a549-498a-a357-73ddde515bc1",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "28c39ae1-2639-4314-a1dc-81d8357394e2",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/28c39ae1-2639-4314-a1dc-81d8357394e2/f3-page-12-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "1e0028768eacde390155628dae7bd6185f1856deb4abd98927307e685d112232",
+            "block_count_at_route": 78,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 78,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "privacy_mode",
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C002",
+          "C003"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q07",
+          "CE-Q10"
+        ],
+        "priority_score": 27.75
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://harini.blog/2025/05/07/detailed-security-and-enterprise-readiness-report-cursor-ai-ide/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://harini.blog/2025/05/07/detailed-security-and-enterprise-readiness-report-cursor-ai-ide/",
+        "final_url": "https://harini.blog/2025/05/07/detailed-security-and-enterprise-readiness-report-cursor-ai-ide/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "60ef95a08525b13759b96e7e0c817881eb8c2ddb6f13409682286039e10d7759",
+        "raw_artifact_id": "6d06d178-c0c9-4113-8373-516ca582b185",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/6d06d178-c0c9-4113-8373-516ca582b185/f3-page-13-attempt-01.html",
+        "robots_artifact_id": "a3137758-313a-49d2-957e-129e7c13395c",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "6d06d178-c0c9-4113-8373-516ca582b185",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/6d06d178-c0c9-4113-8373-516ca582b185/f3-page-13-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "60ef95a08525b13759b96e7e0c817881eb8c2ddb6f13409682286039e10d7759",
+            "block_count_at_route": 253,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 253,
+        "document_family": "security",
+        "counterevidence_dimensions": [
+          "audit",
+          "privacy_mode",
+          "retention",
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C002",
+          "C003",
+          "C004",
+          "C005",
+          "C006",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q06",
+          "CE-Q07",
+          "CE-Q08",
+          "CE-Q10",
+          "CE-Q11",
+          "CE-Q16",
+          "CE-Q17",
+          "CE-Q19",
+          "CE-Q20"
+        ],
+        "priority_score": 27.25
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://swanum.com/category/ai-coding-assistants/cursor/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://swanum.com/category/ai-coding-assistants/cursor/",
+        "final_url": "https://swanum.com/vendor-brief/cursor/",
+        "redirect_chain": [
+          "https://swanum.com/vendor-brief/cursor/"
+        ],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "957ec5e5d1ce7f7d77bbff15c238d74528efbb3b461789d8a95afa5970ce3e1b",
+        "raw_artifact_id": "ed80d1ea-604b-4d75-ae80-d5dbd283a71e",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/ed80d1ea-604b-4d75-ae80-d5dbd283a71e/f3-page-14-attempt-01.html",
+        "robots_artifact_id": "e7f8ed4e-7653-436c-9c8b-663ec56226b7",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "ed80d1ea-604b-4d75-ae80-d5dbd283a71e",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/ed80d1ea-604b-4d75-ae80-d5dbd283a71e/f3-page-14-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "957ec5e5d1ce7f7d77bbff15c238d74528efbb3b461789d8a95afa5970ce3e1b",
+            "block_count_at_route": 73,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 73,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "audit"
+        ],
+        "counterevidence_claim_ids": [
+          "C006"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q17",
+          "CE-Q19",
+          "CE-Q20"
+        ],
+        "priority_score": 27.25
+      }
+    },
+    {
+      "status": "failed",
+      "url": "https://www.neura.market/directories/cursor/guides/cursor-privacy-and-security-keeping-your-code-safe",
+      "error_code": "browser_error",
+      "dimensions": [
+        "privacy_mode"
+      ]
+    },
+    {
+      "status": "success",
+      "url": "https://compound.law/en-DE/tools/cursor/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://compound.law/en-DE/tools/cursor/",
+        "final_url": "https://compound.law/en-DE/tools/cursor/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "9938f31c546a9443601a1efd9287c72e9b4584e97e586e26c6baa255d0f63a79",
+        "raw_artifact_id": "6a0c6159-8d97-4595-9ef0-924a9bb5993c",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/6a0c6159-8d97-4595-9ef0-924a9bb5993c/f3-page-16-attempt-01.html",
+        "robots_artifact_id": "6495edd2-3fc0-4819-a1f9-8c98fda9b828",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "6a0c6159-8d97-4595-9ef0-924a9bb5993c",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/6a0c6159-8d97-4595-9ef0-924a9bb5993c/f3-page-16-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "9938f31c546a9443601a1efd9287c72e9b4584e97e586e26c6baa255d0f63a79",
+            "block_count_at_route": 91,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 91,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C003"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q08",
+          "CE-Q10"
+        ],
+        "priority_score": 27.0
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.elastic.co/docs/reference/integrations/cursor",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.elastic.co/docs/reference/integrations/cursor",
+        "final_url": "https://www.elastic.co/docs/reference/integrations/cursor",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/markdown",
+        "sha256": "7a23f546f5e48f80748cc2e2133d89966bbc54d237fe9187f5bebd2125433a77",
+        "raw_artifact_id": "68834dc4-1b4a-4aeb-88de-52864622b5c8",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/68834dc4-1b4a-4aeb-88de-52864622b5c8/f3-page-17-attempt-01.md",
+        "robots_artifact_id": "ffaff368-48f8-4214-bd62-51ab33619e03",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "68834dc4-1b4a-4aeb-88de-52864622b5c8",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/68834dc4-1b4a-4aeb-88de-52864622b5c8/f3-page-17-attempt-01.md",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "7a23f546f5e48f80748cc2e2133d89966bbc54d237fe9187f5bebd2125433a77",
+            "block_count_at_route": 251,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 251,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "audit",
+          "privacy_mode"
+        ],
+        "counterevidence_claim_ids": [
+          "C002",
+          "C006"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q05",
+          "CE-Q17"
+        ],
+        "priority_score": 26.25
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://vp0.com/blogs/cursor-ai-code-editor-offline-privacy-mode-enterprise",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://vp0.com/blogs/cursor-ai-code-editor-offline-privacy-mode-enterprise",
+        "final_url": "https://vp0.com/blogs/cursor-ai-code-editor-offline-privacy-mode-enterprise",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "2f1c568b9436c5757818b05343a825b5f5b94923bb6066c9f3e67a2a6112be7f",
+        "raw_artifact_id": "9bb2ee67-ca92-4847-b834-a6a7fc0aa7bd",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/9bb2ee67-ca92-4847-b834-a6a7fc0aa7bd/f3-page-18-attempt-01.html",
+        "robots_artifact_id": "9771ac96-3ca6-43dc-9b8a-5c3584382b84",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "9bb2ee67-ca92-4847-b834-a6a7fc0aa7bd",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/9bb2ee67-ca92-4847-b834-a6a7fc0aa7bd/f3-page-18-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "2f1c568b9436c5757818b05343a825b5f5b94923bb6066c9f3e67a2a6112be7f",
+            "block_count_at_route": 65,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 65,
+        "document_family": "privacy",
+        "counterevidence_dimensions": [
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C003"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q06",
+          "CE-Q09"
+        ],
+        "priority_score": 26.0
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://howtoharden.com/guides/cursor/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://howtoharden.com/guides/cursor/",
+        "final_url": "https://howtoharden.com/guides/cursor/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "30884d601383d5250154f8b6a021a5143bbbd4361ab09b764ae5442a034a2321",
+        "raw_artifact_id": "cbae171f-55e0-4a16-bd20-fac069d5802f",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/cbae171f-55e0-4a16-bd20-fac069d5802f/f3-page-19-attempt-01.html",
+        "robots_artifact_id": "6c34333f-d8ab-447c-86d8-398a03be67b5",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "cbae171f-55e0-4a16-bd20-fac069d5802f",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/cbae171f-55e0-4a16-bd20-fac069d5802f/f3-page-19-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "30884d601383d5250154f8b6a021a5143bbbd4361ab09b764ae5442a034a2321",
+            "block_count_at_route": 1133,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 1133,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "privacy_mode",
+          "retention"
+        ],
+        "counterevidence_claim_ids": [
+          "C002",
+          "C004",
+          "C005",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q05",
+          "CE-Q06",
+          "CE-Q07",
+          "CE-Q11",
+          "CE-Q16"
+        ],
+        "priority_score": 25.25
+      }
+    },
+    {
+      "status": "failed",
+      "url": "https://joindeleteme.com/ai-privacy-settings/cursor-ai-privacy-settings-guide/",
+      "error_code": "robots_denied",
+      "dimensions": [
+        "privacy_mode"
+      ]
+    },
+    {
+      "status": "success",
+      "url": "https://www.specode.ai/blog/cursor-hipaa-compliant",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.specode.ai/blog/cursor-hipaa-compliant",
+        "final_url": "https://www.specode.ai/blog/cursor-hipaa-compliant",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "496cd731eca89800140265785bda45ebbc82aed4cb242899df9d971763863d36",
+        "raw_artifact_id": "64ff6df4-c573-45de-8206-2b370e097a95",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/64ff6df4-c573-45de-8206-2b370e097a95/f3-page-21-attempt-01.html",
+        "robots_artifact_id": "91cb4608-039f-4ad4-b2c1-8d3e3199db1a",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "64ff6df4-c573-45de-8206-2b370e097a95",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/64ff6df4-c573-45de-8206-2b370e097a95/f3-page-21-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "496cd731eca89800140265785bda45ebbc82aed4cb242899df9d971763863d36",
+            "block_count_at_route": 125,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 125,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C003"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q07",
+          "CE-Q08",
+          "CE-Q10",
+          "CE-Q11",
+          "CE-Q16",
+          "CE-Q17"
+        ],
+        "priority_score": 25.25
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://aitoolsforpros.com/cursor/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://aitoolsforpros.com/cursor/",
+        "final_url": "https://aitoolsforpros.com/cursor/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "a04b9a0d14928f721bea948ad84dfc9d4b5b47ed9703614df9f91ea201695eb1",
+        "raw_artifact_id": "ce1ccb19-f398-478f-8842-e723a36c4809",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/ce1ccb19-f398-478f-8842-e723a36c4809/f3-page-22-attempt-01.html",
+        "robots_artifact_id": "cf0738ba-34c0-402e-9562-fbc823e1ea08",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "ce1ccb19-f398-478f-8842-e723a36c4809",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/ce1ccb19-f398-478f-8842-e723a36c4809/f3-page-22-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "a04b9a0d14928f721bea948ad84dfc9d4b5b47ed9703614df9f91ea201695eb1",
+            "block_count_at_route": 92,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 92,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "training"
+        ],
+        "counterevidence_claim_ids": [
+          "C003"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q09"
+        ],
+        "priority_score": 25.0
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://milvus.io/ai-quick-reference/does-cursor-store-my-codebase",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://milvus.io/ai-quick-reference/does-cursor-store-my-codebase",
+        "final_url": "https://milvus.io/ai-quick-reference/does-cursor-store-my-codebase",
+        "redirect_chain": [
+          "https://milvus.io/ai-quick-reference/does-cursor-store-my-codebase"
+        ],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "ff6c2d0ba78d0d5a969cd8473f62c91ba257f25d44b0e7337f3e504fe07a1c07",
+        "raw_artifact_id": "fd2397ff-3e30-4b41-9a64-c7fd86305b6d",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/fd2397ff-3e30-4b41-9a64-c7fd86305b6d/f3-page-23-attempt-01.html",
+        "robots_artifact_id": "fd5f1162-1d99-4f15-9618-cf3c03c6b176",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "fd2397ff-3e30-4b41-9a64-c7fd86305b6d",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/fd2397ff-3e30-4b41-9a64-c7fd86305b6d/f3-page-23-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "ff6c2d0ba78d0d5a969cd8473f62c91ba257f25d44b0e7337f3e504fe07a1c07",
+            "block_count_at_route": 3,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 3,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "retention"
+        ],
+        "counterevidence_claim_ids": [
+          "C004",
+          "C005",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q16"
+        ],
+        "priority_score": 25.0
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://vibe-eval.com/ai-security/cursor-enterprise-security/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://vibe-eval.com/ai-security/cursor-enterprise-security/",
+        "final_url": "https://vibe-eval.com/ai-security/cursor-enterprise-security/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "0bcec96280fcf684186e8525cfd8878e69af965537af479d061f4178407ded78",
+        "raw_artifact_id": "41b55d07-32bb-4127-b969-1f427089e4fe",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/41b55d07-32bb-4127-b969-1f427089e4fe/f3-page-24-attempt-01.html",
+        "robots_artifact_id": "97937c89-7c8f-4b4c-8a99-be11f8b23b4c",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "41b55d07-32bb-4127-b969-1f427089e4fe",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/41b55d07-32bb-4127-b969-1f427089e4fe/f3-page-24-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "0bcec96280fcf684186e8525cfd8878e69af965537af479d061f4178407ded78",
+            "block_count_at_route": 77,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 77,
+        "document_family": "security",
+        "counterevidence_dimensions": [
+          "audit"
+        ],
+        "counterevidence_claim_ids": [
+          "C006"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q17",
+          "CE-Q19",
+          "CE-Q20"
+        ],
+        "priority_score": 24.75
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://risclens.com/compliance/directory/cursor",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://risclens.com/compliance/directory/cursor",
+        "final_url": "https://risclens.com/compliance/directory/cursor",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "318c3293887fd757738f4ecb296359ce0e4e2d244f7e073ddb4733e66a5efca0",
+        "raw_artifact_id": "aca76c0c-0e26-4682-a937-cf027b0a9ee8",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/aca76c0c-0e26-4682-a937-cf027b0a9ee8/f3-page-25-attempt-01.html",
+        "robots_artifact_id": "77593881-4109-4afe-a7a1-6bb771bb14b0",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "aca76c0c-0e26-4682-a937-cf027b0a9ee8",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/aca76c0c-0e26-4682-a937-cf027b0a9ee8/f3-page-25-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "318c3293887fd757738f4ecb296359ce0e4e2d244f7e073ddb4733e66a5efca0",
+            "block_count_at_route": 63,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 63,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "audit"
+        ],
+        "counterevidence_claim_ids": [
+          "C006"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q17",
+          "CE-Q19"
+        ],
+        "priority_score": 24.5
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.kognita.co/blog/cursor-sends-code-to-servers-indexing-security",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.kognita.co/blog/cursor-sends-code-to-servers-indexing-security",
+        "final_url": "https://www.kognita.co/blog/cursor-sends-code-to-servers-indexing-security",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "fa1b9609bce2ee2c18fc96f926efda905152007782ff0c90ee223305dde550e2",
+        "raw_artifact_id": "a74fe965-e5cd-4d09-85fa-9805d1aacd17",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/a74fe965-e5cd-4d09-85fa-9805d1aacd17/f3-page-26-attempt-01.html",
+        "robots_artifact_id": "402e3afd-751e-4f73-9c3e-70bcd5bd8567",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "a74fe965-e5cd-4d09-85fa-9805d1aacd17",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/a74fe965-e5cd-4d09-85fa-9805d1aacd17/f3-page-26-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "fa1b9609bce2ee2c18fc96f926efda905152007782ff0c90ee223305dde550e2",
+            "block_count_at_route": 37,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 37,
+        "document_family": "security",
+        "counterevidence_dimensions": [
+          "retention"
+        ],
+        "counterevidence_claim_ids": [
+          "C004",
+          "C005",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q08",
+          "CE-Q12",
+          "CE-Q14",
+          "CE-Q16"
+        ],
+        "priority_score": 24.5
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://eastondev.com/blog/en/posts/dev/20260115-cursor-codebase-index-guide/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://eastondev.com/blog/en/posts/dev/20260115-cursor-codebase-index-guide/",
+        "final_url": "https://eastondev.com/blog/en/posts/dev/20260115-cursor-codebase-index-guide/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "bd41b5ac128dfd1d595bb9a264a67c882b7a557699d64d775d9bde85b6ce8213",
+        "raw_artifact_id": "73e89cc9-d4f5-4d66-852c-c32f47635ae7",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/73e89cc9-d4f5-4d66-852c-c32f47635ae7/f3-page-27-attempt-01.html",
+        "robots_artifact_id": "121e633c-e61d-4eee-8419-7092ad062831",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "73e89cc9-d4f5-4d66-852c-c32f47635ae7",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/73e89cc9-d4f5-4d66-852c-c32f47635ae7/f3-page-27-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "bd41b5ac128dfd1d595bb9a264a67c882b7a557699d64d775d9bde85b6ce8213",
+            "block_count_at_route": 378,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 378,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "retention"
+        ],
+        "counterevidence_claim_ids": [
+          "C004",
+          "C005",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q16"
+        ],
+        "priority_score": 24.0
+      }
+    },
+    {
+      "status": "failed",
+      "url": "https://jellyfish.co/library/cursor-ai-monitoring/",
+      "error_code": "robots_denied",
+      "dimensions": [
+        "audit"
+      ]
+    },
+    {
+      "status": "success",
+      "url": "https://vibeappscanner.com/cursor-soc2",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://vibeappscanner.com/cursor-soc2",
+        "final_url": "https://vibeappscanner.com/cursor-soc2",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "e84aa404e5950e9679a446c85353191f5206393e897d3508c0fd026d35ea4f7f",
+        "raw_artifact_id": "b16b8323-dce1-4740-9a70-5c757cc82c37",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/b16b8323-dce1-4740-9a70-5c757cc82c37/f3-page-29-attempt-01.html",
+        "robots_artifact_id": "8fb8c000-d11a-4380-b563-c1ae1ce9131f",
+        "robots_decision": "allow",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "b16b8323-dce1-4740-9a70-5c757cc82c37",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/b16b8323-dce1-4740-9a70-5c757cc82c37/f3-page-29-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "e84aa404e5950e9679a446c85353191f5206393e897d3508c0fd026d35ea4f7f",
+            "block_count_at_route": 37,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 37,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "audit"
+        ],
+        "counterevidence_claim_ids": [
+          "C006"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q17",
+          "CE-Q19"
+        ],
+        "priority_score": 23.75
+      }
+    },
+    {
+      "status": "success",
+      "url": "https://www.jeremydaly.com/context-engineering-for-commercial-agent-systems/",
+      "metadata": {
+        "research_stage": "F3_counterevidence",
+        "requested_url": "https://www.jeremydaly.com/context-engineering-for-commercial-agent-systems/",
+        "final_url": "https://www.jeremydaly.com/context-engineering-for-commercial-agent-systems/",
+        "redirect_chain": [],
+        "status_code": 200,
+        "content_type": "text/html",
+        "sha256": "64b30bae59eb46255ea008ab6574707f902a8607cf290fe19c0096ccf01da9d1",
+        "raw_artifact_id": "c04c1779-c6dd-434a-b795-885b964ab145",
+        "raw_object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/c04c1779-c6dd-434a-b795-885b964ab145/f3-page-30-attempt-01.html",
+        "robots_artifact_id": "c0745977-3897-4aa4-ad59-a62e0f442a78",
+        "robots_decision": "allow_missing",
+        "render_mode": "http",
+        "fetcher": "safe_http",
+        "fetcher_version": "0.28.1",
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "artifact_id": "c04c1779-c6dd-434a-b795-885b964ab145",
+            "object_key": "tasks/44a08bf8-f512-4660-bc5c-76f2593612be/artifacts/c04c1779-c6dd-434a-b795-885b964ab145/f3-page-30-attempt-01.html",
+            "render_mode": "http",
+            "fetcher": "safe_http",
+            "fetcher_version": "0.28.1",
+            "status_code": 200,
+            "sha256": "64b30bae59eb46255ea008ab6574707f902a8607cf290fe19c0096ccf01da9d1",
+            "block_count_at_route": 2027,
+            "evidence_usable": true,
+            "assessment_reason": null,
+            "metadata": {}
+          }
+        ],
+        "block_count": 2027,
+        "document_family": "other_official",
+        "counterevidence_dimensions": [
+          "retention"
+        ],
+        "counterevidence_claim_ids": [
+          "C004",
+          "C005",
+          "C007"
+        ],
+        "counterevidence_query_ids": [
+          "CE-Q10",
+          "CE-Q13",
+          "CE-Q16"
+        ],
+        "priority_score": 22.25
+      }
+    }
+  ],
+  "passed": true,
+  "artifact_id": "dcb5d136-5349-46ee-92ab-ae1126a0004c",
+  "sha256": "9a53a09edb7fb4918b19a0c156a40b3d294fa20b2b56428b34ef231ad2c84243"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "discovery_method": "owner_authorized_ai_web_followup",
+  "selection_policy": {
+    "primary_and_upstream_sources_first": true,
+    "snippets_are_not_evidence": true,
+    "replaces_redirected_or_obsolete_urls_from_v0.1": true
+  },
+  "selected": [
+    {
+      "url": "https://cursor.com/data-use",
+      "title": "Cursor Data Use and Privacy Overview",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "training", "retention"],
+      "claim_ids": ["C002", "C003", "C004", "C005", "C007"],
+      "query_ids": ["CE-Q05", "CE-Q09", "CE-Q13"],
+      "score": 100,
+      "reasons": ["current_first_party_policy", "canonical_data_use_statement"]
+    },
+    {
+      "url": "https://cursor.com/en-US/privacy",
+      "title": "Cursor Privacy Policy",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "training", "retention"],
+      "claim_ids": ["C002", "C003", "C004", "C005", "C007"],
+      "query_ids": ["CE-Q06", "CE-Q10", "CE-Q14"],
+      "score": 99,
+      "reasons": ["current_first_party_legal_policy", "personal_data_retention_scope"]
+    },
+    {
+      "url": "https://cursor.com/en-US/security",
+      "title": "Cursor Security",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "retention", "audit"],
+      "claim_ids": ["C002", "C004", "C006", "C007"],
+      "query_ids": ["CE-Q06", "CE-Q14", "CE-Q20"],
+      "score": 98,
+      "reasons": ["current_first_party_security_statement", "compliance_scope"]
+    },
+    {
+      "url": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to",
+      "title": "Anthropic zero data retention scope",
+      "registrable_domain": "claude.com",
+      "dimensions": ["training", "retention"],
+      "claim_ids": ["C003", "C004", "C007"],
+      "query_ids": ["CE-Q10", "CE-Q14"],
+      "score": 97,
+      "reasons": ["upstream_provider_policy", "canonical_redirect_target", "zdr_exceptions"]
+    }
+  ]
+}

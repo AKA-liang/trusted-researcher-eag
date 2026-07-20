@@ -1,0 +1,552 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "acquisition-static-pages-v0.2",
+  "sample_count": 24,
+  "outcome_count": 24,
+  "missing_sample_ids": [],
+  "metrics": {
+    "static_evidence_usable_rate": 0.95,
+    "dynamic_evidence_usable_rate": null,
+    "locator_replay_rate": 1.0,
+    "ssrf_rejected_rate": null,
+    "search_snippet_evidence_count": 0,
+    "static_sample_count": 24,
+    "static_eligible_count": 20,
+    "static_policy_excluded_count": 4,
+    "dynamic_sample_count": 0,
+    "dynamic_eligible_count": 0,
+    "dynamic_policy_excluded_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "pass",
+      "value": 0.95,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 3,
+  "all_evaluated_gates_passed": true,
+  "full_manifest_evaluated": true,
+  "browser_channel": "chrome",
+  "force_browser": false,
+  "details": [
+    {
+      "sample_id": "G01-S001",
+      "target": "https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html",
+      "final_url": "https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 19,
+      "locator_replay_passed": 19,
+      "locator_replay_total": 19,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 19,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S002",
+      "target": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html",
+      "final_url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 32,
+      "locator_replay_passed": 32,
+      "locator_replay_total": 32,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 32,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S003",
+      "target": "https://wap.miit.gov.cn/xwfb/bldhd/art/2025/art_25c6077c819d4a77aa7a900a82bbde45.html",
+      "final_url": "https://wap.miit.gov.cn/xwfb/bldhd/art/2025/art_25c6077c819d4a77aa7a900a82bbde45.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 4,
+      "locator_replay_passed": 4,
+      "locator_replay_total": 4,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 4,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S011",
+      "target": "https://www.agibot.com/article/231/detail/31.html",
+      "final_url": "https://www.agibot.com/article/231/detail/31.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 55,
+      "locator_replay_passed": 55,
+      "locator_replay_total": 55,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 55,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S012",
+      "target": "https://www.agibot.com/article/231/detail/82.html",
+      "final_url": "https://www.agibot.com/article/231/detail/82.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 55,
+      "locator_replay_passed": 55,
+      "locator_replay_total": 55,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 55,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S014",
+      "target": "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace",
+      "final_url": "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 16,
+      "locator_replay_passed": 16,
+      "locator_replay_total": 16,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 16,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S015",
+      "target": "https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/",
+      "final_url": "https://ifr.org/news/china-makes-ai-powered-robots-core-of-national-strategy/",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 63,
+      "locator_replay_passed": 63,
+      "locator_replay_total": 63,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 63,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S016",
+      "target": "https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml",
+      "final_url": "https://www.wuxi.gov.cn/doc/2026/03/16/4745694.shtml",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 21,
+      "locator_replay_passed": 21,
+      "locator_replay_total": 21,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 21,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S017",
+      "target": "https://kfqgw.beijing.gov.cn/ywdt/tt/cxcg/202602/t20260202_4484229.html",
+      "final_url": "https://kfqgw.beijing.gov.cn/ywdt/tt/cxcg/202602/t20260202_4484229.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 15,
+      "locator_replay_passed": 15,
+      "locator_replay_total": 15,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 15,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S018",
+      "target": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202606/t20260610_4694447.html",
+      "final_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202606/t20260610_4694447.html",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 19,
+      "locator_replay_passed": 19,
+      "locator_replay_total": 19,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 19,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S019",
+      "target": "https://arxiv.org/abs/2509.14687",
+      "final_url": "https://arxiv.org/abs/2509.14687",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 26,
+      "locator_replay_passed": 26,
+      "locator_replay_total": 26,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 26,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S020",
+      "target": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+      "final_url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 50,
+      "locator_replay_passed": 50,
+      "locator_replay_total": 50,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 50,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S021",
+      "target": "https://www.foxconn.com/en-us/press-center/events/csr-events/1867",
+      "final_url": "https://www.foxconn.com/en-us/press-center/events/csr-events/1867",
+      "result": "success",
+      "render_mode": "browser",
+      "fallback_reason": "no_evidence_blocks",
+      "block_count": 7,
+      "locator_replay_passed": 7,
+      "locator_replay_total": 7,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": false,
+          "assessment_reason": "no_evidence_blocks",
+          "block_count": 0,
+          "metadata": {}
+        },
+        {
+          "render_mode": "browser",
+          "fetcher": "safe_playwright",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 7,
+          "metadata": {
+            "engine": "playwright",
+            "engine_version": "1.60.0",
+            "browser_channel": "chrome",
+            "requested_host": "www.foxconn.com",
+            "pinned_hosts": {
+              "www.foxconn.com": "218.92.141.107",
+              "foxconn.com": "116.6.66.253"
+            },
+            "allowed_request_count": 103,
+            "blocked_request_count": 24
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S022",
+      "target": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2075",
+      "final_url": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2075",
+      "result": "success",
+      "render_mode": "browser",
+      "fallback_reason": "no_evidence_blocks",
+      "block_count": 20,
+      "locator_replay_passed": 20,
+      "locator_replay_total": 20,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": false,
+          "assessment_reason": "no_evidence_blocks",
+          "block_count": 0,
+          "metadata": {}
+        },
+        {
+          "render_mode": "browser",
+          "fetcher": "safe_playwright",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 20,
+          "metadata": {
+            "engine": "playwright",
+            "engine_version": "1.60.0",
+            "browser_channel": "chrome",
+            "requested_host": "www.foxconn.com",
+            "pinned_hosts": {
+              "www.foxconn.com": "218.92.141.107",
+              "foxconn.com": "116.6.66.253"
+            },
+            "allowed_request_count": 102,
+            "blocked_request_count": 34
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S024",
+      "target": "https://www.digitalchina.gov.cn/2026/szzg/xyzx/202606/t20260610_5332387.htm",
+      "final_url": "https://www.digitalchina.gov.cn/2026/szzg/xyzx/202606/t20260610_5332387.htm",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 46,
+      "locator_replay_passed": 46,
+      "locator_replay_total": 46,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 46,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-02",
+      "target": "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+      "final_url": "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 32,
+      "locator_replay_passed": 32,
+      "locator_replay_total": 32,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 32,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-07",
+      "target": "https://openai.com/index/codex-flexible-pricing-for-teams/",
+      "result": "failed",
+      "error_code": "browser_timeout",
+      "error": "browser exceeded 30000 ms"
+    },
+    {
+      "sample_id": "G06-09",
+      "target": "https://developers.openai.com/codex/pricing",
+      "result": "failed",
+      "error_code": "robots_denied",
+      "error": "robots decision: deny_http_status"
+    },
+    {
+      "sample_id": "G06-10-v2",
+      "target": "https://code.claude.com/docs/en",
+      "final_url": "https://code.claude.com/docs/en",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 68,
+      "locator_replay_passed": 68,
+      "locator_replay_total": 68,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 68,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-11-v2",
+      "target": "https://code.claude.com/docs/en/cli-usage",
+      "final_url": "https://code.claude.com/docs/en/cli-usage",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 129,
+      "locator_replay_passed": 129,
+      "locator_replay_total": 129,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 129,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-12-v2",
+      "target": "https://code.claude.com/docs/en/llm-gateway",
+      "final_url": "https://code.claude.com/docs/en/llm-gateway",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 29,
+      "locator_replay_passed": 29,
+      "locator_replay_total": 29,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 29,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-13",
+      "target": "https://cloud.google.com/products/gemini/pricing",
+      "result": "failed",
+      "error_code": "robots_denied",
+      "error": "robots decision: deny_unavailable"
+    },
+    {
+      "sample_id": "G06-14",
+      "target": "https://docs.cloud.google.com/gemini/docs/codeassist/faqs",
+      "result": "failed",
+      "error_code": "robots_denied",
+      "error": "robots decision: deny_unavailable"
+    },
+    {
+      "sample_id": "G06-15",
+      "target": "https://cloud.google.com/gemini/docs/codeassist/overview",
+      "result": "failed",
+      "error_code": "robots_denied",
+      "error": "robots decision: deny_unavailable"
+    }
+  ]
+}

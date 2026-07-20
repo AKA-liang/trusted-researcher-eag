@@ -1,0 +1,49 @@
+{
+  "id": "cursor-teams-privacy-v0.1",
+  "title": "Cursor Teams 当前价格与私有代码隐私边界",
+  "as_of": "2026-07-17",
+  "question": "Cursor Teams 当前价格、包含的团队能力是什么；开启 Privacy Mode 后，是否有足够官方证据支持私有代码不被用于训练，以及还有哪些数据处理或合同边界不能仅凭公开页面确认？",
+  "language": "en",
+  "sensitivity": "public",
+  "allowed_domains": [
+    "cursor.com",
+    "www.cursor.com",
+    "anysphere.inc",
+    "trust.cursor.com"
+  ],
+  "queries": [
+    {"id": "P-Q01", "text": "site:cursor.com pricing Teams official", "intent": "official_pricing"},
+    {"id": "P-Q02", "text": "site:cursor.com Privacy Mode code data training official", "intent": "official_privacy"},
+    {"id": "P-Q03", "text": "site:cursor.com security data retention privacy mode", "intent": "official_security"},
+    {"id": "P-Q04", "text": "site:cursor.com data use privacy policy subprocessors", "intent": "official_policy"},
+    {"id": "P-Q05", "text": "site:cursor.com changelog Teams privacy mode", "intent": "change_history"},
+    {"id": "P-Q06", "text": "Cursor Privacy Mode independent security review data retention", "intent": "counterevidence_discovery"}
+  ],
+  "seed_urls": [
+    "https://cursor.com/pricing",
+    "https://cursor.com/security",
+    "https://cursor.com/data-use",
+    "https://cursor.com/privacy",
+    "https://cursor.com/terms-of-service",
+    "https://cursor.com/help/account-and-billing/pricing"
+  ],
+  "max_discovered_urls": 20,
+  "max_fetched_pages": 12,
+  "required_dimensions": [
+    "current_price",
+    "plan_features",
+    "privacy_mode_training_commitment",
+    "data_retention_or_processing",
+    "contractual_or_policy_boundary",
+    "change_history",
+    "unknowns",
+    "independent_verification"
+  ],
+  "acceptance": {
+    "minimum_successful_pages": 6,
+    "minimum_official_source_families": 3,
+    "minimum_replayable_blocks": 25,
+    "minimum_dimensions_with_evidence": 5,
+    "maximum_unsupported_material_claims": 0
+  }
+}

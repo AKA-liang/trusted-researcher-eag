@@ -1,0 +1,700 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g06-v0.1",
+  "manifest_frozen_at": "2026-07-17",
+  "run_at": "2026-07-17T10:05:53.720238+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "bocha",
+      "query_count": 12,
+      "successful_query_count": 9,
+      "mean_recall_at_k": 0.0,
+      "mean_reciprocal_rank": 0.0,
+      "mean_elapsed_ms": 138.7480401111437,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 284.80033599998933,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "ok",
+          "elapsed_ms": 117.87466600026164,
+          "returned_count": 9,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 112.51804900030038,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 121.70386299976599,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "ok",
+          "elapsed_ms": 118.63596000011967,
+          "returned_count": 9,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "error",
+          "error": "bocha request failed with HTTP 429",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "error",
+          "error": "bocha request failed with HTTP 429",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "error",
+          "error": "bocha request failed with HTTP 429",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 124.73128900001029,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 144.102866999674,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 112.2062320000623,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 112.15909900010956,
+          "returned_count": 9,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "brave",
+      "query_count": 12,
+      "successful_query_count": 0,
+      "mean_recall_at_k": 0.0,
+      "mean_reciprocal_rank": 0.0,
+      "mean_elapsed_ms": null,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "exa",
+      "query_count": 12,
+      "successful_query_count": 10,
+      "mean_recall_at_k": 0.4,
+      "mean_reciprocal_rank": 0.3,
+      "mean_elapsed_ms": 1711.3838131000193,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 2968.4157120000236,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "GH-BILLING",
+            "GH-PRICE"
+          ],
+          "matched_urls": [
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://github.com/features/copilot/plans"
+          ]
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "error",
+          "error": "Server disconnected without sending a response.",
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 1600.0844510003844,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-CHANGELOG"
+          ],
+          "matched_urls": [
+            "https://cursor.com/changelog"
+          ]
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 1172.3966449999352,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "CURSOR-SECURITY"
+          ],
+          "matched_urls": [
+            "https://cursor.com/security"
+          ]
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "error",
+          "error": "Server disconnected without sending a response.",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "ok",
+          "elapsed_ms": 1977.1133109998118,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "ok",
+          "elapsed_ms": 1023.8469109999642,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "ok",
+          "elapsed_ms": 1027.3506600001383,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 3348.573614000088,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 1282.7852519999396,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-PRICE"
+          ],
+          "matched_urls": [
+            "https://cloud.google.com/products/gemini/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 1395.7120410000243,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 1317.5595339998836,
+          "returned_count": 10,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "searxng",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "mean_recall_at_k": 0.5,
+      "mean_reciprocal_rank": 0.4583333333333333,
+      "mean_elapsed_ms": 1373.165363499955,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 5417.077343000074,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "GH-BILLING",
+            "GH-PRICE"
+          ],
+          "matched_urls": [
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://github.com/features/copilot/plans"
+          ]
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "ok",
+          "elapsed_ms": 877.1011759999965,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 837.9231269996126,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-CHANGELOG"
+          ],
+          "matched_urls": [
+            "https://cursor.com/changelog"
+          ]
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 588.784571999895,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-SECURITY"
+          ],
+          "matched_urls": [
+            "https://cursor.com/security"
+          ]
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "ok",
+          "elapsed_ms": 1132.5950239997837,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CODEX-PRICE"
+          ],
+          "matched_urls": [
+            "https://openai.com/index/codex-flexible-pricing-for-teams/"
+          ]
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "ok",
+          "elapsed_ms": 1217.147130000285,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "ok",
+          "elapsed_ms": 1130.40507300002,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "ok",
+          "elapsed_ms": 1992.955431000155,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 831.4460219999091,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 905.2618809996602,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-PRICE"
+          ],
+          "matched_urls": [
+            "https://cloud.google.com/products/gemini/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 552.7934520000599,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-FAQ"
+          ],
+          "matched_urls": [
+            "https://docs.cloud.google.com/gemini/docs/codeassist/faqs"
+          ]
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 994.4941310000104,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    }
+  ]
+}

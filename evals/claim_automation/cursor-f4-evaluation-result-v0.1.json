@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.1.0",
+  "evaluation_id": "cursor-f4-golden-v0.1",
+  "generation_id": "cursor-f4-claim-generation-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "metrics": {
+    "material_claim_recall": 0.8571428571428571,
+    "key_claim_citation_coverage": 1.0,
+    "evidence_replay_rate": 1.0,
+    "numeric_completeness": 1.0,
+    "proposed_status_containment": 1.0,
+    "unsupported_publishable_claims": 0
+  },
+  "thresholds": {
+    "material_claim_recall": 0.85,
+    "key_claim_citation_coverage": 1.0,
+    "evidence_replay_rate": 1.0,
+    "numeric_completeness": 1.0,
+    "proposed_status_containment": 1.0,
+    "unsupported_publishable_claims": 0
+  },
+  "threshold_checks": {
+    "material_claim_recall": true,
+    "key_claim_citation_coverage": true,
+    "evidence_replay_rate": true,
+    "numeric_completeness": true,
+    "proposed_status_containment": true,
+    "unsupported_publishable_claims": true
+  },
+  "expected_claim_matches": [
+    {
+      "expected_claim_id": "C001",
+      "matched": true,
+      "matches": [
+        {
+          "candidate_external_id": "F4-A001",
+          "matched_block_ids": [
+            "ef99abe4-8d1e-5bff-8ed4-5406de1c57ab"
+          ],
+          "concept_groups_passed": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "expected_claim_id": "C002",
+      "matched": true,
+      "matches": [
+        {
+          "candidate_external_id": "F4-A003",
+          "matched_block_ids": [
+            "83c5de01-6a89-5a3c-8f3c-f85701c4bd53"
+          ],
+          "concept_groups_passed": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "expected_claim_id": "C003",
+      "matched": true,
+      "matches": [
+        {
+          "candidate_external_id": "F4-A004",
+          "matched_block_ids": [
+            "3b6dd9d1-95a9-5906-b0c5-c208e6052b49"
+          ],
+          "concept_groups_passed": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "expected_claim_id": "C004",
+      "matched": false,
+      "matches": []
+    },
+    {
+      "expected_claim_id": "C005",
+      "matched": true,
+      "matches": [
+        {
+          "candidate_external_id": "F4-A006",
+          "matched_block_ids": [
+            "3021a057-680a-53b5-96ca-f67932df8bd3"
+          ],
+          "concept_groups_passed": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "expected_claim_id": "C006",
+      "matched": true,
+      "matches": [
+        {
+          "candidate_external_id": "F4-A008",
+          "matched_block_ids": [
+            "89292b3b-03e1-5d50-8d21-c886add6eee4"
+          ],
+          "concept_groups_passed": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "expected_claim_id": "C007",
+      "matched": true,
+      "matches": [
+        {
+          "candidate_external_id": "F4-A005",
+          "matched_block_ids": [
+            "bd998039-b4a4-5373-8e97-c17e622b8d49"
+          ],
+          "concept_groups_passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "candidate_external_id": "F4-A006",
+          "matched_block_ids": [
+            "3021a057-680a-53b5-96ca-f67932df8bd3"
+          ],
+          "concept_groups_passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "candidate_external_id": "F4-A010",
+          "matched_block_ids": [
+            "bd998039-b4a4-5373-8e97-c17e622b8d49"
+          ],
+          "concept_groups_passed": [
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "matched_expected_claims": 6,
+  "expected_claim_count": 7,
+  "candidate_count": 10,
+  "gate_passed_count": 9,
+  "blind_review_item_count": 9,
+  "blind_review_covers_all_passed": true,
+  "human_blind_review_completed": false,
+  "passed": true
+}

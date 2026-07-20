@@ -1,0 +1,553 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1",
+  "spec_id": "cursor-teams-privacy-v0.1",
+  "question": "Cursor Teams 当前价格、包含的团队能力是什么；开启 Privacy Mode 后，是否有足够官方证据支持私有代码不被用于训练，以及还有哪些数据处理或合同边界不能仅凭公开页面确认？",
+  "selected_url_count": 12,
+  "successful_page_count": 11,
+  "failed_page_count": 1,
+  "parsed_block_count": 323,
+  "official_document_families": [
+    "data-use",
+    "other_official",
+    "pricing",
+    "privacy",
+    "security",
+    "terms"
+  ],
+  "counterevidence_candidate_domain_count": 26,
+  "counterevidence_candidate_domains": [
+    "alexi.sh",
+    "arxiv.org",
+    "bitpeak.com",
+    "checkmarx.com",
+    "checkthat.ai",
+    "conductatlas.com",
+    "copilot-alternatives.com",
+    "criticnest.com",
+    "opsera.ai",
+    "pub.towardsai.net",
+    "safeguard.sh",
+    "stevekinney.com",
+    "systemprompt.io",
+    "tech-insider.org",
+    "techjacksolutions.com",
+    "tensoria.fr",
+    "trilogyai.substack.com",
+    "vp0.com",
+    "www.augmentcode.com",
+    "www.digitalapplied.com",
+    "www.digitalbricks.ai",
+    "www.learncursor.dev",
+    "www.mintmcp.com",
+    "www.reddit.com",
+    "www.strac.io",
+    "www.truefoundry.com"
+  ],
+  "dimension_coverage": {
+    "current_price": {
+      "present": true,
+      "matching_block_count": 27,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "e47db7a1-ef90-5919-9d39-5b64a87a2b05",
+          "matched_terms": [
+            "pricing"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "acc31c1f-949b-5278-8001-34aebc989fa2",
+          "matched_terms": [
+            "$",
+            "/ mo"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "39a6aeb0-4d5b-5751-a85d-fad7da82bbea",
+          "matched_terms": [
+            "$",
+            "/ mo"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "199424e2-f5ff-57ac-be67-ced175f25ccd",
+          "matched_terms": [
+            "pricing"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/terms-of-service",
+          "block_id": "91b0d411-d2f5-5ed2-b291-841c859b71fe",
+          "matched_terms": [
+            "pricing"
+          ]
+        }
+      ]
+    },
+    "plan_features": {
+      "present": true,
+      "matching_block_count": 49,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "d6d35921-0eff-5448-a861-f30b2e74081c",
+          "matched_terms": [
+            "teams"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "6331cb07-400f-5a65-83ef-d731cd46d2bb",
+          "matched_terms": [
+            "teams"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "c2ca36d7-a4ce-5f93-b883-382c9dbf87f4",
+          "matched_terms": [
+            "admin"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "ba75ee48-4c44-5314-b610-cd4874b0921c",
+          "matched_terms": [
+            "analytics"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "5521a880-3cc5-552a-b8b8-eba40e6bec81",
+          "matched_terms": [
+            "oidc",
+            "saml",
+            "sso"
+          ]
+        }
+      ]
+    },
+    "privacy_mode_training_commitment": {
+      "present": true,
+      "matching_block_count": 7,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/pricing",
+          "block_id": "34e0c6f2-4c81-54ee-9e16-bc8c70e8b6a5",
+          "matched_terms": [
+            "privacy mode"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "5d7f933e-037a-52a7-8e5a-a7b111f6cce2",
+          "matched_terms": [
+            "privacy mode"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "f646d235-9d09-5294-8521-20432049783b",
+          "matched_terms": [
+            "privacy mode"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "86fe468d-82fb-5db5-ad86-a0b98d2c3889",
+          "matched_terms": [
+            "model providers",
+            "privacy mode"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc",
+          "matched_terms": [
+            "model providers",
+            "privacy mode"
+          ]
+        }
+      ]
+    },
+    "data_retention_or_processing": {
+      "present": true,
+      "matching_block_count": 35,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "12f53355-9490-508b-b332-e06087cf10cb",
+          "matched_terms": [
+            "process"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "491cdf6a-3b47-5ddb-9438-c206682fac1b",
+          "matched_terms": [
+            "process"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "7b01f09e-6ad8-5223-9bf1-b62f018b4719",
+          "matched_terms": [
+            "process"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc",
+          "matched_terms": [
+            "retention",
+            "stored"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "d98a84b0-9af9-5024-bf11-f6ccdce08116",
+          "matched_terms": [
+            "stored"
+          ]
+        }
+      ]
+    },
+    "contractual_or_policy_boundary": {
+      "present": true,
+      "matching_block_count": 56,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "12f53355-9490-508b-b332-e06087cf10cb",
+          "matched_terms": [
+            "subprocessor"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "491cdf6a-3b47-5ddb-9438-c206682fac1b",
+          "matched_terms": [
+            "subprocessor"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "7b01f09e-6ad8-5223-9bf1-b62f018b4719",
+          "matched_terms": [
+            "privacy policy"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc",
+          "matched_terms": [
+            "terms"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/privacy",
+          "block_id": "debdf7d3-3c6b-593c-abbe-a73ae414cafb",
+          "matched_terms": [
+            "terms"
+          ]
+        }
+      ]
+    },
+    "change_history": {
+      "present": true,
+      "matching_block_count": 5,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/privacy",
+          "block_id": "f30fcfb3-dd06-5ac6-8263-c0218b6eb92c",
+          "matched_terms": [
+            "effective"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/privacy",
+          "block_id": "36473222-2b63-5302-bc32-eb0c821785af",
+          "matched_terms": [
+            "effective"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/terms-of-service",
+          "block_id": "25fa336f-c52a-5c67-bf03-66f2ba2a9653",
+          "matched_terms": [
+            "effective"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/terms-of-service",
+          "block_id": "8111c612-09ec-56b2-804e-1d0994257090",
+          "matched_terms": [
+            "effective"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/blog/aug-2025-pricing",
+          "block_id": "835662d8-21ad-5a39-b01b-beb789090ca7",
+          "matched_terms": [
+            "june 2026"
+          ]
+        }
+      ]
+    },
+    "unknowns": {
+      "present": true,
+      "matching_block_count": 59,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc",
+          "matched_terms": [
+            "may",
+            "subject to"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "3a6c3a05-4026-5a8a-8ec7-7e38e57a7af0",
+          "matched_terms": [
+            "may"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/data-use",
+          "block_id": "d98a84b0-9af9-5024-bf11-f6ccdce08116",
+          "matched_terms": [
+            "may"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/privacy",
+          "block_id": "1b3a3a56-07c4-59d3-876b-7c17c2e289e2",
+          "matched_terms": [
+            "may"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/privacy",
+          "block_id": "5f5870eb-6b96-58d7-87ac-0bbe7cbac5f9",
+          "matched_terms": [
+            "may"
+          ]
+        }
+      ]
+    },
+    "independent_verification": {
+      "present": true,
+      "matching_block_count": 4,
+      "examples": [
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "d7caef94-2c3e-5820-984a-b96d3aea5132",
+          "matched_terms": [
+            "third-party assessment"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "f793e960-5ecc-5d3a-88d6-a49e505115d7",
+          "matched_terms": [
+            "third-party assessment"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "aad81316-da00-51e6-be5a-6aedae322192",
+          "matched_terms": [
+            "soc 2"
+          ]
+        },
+        {
+          "source_url": "https://cursor.com/security",
+          "block_id": "2f4b0cde-e202-50ed-82ca-2e5ff0d1c6d6",
+          "matched_terms": [
+            "penetration test"
+          ]
+        }
+      ]
+    }
+  },
+  "acceptance_checks": {
+    "successful_pages": true,
+    "official_source_families": true,
+    "replayable_blocks": true,
+    "dimensions_with_evidence": true
+  },
+  "pipeline_acceptance_passed": true,
+  "pages": [
+    {
+      "requested_url": "https://cursor.com/pricing",
+      "final_url": "https://cursor.com/pricing",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "56c1cd9f27c686b85bdc94be30dd7437e0d88a77617267ff27eabb27c1ada4de",
+      "raw_artifact_id": "54ce4b68-36f0-4ab1-afdd-4cd7fab50fbd",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/54ce4b68-36f0-4ab1-afdd-4cd7fab50fbd/page-01.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 52,
+      "document_family": "pricing"
+    },
+    {
+      "requested_url": "https://cursor.com/security",
+      "final_url": "https://cursor.com/security",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "b63e6c9261384660de66c3c23e6b0262a042b07de33f3eb9777c870b593a8ca5",
+      "raw_artifact_id": "368503d5-8543-413c-b34b-22456fddc865",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/368503d5-8543-413c-b34b-22456fddc865/page-02.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 46,
+      "document_family": "security"
+    },
+    {
+      "requested_url": "https://cursor.com/data-use",
+      "final_url": "https://cursor.com/data-use",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "f297861fc3143fb99691770800f2e62fb73889367222416a3479ec9408cf23fd",
+      "raw_artifact_id": "78f6a04a-9e58-4649-91c6-e50a3d62638e",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/78f6a04a-9e58-4649-91c6-e50a3d62638e/page-03.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 9,
+      "document_family": "data-use"
+    },
+    {
+      "requested_url": "https://cursor.com/privacy",
+      "final_url": "https://cursor.com/privacy",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "dfde5ee4f00adfb14f37449b887771ef4845f789fbeb93b97eb3176b10d64926",
+      "raw_artifact_id": "86295f3f-c989-4961-973d-cee81e3b657d",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/86295f3f-c989-4961-973d-cee81e3b657d/page-04.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 85,
+      "document_family": "privacy"
+    },
+    {
+      "requested_url": "https://cursor.com/terms-of-service",
+      "final_url": "https://cursor.com/terms-of-service",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "80941511c869498ec9d2710d8fb1abb8a8205aa3729987f408229e13402994c6",
+      "raw_artifact_id": "d692c42b-25da-47cc-93b7-66febcebe764",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/d692c42b-25da-47cc-93b7-66febcebe764/page-05.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 64,
+      "document_family": "terms"
+    },
+    {
+      "requested_url": "https://cursor.com/help/account-and-billing/pricing",
+      "final_url": "https://cursor.com/help/account-and-billing/pricing",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/plain",
+      "sha256": "2ea9b9fd5a3acf421d1492034b2b36675a43d03fc3ab5426dc6b8b41f0852848",
+      "raw_artifact_id": "f2af3a67-f21c-45a2-9ee7-3acbf8c9ca76",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/f2af3a67-f21c-45a2-9ee7-3acbf8c9ca76/page-06.bin",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 0,
+      "document_family": "pricing"
+    },
+    {
+      "requested_url": "https://cursor.com/blog/teams-pricing-june-2026",
+      "final_url": "https://cursor.com/blog/teams-pricing-june-2026",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "27e468050f5ee5365a56802479eeb0a6b3e5047adc80159b40aaa868069a97ac",
+      "raw_artifact_id": "e0684619-b4f6-4342-b6cc-1d3c43ec7626",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/e0684619-b4f6-4342-b6cc-1d3c43ec7626/page-08.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 29,
+      "document_family": "pricing"
+    },
+    {
+      "requested_url": "https://cursor.com/blog/aug-2025-pricing-teams",
+      "final_url": "https://cursor.com/blog/aug-2025-pricing-teams",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "3e615b38ff3e05acbfad2bb9c8c161c030ca0ff2247b1335ea0b006cedf2addc",
+      "raw_artifact_id": "ef355a71-ece7-47c1-a0fe-669d2f34570e",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/ef355a71-ece7-47c1-a0fe-669d2f34570e/page-09.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 27,
+      "document_family": "pricing"
+    },
+    {
+      "requested_url": "https://cursor.com/blog/aug-2025-pricing",
+      "final_url": "https://cursor.com/blog/aug-2025-pricing",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/html",
+      "sha256": "258afe7621353a1ec08dd6133341df4a060e442986701c6f9545af8c7b6110c3",
+      "raw_artifact_id": "babe3edc-97cd-4386-a2d3-0d6c2617e6ce",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/babe3edc-97cd-4386-a2d3-0d6c2617e6ce/page-10.html",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 11,
+      "document_family": "pricing"
+    },
+    {
+      "requested_url": "https://cursor.com/docs/account/teams/members",
+      "final_url": "https://cursor.com/docs/account/teams/members",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/plain",
+      "sha256": "d6f3d607429d16076f9f27e7cd9a23cdcdf889d16fcf6de092ec310b05fedf00",
+      "raw_artifact_id": "52ab6c6a-56d0-4738-ac9b-016b12483c8f",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/52ab6c6a-56d0-4738-ac9b-016b12483c8f/page-11.bin",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 0,
+      "document_family": "other_official"
+    },
+    {
+      "requested_url": "https://cursor.com/docs/account/teams/setup",
+      "final_url": "https://cursor.com/docs/account/teams/setup",
+      "redirect_chain": [],
+      "status_code": 200,
+      "content_type": "text/plain",
+      "sha256": "3b8bdca37526949753dcd4b669ad1d9ccedf31b3bb659c45c3f0910229838635",
+      "raw_artifact_id": "4873e998-ab2b-4835-8c1b-44659b22587f",
+      "raw_object_key": "tasks/f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1/artifacts/4873e998-ab2b-4835-8c1b-44659b22587f/page-12.bin",
+      "robots_artifact_id": "fbb03ead-581c-4904-96bb-81f9824ec56e",
+      "robots_decision": "allow",
+      "block_count": 0,
+      "document_family": "other_official"
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://cursor.com/docs/account/teams/pricing",
+      "code": "RemoteProtocolError",
+      "error": "Server disconnected without sending a response."
+    }
+  ],
+  "limitations": [
+    "Dimension coverage is keyword-based evidence presence, not claim validation.",
+    "Independent counterevidence is discovered but not fetched until its domains are reviewed and allowlisted.",
+    "The HTTP fetcher validates DNS before requests but does not yet pin the validated IP through the TLS connection."
+  ]
+}

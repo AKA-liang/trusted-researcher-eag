@@ -1,0 +1,159 @@
+name: trusted-researcher
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trusted_researcher}
+      POSTGRES_USER: ${POSTGRES_USER:-trusted_researcher}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trusted-local-only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: quay.io/minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-trusted_researcher}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-trusted-local-only}
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio-init:
+    image: quay.io/minio/mc:latest
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-trusted_researcher}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-trusted-local-only}
+      MINIO_BUCKET: ${MINIO_BUCKET:-research-artifacts}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        mc mb --ignore-existing "local/$${MINIO_BUCKET}"
+        mc version enable "local/$${MINIO_BUCKET}"
+
+  valkey:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    command: valkey-server --save 30 1 --loglevel warning
+    volumes:
+      - valkey-data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  searxng:
+    image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      valkey:
+        condition: service_healthy
+    environment:
+      SEARXNG_BASE_URL: http://localhost:${SEARXNG_PORT:-8080}/
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-trusted-local-only-change-me}
+      SEARXNG_LIMITER: "false"
+    ports:
+      - "127.0.0.1:${SEARXNG_PORT:-8080}:8080"
+    volumes:
+      - ./infra/searxng/settings.yml:/etc/searxng/settings.yml:ro
+      - searxng-cache:/var/cache/searxng
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  eag:
+    profiles: ["tools"]
+    build:
+      context: .
+    environment:
+      BOCHA_API_KEY: ${BOCHA_API_KEY:-}
+      BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:-}
+      EXA_API_KEY: ${EXA_API_KEY:-}
+      SEARXNG_BASE_URL: http://searxng:8080
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-pro}
+      PYTHONPATH: /app/src
+    volumes:
+      - ./src:/app/src:ro
+      - ./evals:/app/evals
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      searxng:
+        condition: service_healthy
+
+  eag-browser:
+    profiles: ["browser"]
+    build:
+      context: .
+      dockerfile: Dockerfile.browser
+    init: true
+    read_only: true
+    shm_size: "1gb"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-trusted_researcher}
+      POSTGRES_USER: ${POSTGRES_USER:-trusted_researcher}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trusted-local-only}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-trusted_researcher}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-trusted-local-only}
+      MINIO_BUCKET: ${MINIO_BUCKET:-research-artifacts}
+      EXA_API_KEY: ${EXA_API_KEY:-}
+      SEARXNG_BASE_URL: http://searxng:8080
+      PYTHONPATH: /app/src
+      TR_BROWSER_EXECUTABLE: /usr/bin/chromium
+    volumes:
+      - ./src:/app/src:ro
+      - ./evals:/app/evals
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+      - /home/app/.cache:size=128m,uid=10001,gid=10001,mode=0700
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      searxng:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  minio-data:
+  valkey-data:
+  searxng-cache:

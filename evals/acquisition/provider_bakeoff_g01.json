@@ -1,0 +1,33 @@
+{
+  "id": "provider-bakeoff-g01-v0.1",
+  "title": "G01 中国人形机器人研究金标来源召回",
+  "frozen_at": "2026-07-17",
+  "sources": [
+    {"id": "S001", "title": "工信部人形机器人创新发展指导意见解读", "urls": ["https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html"], "source_family": "miit.gov.cn"},
+    {"id": "S002", "title": "2026 人形机器人与具身智能实景实训专项行动", "urls": ["https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html"], "source_family": "miit.gov.cn"},
+    {"id": "S004", "title": "人形机器人通用安全国家标准计划", "urls": ["https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"], "source_family": "samr.gov.cn"},
+    {"id": "S006", "title": "UBTECH Robotics 2025 Annual Report", "urls": ["https://www.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf"], "source_family": "hkexnews.hk"},
+    {"id": "S009", "title": "Unitree G1 Humanoid Agent", "urls": ["https://www.unitree.com/g1/"], "source_family": "unitree.com"},
+    {"id": "S011", "title": "智元第 5000 台通用具身机器人量产下线", "urls": ["https://www.agibot.com/article/231/detail/31.html"], "source_family": "agibot.com"},
+    {"id": "S013", "title": "Omdia Market Radar 2026", "urls": ["https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf"], "source_family": "omdia-vendor-copy"},
+    {"id": "S014", "title": "Counterpoint 2025 Humanoid Installations", "urls": ["https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace"], "source_family": "counterpointresearch.com"},
+    {"id": "S019", "title": "RealMirror open-source VLA platform", "urls": ["https://arxiv.org/abs/2509.14687"], "source_family": "arxiv.org"},
+    {"id": "S020", "title": "Gemini Robotics technical release", "urls": ["https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"], "source_family": "deepmind.google"},
+    {"id": "S023", "title": "Walker S2 product page", "urls": ["https://www.ubtrobot.com/en/humanoid/products/walker-s2"], "source_family": "ubtrobot.com"},
+    {"id": "S024", "title": "人形机器人产业规模化应用加速落地", "urls": ["https://www.digitalchina.gov.cn/2026/szzg/xyzx/202606/t20260610_5332387.htm"], "source_family": "digitalchina.gov.cn"}
+  ],
+  "queries": [
+    {"id": "G01-Q01", "text": "人形机器人创新发展指导意见 2025 2027 工信部", "gold_source_ids": ["S001"], "source_intent": "official"},
+    {"id": "G01-Q02", "text": "2026 人形机器人 具身智能 实景实训 专项行动", "gold_source_ids": ["S002"], "source_intent": "official"},
+    {"id": "G01-Q03", "text": "20261658-T-604 人形机器人 通用安全", "gold_source_ids": ["S004"], "source_intent": "official"},
+    {"id": "G01-Q04", "text": "UBTECH Robotics 2025 annual report humanoid revenue pdf", "gold_source_ids": ["S006"], "language": "en", "source_intent": "filing"},
+    {"id": "G01-Q05", "text": "Unitree G1 official price specifications", "gold_source_ids": ["S009"], "language": "en", "source_intent": "official"},
+    {"id": "G01-Q06", "text": "智元 第5000台 通用具身机器人 量产下线", "gold_source_ids": ["S011"], "source_intent": "official"},
+    {"id": "G01-Q07", "text": "Omdia Market Radar General-purpose Embodied Intelligent Robot 2026 pdf", "gold_source_ids": ["S013"], "language": "en", "source_intent": "paper"},
+    {"id": "G01-Q08", "text": "Counterpoint global humanoid robot installations 16000 2025", "gold_source_ids": ["S014"], "language": "en", "source_intent": "paper"},
+    {"id": "G01-Q09", "text": "RealMirror open source vision language action embodied AI", "gold_source_ids": ["S019"], "language": "en", "source_intent": "paper"},
+    {"id": "G01-Q10", "text": "Gemini Robotics brings AI into the physical world", "gold_source_ids": ["S020"], "language": "en", "source_intent": "official"},
+    {"id": "G01-Q11", "text": "UBTECH Walker S2 autonomous battery swapping official", "gold_source_ids": ["S023"], "language": "en", "source_intent": "official"},
+    {"id": "G01-Q12", "text": "人形机器人产业规模化应用 加速落地 2026", "gold_source_ids": ["S024"], "source_intent": "news"}
+  ]
+}

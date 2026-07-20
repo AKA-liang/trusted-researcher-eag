@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "id": "acquisition-dynamic-pages-v0.2",
+  "frozen_at": "2026-07-19",
+  "sample_count": 11,
+  "samples": [
+    {"id": "G01-S004", "cohort": "G01", "kind": "dynamic_html", "target": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"},
+    {"id": "G01-S005", "cohort": "G01", "kind": "dynamic_html", "target": "https://std.samr.gov.cn/search/orgDetailView?tcCode=TC591%2FSC5"},
+    {"id": "G01-S009", "cohort": "G01", "kind": "dynamic_html", "target": "https://www.unitree.com/g1/"},
+    {"id": "G01-S010", "cohort": "G01", "kind": "dynamic_html", "target": "https://shop.unitree.com/collections/humanoid-robot/products/unitree-g1"},
+    {"id": "G01-S023-v2", "cohort": "G01", "kind": "dynamic_html", "target": "https://www.unitree.com/h1/"},
+    {"id": "G06-01", "cohort": "G06", "kind": "dynamic_html", "target": "https://github.com/features/copilot/plans"},
+    {"id": "G06-03", "cohort": "G06", "kind": "dynamic_html", "target": "https://cursor.com/en-US/pricing"},
+    {"id": "G06-04-v2", "cohort": "G06", "kind": "dynamic_html", "target": "https://cursor.com/docs/account/teams/pricing"},
+    {"id": "G06-05", "cohort": "G06", "kind": "dynamic_html", "target": "https://cursor.com/changelog"},
+    {"id": "G06-06", "cohort": "G06", "kind": "dynamic_html", "target": "https://www.cursor.com/security"},
+    {"id": "G06-08", "cohort": "G06", "kind": "dynamic_html", "target": "https://help.openai.com/en/collections/14937394-codex"}
+  ]
+}

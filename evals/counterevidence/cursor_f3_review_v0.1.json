@@ -1,0 +1,200 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "reviewer_type": "ai_assisted_owner_authorized",
+  "human_review_completed": false,
+  "as_of": "2026-07-20",
+  "decisions": [
+    {
+      "claim_external_id": "C001",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "四类主动反证查询均已执行，未发现与当前基准日的 Teams Standard 月付 40 美元、年付折算 32 美元相冲突的可采证据；现有锚定官方价格证据仍成立。",
+      "qualifiers": ["不含税", "Enterprise 为定制价格", "价格与套餐结构可能继续变化", "第三方价格转载未被提升为独立验证"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": []
+    },
+    {
+      "claim_external_id": "C002",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "当前官方帮助文档再次确认 Teams 默认启用且管理员可强制 Privacy Mode；同时，Privacy Mode 是训练用途控制，不代表所有功能均不产生存储，Cloud Agents 是明确例外。",
+      "qualifiers": ["该条只证明功能可用和可强制，不证明所有安全控制的执行效果", "Privacy Mode 不等于数据不经过 Cursor 后端", "Cloud Agents 可在 Privacy Mode 下运行但需要临时存储代码"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {"block_id": "83c5de01-6a89-5a3c-8f3c-f85701c4bd53", "relation": "supports", "note": "Teams 默认启用且管理员可组织级强制。"},
+        {"block_id": "25061a0a-60a8-5a65-9211-25cc5f2d567b", "relation": "qualifies", "note": "Cloud Agents 是 Privacy Mode 下仍需存储代码的功能边界。"}
+      ]
+    },
+    {
+      "claim_external_id": "C003",
+      "status": "qualified",
+      "confidence": 0.93,
+      "reasoning": "Cursor 当前文档继续作出不训练承诺并称多数模型处于 ZDR 协议下，但少数模型需要提供商留存并由管理员审批；Anthropic 的上游政策还表明 ZDR 需逐组织批准且保留安全分类器结果。公开材料只能验证声明和范围，不能独立验证实际执行。",
+      "qualifiers": ["厂商声明，非独立技术验证", "少数模型可在管理员审批后脱离 ZDR", "安全与滥用分类器是明确例外", "尚未取得 Cursor 与各模型提供商的具体协议"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "insufficient_evidence",
+      "evidence": [
+        {"block_id": "7a25205d-527e-5a04-a8b2-92061eba7ef6", "relation": "supports", "note": "Cursor 当前第一方不训练承诺。"},
+        {"block_id": "2eddc328-7c8d-5409-8e80-78258063fafd", "relation": "qualifies", "note": "多数模型处于 ZDR，但少数模型例外且需审批。"},
+        {"block_id": "32900d07-0a5b-5fa1-b470-a6d90660a8fa", "relation": "qualifies", "note": "Anthropic 说明 ZDR 需批准且仍保留安全分类器结果。"},
+        {"block_id": "d3fbf691-23fc-5033-ad5f-0a03e784a2a6", "relation": "qualifies", "note": "Cursor 隐私政策列出安全审查、用户反馈和明确同意的训练例外。"}
+      ]
+    },
+    {
+      "claim_external_id": "C004",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "主动反证没有推翻原有边界判断，反而找到了更具体的当前例外：非 ZDR 模型审批、Anthropic 安全分类器、Cloud Agents 临时代码存储，以及个人数据按运营、合规、安全和争议处理需要留存。",
+      "qualifiers": ["模型请求、Cloud Agent 仓库副本、索引、个人数据和安全日志必须分开讨论", "具体提供商留存期限取决于模型和合同", "Cloud Agent 的删除时限没有在已取得公开材料中量化"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {"block_id": "255d8d8c-c7cb-5184-bad6-2908218e9394", "relation": "supports", "note": "ZDR、不训练、风险分类器和非 ZDR 模型例外的完整当前表述。"},
+        {"block_id": "25061a0a-60a8-5a65-9211-25cc5f2d567b", "relation": "qualifies", "note": "Cloud Agents 需要随时间访问并存储仓库。"},
+        {"block_id": "7e67f97f-dc03-5324-a78c-6a6f7e633333", "relation": "qualifies", "note": "Fable 5 的输入输出留存与管理员审批例外。"},
+        {"block_id": "c4d582f0-fe82-5f94-a510-0d40844e46e4", "relation": "qualifies", "note": "个人数据留存取决于运营、合规、安全、争议等目的。"},
+        {"block_id": "5443c50b-67d6-57f6-b243-aee8dcc8af6c", "relation": "context", "note": "DPA 允许协议约定的终止后留存期。"}
+      ]
+    },
+    {
+      "claim_external_id": "C005",
+      "status": "qualified",
+      "confidence": 0.95,
+      "reasoning": "当前 Data Use 页面仍逐项支持临时缓存、客户端密钥和 Privacy Mode 下不训练的说法；但新材料同时表明索引会上传文件并缓存 embeddings，且没有独立网络或存储测试验证实现，因此保持厂商声明级。",
+      "qualifiers": ["尚未独立验证加密密钥生命周期", "文件临时缓存不覆盖 embeddings、元数据、Cloud Agent 仓库或安全日志", "索引缓存与模型请求缓存是不同数据流"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "insufficient_evidence",
+      "evidence": [
+        {"block_id": "3021a057-680a-53b5-96ca-f67932df8bd3", "relation": "supports", "note": "当前官方页面直接描述临时缓存、唯一密钥和训练用途。"},
+        {"block_id": "03b8e0e4-a900-5c9c-8375-6639a7a48a23", "relation": "qualifies", "note": "官方工程说明新代码库索引会上传文件。"},
+        {"block_id": "deb8a5a7-953d-5665-930e-57688c02b139", "relation": "context", "note": "官方工程说明按内容缓存 embeddings。"}
+      ]
+    },
+    {
+      "claim_external_id": "C006",
+      "status": "qualified",
+      "confidence": 0.98,
+      "reasoning": "当前安全页与 DPA 均重复 SOC 2 Type II 报告可通过 Trust Center 获取的第一方声明，但本任务没有取得报告正文，因而无法验证范围、期间、例外和审计意见；NVD 漏洞记录说明合规声明也不能替代具体产品安全判断。",
+      "qualifiers": ["只验证报告可申请的厂商声明", "未审阅 SOC 2 报告正文", "不能由 SOC 2 推导产品没有漏洞", "CVE-2025-61591 影响 Cursor 1.7 及更早版本的特定 MCP OAuth 场景"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "insufficient_evidence",
+      "evidence": [
+        {"block_id": "89292b3b-03e1-5d50-8d21-c886add6eee4", "relation": "supports", "note": "当前安全页明确说 SOC 2 Type II 报告可按请求获取。"},
+        {"block_id": "4b22cdb1-e00f-5e8c-bf49-cc4da5a11b85", "relation": "supports", "note": "DPA 附件重复 SOC 2 Type II 认证及 Trust Center 获取路径。"},
+        {"block_id": "2399867e-f037-5c81-ae0c-e77e8ed25c0c", "relation": "qualifies", "note": "NVD 记录一个特定历史版本和配置下可导致代码执行的漏洞。"}
+      ]
+    },
+    {
+      "claim_external_id": "C007",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "主动反证没有找到足以支持“所有数据绝不留存”的公开证据；当前官方材料明确列出 Cloud Agent 代码存储、索引 embeddings/元数据存储、个人数据按目的留存和安全调查例外，因此该否定性结论更稳固。",
+      "qualifiers": ["应区分模型输入输出、文件缓存、索引、Cloud Agent、个人数据和安全日志", "结论是公开证据不足，不是对所有内部系统做出的实测断言"],
+      "verification_level": "unknown",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {"block_id": "25061a0a-60a8-5a65-9211-25cc5f2d567b", "relation": "supports", "note": "Cloud Agents 明确需要存储代码。"},
+        {"block_id": "bd998039-b4a4-5373-8e97-c17e622b8d49", "relation": "supports", "note": "索引 embeddings 与元数据可能存入数据库。"},
+        {"block_id": "c4d582f0-fe82-5f94-a510-0d40844e46e4", "relation": "supports", "note": "个人数据按运营、合规、安全和争议目的确定留存期。"}
+      ]
+    }
+  ],
+  "new_claims": [
+    {
+      "claim_external_id": "C008",
+      "statement": "第三方 Kognita 声称 Cursor 索引向量及 embedding vectors 保存在用户本机。",
+      "dimension": "retention",
+      "materiality": "material",
+      "status": "disputed",
+      "confidence": 0.1,
+      "reasoning": "该第三方页面的本地向量结论与 Cursor 当前 Data Use 和工程说明直接冲突，且未给出独立测试方法，不能采纳为当前事实。",
+      "qualifiers": ["仅记录第三方反方主张，不代表本项目认可", "页面未提供可复现实测", "可能引用了过时产品行为"],
+      "verification_level": "unknown",
+      "counterevidence_status": "conflict_found",
+      "evidence": [
+        {"block_id": "91f1b0c2-a427-5c5b-950c-bcc6c582e248", "relation": "supports", "note": "第三方页面对本地向量与索引的明确主张。"}
+      ]
+    },
+    {
+      "claim_external_id": "C009",
+      "statement": "Cursor 当前公开材料表明代码库索引会上传文件或代码块，并可能在服务端保存 embeddings、哈希和文件名等元数据。",
+      "dimension": "retention",
+      "materiality": "material",
+      "status": "qualified",
+      "confidence": 0.98,
+      "reasoning": "当前 Cursor Data Use 明确写明 embeddings 和元数据可能存入数据库，官方工程文章也说明新索引会上传文件；一篇 2026 年更新的第三方说明与此一致，但仍未独立验证实际基础设施。",
+      "qualifiers": ["明文代码在计算 embeddings 的请求结束后应停止存在是厂商声明", "服务端存储位置和删除机制未被本任务独立测试"],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {"block_id": "bd998039-b4a4-5373-8e97-c17e622b8d49", "relation": "supports", "note": "Cursor 当前 Data Use 的直接表述。"},
+        {"block_id": "03b8e0e4-a900-5c9c-8375-6639a7a48a23", "relation": "supports", "note": "Cursor 工程文章说明新索引会上传文件。"},
+        {"block_id": "6ca40a1d-2c91-5ce5-8fc9-7f5a385f5971", "relation": "context", "note": "更新至 2026-06 的第三方说明与当前官方方向一致。"}
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Cursor 代码库索引向量的存储位置",
+      "status": "resolved",
+      "resolution": "在公开文档层面，以 Cursor 当前 Data Use 和当前工程说明为准：索引过程会上传代码块或文件，embeddings 与元数据可能保存在服务端；Kognita 的本地向量说法被视为过时或无充分依据。实际实现仍需独立网络与存储测试。",
+      "members": [
+        {"claim_external_id": "C008", "position": "向量与索引保存在本机"},
+        {"claim_external_id": "C009", "position": "embeddings 与元数据可能保存在 Cursor 服务端"}
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "F3-GAP-C003-INDEPENDENT-EXECUTION",
+      "claim_ids": ["C003"],
+      "dimension": "training",
+      "gap_type": "independence_unverified",
+      "description": "没有独立技术测试或审计材料验证 Privacy Mode 下数据确实未用于训练。",
+      "next_action": "设计带唯一探针的授权测试，或取得覆盖训练用途控制的独立审计材料。",
+      "status": "open"
+    },
+    {
+      "id": "F3-GAP-C003-PROVIDER-CONTRACTS",
+      "claim_ids": ["C003", "C004"],
+      "dimension": "training",
+      "gap_type": "not_public",
+      "description": "Cursor 与具体模型提供商之间的 ZDR 合同、适用组织和模型清单未公开取得。",
+      "next_action": "由采购或法务向 Cursor 索取适用工作区的提供商合同映射和非 ZDR 模型清单。",
+      "status": "open"
+    },
+    {
+      "id": "F3-GAP-C004-CLOUD-DELETE-SLA",
+      "claim_ids": ["C004", "C007"],
+      "dimension": "retention",
+      "gap_type": "evidence_absent",
+      "description": "已取得材料只说明 Cloud Agent 运行时临时存储代码，没有给出任务结束后的精确删除 SLA。",
+      "next_action": "向 Cursor 索取 Cloud Agent 仓库副本、VM 磁盘、备份和日志的分项留存表。",
+      "status": "open"
+    },
+    {
+      "id": "F3-GAP-C005-INDEPENDENT-TEST",
+      "claim_ids": ["C005", "C009"],
+      "dimension": "retention",
+      "gap_type": "independence_unverified",
+      "description": "没有独立复现文件缓存密钥生命周期、索引上传和服务端存储行为。",
+      "next_action": "在授权测试仓库中抓取网络流量、构造唯一标记并验证删除与重建行为。",
+      "status": "open"
+    },
+    {
+      "id": "F3-GAP-C006-SOC2-REPORT",
+      "claim_ids": ["C006"],
+      "dimension": "audit",
+      "gap_type": "requires_request",
+      "description": "SOC 2 Type II 报告需要通过 Trust Center 申请，本任务未取得报告正文。",
+      "source_url": "https://trust.cursor.com/",
+      "access_status": "requires_request",
+      "next_action": "由用户或采购主体申请报告后，审阅范围、审计期间、例外、CUECs 和分包商覆盖。",
+      "status": "open"
+    }
+  ]
+}

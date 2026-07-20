@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "html": "C:\\kaifa\\opencode\\search\\docs\\golden\\G08\\report.html",
+  "stages": {
+    "validation": "passed",
+    "package": "passed",
+    "verification": "passed"
+  },
+  "counts": {
+    "blocks": 24,
+    "charts": 2,
+    "metrics": 4,
+    "tables": 7
+  },
+  "sourceDialog": "passed",
+  "sourceInteraction": "keyboard_menu_semantic_click",
+  "viewports": [1440, 390],
+  "generated_at": "2026-07-19T23:32:00+08:00"
+}

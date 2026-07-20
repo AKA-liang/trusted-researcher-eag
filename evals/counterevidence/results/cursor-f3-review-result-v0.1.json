@@ -1,0 +1,757 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "reviewer_type": "ai_assisted_owner_authorized",
+  "human_review_completed": false,
+  "as_of": "2026-07-20",
+  "planned_claim_count": 7,
+  "new_claim_count": 2,
+  "selected_evidence_count": 19,
+  "replay_passed_count": 19,
+  "claims": [
+    {
+      "claim_id": "7c63fb76-8d67-457f-ad81-ccc3566dffc9",
+      "external_id": "C001",
+      "statement": "Cursor Teams Standard 的公开价格为月付每席位每月 40 美元；年付折算为每席位每月 32 美元。",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "四类主动反证查询均已执行，未发现与当前基准日的 Teams Standard 月付 40 美元、年付折算 32 美元相冲突的可采证据；现有锚定官方价格证据仍成立。",
+      "qualifiers": [
+        "不含税",
+        "Enterprise 为定制价格",
+        "价格与套餐结构可能继续变化",
+        "第三方价格转载未被提升为独立验证"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": []
+    },
+    {
+      "claim_id": "866503e2-0045-47cb-8589-acc88bcc25ab",
+      "external_id": "C002",
+      "statement": "Cursor Teams 公开列出的团队能力包含团队级 Privacy Mode。",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "当前官方帮助文档再次确认 Teams 默认启用且管理员可强制 Privacy Mode；同时，Privacy Mode 是训练用途控制，不代表所有功能均不产生存储，Cloud Agents 是明确例外。",
+      "qualifiers": [
+        "该条只证明功能可用和可强制，不证明所有安全控制的执行效果",
+        "Privacy Mode 不等于数据不经过 Cursor 后端",
+        "Cloud Agents 可在 Privacy Mode 下运行但需要临时存储代码"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {
+          "evidence_span_id": "a12cdf6f-86f1-40dd-bcab-c3936d3de650",
+          "block_id": "83c5de01-6a89-5a3c-8f3c-f85701c4bd53",
+          "artifact_id": "17cba472-2c95-4154-8f6e-43e4f56345e2",
+          "source_url": "https://cursor.com/help/security-and-privacy/privacy",
+          "exact_quote": "For teams, Privacy Mode is enabled by default for all team members. Admins can enforce it organization-wide via [cursor.com/dashboard](https://cursor.com/dashboard) so members cannot disable it.",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "dd03d6be3a4d5ee68fc48d978821246350a97c316e70e724a7ab92d934b25d05",
+            "text_start": 643,
+            "text_end": 837,
+            "exact_quote": "For teams, Privacy Mode is enabled by default for all team members. Admins can enforce it organization-wide via [cursor.com/dashboard](https://cursor.com/dashboard) so members cannot disable it.",
+            "prefix": "* in the sidebar\n3. Toggle **Privacy Mode** on\n\n",
+            "suffix": "\n\n## What data is sent to AI providers?\n\nWhen yo"
+          },
+          "relation": "supports",
+          "note": "Teams 默认启用且管理员可组织级强制。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "61f31efd-0f29-4598-8332-fc7fe985b54f",
+          "block_id": "25061a0a-60a8-5a65-9211-25cc5f2d567b",
+          "artifact_id": "5ab81c1e-bf19-47f2-9885-0e2b87b6afd5",
+          "source_url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+          "exact_quote": "Cloud Agents are the only feature that requires Cursor to store code. Unlike the indexing process or LLM requests, Cloud Agents need access to your repository over time to make changes.",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "ddf44e5f9e7907717769712c4c9344ff855a3a93a27669d3d70e4f58cd0c6625",
+            "text_start": 938,
+            "text_end": 1123,
+            "exact_quote": "Cloud Agents are the only feature that requires Cursor to store code. Unlike the indexing process or LLM requests, Cloud Agents need access to your repository over time to make changes.",
+            "prefix": "cy-overview) for details.\n\n### 2. Cloud Agents\n\n",
+            "suffix": "\n\n**Architecture:**\n\n- Agents run in isolated vi"
+          },
+          "relation": "qualifies",
+          "note": "Cloud Agents 是 Privacy Mode 下仍需存储代码的功能边界。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "4f2a17ba-85e3-43d9-bc16-54aff536c554",
+      "external_id": "C003",
+      "statement": "按照 Cursor 的公开承诺，启用 Privacy Mode 后，Cursor 不会使用客户数据训练模型，并对模型提供商设置技术和合同控制。",
+      "status": "qualified",
+      "confidence": 0.93,
+      "reasoning": "Cursor 当前文档继续作出不训练承诺并称多数模型处于 ZDR 协议下，但少数模型需要提供商留存并由管理员审批；Anthropic 的上游政策还表明 ZDR 需逐组织批准且保留安全分类器结果。公开材料只能验证声明和范围，不能独立验证实际执行。",
+      "qualifiers": [
+        "厂商声明，非独立技术验证",
+        "少数模型可在管理员审批后脱离 ZDR",
+        "安全与滥用分类器是明确例外",
+        "尚未取得 Cursor 与各模型提供商的具体协议"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "insufficient_evidence",
+      "evidence": [
+        {
+          "evidence_span_id": "5117f774-8b6e-43af-a1d2-0df1cbd5d40b",
+          "block_id": "7a25205d-527e-5a04-a8b2-92061eba7ef6",
+          "artifact_id": "5ab81c1e-bf19-47f2-9885-0e2b87b6afd5",
+          "source_url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+          "exact_quote": "**With Privacy Mode enabled** your code is never used for training by Cursor or other AI model providers.",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "ddf44e5f9e7907717769712c4c9344ff855a3a93a27669d3d70e4f58cd0c6625",
+            "text_start": 684,
+            "text_end": 789,
+            "exact_quote": "**With Privacy Mode enabled** your code is never used for training by Cursor or other AI model providers.",
+            "prefix": "sors](https://trust.cursor.com/subprocessors).\n\n",
+            "suffix": "\n\nPrivacy Mode is on by default for Enterprise t"
+          },
+          "relation": "supports",
+          "note": "Cursor 当前第一方不训练承诺。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "2e43a7ad-b93a-4392-9e0f-81ae002f3ed4",
+          "block_id": "2eddc328-7c8d-5409-8e80-78258063fafd",
+          "artifact_id": "5ab81c1e-bf19-47f2-9885-0e2b87b6afd5",
+          "source_url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+          "exact_quote": "Most models run under Cursor's ZDR agreements, so providers don't store inputs or outputs or train on your data ([read more](https://cursor.com/data-use) about our data use policies). A few models require data retention with the provider and fall outside these agreements. For Enterprise customers, Teams with Privacy Mode enabled, and individual customers with Privacy Mode enabled, Cursor requires admin approval before use.",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "ddf44e5f9e7907717769712c4c9344ff855a3a93a27669d3d70e4f58cd0c6625",
+            "text_start": 1682,
+            "text_end": 2108,
+            "exact_quote": "Most models run under Cursor's ZDR agreements, so providers don't store inputs or outputs or train on your data ([read more](https://cursor.com/data-use) about our data use policies). A few models require data retention with the provider and fall outside these agreements. For Enterprise customers, Teams with Privacy Mode enabled, and individual customers with Privacy Mode enabled, Cursor requires admin approval before use.",
+            "prefix": "d) for details.\n\n## Models with data retention\n\n",
+            "suffix": "\n\n[Claude Fable 5](https://cursor.com/docs/model"
+          },
+          "relation": "qualifies",
+          "note": "多数模型处于 ZDR，但少数模型例外且需审批。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "0b0ae3da-c45d-4eb7-a8d4-2260b213c72b",
+          "block_id": "32900d07-0a5b-5fa1-b470-a6d90660a8fa",
+          "artifact_id": "e5ea6048-a7d7-4e7d-8905-fd295186b52b",
+          "source_url": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to",
+          "exact_quote": "Some Claude Platform (Claude API) and Claude Code for Enterprise customers, subject to Anthropic’s approval, may have arrangements under which Anthropic does not store their inputs or outputs except where needed to comply with law or combat misuse or harm. Under these arrangements, Anthropic still retains User Safety classifier results in order to enforce our Usage Policy . These arrangements are distinct from Anthropic’s default approach to data retention .",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "1d01895e6e3337f1f57866bfed8e555a75c4ba53d0e4930c8e8db37955d17152",
+            "xpath": "/html/body/div/div/main/div/section/section/div/div/div[2]/div/div[2]/div/article/div[4]/p",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 462,
+            "exact_quote": "Some Claude Platform (Claude API) and Claude Code for Enterprise customers, subject to Anthropic’s approval, may have arrangements under which Anthropic does not store their inputs or outputs except where needed to comply with law or combat misuse or harm. Under these arrangements, Anthropic still retains User Safety classifier results in order to enforce our Usage Policy . These arrangements are distinct from Anthropic’s default approach to data retention .",
+            "prefix": "Some Claude Platform (Claude API) and Claude Cod",
+            "suffix": "Anthropic’s default approach to data retention ."
+          },
+          "relation": "qualifies",
+          "note": "Anthropic 说明 ZDR 需批准且仍保留安全分类器结果。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "166eac15-be0f-4c76-9bc7-185a1e29f65f",
+          "block_id": "d3fbf691-23fc-5033-ad5f-0a03e784a2a6",
+          "artifact_id": "e2c54615-6380-4abf-8f59-46cf9755a2dd",
+          "source_url": "https://cursor.com/en-US/privacy",
+          "exact_quote": "We do not use Inputs or Suggestions to train our models, or permit third parties to use them for training, unless: (1) they are flagged for security review (in which case we may analyze them to improve our ability to detect and enforce our Terms of Service ), (2) you explicitly report them to us (for example, as Feedback), or (3) you’ve explicitly agreed to their use for such training purposes. You can find instructions in the Service on how to manage your preferences regarding the use of Inputs and Suggestions for training.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a9102812e77d0bf2e8e3a04ca9c7b2f7ede610562f271da8c134e1e415fcfa9c",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[12]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 530,
+            "exact_quote": "We do not use Inputs or Suggestions to train our models, or permit third parties to use them for training, unless: (1) they are flagged for security review (in which case we may analyze them to improve our ability to detect and enforce our Terms of Service ), (2) you explicitly report them to us (for example, as Feedback), or (3) you’ve explicitly agreed to their use for such training purposes. You can find instructions in the Service on how to manage your preferences regarding the use of Inputs and Suggestions for training.",
+            "prefix": "We do not use Inputs or Suggestions to train our",
+            "suffix": " the use of Inputs and Suggestions for training."
+          },
+          "relation": "qualifies",
+          "note": "Cursor 隐私政策列出安全审查、用户反馈和明确同意的训练例外。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "00d9dcd7-75c9-46c4-a3fd-f1e3906c5b16",
+      "external_id": "C004",
+      "statement": "Privacy Mode 的零数据留存承诺存在明确边界：滥用检测触发后，提示或对话可能为调查而保存；非 ZDR 模型需要标识或管理员选择启用。",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "主动反证没有推翻原有边界判断，反而找到了更具体的当前例外：非 ZDR 模型审批、Anthropic 安全分类器、Cloud Agents 临时代码存储，以及个人数据按运营、合规、安全和争议处理需要留存。",
+      "qualifiers": [
+        "模型请求、Cloud Agent 仓库副本、索引、个人数据和安全日志必须分开讨论",
+        "具体提供商留存期限取决于模型和合同",
+        "Cloud Agent 的删除时限没有在已取得公开材料中量化"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {
+          "evidence_span_id": "a10274de-ad4d-40e4-be75-e94a55b0455b",
+          "block_id": "255d8d8c-c7cb-5184-bad6-2908218e9394",
+          "artifact_id": "940d77e2-f2cf-4015-9ed0-8f07b53b3827",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[1]/li[1]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 781,
+            "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+            "prefix": "If you enable “ Privacy Mode ” in Cursor’s setti",
+            "suffix": "for more details about their retention policies."
+          },
+          "relation": "supports",
+          "note": "ZDR、不训练、风险分类器和非 ZDR 模型例外的完整当前表述。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "61f31efd-0f29-4598-8332-fc7fe985b54f",
+          "block_id": "25061a0a-60a8-5a65-9211-25cc5f2d567b",
+          "artifact_id": "5ab81c1e-bf19-47f2-9885-0e2b87b6afd5",
+          "source_url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+          "exact_quote": "Cloud Agents are the only feature that requires Cursor to store code. Unlike the indexing process or LLM requests, Cloud Agents need access to your repository over time to make changes.",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "ddf44e5f9e7907717769712c4c9344ff855a3a93a27669d3d70e4f58cd0c6625",
+            "text_start": 938,
+            "text_end": 1123,
+            "exact_quote": "Cloud Agents are the only feature that requires Cursor to store code. Unlike the indexing process or LLM requests, Cloud Agents need access to your repository over time to make changes.",
+            "prefix": "cy-overview) for details.\n\n### 2. Cloud Agents\n\n",
+            "suffix": "\n\n**Architecture:**\n\n- Agents run in isolated vi"
+          },
+          "relation": "qualifies",
+          "note": "Cloud Agents 需要随时间访问并存储仓库。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "09005366-6ecb-4981-b502-9a93d42db31c",
+          "block_id": "7e67f97f-dc03-5324-a78c-6a6f7e633333",
+          "artifact_id": "5ab81c1e-bf19-47f2-9885-0e2b87b6afd5",
+          "source_url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+          "exact_quote": "[Claude Fable 5](https://cursor.com/docs/models/claude-fable-5.md) works this way. Anthropic stores its inputs and outputs to run automatic and human harm-prevention reviews. This data is not used for training or product improvement. For Enterprise customers and customers with Privacy Mode enabled, requests to Fable 5 fail until the model's data retention policy is approved from the [dashboard](https://cursor.com/dashboard/restricted_models/claude-fable-5). Opting in applies to the whole team. Enterprise admins can still limit which user groups can select the model with [model access control](https://cursor.com/docs/enterprise/model-and-integration-management.md#model-access-control).",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "ddf44e5f9e7907717769712c4c9344ff855a3a93a27669d3d70e4f58cd0c6625",
+            "text_start": 2110,
+            "text_end": 2803,
+            "exact_quote": "[Claude Fable 5](https://cursor.com/docs/models/claude-fable-5.md) works this way. Anthropic stores its inputs and outputs to run automatic and human harm-prevention reviews. This data is not used for training or product improvement. For Enterprise customers and customers with Privacy Mode enabled, requests to Fable 5 fail until the model's data retention policy is approved from the [dashboard](https://cursor.com/dashboard/restricted_models/claude-fable-5). Opting in applies to the whole team. Enterprise admins can still limit which user groups can select the model with [model access control](https://cursor.com/docs/enterprise/model-and-integration-management.md#model-access-control).",
+            "prefix": "ed, Cursor requires admin approval before use.\n\n",
+            "suffix": "\n\nWhen a Fable 5 request trips one of its securi"
+          },
+          "relation": "qualifies",
+          "note": "Fable 5 的输入输出留存与管理员审批例外。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "f80a4020-ffa0-4ecc-8d5b-558ed362d019",
+          "block_id": "c4d582f0-fe82-5f94-a510-0d40844e46e4",
+          "artifact_id": "e2c54615-6380-4abf-8f59-46cf9755a2dd",
+          "source_url": "https://cursor.com/en-US/privacy",
+          "exact_quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs such as legal compliance, safety, dispute resolution, and enforcement of our agreements. The appropriate retention period varies depending on the purpose for which the personal data was collected, its sensitivity, potential risks associated with its use or exposure, and any applicable legal requirements.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a9102812e77d0bf2e8e3a04ca9c7b2f7ede610562f271da8c134e1e415fcfa9c",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[16]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 448,
+            "exact_quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs such as legal compliance, safety, dispute resolution, and enforcement of our agreements. The appropriate retention period varies depending on the purpose for which the personal data was collected, its sensitivity, potential risks associated with its use or exposure, and any applicable legal requirements.",
+            "prefix": "Anysphere retains your personal data only for as",
+            "suffix": "exposure, and any applicable legal requirements."
+          },
+          "relation": "qualifies",
+          "note": "个人数据留存取决于运营、合规、安全、争议等目的。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "a362cdbd-5b6b-4fbe-8c79-43824abd2564",
+          "block_id": "5443c50b-67d6-57f6-b243-aee8dcc8af6c",
+          "artifact_id": "f592f42c-2a30-4b16-bb64-0f825e14cc54",
+          "source_url": "https://cursor.com/terms/dpa",
+          "exact_quote": "Relevant Personal Data is processed on a continuous basis, for the duration of the term of the Agreement and any post-termination retention period as set out in the Agreement.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "00928b439035edca018856f4a3e0642d1c648d5a0f48ab14b9e4afcb0162ae1e",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[6]/li",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 175,
+            "exact_quote": "Relevant Personal Data is processed on a continuous basis, for the duration of the term of the Agreement and any post-termination retention period as set out in the Agreement.",
+            "prefix": "Relevant Personal Data is processed on a continu",
+            "suffix": "on retention period as set out in the Agreement."
+          },
+          "relation": "context",
+          "note": "DPA 允许协议约定的终止后留存期。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "3e3c073b-e9c1-4812-868d-17a45f007e50",
+      "external_id": "C005",
+      "statement": "Cursor 声称文件内容可能被临时缓存；缓存采用客户端生成的唯一密钥加密，密钥仅在单次请求期间存在，Privacy Mode 下不用于训练。",
+      "status": "qualified",
+      "confidence": 0.95,
+      "reasoning": "当前 Data Use 页面仍逐项支持临时缓存、客户端密钥和 Privacy Mode 下不训练的说法；但新材料同时表明索引会上传文件并缓存 embeddings，且没有独立网络或存储测试验证实现，因此保持厂商声明级。",
+      "qualifiers": [
+        "尚未独立验证加密密钥生命周期",
+        "文件临时缓存不覆盖 embeddings、元数据、Cloud Agent 仓库或安全日志",
+        "索引缓存与模型请求缓存是不同数据流"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "insufficient_evidence",
+      "evidence": [
+        {
+          "evidence_span_id": "8546b894-4569-406b-9874-1e76617f8052",
+          "block_id": "3021a057-680a-53b5-96ca-f67932df8bd3",
+          "artifact_id": "940d77e2-f2cf-4015-9ed0-8f07b53b3827",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "We temporarily cache file contents on our servers to reduce latency and network usage. The files are encrypted using unique client-generated keys, and these encryption keys only exist on our servers for the duration of a request. All cached file contents are temporary, never permanently stored, and never used as training data when privacy mode is enabled.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[2]/li[3]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 357,
+            "exact_quote": "We temporarily cache file contents on our servers to reduce latency and network usage. The files are encrypted using unique client-generated keys, and these encryption keys only exist on our servers for the duration of a request. All cached file contents are temporary, never permanently stored, and never used as training data when privacy mode is enabled.",
+            "prefix": "We temporarily cache file contents on our server",
+            "suffix": "d as training data when privacy mode is enabled."
+          },
+          "relation": "supports",
+          "note": "当前官方页面直接描述临时缓存、唯一密钥和训练用途。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "12d714a6-1fc7-4eef-a83c-6aa5d77d8892",
+          "block_id": "03b8e0e4-a900-5c9c-8375-6639a7a48a23",
+          "artifact_id": "43b2c0a1-c13c-4e27-823d-5995fc6ed01b",
+          "source_url": "https://cursor.com/blog/secure-codebase-indexing",
+          "exact_quote": "The indexing pipeline above uploads every file when a codebase is new to Cursor. New users inside an organization don't need to go through that entire process though.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "687dd9b20ee6950bff0f9459f408aff9bd27ea63f2f1fc7af270e2fda2c46f3f",
+            "xpath": "/html[1]/body/main/section/article/div[3]/div/div/div/p[10]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 166,
+            "exact_quote": "The indexing pipeline above uploads every file when a codebase is new to Cursor. New users inside an organization don't need to go through that entire process though.",
+            "prefix": "The indexing pipeline above uploads every file w",
+            "suffix": "t need to go through that entire process though."
+          },
+          "relation": "qualifies",
+          "note": "官方工程说明新代码库索引会上传文件。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "ec9ca34a-992a-46ee-8a5b-3f6b62ad9d67",
+          "block_id": "deb8a5a7-953d-5665-930e-57688c02b139",
+          "artifact_id": "43b2c0a1-c13c-4e27-823d-5995fc6ed01b",
+          "source_url": "https://cursor.com/blog/secure-codebase-indexing",
+          "exact_quote": "Most edits leave most chunks unchanged. Cursor caches embeddings by chunk content. Unchanged chunks hit the cache, and agent responses stay fast without paying that cost again at inference time. The resulting index is fast to update and light to maintain.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "687dd9b20ee6950bff0f9459f408aff9bd27ea63f2f1fc7af270e2fda2c46f3f",
+            "xpath": "/html[1]/body/main/section/article/div[3]/div/div/div/p[9]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 255,
+            "exact_quote": "Most edits leave most chunks unchanged. Cursor caches embeddings by chunk content. Unchanged chunks hit the cache, and agent responses stay fast without paying that cost again at inference time. The resulting index is fast to update and light to maintain.",
+            "prefix": "Most edits leave most chunks unchanged. Cursor c",
+            "suffix": "g index is fast to update and light to maintain."
+          },
+          "relation": "context",
+          "note": "官方工程说明按内容缓存 embeddings。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "d7ff4066-e50c-4943-90c9-afeb541e0a47",
+      "external_id": "C006",
+      "statement": "Cursor 声称可按请求提供 SOC 2 Type II 鉴证报告。",
+      "status": "qualified",
+      "confidence": 0.98,
+      "reasoning": "当前安全页与 DPA 均重复 SOC 2 Type II 报告可通过 Trust Center 获取的第一方声明，但本任务没有取得报告正文，因而无法验证范围、期间、例外和审计意见；NVD 漏洞记录说明合规声明也不能替代具体产品安全判断。",
+      "qualifiers": [
+        "只验证报告可申请的厂商声明",
+        "未审阅 SOC 2 报告正文",
+        "不能由 SOC 2 推导产品没有漏洞",
+        "CVE-2025-61591 影响 Cursor 1.7 及更早版本的特定 MCP OAuth 场景"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "insufficient_evidence",
+      "evidence": [
+        {
+          "evidence_span_id": "884dca4e-fe1f-4c0e-82d2-b958b9408863",
+          "block_id": "89292b3b-03e1-5d50-8d21-c886add6eee4",
+          "artifact_id": "545016cb-0cce-4536-8784-ccd1ddfc7ee1",
+          "source_url": "https://cursor.com/en-US/security",
+          "exact_quote": "A SOC 2 Type II attestation report is available on request at trust.cursor.com .",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "84385b17b89b449ad683d077c8c4c20679fe43a8661615aaf9c15b035240cbf9",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[3]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 80,
+            "exact_quote": "A SOC 2 Type II attestation report is available on request at trust.cursor.com .",
+            "prefix": "",
+            "suffix": ""
+          },
+          "relation": "supports",
+          "note": "当前安全页明确说 SOC 2 Type II 报告可按请求获取。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "227a27d1-c9f5-48f2-af03-742b72a73919",
+          "block_id": "4b22cdb1-e00f-5e8c-bf49-cc4da5a11b85",
+          "artifact_id": "f592f42c-2a30-4b16-bb64-0f825e14cc54",
+          "source_url": "https://cursor.com/terms/dpa",
+          "exact_quote": "This Annex 3 sets forth technical and organizational security measures implemented by Anysphere, Inc. (“ Anysphere ”) under the Data Processing Agreement (“ DPA ”). Anysphere is SOC 2 Type II certified, and you may obtain a copy of our certification via our Trust Center, https://trust.cursor.com (“ Trust Center ”). Additionally, Anysphere’s security practices are further described on our security page, available at https://www.cursor.com/security . Anysphere’s technical and organization security measures include:",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "00928b439035edca018856f4a3e0642d1c648d5a0f48ab14b9e4afcb0162ae1e",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[17]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 518,
+            "exact_quote": "This Annex 3 sets forth technical and organizational security measures implemented by Anysphere, Inc. (“ Anysphere ”) under the Data Processing Agreement (“ DPA ”). Anysphere is SOC 2 Type II certified, and you may obtain a copy of our certification via our Trust Center, https://trust.cursor.com (“ Trust Center ”). Additionally, Anysphere’s security practices are further described on our security page, available at https://www.cursor.com/security . Anysphere’s technical and organization security measures include:",
+            "prefix": "This Annex 3 sets forth technical and organizati",
+            "suffix": "ical and organization security measures include:"
+          },
+          "relation": "supports",
+          "note": "DPA 附件重复 SOC 2 Type II 认证及 Trust Center 获取路径。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "525889d0-4b0f-4cdd-a751-c23e02546789",
+          "block_id": "2399867e-f037-5c81-ae0c-e77e8ed25c0c",
+          "artifact_id": "f5940cab-c965-4916-af90-6d8d33d29dfd",
+          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61591",
+          "exact_quote": "CVE-2025-61591 Detail Description Cursor is a code editor built for programming with AI. In versions 1.7 and below, when MCP uses OAuth authentication with an untrusted MCP server, an attacker can impersonate a malicious MCP server and return crafted, maliciously injected commands during the interaction process, leading to command injection and potential remote code execution. If chained with an untrusted MCP service via OAuth, this command injection vulnerability could allow arbitrary code execution on the host by the agent. This can then be used to directly compromise the system by executing malicious commands with full user privileges. This issue does not currently have a fixed release version, but there is a patch, 2025.09.17-25b418f. Metrics CVSS Version 4.0 CVSS Version 3.x CVSS Version 2.0 NVD enrichment efforts reference publicly available information to associate vector strings. CVSS information contributed by other sources is also displayed. CVSS 4.0 Severity and Vector Strings: NIST: NVD N/A NVD assessment not yet provided. CVSS 3.x Severity and Vector Strings: NIST: NVD Base Score: N/A NVD assessment not yet provided. CNA: GitHub, Inc. Base Score: 8.8 HIGH Vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H CVSS 2.0 Severity and Vector Strings: NIST: NVD Base Score: N/A NVD assessment not yet provided. References to Advisories, Solutions, and Tools By selecting these links, you will be leaving NIST webspace. We have provided these links to other web sites because they may have information that would be of interest to you. No inferences should be drawn on account of other sites being referenced, or not, from this page. There may be other web sites that are more appropriate for your purpose. NIST does not necessarily endorse the views expressed, or concur with the facts presented on these sites. Further, NIST does not endorse any commercial products that may be mentioned on these sites. Please address comments about this page to [email protected] . URL Source(s) Tag(s) https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq GitHub, Inc. Vendor Advisory Weakness Enumeration CWE-ID CWE Name Source CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') GitHub, Inc. Known Affected Software Configurations Switch to CPE 2.2 CPEs loading, please wait. Denotes Vulnerable Software Are we missing a CPE here? Please let us know . Change History 4 change records found show changes CVE Modified by CISA-ADP 6/17/2026 5:50:36 AM Action Type Old Value New Value Added SSVC {\"timestamp\":\"2025-10-03T18:28:25.470542Z\",\"id\":\"CVE-2025-61591\",\"options\":[{\"exploitation\":\"none\"},{\"automatable\":\"yes\"},{\"technicalImpact\":\"total\"}],\"role\":\"CISA Coordinator\",\"version\":\"2.0.3\"} CVE Modified by GitHub, Inc. 6/17/2026 5:50:36 AM Action Type Old Value New Value Added Affected [{\"vendor\":\"cursor\",\"product\":\"cursor\",\"versions\":[{\"version\":\"<= 1.7\",\"status\":\"affected\"}]}] Initial Analysis by NIST 10/17/2025 1:25:27 PM Action Type Old Value New Value Added CPE Configuration OR *cpe:2.3:a:anysphere:cursor:*:*:*:*:*:*:*:* versions up to (including) 1.7 Added Reference Type GitHub, Inc.: https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq Types: Vendor Advisory New CVE Received from GitHub, Inc. 10/03/2025 1:15:47 PM Action Type Old Value New Value Added Description Cursor is a code editor built for programming with AI. In versions 1.7 and below, when MCP uses OAuth authentication with an untrusted MCP server, an attacker can impersonate a malicious MCP server and return crafted, maliciously injected commands during the interaction process, leading to command injection and potential remote code execution. If chained with an untrusted MCP service via OAuth, this command injection vulnerability could allow arbitrary code execution on the host by the agent. This can then be used to directly compromise the system by executing malicious commands with full user privileges. This issue does not currently have a fixed release version, but there is a patch, 2025.09.17-25b418f. Added CVSS V3.1 AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H Added CWE CWE-78 Added Reference https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq Quick Info CVE Dictionary Entry: CVE-2025-61591 NVD Published Date: 10/03/2025 NVD Last Modified: 06/17/2026 Source: GitHub, Inc.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "f74a6d0fd419a0b2d2354f86e9487b6f26d58dbe52a9b523fa27f05da3bec4e0",
+            "xpath": "/html/body/main/div/div/div[2]/div[2]/table/tr",
+            "tag": "tr",
+            "text_start": 0,
+            "text_end": 4381,
+            "exact_quote": "CVE-2025-61591 Detail Description Cursor is a code editor built for programming with AI. In versions 1.7 and below, when MCP uses OAuth authentication with an untrusted MCP server, an attacker can impersonate a malicious MCP server and return crafted, maliciously injected commands during the interaction process, leading to command injection and potential remote code execution. If chained with an untrusted MCP service via OAuth, this command injection vulnerability could allow arbitrary code execution on the host by the agent. This can then be used to directly compromise the system by executing malicious commands with full user privileges. This issue does not currently have a fixed release version, but there is a patch, 2025.09.17-25b418f. Metrics CVSS Version 4.0 CVSS Version 3.x CVSS Version 2.0 NVD enrichment efforts reference publicly available information to associate vector strings. CVSS information contributed by other sources is also displayed. CVSS 4.0 Severity and Vector Strings: NIST: NVD N/A NVD assessment not yet provided. CVSS 3.x Severity and Vector Strings: NIST: NVD Base Score: N/A NVD assessment not yet provided. CNA: GitHub, Inc. Base Score: 8.8 HIGH Vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H CVSS 2.0 Severity and Vector Strings: NIST: NVD Base Score: N/A NVD assessment not yet provided. References to Advisories, Solutions, and Tools By selecting these links, you will be leaving NIST webspace. We have provided these links to other web sites because they may have information that would be of interest to you. No inferences should be drawn on account of other sites being referenced, or not, from this page. There may be other web sites that are more appropriate for your purpose. NIST does not necessarily endorse the views expressed, or concur with the facts presented on these sites. Further, NIST does not endorse any commercial products that may be mentioned on these sites. Please address comments about this page to [email protected] . URL Source(s) Tag(s) https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq GitHub, Inc. Vendor Advisory Weakness Enumeration CWE-ID CWE Name Source CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') GitHub, Inc. Known Affected Software Configurations Switch to CPE 2.2 CPEs loading, please wait. Denotes Vulnerable Software Are we missing a CPE here? Please let us know . Change History 4 change records found show changes CVE Modified by CISA-ADP 6/17/2026 5:50:36 AM Action Type Old Value New Value Added SSVC {\"timestamp\":\"2025-10-03T18:28:25.470542Z\",\"id\":\"CVE-2025-61591\",\"options\":[{\"exploitation\":\"none\"},{\"automatable\":\"yes\"},{\"technicalImpact\":\"total\"}],\"role\":\"CISA Coordinator\",\"version\":\"2.0.3\"} CVE Modified by GitHub, Inc. 6/17/2026 5:50:36 AM Action Type Old Value New Value Added Affected [{\"vendor\":\"cursor\",\"product\":\"cursor\",\"versions\":[{\"version\":\"<= 1.7\",\"status\":\"affected\"}]}] Initial Analysis by NIST 10/17/2025 1:25:27 PM Action Type Old Value New Value Added CPE Configuration OR *cpe:2.3:a:anysphere:cursor:*:*:*:*:*:*:*:* versions up to (including) 1.7 Added Reference Type GitHub, Inc.: https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq Types: Vendor Advisory New CVE Received from GitHub, Inc. 10/03/2025 1:15:47 PM Action Type Old Value New Value Added Description Cursor is a code editor built for programming with AI. In versions 1.7 and below, when MCP uses OAuth authentication with an untrusted MCP server, an attacker can impersonate a malicious MCP server and return crafted, maliciously injected commands during the interaction process, leading to command injection and potential remote code execution. If chained with an untrusted MCP service via OAuth, this command injection vulnerability could allow arbitrary code execution on the host by the agent. This can then be used to directly compromise the system by executing malicious commands with full user privileges. This issue does not currently have a fixed release version, but there is a patch, 2025.09.17-25b418f. Added CVSS V3.1 AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H Added CWE CWE-78 Added Reference https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq Quick Info CVE Dictionary Entry: CVE-2025-61591 NVD Published Date: 10/03/2025 NVD Last Modified: 06/17/2026 Source: GitHub, Inc.",
+            "prefix": "CVE-2025-61591 Detail Description Cursor is a co",
+            "suffix": "D Last Modified: 06/17/2026 Source: GitHub, Inc."
+          },
+          "relation": "qualifies",
+          "note": "NVD 记录一个特定历史版本和配置下可导致代码执行的漏洞。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "9b7db971-3f88-488e-9bbf-b429d071e19c",
+      "external_id": "C007",
+      "statement": "公开材料不足以支持“使用 Cursor 时所有数据都绝不留存”这一无条件结论。",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "主动反证没有找到足以支持“所有数据绝不留存”的公开证据；当前官方材料明确列出 Cloud Agent 代码存储、索引 embeddings/元数据存储、个人数据按目的留存和安全调查例外，因此该否定性结论更稳固。",
+      "qualifiers": [
+        "应区分模型输入输出、文件缓存、索引、Cloud Agent、个人数据和安全日志",
+        "结论是公开证据不足，不是对所有内部系统做出的实测断言"
+      ],
+      "verification_level": "unknown",
+      "counterevidence_status": "no_counterevidence_found",
+      "evidence": [
+        {
+          "evidence_span_id": "61f31efd-0f29-4598-8332-fc7fe985b54f",
+          "block_id": "25061a0a-60a8-5a65-9211-25cc5f2d567b",
+          "artifact_id": "5ab81c1e-bf19-47f2-9885-0e2b87b6afd5",
+          "source_url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+          "exact_quote": "Cloud Agents are the only feature that requires Cursor to store code. Unlike the indexing process or LLM requests, Cloud Agents need access to your repository over time to make changes.",
+          "locator": {
+            "kind": "text_offset",
+            "artifact_sha256": "ddf44e5f9e7907717769712c4c9344ff855a3a93a27669d3d70e4f58cd0c6625",
+            "text_start": 938,
+            "text_end": 1123,
+            "exact_quote": "Cloud Agents are the only feature that requires Cursor to store code. Unlike the indexing process or LLM requests, Cloud Agents need access to your repository over time to make changes.",
+            "prefix": "cy-overview) for details.\n\n### 2. Cloud Agents\n\n",
+            "suffix": "\n\n**Architecture:**\n\n- Agents run in isolated vi"
+          },
+          "relation": "supports",
+          "note": "Cloud Agents 明确需要存储代码。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "b0e0408f-a8db-46c6-be39-b880984feccd",
+          "block_id": "bd998039-b4a4-5373-8e97-c17e622b8d49",
+          "artifact_id": "940d77e2-f2cf-4015-9ed0-8f07b53b3827",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you choose to index your codebase, Cursor will upload your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[2]/li[2]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 318,
+            "exact_quote": "If you choose to index your codebase, Cursor will upload your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+            "prefix": "If you choose to index your codebase, Cursor wil",
+            "suffix": "shes, file names) may be stored in our database."
+          },
+          "relation": "supports",
+          "note": "索引 embeddings 与元数据可能存入数据库。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "f80a4020-ffa0-4ecc-8d5b-558ed362d019",
+          "block_id": "c4d582f0-fe82-5f94-a510-0d40844e46e4",
+          "artifact_id": "e2c54615-6380-4abf-8f59-46cf9755a2dd",
+          "source_url": "https://cursor.com/en-US/privacy",
+          "exact_quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs such as legal compliance, safety, dispute resolution, and enforcement of our agreements. The appropriate retention period varies depending on the purpose for which the personal data was collected, its sensitivity, potential risks associated with its use or exposure, and any applicable legal requirements.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a9102812e77d0bf2e8e3a04ca9c7b2f7ede610562f271da8c134e1e415fcfa9c",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[16]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 448,
+            "exact_quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs such as legal compliance, safety, dispute resolution, and enforcement of our agreements. The appropriate retention period varies depending on the purpose for which the personal data was collected, its sensitivity, potential risks associated with its use or exposure, and any applicable legal requirements.",
+            "prefix": "Anysphere retains your personal data only for as",
+            "suffix": "exposure, and any applicable legal requirements."
+          },
+          "relation": "supports",
+          "note": "个人数据按运营、合规、安全和争议目的确定留存期。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "d207fa44-42ca-4e15-bc82-48cc2db1432d",
+      "external_id": "C008",
+      "status": "disputed",
+      "confidence": 0.1,
+      "reasoning": "该第三方页面的本地向量结论与 Cursor 当前 Data Use 和工程说明直接冲突，且未给出独立测试方法，不能采纳为当前事实。",
+      "qualifiers": [
+        "仅记录第三方反方主张，不代表本项目认可",
+        "页面未提供可复现实测",
+        "可能引用了过时产品行为"
+      ],
+      "verification_level": "unknown",
+      "counterevidence_status": "conflict_found",
+      "statement": "第三方 Kognita 声称 Cursor 索引向量及 embedding vectors 保存在用户本机。",
+      "dimension": "retention",
+      "materiality": "material",
+      "evidence": [
+        {
+          "evidence_span_id": "cf1fad7d-5807-41f0-b2fd-4289405337dc",
+          "block_id": "91f1b0c2-a427-5c5b-950c-bcc6c582e248",
+          "artifact_id": "a74fe965-e5cd-4d09-85fa-9805d1aacd17",
+          "source_url": "https://www.kognita.co/blog/cursor-sends-code-to-servers-indexing-security",
+          "exact_quote": "What Cursor sends to its servers during indexing: → Code chunks from your local files (for embedding generation) → File contents during active chat sessions (for model context) → Query text and retrieved context (for inference) What stays local: → The vector index itself (stored on your machine) → The embedding vectors (after generation) Note: Cursor has published a \"privacy mode\" / secure indexing option that processes chunks locally — but this requires specific configuration and is not the default for all plans.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "fa1b9609bce2ee2c18fc96f926efda905152007782ff0c90ee223305dde550e2",
+            "xpath": "/html/body/main/div/div[2]/div/article/div/figure[1]/pre",
+            "tag": "pre",
+            "text_start": 0,
+            "text_end": 519,
+            "exact_quote": "What Cursor sends to its servers during indexing: → Code chunks from your local files (for embedding generation) → File contents during active chat sessions (for model context) → Query text and retrieved context (for inference) What stays local: → The vector index itself (stored on your machine) → The embedding vectors (after generation) Note: Cursor has published a \"privacy mode\" / secure indexing option that processes chunks locally — but this requires specific configuration and is not the default for all plans.",
+            "prefix": "What Cursor sends to its servers during indexing",
+            "suffix": "figuration and is not the default for all plans."
+          },
+          "relation": "supports",
+          "note": "第三方页面对本地向量与索引的明确主张。",
+          "replay_matched": true
+        }
+      ]
+    },
+    {
+      "claim_id": "bf693c4f-43ea-4439-9b39-4ba4e163ec4a",
+      "external_id": "C009",
+      "status": "qualified",
+      "confidence": 0.98,
+      "reasoning": "当前 Cursor Data Use 明确写明 embeddings 和元数据可能存入数据库，官方工程文章也说明新索引会上传文件；一篇 2026 年更新的第三方说明与此一致，但仍未独立验证实际基础设施。",
+      "qualifiers": [
+        "明文代码在计算 embeddings 的请求结束后应停止存在是厂商声明",
+        "服务端存储位置和删除机制未被本任务独立测试"
+      ],
+      "verification_level": "vendor_stated",
+      "counterevidence_status": "no_counterevidence_found",
+      "statement": "Cursor 当前公开材料表明代码库索引会上传文件或代码块，并可能在服务端保存 embeddings、哈希和文件名等元数据。",
+      "dimension": "retention",
+      "materiality": "material",
+      "evidence": [
+        {
+          "evidence_span_id": "b0e0408f-a8db-46c6-be39-b880984feccd",
+          "block_id": "bd998039-b4a4-5373-8e97-c17e622b8d49",
+          "artifact_id": "940d77e2-f2cf-4015-9ed0-8f07b53b3827",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you choose to index your codebase, Cursor will upload your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[2]/li[2]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 318,
+            "exact_quote": "If you choose to index your codebase, Cursor will upload your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+            "prefix": "If you choose to index your codebase, Cursor wil",
+            "suffix": "shes, file names) may be stored in our database."
+          },
+          "relation": "supports",
+          "note": "Cursor 当前 Data Use 的直接表述。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "12d714a6-1fc7-4eef-a83c-6aa5d77d8892",
+          "block_id": "03b8e0e4-a900-5c9c-8375-6639a7a48a23",
+          "artifact_id": "43b2c0a1-c13c-4e27-823d-5995fc6ed01b",
+          "source_url": "https://cursor.com/blog/secure-codebase-indexing",
+          "exact_quote": "The indexing pipeline above uploads every file when a codebase is new to Cursor. New users inside an organization don't need to go through that entire process though.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "687dd9b20ee6950bff0f9459f408aff9bd27ea63f2f1fc7af270e2fda2c46f3f",
+            "xpath": "/html[1]/body/main/section/article/div[3]/div/div/div/p[10]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 166,
+            "exact_quote": "The indexing pipeline above uploads every file when a codebase is new to Cursor. New users inside an organization don't need to go through that entire process though.",
+            "prefix": "The indexing pipeline above uploads every file w",
+            "suffix": "t need to go through that entire process though."
+          },
+          "relation": "supports",
+          "note": "Cursor 工程文章说明新索引会上传文件。",
+          "replay_matched": true
+        },
+        {
+          "evidence_span_id": "3b362f46-9bb2-4a20-8f8e-39ef871ae776",
+          "block_id": "6ca40a1d-2c91-5ce5-8fc9-7f5a385f5971",
+          "artifact_id": "73e89cc9-d4f5-4d66-852c-c32f47635ae7",
+          "source_url": "https://eastondev.com/blog/en/posts/dev/20260115-cursor-codebase-index-guide/",
+          "exact_quote": "Updated 2026-06-08: rechecked against Cursor’s official docs — indexing settings now live under Cursor Settings → Indexing & Docs (use “View included files” to inspect what’s indexed); code chunks are actually encrypted and uploaded to Cursor’s servers to build embeddings stored in a remote vector database (not a purely local FAISS index), though source code is never stored in plaintext and indexes are deleted after 6 weeks of inactivity; sync runs automatically about every 5 minutes. The text below is updated accordingly.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "bd41b5ac128dfd1d595bb9a264a67c882b7a557699d64d775d9bde85b6ce8213",
+            "xpath": "/html/body/div[1]/main/div[3]/div[2]/p[1]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 528,
+            "exact_quote": "Updated 2026-06-08: rechecked against Cursor’s official docs — indexing settings now live under Cursor Settings → Indexing & Docs (use “View included files” to inspect what’s indexed); code chunks are actually encrypted and uploaded to Cursor’s servers to build embeddings stored in a remote vector database (not a purely local FAISS index), though source code is never stored in plaintext and indexes are deleted after 6 weeks of inactivity; sync runs automatically about every 5 minutes. The text below is updated accordingly.",
+            "prefix": "Updated 2026-06-08: rechecked against Cursor’s o",
+            "suffix": " minutes. The text below is updated accordingly."
+          },
+          "relation": "context",
+          "note": "更新至 2026-06 的第三方说明与当前官方方向一致。",
+          "replay_matched": true
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "a296901d-e8fe-4eeb-9d91-e2298ab212e5",
+      "topic": "Cursor 代码库索引向量的存储位置",
+      "status": "resolved",
+      "resolution": "在公开文档层面，以 Cursor 当前 Data Use 和当前工程说明为准：索引过程会上传代码块或文件，embeddings 与元数据可能保存在服务端；Kognita 的本地向量说法被视为过时或无充分依据。实际实现仍需独立网络与存储测试。",
+      "members": [
+        {
+          "claim_external_id": "C008",
+          "position": "向量与索引保存在本机"
+        },
+        {
+          "claim_external_id": "C009",
+          "position": "embeddings 与元数据可能保存在 Cursor 服务端"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "9348bc95-18ee-4380-bd15-b2bfe3b3ba64",
+      "id": "F3-GAP-C003-INDEPENDENT-EXECUTION",
+      "claim_ids": [
+        "C003"
+      ],
+      "dimension": "training",
+      "gap_type": "independence_unverified",
+      "description": "没有独立技术测试或审计材料验证 Privacy Mode 下数据确实未用于训练。",
+      "source_url": null,
+      "access_status": null,
+      "next_action": "设计带唯一探针的授权测试，或取得覆盖训练用途控制的独立审计材料。",
+      "status": "open"
+    },
+    {
+      "gap_id": "37a6a490-e73d-4f74-9761-759b51f843cc",
+      "id": "F3-GAP-C003-PROVIDER-CONTRACTS",
+      "claim_ids": [
+        "C003",
+        "C004"
+      ],
+      "dimension": "training",
+      "gap_type": "not_public",
+      "description": "Cursor 与具体模型提供商之间的 ZDR 合同、适用组织和模型清单未公开取得。",
+      "source_url": null,
+      "access_status": null,
+      "next_action": "由采购或法务向 Cursor 索取适用工作区的提供商合同映射和非 ZDR 模型清单。",
+      "status": "open"
+    },
+    {
+      "gap_id": "e1b859ef-07c0-450c-9595-b77909f6d54d",
+      "id": "F3-GAP-C004-CLOUD-DELETE-SLA",
+      "claim_ids": [
+        "C004",
+        "C007"
+      ],
+      "dimension": "retention",
+      "gap_type": "evidence_absent",
+      "description": "已取得材料只说明 Cloud Agent 运行时临时存储代码，没有给出任务结束后的精确删除 SLA。",
+      "source_url": null,
+      "access_status": null,
+      "next_action": "向 Cursor 索取 Cloud Agent 仓库副本、VM 磁盘、备份和日志的分项留存表。",
+      "status": "open"
+    },
+    {
+      "gap_id": "0bb3cff7-6021-4eb8-8916-f3f5daa1793d",
+      "id": "F3-GAP-C005-INDEPENDENT-TEST",
+      "claim_ids": [
+        "C005",
+        "C009"
+      ],
+      "dimension": "retention",
+      "gap_type": "independence_unverified",
+      "description": "没有独立复现文件缓存密钥生命周期、索引上传和服务端存储行为。",
+      "source_url": null,
+      "access_status": null,
+      "next_action": "在授权测试仓库中抓取网络流量、构造唯一标记并验证删除与重建行为。",
+      "status": "open"
+    },
+    {
+      "gap_id": "8f643f57-b123-4a55-9444-c4d49f1ea110",
+      "id": "F3-GAP-C006-SOC2-REPORT",
+      "claim_ids": [
+        "C006"
+      ],
+      "dimension": "audit",
+      "gap_type": "requires_request",
+      "description": "SOC 2 Type II 报告需要通过 Trust Center 申请，本任务未取得报告正文。",
+      "source_url": "https://trust.cursor.com/",
+      "access_status": "requires_request",
+      "next_action": "由用户或采购主体申请报告后，审阅范围、审计期间、例外、CUECs 和分包商覆盖。",
+      "status": "open"
+    }
+  ],
+  "passed": true,
+  "artifact_id": "587f16ca-050a-4491-a9a2-a198ec09b825",
+  "sha256": "00827e90d0b6c5c7fe511ef605aae4bceac8c37cf18a1f2f7b75d4e5c9ca30fd"
+}

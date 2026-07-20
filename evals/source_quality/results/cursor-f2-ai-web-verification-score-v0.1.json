@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "reviewer_type": "ai_web_verification",
+  "owner_authorized": true,
+  "reviewed_count": 27,
+  "initial_correct_count": 19,
+  "initial_accuracy": 0.7037037037037037,
+  "current_scored_count": 27,
+  "current_correct_count": 27,
+  "current_accuracy": 1.0,
+  "missing_urls": [],
+  "corrections": [
+    {
+      "id": "V04",
+      "url": "https://safepasswordgenerator.net/blog/is-cursor-ai-safe/",
+      "initial": "seo_aggregator",
+      "verified": "independent_analysis",
+      "basis": "Named DevSecOps author reports an original audit and discloses sitewide affiliate income while denying a Cursor or competitor affiliate relationship; reproducibility still requires F3 checking."
+    },
+    {
+      "id": "V07",
+      "url": "https://aivy.com.au/resources/cursor-vs-windsurf-devin-desktop/",
+      "initial": "independent_analysis",
+      "verified": "vendor_marketing",
+      "basis": "Aivy is an AI automation agency offering paid consulting, design, development and deployment services."
+    },
+    {
+      "id": "V13",
+      "url": "https://systemprompt.io/guides/claude-code-vs-cursor",
+      "initial": "independent_analysis",
+      "verified": "vendor_marketing",
+      "basis": "SystemPrompt markets its own deploy-anywhere AI infrastructure product on the same commercial site."
+    },
+    {
+      "id": "V16",
+      "url": "https://aiagentsquare.com/agents/cursor",
+      "initial": "seo_aggregator",
+      "verified": "independent_analysis",
+      "basis": "Named editorial review with published methodology and explicit current no-commission/no-pay-to-rank statement; independence remains unverified rather than assumed."
+    },
+    {
+      "id": "V18",
+      "url": "https://conductatlas.com/platform/cursor/cursor-data-use-privacy-overview/",
+      "initial": "seo_aggregator",
+      "verified": "vendor_marketing",
+      "basis": "ConductAtlas sells Monitor and Compliance products for tracked policy changes and institutional analysis."
+    },
+    {
+      "id": "V21",
+      "url": "https://www.learncursor.dev/faq",
+      "initial": "seo_aggregator",
+      "verified": "vendor_marketing",
+      "basis": "Learn Cursor sells paid team training programs while personal lessons act as the acquisition surface."
+    },
+    {
+      "id": "V25",
+      "url": "https://tensoria.fr/en/tools/cursor-ide-coding-agent",
+      "initial": "seo_aggregator",
+      "verified": "vendor_marketing",
+      "basis": "Tensoria calls itself a European AI engineering boutique selling RAG systems, agents, integrations and audits."
+    },
+    {
+      "id": "V27",
+      "url": "https://vp0.com/blogs/cursor-ai-code-editor-offline-privacy-mode-enterprise",
+      "initial": "seo_aggregator",
+      "verified": "independent_analysis",
+      "basis": "Editorial article attached to a free AI app-design library; no affiliate or consulting relationship was found, so independence remains Unknown rather than assumed."
+    }
+  ],
+  "passed": true,
+  "governance_note": "This is owner-authorized AI web verification, not a human blind review. It closes the task-specific calibration gate but is not a generalization estimate for future tasks."
+}

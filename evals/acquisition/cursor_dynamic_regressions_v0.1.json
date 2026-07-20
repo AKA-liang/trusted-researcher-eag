@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-dynamic-regressions-v0.1",
+  "frozen_at": "2026-07-19",
+  "sample_count": 4,
+  "samples": [
+    {
+      "id": "CURSOR-DYN-01",
+      "cohort": "G06-cursor",
+      "kind": "dynamic_html",
+      "target": "https://cursor.com/help/account-and-billing/pricing"
+    },
+    {
+      "id": "CURSOR-DYN-02",
+      "cohort": "G06-cursor",
+      "kind": "dynamic_html",
+      "target": "https://cursor.com/docs/account/teams/members"
+    },
+    {
+      "id": "CURSOR-DYN-03",
+      "cohort": "G06-cursor",
+      "kind": "dynamic_html",
+      "target": "https://cursor.com/docs/account/teams/setup"
+    },
+    {
+      "id": "CURSOR-DYN-04",
+      "cohort": "G06-cursor",
+      "kind": "dynamic_html",
+      "target": "https://cursor.com/docs/account/teams/pricing"
+    }
+  ]
+}

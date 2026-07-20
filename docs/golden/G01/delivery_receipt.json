@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "html": "report.html",
+  "delivered_at": "2026-07-19",
+  "stages": {
+    "validation": "passed",
+    "package": "passed",
+    "verification": "passed"
+  },
+  "counts": {
+    "blocks": 24,
+    "charts": 1,
+    "html": 0,
+    "metrics": 3,
+    "tables": 5
+  },
+  "sourceDialog": "passed",
+  "sourceInteraction": "keyboard_menu_semantic_click",
+  "viewports": [1440, 390],
+  "compatibility_fix": "Portable reader top bar width changed from 100vw to 100% during canonical build to avoid an 8px Windows scrollbar overflow; report content and runtime otherwise unchanged.",
+  "timings_ms": {
+    "validateAndPackage": 1267.9,
+    "staticChartExtraction": 1218.4,
+    "browserRun": 883.1,
+    "readerReady": 179.8,
+    "contentChecks": 32,
+    "sourceDialog": 32,
+    "responsiveChecks": 31.9,
+    "verification": 932.8,
+    "total": 2207.1
+  }
+}

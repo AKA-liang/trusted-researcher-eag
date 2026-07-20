@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-research-navigation-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "as_of": "2026-07-20",
+  "seed_urls": [
+    "https://cursor.com/data-use",
+    "https://cursor.com/security",
+    "https://cursor.com/pricing"
+  ],
+  "subject_domains": ["cursor.com", "anysphere.inc"],
+  "upstream_domains": ["anthropic.com", "claude.com", "openai.com", "nist.gov", "github.com"],
+  "topics": [
+    {
+      "id": "price",
+      "label": "Teams price and billing basis",
+      "terms": ["$40", "$32", "Standard", "per user", "per month", "annual", "monthly", "Premium"],
+      "claim_ids": ["C001"]
+    },
+    {
+      "id": "privacy_mode",
+      "label": "Privacy Mode availability and scope",
+      "terms": ["Privacy Mode", "team level", "enabled by default", "admin", "organization-wide"],
+      "claim_ids": ["C002"]
+    },
+    {
+      "id": "training",
+      "label": "Training prohibition and provider controls",
+      "terms": ["never used for training", "not used for training", "model providers", "ZDR", "admin approval"],
+      "claim_ids": ["C003"]
+    },
+    {
+      "id": "retention",
+      "label": "Retention, cache, indexing, and agent storage",
+      "terms": ["data retention", "stored temporarily", "temporarily cache", "embeddings", "metadata", "Cloud Agents", "deleted"],
+      "claim_ids": ["C004", "C005", "C007", "C008", "C009"]
+    },
+    {
+      "id": "audit",
+      "label": "Audit and security assurance",
+      "terms": ["SOC 2 Type II", "attestation report", "penetration testing", "Trust Center", "audit logs", "CVE"],
+      "claim_ids": ["C006"]
+    },
+    {
+      "id": "index_storage",
+      "label": "Codebase indexing storage location",
+      "terms": ["upload your codebase", "upload every file", "vector database", "embeddings and metadata", "stored locally", "remote vector"],
+      "claim_ids": ["C005", "C007", "C008", "C009"]
+    }
+  ],
+  "version_pairs": [
+    {
+      "id": "security-page-locale-transition",
+      "older_url": "https://cursor.com/security",
+      "newer_url": "https://cursor.com/en-US/security"
+    }
+  ],
+  "max_matches_per_topic": 12,
+  "max_selected_blocks": 36,
+  "max_followup_leads": 100
+}

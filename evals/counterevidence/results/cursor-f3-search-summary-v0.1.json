@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "result_artifact_id": "66d8fdfc-1cf9-45cd-8c68-e6ed4d7d0da7",
+  "sha256": "0fe004c252df2b2e8c2e3cdaa69f8613e3e04c5a048f63259780beca4efe1dbe",
+  "query_count": 20,
+  "attempt_count": 80,
+  "successful_or_empty": 59,
+  "failed": 21,
+  "candidate_count_before_dedup": 824,
+  "configured_providers": [
+    "bocha",
+    "brave",
+    "exa",
+    "searxng"
+  ],
+  "passed": true
+}

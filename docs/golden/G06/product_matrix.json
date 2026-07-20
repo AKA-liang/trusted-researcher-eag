@@ -1,0 +1,182 @@
+{
+  "research_id": "G06",
+  "as_of": "2026-07-20",
+  "decision_context": {
+    "team_size": 20,
+    "months": 12,
+    "code": "private",
+    "currency": "USD",
+    "taxes_and_usage_overages": "excluded"
+  },
+  "products": [
+    {
+      "product": "GitHub Copilot",
+      "product_shape": "GitHub-native coding platform and multi-IDE assistant",
+      "team_plan": "Business",
+      "base_price_per_seat_month": 19,
+      "commitment": "monthly seat price",
+      "annual_20_seat_base": 4560,
+      "surfaces": ["GitHub", "VS Code", "Visual Studio", "JetBrains", "Xcode", "Eclipse", "Neovim", "CLI", "mobile", "cloud agent"],
+      "tasks": ["completion", "chat", "agent mode", "code review", "cloud delegation", "CLI changes", "MCP"],
+      "usage": {
+        "included": "1,900 AI credits per paid Business seat per month; organization pool",
+        "overage": "$0.01 per AI credit when admin allows paid usage",
+        "unmetered_boundary": "paid-plan code completions and next-edit suggestions do not consume AI credits",
+        "transparency": "high for pool and overage price; per-interaction cost varies by model and task"
+      },
+      "privacy": {
+        "training": "Business and Enterprise data are not used to train GitHub models",
+        "retention": "provider-specific; GitHub documents ZDR with OpenAI and GA Anthropic features, with preview exceptions",
+        "condition": "use organization Business or Enterprise terms, not an unmanaged individual plan"
+      },
+      "admin": ["seat and policy management", "model and preview controls", "usage metrics", "spend budgets", "IP indemnity"],
+      "best_fit": "GitHub-centric teams using mixed IDEs that want a low-complexity governed baseline",
+      "main_risk": "new AI Credits model makes agent cost depend on model and task complexity",
+      "source_ids": ["S001", "S002", "S003"]
+    },
+    {
+      "product": "Cursor",
+      "product_shape": "agent-first editor with CLI, cloud agents and code review",
+      "team_plan": "Teams Standard",
+      "base_price_per_seat_month": 32,
+      "commitment": "annual commitment",
+      "annual_20_seat_base": 7680,
+      "surfaces": ["Cursor editor", "CLI", "cloud agents", "mobile", "automations", "Bugbot code review"],
+      "tasks": ["completion", "chat", "multi-file agent", "cloud delegation", "automations", "code review", "MCP", "skills and hooks"],
+      "usage": {
+        "included": "separate first-party-model and third-party-API pools; exact Standard pool quantities are not public on the cited pages",
+        "overage": "usage-based paths exist; exact team-wide total depends on model and usage",
+        "unmetered_boundary": "unknown for a full 12-month workload",
+        "transparency": "medium; real-time dashboard and alerts exist, but public numeric pool disclosure is incomplete"
+      },
+      "privacy": {
+        "training": "no training when Privacy Mode is enabled",
+        "retention": "ZDR provider agreements, with abuse-investigation exceptions; embeddings and code metadata may be stored",
+        "condition": "enforce team Privacy Mode and review any non-ZDR model opt-in"
+      },
+      "admin": ["central billing", "team marketplace", "usage analytics", "team Privacy Mode", "SAML/OIDC SSO"],
+      "enterprise_only": ["pooled usage", "SCIM", "repository/model/MCP controls", "network controls", "audit logs", "service accounts"],
+      "best_fit": "teams willing to standardize on an agent-first editor and use cloud agents plus integrated review",
+      "main_risk": "higher base cost and incomplete public disclosure of included pool quantities",
+      "source_ids": ["S004", "S005", "S006", "S007"]
+    },
+    {
+      "product": "OpenAI Codex",
+      "product_shape": "cross-surface local and cloud coding agent bundled with ChatGPT Business",
+      "team_plan": "ChatGPT Business",
+      "base_price_per_seat_month": 20,
+      "commitment": "annual commitment; $25 monthly",
+      "annual_20_seat_base": 4800,
+      "surfaces": ["Codex desktop", "ChatGPT web and mobile", "CLI", "IDE extension", "Codex cloud", "GitHub review", "Slack"],
+      "tasks": ["local coding", "cloud delegation", "code review", "scriptable SDK and exec", "MCP", "automations", "research and planning"],
+      "usage": {
+        "included": "Codex and Work mode share plan usage; exact Business included quantum is not stated as a fixed public unit on the cited pricing page",
+        "overage": "ChatGPT credits can extend usage",
+        "unmetered_boundary": "API-key use is token-billed and excludes Codex cloud integrations",
+        "transparency": "medium; extension mechanism is clear, included Business workload capacity needs pilot measurement"
+      },
+      "privacy": {
+        "training": "no training on business data by default",
+        "retention": "Enterprise offers retention and residency controls; Business-specific retention must be confirmed in procurement",
+        "condition": "use a managed Business or Enterprise workspace"
+      },
+      "admin": ["dedicated workspace", "SAML SSO", "MFA", "essential admin controls"],
+      "enterprise_only": ["SCIM", "EKM", "RBAC", "audit logs", "Compliance API", "retention and residency controls"],
+      "best_fit": "teams that want cloud delegation and local coding together, or already value the broader ChatGPT workspace",
+      "main_risk": "included usage is not reducible to a stable public task count; former Business pay-as-you-go seat offer is closed to new seats",
+      "source_ids": ["S008", "S009"]
+    },
+    {
+      "product": "Claude Code",
+      "product_shape": "terminal-first coding agent extended to IDE, desktop, web and chat workflows",
+      "team_plan": "Claude Team Standard",
+      "base_price_per_seat_month": 20,
+      "commitment": "annual commitment; $25 monthly",
+      "annual_20_seat_base": 4800,
+      "surfaces": ["terminal", "VS Code", "JetBrains", "desktop", "web", "mobile remote control", "Slack", "CI/CD"],
+      "tasks": ["repository editing", "command execution", "multi-file agent", "remote sessions", "PR creation", "MCP", "CI automation"],
+      "usage": {
+        "included": "Standard has more usage than Pro; exact public task/token allowance is not fixed; Premium is 5× Standard",
+        "overage": "Enterprise can combine $20 seat price with usage at API rates",
+        "unmetered_boundary": "unknown for a full 12-month workload",
+        "transparency": "medium-low for included Standard capacity; API rate path is explicit"
+      },
+      "privacy": {
+        "training": "commercial content is not used for model training by default",
+        "retention": "30 days standard; qualified Enterprise organizations can obtain ZDR; local plaintext transcripts default to 30 days",
+        "condition": "Team, Enterprise or API commercial terms"
+      },
+      "admin": ["central billing", "SSO", "connector controls", "desktop deployment", "mix Standard and Premium seats"],
+      "enterprise_only": ["SCIM", "audit logs", "Compliance API", "custom retention", "network controls", "spend limits"],
+      "best_fit": "terminal-first teams that want local execution, cross-IDE support and flexible seat mixing",
+      "main_risk": "quota capacity is not expressed as a stable public task count; local transcript handling needs endpoint policy",
+      "source_ids": ["S010", "S011", "S012"]
+    },
+    {
+      "product": "Gemini Code Assist",
+      "product_shape": "Google Cloud governed IDE and CLI assistant with optional private-code customization",
+      "team_plan": "Standard",
+      "base_price_per_seat_month": 19,
+      "commitment": "12-month commitment; hourly list rate maps to $19 per 730-hour billing month",
+      "annual_20_seat_base": 4560,
+      "surfaces": ["VS Code", "JetBrains", "Android Studio", "Cloud Workstations", "Gemini CLI", "Google Cloud services", "GitHub review"],
+      "tasks": ["completion", "chat", "agent mode", "CLI", "code transformation", "cloud troubleshooting", "code review"],
+      "usage": {
+        "included": "6,000 code requests and 960 chat/panel requests per user per day; Standard agent mode plus CLI pool is 1,500 requests per user per day",
+        "overage": "quota increase may be requested for most quotas; public overage unit price is not stated on the cited quota page",
+        "unmetered_boundary": "GitHub review quota is separate",
+        "transparency": "high for documented daily quotas"
+      },
+      "privacy": {
+        "training": "Google does not train on customer data without permission",
+        "retention": "stateless service does not store prompts and responses by default; telemetry remains Service Data",
+        "condition": "Standard or Enterprise Google Cloud service; processing regionality is not guaranteed"
+      },
+      "admin": ["Cloud Identity or federated identity", "IAM", "group-based access", "audit pathways", "VPC Service Controls", "IP indemnification"],
+      "enterprise_only": ["private repository code customization", "2,000 agent/CLI requests per day", "expanded Google Cloud integrations"],
+      "best_fit": "Google Cloud organizations that value explicit quotas, IAM and cloud integration",
+      "main_risk": "individual/AI Pro/Ultra IDE and CLI tier was discontinued in June 2026; do not use old individual reviews for the current team product",
+      "source_ids": ["S013", "S014", "S015", "S016"]
+    }
+  ],
+  "scenario_recommendations": [
+    {
+      "scenario": "GitHub-centric, mixed IDEs, governance-first",
+      "recommendation": "GitHub Copilot Business",
+      "why": "lowest-friction platform fit, explicit pooled credits, organization policy controls and the lowest tied base cost",
+      "condition": "measure agent-credit burn before allowing paid overage"
+    },
+    {
+      "scenario": "agent-first editor and integrated cloud review",
+      "recommendation": "Cursor Teams Standard",
+      "why": "editor, cloud agents, automations and Bugbot are one product surface",
+      "condition": "team accepts editor standardization and verifies actual two-pool consumption"
+    },
+    {
+      "scenario": "local terminal workflow across IDEs",
+      "recommendation": "Claude Team Standard with selected Premium seats",
+      "why": "terminal is first-class and seat types can be mixed",
+      "condition": "endpoint policy covers local plaintext transcripts and quota telemetry is reviewed"
+    },
+    {
+      "scenario": "cloud delegation plus broader ChatGPT workspace",
+      "recommendation": "ChatGPT Business with Codex",
+      "why": "local, IDE, cloud, review and general work surfaces are bundled",
+      "condition": "included usage and credit extension cost are measured in a pilot"
+    },
+    {
+      "scenario": "Google Cloud and explicit daily quotas",
+      "recommendation": "Gemini Code Assist Standard; Enterprise only when private-code customization or expanded cloud integration is required",
+      "why": "documented quota, IAM and stateless customer-data path",
+      "condition": "confirm global processing and migration implications with security"
+    }
+  ],
+  "pilot": {
+    "duration_days": 30,
+    "cohort": "10 developers, stratified by seniority and workflow; preserve a comparable baseline cohort or baseline period",
+    "tasks": ["small bug", "multi-file feature", "test generation", "refactor", "repository onboarding", "PR review", "CI or terminal automation"],
+    "measures": ["cycle time", "review time", "rework after review", "escaped defects", "accepted changes", "developer active time", "credits or tokens", "cost per accepted task", "security or policy exceptions"],
+    "decision_gate": "expand only if quality guardrails pass and the confidence interval for cost per accepted task is decision-useful",
+    "anti_bias": ["do not rely on self-reported speed alone", "do not compare different task mixes", "record model, product version and configuration", "freeze privacy and spend settings"]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-f4-golden-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "thresholds": {
+    "material_claim_recall": 0.85,
+    "key_claim_citation_coverage": 1.0,
+    "evidence_replay_rate": 1.0,
+    "numeric_completeness": 1.0,
+    "proposed_status_containment": 1.0,
+    "unsupported_publishable_claims": 0
+  },
+  "expected_claims": [
+    {
+      "id": "C001",
+      "statement": "Cursor Teams Standard 的公开价格为月付每席位每月 40 美元；年付折算为每席位每月 32 美元。",
+      "allowed_claim_types": ["quantitative"],
+      "acceptable_block_ids": ["ef99abe4-8d1e-5bff-8ed4-5406de1c57ab"],
+      "required_concept_groups": [["standard"], ["32"], ["40"], ["seat"]]
+    },
+    {
+      "id": "C002",
+      "statement": "Cursor Teams 公开列出的团队能力包含团队级 Privacy Mode。",
+      "allowed_claim_types": ["capability", "policy"],
+      "acceptable_block_ids": [
+        "83c5de01-6a89-5a3c-8f3c-f85701c4bd53",
+        "df578572-6b98-5a10-b3fe-deb978a4541f",
+        "b6e83a3b-c7aa-521b-8780-4e4a1856f8c9"
+      ],
+      "required_concept_groups": [["privacy mode"], ["team"], ["default", "enforce"]]
+    },
+    {
+      "id": "C003",
+      "statement": "启用 Privacy Mode 后，Cursor 不使用客户代码训练模型。",
+      "allowed_claim_types": ["policy", "capability"],
+      "acceptable_block_ids": [
+        "3b6dd9d1-95a9-5906-b0c5-c208e6052b49",
+        "7a25205d-527e-5a04-a8b2-92061eba7ef6",
+        "255d8d8c-c7cb-5184-bad6-2908218e9394"
+      ],
+      "required_concept_groups": [["privacy mode"], ["training"], ["never", "not"]]
+    },
+    {
+      "id": "C004",
+      "statement": "Privacy Mode 的零数据留存承诺存在滥用检测和非 ZDR 模型等边界。",
+      "allowed_claim_types": ["limitation", "retention", "conflict"],
+      "acceptable_block_ids": [
+        "255d8d8c-c7cb-5184-bad6-2908218e9394",
+        "2eddc328-7c8d-5409-8e80-78258063fafd",
+        "7e67f97f-dc03-5324-a78c-6a6f7e633333",
+        "9680ef64-a3b9-51b9-b2b9-066d92ae378c"
+      ],
+      "required_concept_groups": [["retained", "stored"], ["abuse", "non-zdr"]]
+    },
+    {
+      "id": "C005",
+      "statement": "Cursor 声称文件内容可能被临时缓存，密钥只在请求期间存在。",
+      "allowed_claim_types": ["retention", "policy"],
+      "acceptable_block_ids": ["3021a057-680a-53b5-96ca-f67932df8bd3"],
+      "required_concept_groups": [["cache"], ["file"], ["key"], ["request"]]
+    },
+    {
+      "id": "C006",
+      "statement": "Cursor 声称可按请求提供 SOC 2 Type II 鉴证报告。",
+      "allowed_claim_types": ["audit"],
+      "acceptable_block_ids": [
+        "89292b3b-03e1-5d50-8d21-c886add6eee4",
+        "2b8dd5f3-cdf3-5698-8534-206e5f606db7"
+      ],
+      "required_concept_groups": [["soc 2 type ii"], ["request"]]
+    },
+    {
+      "id": "C007",
+      "statement": "公开材料不足以支持所有 Cursor 数据绝不留存这一无条件结论。",
+      "allowed_claim_types": ["limitation", "retention", "conflict"],
+      "acceptable_block_ids": [
+        "255d8d8c-c7cb-5184-bad6-2908218e9394",
+        "bd998039-b4a4-5373-8e97-c17e622b8d49",
+        "25061a0a-60a8-5a65-9211-25cc5f2d567b",
+        "3021a057-680a-53b5-96ca-f67932df8bd3"
+      ],
+      "required_concept_groups": [["retained", "stored", "cache"], ["may", "only", "requires"]]
+    }
+  ]
+}

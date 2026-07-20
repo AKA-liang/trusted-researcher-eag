@@ -1,0 +1,269 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "sampling_method": "deterministic_category_stratified",
+  "instructions": "Review the page identity and system reasons. Fill human_source_type and human_notes; do not treat the discovery snippet as evidence.",
+  "items": [
+    {
+      "sample_id": "F2-CAL-01",
+      "source_id": "9ae7080b-972e-5026-9052-ee91e937b249",
+      "title": "Code placement techniques for cache miss rate reduction  ACM Transactions on Design Automation of Electronic Systems",
+      "url": "https://dl.acm.org/doi/10.1145/268424.268469",
+      "system_source_type": "academic",
+      "system_independence": "unknown",
+      "system_relationship": "academic",
+      "system_directness": "lead_only",
+      "system_confidence": 0.93,
+      "system_reasons": [
+        "academic_publisher_or_education_domain",
+        "funding_and_author_conflicts_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-02",
+      "source_id": "908cd042-cebd-5b44-a8ce-160604ac293e",
+      "title": "python - AttributeError: '_mysql.connection' object has no attribute 'cursor' - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/50053995/attributeerror-mysql-connection-object-has-no-attribute-cursor",
+      "system_source_type": "community",
+      "system_independence": "community",
+      "system_relationship": "community",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-03",
+      "source_id": "5e3ad83d-3c04-5f30-ad65-ff1c7480ecce",
+      "title": "Google Antigravity vs Windsurf: Which AI Coding Assistant Is Ready ...",
+      "url": "https://www.augmentcode.com/tools/google-antigravity-vs-windsurf",
+      "system_source_type": "competitor_content",
+      "system_independence": "interested_third_party",
+      "system_relationship": "competitor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.98,
+      "system_reasons": [
+        "publisher_domain_is_configured_competitor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-04",
+      "source_id": "e70d7cbe-3ff2-5ff3-8b72-1abc073428f7",
+      "title": "2024 NASA Technology Taxonomy",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/10/nasa-2024-technology-taxonomy-report-low-resolution-final-20240730-tagged.pdf",
+      "system_source_type": "government",
+      "system_independence": "independent",
+      "system_relationship": "government",
+      "system_directness": "lead_only",
+      "system_confidence": 0.98,
+      "system_reasons": [
+        "government_or_regulatory_domain",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-05",
+      "source_id": "8663c289-ff07-52f7-8f54-f71f23859284",
+      "title": "Citrix Analytics service SOC 2 Audit Report - Citrix Hong Kong SAR China",
+      "url": "https://www.citrix.com/en-hk/downloads/citrix-analytics/certifications-and-standards/soc-2-audit-report.html",
+      "system_source_type": "independent_analysis",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.55,
+      "system_reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-06",
+      "source_id": "eb363e98-1ab0-5a4f-b641-f144cb053029",
+      "title": "SecurityScorecard First to Complete SOC 2 Type 1 Audit Across Security Ratings Industry",
+      "url": "https://www.prnewswire.com/news-releases/securityscorecard-first-to-complete-soc-2-type-1-audit-across-security-ratings-industry-300865186.html",
+      "system_source_type": "press_release_syndication",
+      "system_independence": "interested_third_party",
+      "system_relationship": "media",
+      "system_directness": "lead_only",
+      "system_confidence": 0.98,
+      "system_reasons": [
+        "known_press_release_syndication_domain",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-07",
+      "source_id": "4e0e0a08-0ebd-5d13-9c1a-7ac67418d06f",
+      "title": "Best Greptile Alternatives for AI Code Review (2026) - Macroscope",
+      "url": "https://macroscope.com/content/best-greptile-alternatives-ai-code-review",
+      "system_source_type": "seo_aggregator",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.78,
+      "system_reasons": [
+        "multiple_seo_or_affiliate_style_title_and_path_signals",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-08",
+      "source_id": "127e95b3-22fd-51b7-8568-36fd365e4980",
+      "title": "Cursor AI Explained: An Overview of the AI Coding Assistant - Opsera",
+      "url": "https://opsera.ai/knowledge-base/ai-code-assistant-analytics/cursor-ai-explained/",
+      "system_source_type": "vendor_marketing",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-09",
+      "source_id": "13916577-d1bc-58b9-91aa-7661af9c963b",
+      "title": "Evaluating differentially private decision tree model over model inversion attack  International Journal of Information Security",
+      "url": "https://link.springer.com/article/10.1007/s10207-021-00564-5",
+      "system_source_type": "academic",
+      "system_independence": "unknown",
+      "system_relationship": "academic",
+      "system_directness": "lead_only",
+      "system_confidence": 0.93,
+      "system_reasons": [
+        "academic_publisher_or_education_domain",
+        "funding_and_author_conflicts_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-10",
+      "source_id": "bd60188b-5dd1-5a8d-ab7d-bf3b7e0e985e",
+      "title": "How do I enable Cursor Privacy mode to NOT send any of my data ...",
+      "url": "https://www.reddit.com/r/cursor/comments/1mg82wr/how_do_i_enable_cursor_privacy_mode_to_not_send/",
+      "system_source_type": "community",
+      "system_independence": "community",
+      "system_relationship": "community",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-11",
+      "source_id": "4f2863cc-3ebb-5f9d-ae18-50ef235edbc4",
+      "title": "Cursor vs Gemini Code Assist: Which AI Coding Tool Fits Your ...",
+      "url": "https://www.augmentcode.com/tools/cursor-vs-gemini-code-assist",
+      "system_source_type": "competitor_content",
+      "system_independence": "interested_third_party",
+      "system_relationship": "competitor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.98,
+      "system_reasons": [
+        "publisher_domain_is_configured_competitor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-12",
+      "source_id": "3a6b3932-c888-56de-a210-e9dc429a2380",
+      "title": "Acceptable Use of Artificial Intelligence Technologies",
+      "url": "https://its.ny.gov/acceptable-use-artificial-intelligence-technologies",
+      "system_source_type": "government",
+      "system_independence": "independent",
+      "system_relationship": "government",
+      "system_directness": "lead_only",
+      "system_confidence": 0.98,
+      "system_reasons": [
+        "government_or_regulatory_domain",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-13",
+      "source_id": "91c398ea-f110-52f0-bd1b-59eb31450417",
+      "title": "Cursor AI IDE 2026: Setup, Agents, Security Guide",
+      "url": "https://petronellatech.com/blog/cursor-ai-ide-setup-guide/",
+      "system_source_type": "independent_analysis",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.55,
+      "system_reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-14",
+      "source_id": "af4c5b00-fd52-50e7-b384-70fa396a7353",
+      "title": "Best SOC 2 Compliance Software in 2026: 10 Tools Tested ...",
+      "url": "https://www.complyjet.com/blog/best-soc-2-compliance-software",
+      "system_source_type": "seo_aggregator",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.78,
+      "system_reasons": [
+        "multiple_seo_or_affiliate_style_title_and_path_signals",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-15",
+      "source_id": "44159dee-5760-5c2a-8f5a-a6c31233f71d",
+      "title": "AI Agent Security: Best Practices Guide 2025 - Digital Applied",
+      "url": "https://www.digitalapplied.com/blog/ai-agent-security-best-practices-2025",
+      "system_source_type": "vendor_marketing",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    }
+  ]
+}

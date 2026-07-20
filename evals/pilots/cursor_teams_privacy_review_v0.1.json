@@ -1,0 +1,94 @@
+{
+  "task_id": "f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1",
+  "reviewed_at": "2026-07-17",
+  "claims": [
+    {
+      "id": "C001",
+      "statement": "Cursor Teams Standard 的公开价格为月付每席位每月 40 美元；年付折算为每席位每月 32 美元。",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "当前定价页给出月付价格，2026 年 6 月官方价格说明同时明确年付和月付口径。",
+      "qualifiers": ["不含税", "Enterprise 为定制价格", "价格可能继续变化"],
+      "evidence": [
+        {"block_id": "39a6aeb0-4d5b-5751-a85d-fad7da82bbea", "relation": "supports"},
+        {"block_id": "5cb40590-14ed-5fb2-a4a4-7a7a1988b554", "relation": "supports"}
+      ]
+    },
+    {
+      "id": "C002",
+      "statement": "Cursor Teams 公开列出的团队能力包含团队级 Privacy Mode。",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "当前官方定价页直接把 Team-wide privacy mode 列入 Teams 功能。",
+      "qualifiers": ["该条只证明功能被列入套餐，不证明所有安全控制的实现效果"],
+      "evidence": [
+        {"block_id": "34e0c6f2-4c81-54ee-9e16-bc8c70e8b6a5", "relation": "supports"}
+      ]
+    },
+    {
+      "id": "C003",
+      "statement": "按照 Cursor 的公开承诺，启用 Privacy Mode 后，Cursor 不会使用客户数据训练模型，并对模型提供商设置技术和合同控制。",
+      "status": "verified",
+      "confidence": 0.96,
+      "reasoning": "安全页给出直接承诺；这是厂商第一方声明，尚未由本任务独立验证执行效果。",
+      "qualifiers": ["厂商声明", "需要合同文本和审计材料验证执行效果"],
+      "evidence": [
+        {"block_id": "86fe468d-82fb-5db5-ad86-a0b98d2c3889", "relation": "supports"}
+      ]
+    },
+    {
+      "id": "C004",
+      "statement": "Privacy Mode 的零数据留存承诺存在明确边界：滥用检测触发后，提示或对话可能为调查而保存；非 ZDR 模型需要标识或管理员选择启用。",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "Data Use 页面在 ZDR 与不训练承诺之后明确列出风险分类器、调查留存和非 ZDR 模型例外。",
+      "qualifiers": ["留存期限取决于相关提供商政策", "需要核对具体启用模型"],
+      "evidence": [
+        {"block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc", "relation": "supports"},
+        {"block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc", "relation": "qualifies"}
+      ]
+    },
+    {
+      "id": "C005",
+      "statement": "Cursor 声称文件内容可能被临时缓存；缓存采用客户端生成的唯一密钥加密，密钥仅在单次请求期间存在，Privacy Mode 下不用于训练。",
+      "status": "verified",
+      "confidence": 0.96,
+      "reasoning": "Data Use 页面直接描述临时缓存、密钥和训练用途。",
+      "qualifiers": ["尚未独立验证技术实现", "临时缓存不等于所有业务与安全日志均零留存"],
+      "evidence": [
+        {"block_id": "441edaeb-cd24-59eb-a55b-1ac75b8653ff", "relation": "supports"}
+      ]
+    },
+    {
+      "id": "C006",
+      "statement": "Cursor 声称可按请求提供 SOC 2 Type II 鉴证报告。",
+      "status": "verified",
+      "confidence": 0.98,
+      "reasoning": "安全页明确说明报告可在 trust.cursor.com 申请；本任务没有取得或审阅报告本身。",
+      "qualifiers": ["不能由报告可申请推导所有控制有效", "需要实际审阅报告范围、期间和例外项"],
+      "evidence": [
+        {"block_id": "aad81316-da00-51e6-be5a-6aedae322192", "relation": "supports"}
+      ]
+    },
+    {
+      "id": "C007",
+      "statement": "公开材料不足以支持“使用 Cursor 时所有数据都绝不留存”这一无条件结论。",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "Data Use 页面存在滥用调查例外，通用隐私政策也根据运营、合规、安全和争议处理需要决定个人数据留存期限。",
+      "qualifiers": ["应区分模型请求数据、文件缓存、个人数据、安全日志和合同记录"],
+      "evidence": [
+        {"block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc", "relation": "supports"},
+        {"block_id": "f30fcfb3-dd06-5ac6-8263-c0218b6eb92c", "relation": "supports"}
+      ]
+    }
+  ],
+  "overall_unknowns": [
+    "SOC 2 Type II 报告的实际范围、审计期间、控制例外和补救状态。",
+    "适用于目标客户的 DPA、主服务协议和数据删除 SLA 的完整文本。",
+    "当前所有子处理商及每个模型提供商的具体留存政策。",
+    "风险分类器触发后的最长留存期限和人工访问范围。",
+    "三个动态 Cursor Docs 页面需要浏览器渲染后才能形成可引用正文。",
+    "26 个独立反证候选域名尚未完成来源筛选和原文抓取。"
+  ]
+}

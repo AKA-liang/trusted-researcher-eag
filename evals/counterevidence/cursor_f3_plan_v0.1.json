@@ -1,0 +1,293 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-f3-counterevidence-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "as_of": "2026-07-20",
+  "targets": [
+    {
+      "claim_external_id": "C001",
+      "statement": "Cursor Teams Standard 的公开价格为月付每席位每月 40 美元；年付折算为每席位每月 32 美元。",
+      "dimension": "price",
+      "materiality": "material",
+      "verification_level": "vendor_stated",
+      "expected_source_types": ["official_pricing", "official_change_history", "independent_procurement"],
+      "counterevidence_status": "not_started"
+    },
+    {
+      "claim_external_id": "C002",
+      "statement": "Cursor Teams 公开列出的团队能力包含团队级 Privacy Mode。",
+      "dimension": "privacy_mode",
+      "materiality": "material",
+      "verification_level": "vendor_stated",
+      "expected_source_types": ["official_product_docs", "official_admin_docs", "official_change_history"],
+      "counterevidence_status": "not_started"
+    },
+    {
+      "claim_external_id": "C003",
+      "statement": "按照 Cursor 的公开承诺，启用 Privacy Mode 后，Cursor 不会使用客户数据训练模型，并对模型提供商设置技术和合同控制。",
+      "dimension": "training",
+      "materiality": "material",
+      "verification_level": "vendor_stated",
+      "expected_source_types": ["official_data_use", "model_provider_policy", "independent_technical_test", "audit_or_contract"],
+      "counterevidence_status": "not_started"
+    },
+    {
+      "claim_external_id": "C004",
+      "statement": "Privacy Mode 的零数据留存承诺存在明确边界：滥用检测触发后，提示或对话可能为调查而保存；非 ZDR 模型需要标识或管理员选择启用。",
+      "dimension": "retention",
+      "materiality": "material",
+      "verification_level": "vendor_stated",
+      "expected_source_types": ["official_data_use", "model_provider_policy", "independent_security_analysis"],
+      "counterevidence_status": "not_started"
+    },
+    {
+      "claim_external_id": "C005",
+      "statement": "Cursor 声称文件内容可能被临时缓存；缓存采用客户端生成的唯一密钥加密，密钥仅在单次请求期间存在，Privacy Mode 下不用于训练。",
+      "dimension": "retention",
+      "materiality": "material",
+      "verification_level": "vendor_stated",
+      "expected_source_types": ["official_data_use", "independent_technical_test", "audit_or_contract"],
+      "counterevidence_status": "not_started"
+    },
+    {
+      "claim_external_id": "C006",
+      "statement": "Cursor 声称可按请求提供 SOC 2 Type II 鉴证报告。",
+      "dimension": "audit",
+      "materiality": "material",
+      "verification_level": "vendor_stated",
+      "expected_source_types": ["official_trust_center", "soc2_report", "audit_firm_material", "contract"],
+      "counterevidence_status": "not_started"
+    },
+    {
+      "claim_external_id": "C007",
+      "statement": "公开材料不足以支持“使用 Cursor 时所有数据都绝不留存”这一无条件结论。",
+      "dimension": "retention",
+      "materiality": "material",
+      "verification_level": "unknown",
+      "expected_source_types": ["official_data_use", "privacy_policy", "model_provider_policy", "independent_security_analysis"],
+      "counterevidence_status": "not_started"
+    }
+  ],
+  "queries": [
+    {
+      "id": "CE-Q01",
+      "claim_ids": ["C001"],
+      "dimension": "price",
+      "strategy": "direct_refutation",
+      "text": "Cursor Teams Standard current price $40 $32 per seat pricing discrepancy",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q02",
+      "claim_ids": ["C001"],
+      "dimension": "price",
+      "strategy": "scope_limit",
+      "text": "Cursor Teams pricing annual monthly seat billing taxes usage limits",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q03",
+      "claim_ids": ["C001"],
+      "dimension": "price",
+      "strategy": "change_history",
+      "text": "Cursor Teams pricing change history Standard annual monthly 2026",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q04",
+      "claim_ids": ["C001"],
+      "dimension": "price",
+      "strategy": "alternative_explanation",
+      "text": "Cursor Teams total cost per user usage credits overage billing",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q05",
+      "claim_ids": ["C002"],
+      "dimension": "privacy_mode",
+      "strategy": "direct_refutation",
+      "text": "Cursor Teams privacy mode unavailable limitation team admin setting",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q06",
+      "claim_ids": ["C002"],
+      "dimension": "privacy_mode",
+      "strategy": "scope_limit",
+      "text": "Cursor Privacy Mode limitations models workspace team default settings",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q07",
+      "claim_ids": ["C002"],
+      "dimension": "privacy_mode",
+      "strategy": "change_history",
+      "text": "Cursor Privacy Mode change history team-wide privacy mode",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q08",
+      "claim_ids": ["C002"],
+      "dimension": "privacy_mode",
+      "strategy": "alternative_explanation",
+      "text": "Cursor privacy mode versus code indexing telemetry privacy settings",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q09",
+      "claim_ids": ["C003"],
+      "dimension": "training",
+      "strategy": "direct_refutation",
+      "text": "Cursor Privacy Mode data used for training independent test model provider",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q10",
+      "claim_ids": ["C003"],
+      "dimension": "training",
+      "strategy": "scope_limit",
+      "text": "Cursor Privacy Mode training exception model providers data use policy",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q11",
+      "claim_ids": ["C003"],
+      "dimension": "training",
+      "strategy": "change_history",
+      "text": "Cursor data training policy change Privacy Mode historical",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q12",
+      "claim_ids": ["C003"],
+      "dimension": "training",
+      "strategy": "alternative_explanation",
+      "text": "Cursor Privacy Mode data processing inference providers abuse classifiers training distinction",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q13",
+      "claim_ids": ["C004", "C005", "C007"],
+      "dimension": "retention",
+      "strategy": "direct_refutation",
+      "text": "Cursor Privacy Mode zero data retention contradiction retained prompts conversations",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q14",
+      "claim_ids": ["C004", "C005", "C007"],
+      "dimension": "retention",
+      "strategy": "scope_limit",
+      "text": "Cursor data retention abuse detection non-ZDR models cache logs embeddings metadata",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q15",
+      "claim_ids": ["C004", "C005", "C007"],
+      "dimension": "retention",
+      "strategy": "change_history",
+      "text": "Cursor Data Use retention policy change ZDR history",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q16",
+      "claim_ids": ["C004", "C005", "C007"],
+      "dimension": "retention",
+      "strategy": "alternative_explanation",
+      "text": "Cursor temporary cache code indexing embeddings telemetry security logs retention",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q17",
+      "claim_ids": ["C006"],
+      "dimension": "audit",
+      "strategy": "direct_refutation",
+      "text": "Cursor SOC 2 Type II report scope exceptions security audit findings",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q18",
+      "claim_ids": ["C006"],
+      "dimension": "audit",
+      "strategy": "scope_limit",
+      "text": "Cursor SOC 2 scope period subservice organizations complementary user controls",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q19",
+      "claim_ids": ["C006"],
+      "dimension": "audit",
+      "strategy": "change_history",
+      "text": "Cursor SOC 2 report renewal audit date history",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    },
+    {
+      "id": "CE-Q20",
+      "claim_ids": ["C006"],
+      "dimension": "audit",
+      "strategy": "alternative_explanation",
+      "text": "Cursor security independent penetration test trust center DPA audit evidence",
+      "language": "en",
+      "include_domains": [],
+      "exclude_domains": [],
+      "providers": ["exa", "brave", "bocha", "searxng"]
+    }
+  ]
+}

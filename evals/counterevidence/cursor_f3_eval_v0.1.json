@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-f3-eval-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "expected_planned_claim_count": 7,
+  "required_dimensions": ["price", "privacy_mode", "training", "retention", "audit"],
+  "required_strategies": ["direct_refutation", "scope_limit", "change_history", "alternative_explanation"],
+  "minimum_successful_providers_per_dimension": 2,
+  "minimum_reanchoring_rate": 1.0,
+  "minimum_selected_evidence_replay_rate": 1.0,
+  "maximum_search_snippet_evidence_count": 0,
+  "require_explicit_gap_tracking": true,
+  "require_all_planned_claims_finalized": true,
+  "internal_ai_review_is_not_human_review": true,
+  "expected_workflow_passed": true,
+  "expected_external_publication_ready": false
+}

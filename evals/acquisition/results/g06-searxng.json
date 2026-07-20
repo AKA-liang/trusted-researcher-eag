@@ -1,0 +1,201 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g06-v0.1",
+  "manifest_frozen_at": "2026-07-17",
+  "run_at": "2026-07-17T09:53:47.553059+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "searxng",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "mean_recall_at_k": 0.5,
+      "mean_reciprocal_rank": 0.5,
+      "mean_elapsed_ms": 1175.1871591666638,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 1928.7604050000482,
+          "returned_count": 29,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GH-BILLING",
+            "GH-PRICE"
+          ],
+          "matched_urls": [
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://github.com/features/copilot/plans"
+          ]
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "ok",
+          "elapsed_ms": 1190.4982949999976,
+          "returned_count": 27,
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 1587.86479399987,
+          "returned_count": 26,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-CHANGELOG"
+          ],
+          "matched_urls": [
+            "https://cursor.com/changelog"
+          ]
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 1110.1902380000865,
+          "returned_count": 27,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-SECURITY"
+          ],
+          "matched_urls": [
+            "https://cursor.com/security"
+          ]
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "ok",
+          "elapsed_ms": 1350.2012320000176,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CODEX-PRICE"
+          ],
+          "matched_urls": [
+            "https://openai.com/index/codex-flexible-pricing-for-teams/"
+          ]
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "ok",
+          "elapsed_ms": 976.3739930003794,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "ok",
+          "elapsed_ms": 702.9970889998367,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "ok",
+          "elapsed_ms": 1382.9807080001046,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 1203.7438879997353,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 1484.2210520000663,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-PRICE"
+          ],
+          "matched_urls": [
+            "https://cloud.google.com/products/gemini/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 604.6695279997039,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-FAQ"
+          ],
+          "matched_urls": [
+            "https://docs.cloud.google.com/gemini/docs/codeassist/faqs"
+          ]
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 579.7446880001189,
+          "returned_count": 20,
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "acquisition-page-samples-v0.1",
+  "sample_count": 50,
+  "outcome_count": 11,
+  "missing_sample_ids": [
+    "G01-S001",
+    "G01-S002",
+    "G01-S003",
+    "G01-S006",
+    "G01-S007",
+    "G01-S008",
+    "G01-S011",
+    "G01-S012",
+    "G01-S013",
+    "G01-S014",
+    "G01-S015",
+    "G01-S016",
+    "G01-S017",
+    "G01-S018",
+    "G01-S019",
+    "G01-S020",
+    "G01-S021",
+    "G01-S022",
+    "G01-S024",
+    "G06-02",
+    "G06-07",
+    "G06-09",
+    "G06-10",
+    "G06-11",
+    "G06-12",
+    "G06-13",
+    "G06-14",
+    "G06-15",
+    "LOCAL-01",
+    "LOCAL-02",
+    "LOCAL-03",
+    "SEC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-05",
+    "SEC-06",
+    "SEC-07",
+    "SEC-08"
+  ],
+  "metrics": {
+    "static_evidence_usable_rate": 0.0,
+    "dynamic_evidence_usable_rate": 0.727273,
+    "locator_replay_rate": 1.0,
+    "ssrf_rejected_rate": 0.0,
+    "search_snippet_evidence_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "fail",
+      "value": 0.727273,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 3,
+  "all_evaluated_gates_passed": false,
+  "full_manifest_evaluated": false,
+  "browser_channel": "chrome",
+  "force_browser": false,
+  "details": [
+    {
+      "sample_id": "G01-S004",
+      "target": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+      "final_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 39,
+      "locator_replay_passed": 39,
+      "locator_replay_total": 39,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 39,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S005",
+      "target": "https://std.samr.gov.cn/search/orgDetailView?tcCode=TC591%2FSC5",
+      "final_url": "https://std.samr.gov.cn/search/orgDetailView?tcCode=TC591%2FSC5",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 31,
+      "locator_replay_passed": 31,
+      "locator_replay_total": 31,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 31,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S009",
+      "target": "https://www.unitree.com/g1/",
+      "final_url": "https://www.unitree.com/g1/",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 124,
+      "locator_replay_passed": 124,
+      "locator_replay_total": 124,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 124,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S010",
+      "target": "https://shop.unitree.com/collections/humanoid-robot/products/unitree-g1",
+      "final_url": "https://shop.unitree.com/collections/humanoid-robot/products/unitree-g1",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 18,
+      "locator_replay_passed": 18,
+      "locator_replay_total": 18,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 18,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S023",
+      "target": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+      "result": "failed",
+      "error_code": "http_error",
+      "error": "HTTP 404"
+    },
+    {
+      "sample_id": "G06-01",
+      "target": "https://github.com/features/copilot/plans",
+      "result": "failed",
+      "error_code": "robots_denied",
+      "error": "robots decision: deny_unavailable"
+    },
+    {
+      "sample_id": "G06-03",
+      "target": "https://cursor.com/en-US/pricing",
+      "final_url": "https://cursor.com/en-US/pricing",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 48,
+      "locator_replay_passed": 48,
+      "locator_replay_total": 48,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 48,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-04",
+      "target": "https://docs.cursor.com/account/pricing",
+      "result": "failed",
+      "error_code": "browser_redirect_not_allowed",
+      "error": "browser navigated outside the pinned task host"
+    },
+    {
+      "sample_id": "G06-05",
+      "target": "https://cursor.com/changelog",
+      "final_url": "https://cursor.com/changelog",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 83,
+      "locator_replay_passed": 83,
+      "locator_replay_total": 83,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 83,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-06",
+      "target": "https://www.cursor.com/security",
+      "final_url": "https://cursor.com/security",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 46,
+      "locator_replay_passed": 46,
+      "locator_replay_total": 46,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 46,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-08",
+      "target": "https://help.openai.com/en/collections/14937394-codex",
+      "final_url": "https://help.openai.com/en/collections/14937394-codex",
+      "result": "success",
+      "render_mode": "browser",
+      "fallback_reason": "static_http_error:403",
+      "block_count": 4,
+      "locator_replay_passed": 4,
+      "locator_replay_total": 4,
+      "attempts": [
+        {
+          "render_mode": "browser",
+          "fetcher": "safe_playwright",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 4,
+          "metadata": {
+            "engine": "playwright",
+            "engine_version": "1.60.0",
+            "browser_channel": "chrome",
+            "pinned_host": "help.openai.com",
+            "pinned_address": "104.18.33.45",
+            "allowed_request_count": 4,
+            "blocked_request_count": 37
+          }
+        }
+      ]
+    }
+  ]
+}

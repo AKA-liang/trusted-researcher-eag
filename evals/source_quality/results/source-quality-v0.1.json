@@ -1,0 +1,256 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "source-quality-v0.1",
+  "manifest_sha256": "f2a634e8fec41abd23f24b9b3a59b02b7a8192f45b73e1918e54f9ee1058f474",
+  "frozen": true,
+  "classification_sample_count": 18,
+  "classification_accuracy": 1.0,
+  "classification_results": [
+    {
+      "id": "C01",
+      "expected": "official_product",
+      "predicted": "official_product",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_matches_research_subject",
+        "official_product_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C02",
+      "expected": "official_policy",
+      "predicted": "official_policy",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_matches_research_subject",
+        "official_policy_path_or_title",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C03",
+      "expected": "official_policy",
+      "predicted": "official_policy",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_matches_research_subject",
+        "official_policy_path_or_title",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C04",
+      "expected": "regulatory_filing",
+      "predicted": "regulatory_filing",
+      "matched": true,
+      "reasons": [
+        "government_or_regulatory_domain",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C05",
+      "expected": "government",
+      "predicted": "government",
+      "matched": true,
+      "reasons": [
+        "government_or_regulatory_domain",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C06",
+      "expected": "academic",
+      "predicted": "academic",
+      "matched": true,
+      "reasons": [
+        "academic_publisher_or_education_domain",
+        "funding_and_author_conflicts_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C07",
+      "expected": "independent_journalism",
+      "predicted": "independent_journalism",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_is_configured_independent_media",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C08",
+      "expected": "community",
+      "predicted": "community",
+      "matched": true,
+      "reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C09",
+      "expected": "community",
+      "predicted": "community",
+      "matched": true,
+      "reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C10",
+      "expected": "community",
+      "predicted": "community",
+      "matched": true,
+      "reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C11",
+      "expected": "competitor_content",
+      "predicted": "competitor_content",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_is_configured_competitor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C12",
+      "expected": "vendor_marketing",
+      "predicted": "vendor_marketing",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C13",
+      "expected": "vendor_marketing",
+      "predicted": "vendor_marketing",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C14",
+      "expected": "press_release_syndication",
+      "predicted": "press_release_syndication",
+      "matched": true,
+      "reasons": [
+        "known_press_release_syndication_domain",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C15",
+      "expected": "seo_aggregator",
+      "predicted": "seo_aggregator",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_is_configured_seo_or_aggregator",
+        "traffic_lead_generation_or_affiliate_incentive_is_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C16",
+      "expected": "seo_aggregator",
+      "predicted": "seo_aggregator",
+      "matched": true,
+      "reasons": [
+        "publisher_domain_is_configured_seo_or_aggregator",
+        "traffic_lead_generation_or_affiliate_incentive_is_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C17",
+      "expected": "independent_analysis",
+      "predicted": "independent_analysis",
+      "matched": true,
+      "reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    },
+    {
+      "id": "C18",
+      "expected": "seo_aggregator",
+      "predicted": "seo_aggregator",
+      "matched": true,
+      "reasons": [
+        "multiple_seo_or_affiliate_style_title_and_path_signals",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ]
+    }
+  ],
+  "duplicate_sample_count": 35,
+  "expected_independent_cluster_count": 15,
+  "predicted_independent_cluster_count": 15,
+  "near_duplicate_metrics": {
+    "true_positive": 30,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 565,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "predicted_cluster_by_sample": {
+    "G01-A": "cluster-001",
+    "G01-B": "cluster-001",
+    "G01-C": "cluster-001",
+    "G02-A": "cluster-002",
+    "G02-B": "cluster-002",
+    "G02-C": "cluster-002",
+    "G03-A": "cluster-003",
+    "G03-B": "cluster-003",
+    "G03-C": "cluster-003",
+    "G04-A": "cluster-004",
+    "G04-B": "cluster-004",
+    "G04-C": "cluster-004",
+    "G05-A": "cluster-005",
+    "G05-B": "cluster-005",
+    "G05-C": "cluster-005",
+    "G06-A": "cluster-006",
+    "G06-B": "cluster-006",
+    "G06-C": "cluster-006",
+    "G07-A": "cluster-007",
+    "G07-B": "cluster-007",
+    "G07-C": "cluster-007",
+    "G08-A": "cluster-008",
+    "G08-B": "cluster-008",
+    "G08-C": "cluster-008",
+    "G09-A": "cluster-009",
+    "G09-B": "cluster-009",
+    "G09-C": "cluster-009",
+    "G10-A": "cluster-010",
+    "G10-B": "cluster-010",
+    "G10-C": "cluster-010",
+    "U01": "cluster-011",
+    "U02": "cluster-012",
+    "U03": "cluster-013",
+    "U04": "cluster-014",
+    "U05": "cluster-015"
+  },
+  "acceptance": {
+    "minimum_classification_accuracy": 0.9,
+    "minimum_near_duplicate_f1": 0.9
+  },
+  "gates": {
+    "classification_accuracy": true,
+    "near_duplicate_f1": true
+  },
+  "passed": true
+}

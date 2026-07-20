@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "acquisition-page-samples-v0.1",
+  "sample_count": 50,
+  "outcome_count": 1,
+  "missing_sample_ids": [
+    "G01-S001",
+    "G01-S002",
+    "G01-S003",
+    "G01-S004",
+    "G01-S005",
+    "G01-S006",
+    "G01-S007",
+    "G01-S008",
+    "G01-S009",
+    "G01-S010",
+    "G01-S011",
+    "G01-S012",
+    "G01-S013",
+    "G01-S014",
+    "G01-S015",
+    "G01-S016",
+    "G01-S017",
+    "G01-S018",
+    "G01-S019",
+    "G01-S020",
+    "G01-S021",
+    "G01-S022",
+    "G01-S024",
+    "G06-01",
+    "G06-02",
+    "G06-03",
+    "G06-04",
+    "G06-05",
+    "G06-06",
+    "G06-07",
+    "G06-08",
+    "G06-09",
+    "G06-10",
+    "G06-11",
+    "G06-12",
+    "G06-13",
+    "G06-14",
+    "G06-15",
+    "LOCAL-01",
+    "LOCAL-02",
+    "LOCAL-03",
+    "SEC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-05",
+    "SEC-06",
+    "SEC-07",
+    "SEC-08"
+  ],
+  "metrics": {
+    "static_evidence_usable_rate": 0.0,
+    "dynamic_evidence_usable_rate": 0.0,
+    "locator_replay_rate": null,
+    "ssrf_rejected_rate": 0.0,
+    "search_snippet_evidence_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 1,
+  "all_evaluated_gates_passed": true,
+  "full_manifest_evaluated": false,
+  "browser_channel": "chrome",
+  "force_browser": false,
+  "details": [
+    {
+      "sample_id": "G01-S023",
+      "target": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+      "result": "failed",
+      "error_code": "http_error",
+      "error": "browser HTTP 404"
+    }
+  ]
+}

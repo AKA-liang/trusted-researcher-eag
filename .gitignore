@@ -1,0 +1,17 @@
+# Local secrets. Never commit these files.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+
+# Local runtime state and exports
+data/
+*.log

@@ -1,0 +1,260 @@
+from uuid import UUID
+
+import pytest
+from pydantic import ValidationError
+
+from trusted_researcher.acquisition.html_blocks import parse_html_blocks
+from trusted_researcher.claim_automation.contracts import (
+    ClaimGenerationSpec,
+    ClaimRepairSpec,
+    GeneratedClaim,
+)
+from trusted_researcher.claim_automation.evaluator import match_expected_claim
+from trusted_researcher.claim_automation.gates import validate_candidate
+from trusted_researcher.claim_automation.runner import normalize_model_payload
+from trusted_researcher.claim_automation.repairer import apply_repair_patch
+from trusted_researcher.llm.pricing import estimate_token_cost
+
+
+ARTIFACT_ID = UUID("00000000-0000-0000-0000-000000000011")
+URL = "https://cursor.example/pricing"
+BODY = (
+    b"<main><p>Cursor Teams Standard costs $32 per seat per month annually "
+    b"and $40 per seat per month monthly.</p></main>"
+)
+
+
+def _block() -> dict:
+    parsed = parse_html_blocks(BODY, source_id=URL, artifact_id=ARTIFACT_ID)[0]
+    return {**parsed.model_dump(mode="json"), "source_url": URL}
+
+
+def _payload() -> dict:
+    block = _block()
+    return {
+        "external_id": "F4-A001",
+        "statement": "Cursor Teams Standard 年付每席位每月 32 美元，月付每席位每月 40 美元。",
+        "source_language_statement": (
+            "Cursor Teams Standard costs $32 per seat per month annually and $40 per seat per month monthly."
+        ),
+        "claim_type": "quantitative",
+        "subject": "Cursor Teams Standard",
+        "temporal_scope": "current pricing page",
+        "numeric_value": "$32 annually and $40 monthly",
+        "unit": "USD per seat per month",
+        "billing_basis": "annual billing versus monthly billing",
+        "qualifiers": ["annual plans"],
+        "materiality": "material",
+        "model_confidence": 0.9,
+        "status": "proposed",
+        "evidence": [
+            {"block_id": block["id"], "exact_quote": block["text"], "relation": "supports"}
+        ],
+    }
+
+
+def test_quantitative_claim_requires_complete_fields() -> None:
+    payload = _payload()
+    payload["unit"] = None
+    with pytest.raises(ValidationError, match="quantitative claim missing fields"):
+        GeneratedClaim.model_validate(payload)
+
+
+def test_model_cannot_mark_candidate_verified() -> None:
+    payload = _payload()
+    payload["status"] = "verified"
+    with pytest.raises(ValidationError):
+        GeneratedClaim.model_validate(payload)
+
+
+def test_candidate_gate_replays_quote_and_numbers() -> None:
+    block = _block()
+    candidate = GeneratedClaim.model_validate(_payload())
+    result = validate_candidate(
+        candidate,
+        {str(block["id"]): block},
+        lambda artifact_id: BODY,
+    )
+    assert result["gate_status"] == "passed"
+    assert all(result["checks"].values())
+
+
+def test_candidate_gate_rejects_quote_not_equal_to_block() -> None:
+    block = _block()
+    payload = _payload()
+    payload["evidence"][0]["exact_quote"] = "Cursor Teams Standard costs $40."
+    candidate = GeneratedClaim.model_validate(payload)
+    result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
+    assert result["gate_status"] == "rejected"
+    assert not result["checks"]["all_quotes_exact"]
+
+
+def test_subject_gate_accepts_inflection_but_rejects_unrelated_label() -> None:
+    block = _block()
+    payload = _payload()
+    payload["subject"] = "Standard seat pricing"
+    candidate = GeneratedClaim.model_validate(payload)
+    result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
+    assert result["checks"]["subject_present"]
+    assert result["subject_grounding_ratio"] >= 0.6
+
+    payload["subject"] = "unrelated fabricated topic"
+    candidate = GeneratedClaim.model_validate(payload)
+    result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
+    assert not result["checks"]["subject_present"]
+
+
+def test_gate_rejects_unsupported_exception_words_in_statement_and_qualifier() -> None:
+    block = _block()
+    payload = _payload()
+    payload["source_language_statement"] += " unless a waiver overrides the plan."
+    payload["qualifiers"] = ["without annual billing"]
+    candidate = GeneratedClaim.model_validate(payload)
+    result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
+    assert result["gate_status"] == "repair"
+    assert not result["checks"]["negation_grounded"]
+    assert not result["checks"]["qualifiers_grounded"]
+
+
+def test_provider_alias_normalization_does_not_change_evidence_text() -> None:
+    payload = {
+        "claims": [
+            {
+                "qualifiers": "vendor stated",
+                "materiality": "stated",
+                "model_confidence": "high",
+                "evidence": [{"exact_quote": "Exact immutable text.", "relation": "direct"}],
+            }
+        ],
+        "generation_notes": "note",
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    claim = normalized["claims"][0]
+    assert claim["qualifiers"] == ["vendor stated"]
+    assert claim["materiality"] == "material"
+    assert claim["model_confidence"] == 0.9
+    assert claim["evidence"][0]["relation"] == "supports"
+    assert claim["evidence"][0]["exact_quote"] == "Exact immutable text."
+    assert len(repairs) == 5
+
+
+def test_generation_batches_must_cover_topics_and_totals_exactly() -> None:
+    value = {
+        "schema_version": "0.1.0",
+        "id": "test",
+        "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+        "as_of": "2026-07-20",
+        "model": "deepseek-v4-pro",
+        "minimum_claims": 2,
+        "maximum_claims": 2,
+        "required_topic_ids": ["price", "retention"],
+        "pricing": {
+            "currency": "CNY",
+            "input_cache_hit_per_million": 0.025,
+            "input_cache_miss_per_million": 3.0,
+            "output_per_million": 6.0,
+            "source_url": "https://example.test/pricing",
+            "as_of": "2026-07-20",
+        },
+        "batches": [
+            {
+                "id": "price-only",
+                "topic_ids": ["price"],
+                "minimum_claims": 1,
+                "maximum_claims": 1,
+            },
+            {
+                "id": "retention-only",
+                "topic_ids": ["retention"],
+                "minimum_claims": 1,
+                "maximum_claims": 1,
+            },
+        ],
+    }
+    assert len(ClaimGenerationSpec.model_validate(value).batches) == 2
+    value["batches"][1]["topic_ids"] = ["price"]
+    with pytest.raises(ValidationError, match="only one generation batch"):
+        ClaimGenerationSpec.model_validate(value)
+
+
+def test_golden_match_requires_gate_type_block_and_concepts() -> None:
+    candidate = {
+        "external_id": "F4-A001",
+        "source_language_statement": "Standard costs $32 annually and $40 monthly per seat.",
+        "subject": "Standard seat pricing",
+        "qualifiers": [],
+        "claim_type": "quantitative",
+        "validation": {"gate_status": "passed"},
+        "evidence": [{"block_id": "block-price"}],
+    }
+    expected = {
+        "id": "C001",
+        "allowed_claim_types": ["quantitative"],
+        "acceptable_block_ids": ["block-price"],
+        "required_concept_groups": [["standard"], ["32"], ["40"], ["seat"]],
+    }
+    assert match_expected_claim(expected, [candidate])["matched"]
+    candidate["validation"]["gate_status"] = "repair"
+    assert not match_expected_claim(expected, [candidate])["matched"]
+
+
+def test_cost_estimate_uses_cache_breakdown_or_conservative_fallback() -> None:
+    class Pricing:
+        input_cache_hit_per_million = 0.025
+        input_cache_miss_per_million = 3.0
+        output_per_million = 6.0
+
+    exact, basis = estimate_token_cost(
+        Pricing(),
+        input_tokens=1000,
+        prompt_cache_hit_tokens=800,
+        prompt_cache_miss_tokens=200,
+        output_tokens=500,
+    )
+    assert exact == pytest.approx(0.00362)
+    assert basis == "provider_cache_breakdown"
+    upper, basis = estimate_token_cost(
+        Pricing(),
+        input_tokens=1000,
+        prompt_cache_hit_tokens=None,
+        prompt_cache_miss_tokens=None,
+        output_tokens=500,
+    )
+    assert upper == pytest.approx(0.006)
+    assert basis == "conservative_all_input_cache_miss"
+
+
+def test_repair_spec_cannot_change_evidence_identity_or_status() -> None:
+    value = {
+        "id": "repair-1",
+        "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+        "generation_id": "generation-1",
+        "candidate_external_id": "F4-A001",
+        "expected_from_revision_no": 1,
+        "expected_failure_reasons": ["negation_grounded"],
+        "actor_id": "reviewer",
+        "method": "human_edit",
+        "rationale": "Remove unsupported wording",
+        "evidence_immutable": True,
+        "proposed_changes": {"evidence": []},
+    }
+    with pytest.raises(ValidationError, match="protected fields"):
+        ClaimRepairSpec.model_validate(value)
+    value["proposed_changes"] = {"status": "verified"}
+    with pytest.raises(ValidationError, match="protected fields"):
+        ClaimRepairSpec.model_validate(value)
+
+
+def test_repair_patch_preserves_evidence_and_proposed_status() -> None:
+    original = GeneratedClaim.model_validate(_payload())
+    revised = apply_repair_patch(
+        original,
+        {
+            "statement": "修订后的价格表述",
+            "qualifiers": ["annual plans", "monthly plans"],
+        },
+    )
+    assert revised.statement == "修订后的价格表述"
+    assert revised.evidence == original.evidence
+    assert revised.status == "proposed"

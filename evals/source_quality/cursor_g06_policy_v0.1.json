@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1.0",
+  "subject_domains": [
+    "anysphere.inc",
+    "cursor.com"
+  ],
+  "competitor_domains": [
+    "augmentcode.com"
+  ],
+  "vendor_marketing_domains": [
+    "aivy.com.au",
+    "checkmarx.com",
+    "conductatlas.com",
+    "decode.agency",
+    "digitalapplied.com",
+    "digitalbricks.ai",
+    "learncursor.dev",
+    "mintmcp.com",
+    "opsera.ai",
+    "safeguard.sh",
+    "strac.io",
+    "systemprompt.io",
+    "techjacksolutions.com",
+    "tensoria.fr"
+  ],
+  "independent_media_domains": [],
+  "seo_aggregator_domains": [
+    "checkthat.ai",
+    "criticnest.com",
+    "future-stack-reviews.com",
+    "tech-insider.org"
+  ]
+}

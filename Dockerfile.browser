@@ -1,0 +1,26 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+    TR_BROWSER_EXECUTABLE=/usr/bin/chromium
+
+WORKDIR /app
+
+COPY pyproject.toml ./
+COPY src ./src
+COPY evals ./evals
+
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources && \
+    apt-get -o Acquire::Retries=5 update && \
+    apt-get -o Acquire::Retries=5 install -y --no-install-recommends ca-certificates chromium fonts-noto-cjk && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --create-home --uid 10001 app && \
+    python -m pip install --no-cache-dir ".[browser]" && \
+    chown -R app:app /app
+
+USER app
+
+ENTRYPOINT ["python", "-m", "trusted_researcher.acquisition.sample_runner"]
+CMD ["--help"]

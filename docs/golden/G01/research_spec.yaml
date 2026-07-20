@@ -1,0 +1,129 @@
+id: G01
+title: 中国人形机器人商业化研究
+version: "0.2"
+status: audited_internal_benchmark
+as_of: "2026-07-17"
+audited_at: "2026-07-19"
+timezone: Asia/Shanghai
+language: zh-CN
+
+user_question: >-
+  截至 2026-07-17，中国人形机器人未来三年的商业化条件、主要参与者、
+  真实落地进展、竞争格局和风险是什么？必须区分展示、试点、订单、交付与收入。
+
+decision_audience:
+  - 创业者
+  - 产品经理
+  - 行业分析人员
+  - 投资研究人员
+
+decision_use:
+  - 判断行业当前所处商业化阶段
+  - 识别未来三年的优先场景与关键条件
+  - 比较主要厂商公开证据的强弱
+  - 建立持续跟踪指标，而非给出证券买卖建议
+
+scope:
+  geography: 中国大陆为主，海外只用于能力与成熟度对照
+  time_window: 2023-01-01 至 2026-07-17；预测窗口为 2026-07-18 至 2029-07-17
+  included:
+    - 双足或轮式、具有人形上身并面向通用或多任务的具身智能机器人
+    - 工业制造、仓储物流、商业服务、科研教育等商业化场景
+    - 政策、标准、产品、订单、交付、收入、客户部署、技术与经济约束
+  excluded:
+    - 仅讨论传统固定式工业机器人而不涉及人形平台
+    - 无法追溯原始出处的社交媒体数字
+    - 单纯依据融资估值判断竞争力
+    - 个股价格预测与投资建议
+
+required_distinctions:
+  - demo
+  - pilot
+  - paid_order
+  - production
+  - shipment
+  - installation
+  - delivery
+  - recognized_revenue
+  - repeat_deployment
+  - customer_validated_roi
+
+commercialization_scale:
+  - level: 1
+    name: 展示
+    acceptance: 在受控环境完成预设动作
+  - level: 2
+    name: 试点
+    acceptance: 进入真实工作环境进行训练或验证
+  - level: 3
+    name: 付费订单
+    acceptance: 有合同、采购或收费数据服务证据
+  - level: 4
+    name: 交付与收入
+    acceptance: 有销售量、交付或财务报表中的收入确认
+  - level: 5
+    name: 可复制部署
+    acceptance: 使用方披露复购、稳定运行、效率提升、TCO 或回收期
+  - level: 6
+    name: 广泛规模化
+    acceptance: 跨行业常态部署，标准、服务网络和经济模型成熟
+
+evidence_hierarchy:
+  tier_1:
+    - 政府正式文件和国家标准系统
+    - 审计年报、交易所公告和正式财务披露
+    - 客户方公开披露的部署和运营指标
+    - 原始研究论文与正式技术报告
+  tier_2:
+    - 企业官方产品页、新闻稿和采购公告
+    - 独立研究机构的公开方法与统计
+    - 地方政府对企业或场景的实地报道
+  tier_3:
+    - 权威媒体采访和行业协会观点
+  tier_4:
+    - 未披露方法的二次转载、营销材料与社交媒体
+
+source_policy:
+  minimum_primary_sources: 10
+  minimum_source_types: 4
+  require_customer_side_evidence: true
+  require_counterevidence: true
+  require_locator_for_quantitative_claims: true
+  allow_single_source_claim: true
+  single_source_claim_rule: 必须明确标注为单一来源，并限制外推范围
+
+forecast_policy:
+  method: 条件式情景推演，不输出单点市场规模或证券价格
+  scenarios:
+    - conservative
+    - base
+    - accelerated
+  required_components:
+    - 触发条件
+    - 可观测指标
+    - 反证条件
+    - 置信度
+  horizon: 3 years
+
+known_failure_modes:
+  - 用舞台展示代替真实落地
+  - 用意向合作代替付费订单
+  - 用计划产能代替实际产量
+  - 用产量代替出货、安装、交付或收入
+  - 用厂商自报能力代替客户侧运营指标
+  - 用政策目标代替市场需求
+  - 用单一公司收入外推全行业盈利
+  - 混用双足、轮式、全尺寸和半尺寸产品口径
+  - 混用全球出货、安装和中国市场数字
+
+completion_criteria:
+  - 回答当前商业化阶段并给出证据边界
+  - 至少覆盖政策、标准、厂商、客户场景、财务和技术六类证据
+  - 所有核心数字可追溯到页面、章节或网页位置
+  - 明确展示至少三个冲突或证据缺口
+  - 给出未来三年的条件式判断与观察指标
+  - 报告包含来源清单、限制条件和进一步问题
+  - 主要报告界面通过结构与浏览器验证
+
+disclaimer: >-
+  本研究用于产品、行业和商业判断，不构成证券、期货、基金或其他金融产品的投资建议。

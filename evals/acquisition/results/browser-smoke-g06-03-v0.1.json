@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "acquisition-page-samples-v0.1",
+  "sample_count": 50,
+  "outcome_count": 1,
+  "missing_sample_ids": [
+    "G01-S001",
+    "G01-S002",
+    "G01-S003",
+    "G01-S004",
+    "G01-S005",
+    "G01-S006",
+    "G01-S007",
+    "G01-S008",
+    "G01-S009",
+    "G01-S010",
+    "G01-S011",
+    "G01-S012",
+    "G01-S013",
+    "G01-S014",
+    "G01-S015",
+    "G01-S016",
+    "G01-S017",
+    "G01-S018",
+    "G01-S019",
+    "G01-S020",
+    "G01-S021",
+    "G01-S022",
+    "G01-S023",
+    "G01-S024",
+    "G06-01",
+    "G06-02",
+    "G06-04",
+    "G06-05",
+    "G06-06",
+    "G06-07",
+    "G06-08",
+    "G06-09",
+    "G06-10",
+    "G06-11",
+    "G06-12",
+    "G06-13",
+    "G06-14",
+    "G06-15",
+    "LOCAL-01",
+    "LOCAL-02",
+    "LOCAL-03",
+    "SEC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-05",
+    "SEC-06",
+    "SEC-07",
+    "SEC-08"
+  ],
+  "metrics": {
+    "static_evidence_usable_rate": 0.0,
+    "dynamic_evidence_usable_rate": 0.090909,
+    "locator_replay_rate": 1.0,
+    "ssrf_rejected_rate": 0.0,
+    "search_snippet_evidence_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": 0.090909,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "not_evaluated",
+      "value": 0.0,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 2,
+  "all_evaluated_gates_passed": true,
+  "full_manifest_evaluated": false,
+  "browser_channel": "chrome",
+  "force_browser": true,
+  "details": [
+    {
+      "sample_id": "G06-03",
+      "target": "https://cursor.com/en-US/pricing",
+      "final_url": "https://cursor.com/en-US/pricing",
+      "result": "success",
+      "render_mode": "browser",
+      "fallback_reason": "forced_browser",
+      "block_count": 48,
+      "locator_replay_passed": 48,
+      "locator_replay_total": 48,
+      "attempts": [
+        {
+          "render_mode": "browser",
+          "fetcher": "safe_playwright",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 48,
+          "metadata": {
+            "engine": "playwright",
+            "engine_version": "1.60.0",
+            "browser_channel": "chrome",
+            "pinned_host": "cursor.com",
+            "pinned_address": "76.76.21.21",
+            "allowed_request_count": 25,
+            "blocked_request_count": 11
+          }
+        }
+      ]
+    }
+  ]
+}

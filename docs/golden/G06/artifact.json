@@ -1,0 +1,151 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "AI编程产品选型：先以 Copilot 建基线，再按工作流试点 Cursor、Codex、Claude 与 Gemini",
+    "description": "截至2026-07-20，面向20人私有代码团队的价格、能力、用量、隐私与治理证据链研究。",
+    "generatedAt": "2026-07-20T18:30:00+08:00",
+    "blocks": [
+      {"id":"title","type":"markdown","layout":"full","body":"# AI编程产品选型：先以 Copilot 建基线，再按工作流试点 Cursor、Codex、Claude 与 Gemini"},
+      {"id":"executive_summary","type":"markdown","layout":"full","body":"## Executive Summary\n\n**对默认假设——20人、私有代码、GitHub托管、IDE混用——GitHub Copilot Business 是最合适的采购基线，不是无条件总冠军。**它的20席12个月基础费为4,560美元，和Gemini Code Assist Standard并列最低；组织池每月由每席1,900 AI Credits汇总，超额价格为每Credit 0.01美元，且团队数据不用于训练。GitHub托管、PR、CLI、多IDE与组织策略在同一控制面，导入成本最低。\n\n真正的选择取决于工作流。Cursor Teams适合愿意统一到agent-first编辑器并使用云代理、自动化和Bugbot的团队；Codex Business适合把本地编码、云端委派和ChatGPT工作台合并采购；Claude Team适合终端优先、跨IDE和本地执行；Gemini Standard适合Google Cloud与重视明确quota的团队，Enterprise才增加私有代码定制。\n\n订阅底价不是总拥有成本。五个标准团队方案的20席年付基础费分别为：Copilot 4,560美元、Cursor 7,680美元、Codex 4,800美元、Claude 4,800美元、Gemini 4,560美元。Cursor、Codex Business和Claude Team的公开包含用量不足以直接换算全年任务成本；即使Copilot与Gemini公开了计量单位，一次任务消耗仍取决于模型、复杂度和代理轨迹。\n\n隐私门槛都可达，但条件不同。Cursor必须强制Privacy Mode且仍有滥用调查、非ZDR模型和索引元数据例外；Claude商业服务标准保留30天并在本地默认保存30天明文会话；Gemini默认无状态但有遥测且处理地域不保证；Codex高级保留、驻留与审计控制主要在Enterprise；Copilot的第三方模型ZDR也存在预览功能边界。\n\n公开研究不能证明哪款产品在该团队创造最高ROI。METR早期RCT、其2026方法更新与2026元分析共同说明生产力高度依赖任务、开发者和版本。建议只采购短期可退出的基线与试点席位，用30天真实仓库对照数据决定扩容。"},
+      {"id":"headline_metrics","type":"metric-strip","layout":"full","cardIds":["lowest_base","products_reviewed","explicit_quota","evidence_gaps"]},
+      {"id":"classification_intro","type":"markdown","layout":"full","body":"## 先统一分析单位：比较产品，不比较模型名称\n\n同一个Claude、GPT或Gemini模型可以出现在多个产品中，但编辑器、CLI、云代理、代码评审、权限、数据流和计费由产品决定。把‘可调用同一模型’写成‘产品能力相同’会直接导致错误选型。下面按可采购产品及其当前团队方案比较。"},
+      {"id":"workflow_table","type":"table","layout":"full","tableId":"workflow_table"},
+      {"id":"cost_intro","type":"markdown","layout":"full","body":"## 基础费：价格可复算，总成本仍未知\n\n所有数字按20席×12个月计算，采用公开年付/12个月承诺价，排除税、促销、迁移、API、第三方模型和超额使用。Gemini的小时许可费按官方口径乘730小时/月。Cursor的月付与年付差额最大；Copilot当前已转向AI Credits，不能继续沿用旧premium requests资料。下图只比较可复算的基础订阅费，不表示总拥有成本或产品价值排名。"},
+      {"id":"cost_chart","type":"chart","layout":"full","chartId":"annual_base_cost"},
+      {"id":"cost_table","type":"table","layout":"full","tableId":"cost_table"},
+      {"id":"privacy_intro","type":"markdown","layout":"full","body":"## 私有代码：不要只问‘会不会训练’，还要问保留、地域与例外\n\n五款产品都有合格的商业路径，但‘不训练’不等于‘绝不保留’。采购门槛应同时检查：默认训练状态、服务端保留、端点缓存、风险分类器、非ZDR模型、日志、处理地域和管理员能否强制配置。"},
+      {"id":"privacy_table","type":"table","layout":"full","tableId":"privacy_table"},
+      {"id":"governance_intro","type":"markdown","layout":"full","body":"## 治理：标准团队版能上线，精细控制常在Enterprise\n\n20人团队通常不必一开始就买Enterprise，但要避免把高级控制想当然地算进标准版。SCIM、细粒度RBAC、审计API、数据驻留、网络控制或私有仓库定制，在不同产品中常是Enterprise边界。"},
+      {"id":"governance_table","type":"table","layout":"full","tableId":"governance_table"},
+      {"id":"usage_intro","type":"markdown","layout":"full","body":"## 用量风险：能看到计量单位，仍不等于能预测一项任务的成本\n\nGemini公开的每日quota最明确，Copilot公开了Credit池和超额单价；Cursor公开两个池但未公开Standard精确池量，Codex Business与Claude Team也没有稳定公开task/token配额。一次用户提示还可能触发多次模型请求，因此采购前必须测量‘每个被接受任务的实际成本’。"},
+      {"id":"usage_table","type":"table","layout":"full","tableId":"usage_table"},
+      {"id":"productivity_intro","type":"markdown","layout":"full","body":"## 独立生产力证据：结论是‘必须试点’，不是‘AI没用’\n\nMETR在16名熟悉大型开源仓库的资深开发者、246个真实任务上发现，使用早期2025工具平均慢19%；该研究主要涉及当时的Cursor与Claude模型，明确不支持外推到所有场景。METR在2026年又认为较新工具可能带来加速，但新实验有严重选择偏差，只能提供很弱的量级证据。另一份2026元分析汇总23项研究，发现平均生产力效应为正但异质性显著，开源与企业场景增益更小。\n\n三者并不要求我们放弃AI编程，而是要求用真实任务、质量指标和对照数据代替厂商benchmark或主观‘感觉更快’。"},
+      {"id":"conflicts_table","type":"table","layout":"full","tableId":"conflicts_table"},
+      {"id":"recommendation_intro","type":"markdown","layout":"full","body":"## 分场景建议\n\n不要一次性给20人绑定单一高阶套餐。先用最接近现有工作流的标准方案建立基线，再对差异最大的代理工作流做小队试点。以下建议是条件式映射。"},
+      {"id":"scenario_table","type":"table","layout":"full","tableId":"scenario_table"},
+      {"id":"pilot_intro","type":"markdown","layout":"full","body":"## 30天试点：用质量守门，再看速度和成本\n\n建议选10名开发者，按资历和工作流分层，覆盖小缺陷、多文件功能、测试、重构、仓库入门、PR评审和CI/终端自动化。冻结产品版本、模型、隐私和预算设置；使用基线期或可比对照组。扩容门槛不是‘大家喜欢’，而是质量不下降且每个被接受任务的成本与周期改善达到团队预设阈值。"},
+      {"id":"pilot_table","type":"table","layout":"full","tableId":"pilot_table"},
+      {"id":"next_steps","type":"markdown","layout":"full","body":"## Recommended next steps\n\n1. 以Copilot Business作为默认基线，先为10人开30天可退出试点，并关闭未批准的付费超额。\n2. 根据团队主工作流只选择一个挑战者：编辑器统一选Cursor，终端优先选Claude，云端委派与通用工作台选Codex，Google Cloud选Gemini。\n3. 安全负责人冻结组织级训练、模型、MCP、网络和预算设置，保存配置快照。\n4. 每周复核任务级用量、返工、缺陷与主动时间；第30天按‘质量→成本→速度→体验’顺序决策。\n5. 只有标准版确实缺少必需控制时再谈Enterprise报价。"},
+      {"id":"further_questions","type":"markdown","layout":"full","body":"## Further questions\n\n- 团队的仓库是否全部在GitHub，还是GitLab/Bitbucket也必须是一等公民？\n- 是否允许统一编辑器，还是必须保留多IDE？\n- 云代理能否访问生产网络、包仓库和密钥，谁审批？\n- 是否有数据驻留、ZDR、SCIM、审计API或IP赔偿的硬性合同要求？\n- 过去四周各类开发任务的基线周期、返工和缺陷是多少？\n- 可接受的年度用量浮动和单人月度预算上限是多少？"},
+      {"id":"methodology","type":"markdown","layout":"full","body":"## 方法、限制与使用说明\n\n本报告以16个官方页面为产品事实主证据，使用2份METR独立材料和1份2026元分析约束生产力泛化，并保留2个公开GitHub Issue作为非代表性风险样本。价格由Decimal脚本复算，冲突按发布日期、产品范围和计费口径裁决。\n\n限制：没有对同一私有仓库执行五产品盲测；Enterprise定制报价和若干包含用量未知；未完成Reddit、X与论坛的代表性社区采样；没有评估中国网络可用性、法务条款全文和迁移成本。本报告用于采购研究和试点设计，不构成安全认证或法律意见。研究截点为2026-07-20。\n\n唯一图表仅展示同口径的公开基础订阅费，并从零起始；所有异质计费、隐私与治理维度继续用表格呈现，避免制造虚假可比性。"}
+    ],
+    "cards": [
+      {"id":"lowest_base","description":"Copilot Business与Gemini Standard并列；不含超额使用。","dataset":"headline_metrics","filter":{"metric_id":"lowest_base"},"metrics":[{"label":"最低20席年付基础费（USD）","field":"value","format":"number"}],"sourceId":"S900_CALC"},
+      {"id":"products_reviewed","description":"固定产品集，避免搜索结果驱动纳入。","dataset":"headline_metrics","filter":{"metric_id":"products"},"metrics":[{"label":"比较产品数","field":"value","format":"number"}],"sourceId":"S901_REVIEW"},
+      {"id":"explicit_quota","description":"Gemini Standard的agent mode与CLI合并日限额。","dataset":"headline_metrics","filter":{"metric_id":"explicit_quota"},"metrics":[{"label":"明确agent+CLI请求/人/日","field":"value","format":"number"}],"sourceId":"S900_CALC"},
+      {"id":"evidence_gaps","description":"企业报价、若干包含用量、代表性社区样本和本地实测。","dataset":"headline_metrics","filter":{"metric_id":"evidence_gaps"},"metrics":[{"label":"关键证据缺口","field":"value","format":"number"}],"sourceId":"S901_REVIEW"}
+    ],
+    "charts": [
+      {"id":"annual_base_cost","title":"20席12个月公开基础订阅费","subtitle":"USD；年付/12个月承诺；不含税、促销、API、credits、第三方模型和超额使用","intent":"comparison","question":"在统一席位与期限口径下，五款标准团队方案的公开基础费如何比较？","rationale":"五个可比类别、一个同单位指标，使用从零起始的水平条形图；总成本未知项不进入图表。","comparisonContext":{"grain":"product plan","unit":"USD","denominator":"20 seats × 12 months"},"type":"horizontalBar","dataset":"costs","sourceId":"S900_CALC","encodings":{"x":{"field":"product","type":"nominal","aggregate":"none","label":"产品"},"y":{"field":"annual_20","type":"quantitative","aggregate":"none","format":"number","label":"基础订阅费","unit":"USD"},"tooltip":[{"field":"plan","type":"text","label":"方案"},{"field":"annual_seat_month","type":"quantitative","format":"number","label":"每席/月"},{"field":"not_included","type":"text","label":"未计入"}]},"xAxisTitle":"产品","yAxisTitle":"20席12个月基础费（USD）","valueFormat":"number","unit":"USD","layout":"full","labels":{"values":"all"},"palette":{"kind":"categorical","name":"blue"},"settings":{"orientation":"horizontal","sort":"ascending","showValues":true},"surface":{"surface":"card","compact":false,"showControls":false,"viewMode":"visualization"}}
+    ],
+    "tables": [
+      {"id":"workflow_table","title":"产品形态与任务覆盖","subtitle":"同一模型不代表同一产品能力。","dataset":"workflow","sourceId":"S901_REVIEW","defaultSort":{"field":"product","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"product","label":"产品","type":"text"},{"field":"shape","label":"产品形态","type":"text"},{"field":"surfaces","label":"主要表面","type":"text"},{"field":"agent_work","label":"代理与评审","type":"text"},{"field":"best_fit","label":"最适场景","type":"text"}]},
+      {"id":"cost_table","title":"20席12个月公开基础费","subtitle":"USD；年付/12个月承诺为主，排除税与用量。","dataset":"costs","sourceId":"S900_CALC","defaultSort":{"field":"annual_20","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"product","label":"产品","type":"text"},{"field":"plan","label":"基准方案","type":"text"},{"field":"annual_seat_month","label":"年付每席/月","type":"number"},{"field":"annual_20","label":"20席年基础费","type":"number"},{"field":"monthly_20","label":"按月承诺/付费年化","type":"number"},{"field":"not_included","label":"未计入","type":"text"},{"field":"sources","label":"证据","type":"text"}]},
+      {"id":"privacy_table","title":"私有代码与数据边界","subtitle":"‘不训练’与‘零保留’分开判断。","dataset":"privacy","sourceId":"S901_REVIEW","defaultSort":{"field":"product","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"product","label":"产品","type":"text"},{"field":"training","label":"训练默认","type":"text"},{"field":"retention","label":"保留/处理","type":"text"},{"field":"required_setting","label":"必要条件","type":"text"},{"field":"caveat","label":"关键例外","type":"text"},{"field":"sources","label":"证据","type":"text"}]},
+      {"id":"governance_table","title":"标准团队版与Enterprise边界","subtitle":"只记录官方明确披露的控制。","dataset":"governance","sourceId":"S901_REVIEW","defaultSort":{"field":"product","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"product","label":"产品","type":"text"},{"field":"team_controls","label":"标准团队版","type":"text"},{"field":"enterprise_controls","label":"高级/Enterprise","type":"text"},{"field":"procurement_gate","label":"采购门槛","type":"text"}]},
+      {"id":"usage_table","title":"用量透明度与成本风险","subtitle":"任务成本必须在真实仓库测量。","dataset":"usage","sourceId":"S901_REVIEW","defaultSort":{"field":"product","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"product","label":"产品","type":"text"},{"field":"public_unit","label":"公开包含/计量单位","type":"text"},{"field":"overage","label":"超额路径","type":"text"},{"field":"transparency","label":"透明度","type":"text"},{"field":"risk","label":"主要风险","type":"text"}]},
+      {"id":"conflicts_table","title":"关键冲突与裁决","subtitle":"保留时间、范围和反例，不用平均值消除冲突。","dataset":"conflicts","sourceId":"S901_REVIEW","defaultSort":{"field":"topic","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"topic","label":"主题","type":"text"},{"field":"evidence_a","label":"证据A","type":"text"},{"field":"evidence_b","label":"证据B","type":"text"},{"field":"resolution","label":"处理","type":"text"}]},
+      {"id":"scenario_table","title":"按场景选择","subtitle":"这是条件式建议，不是总排名。","dataset":"scenarios","sourceId":"S901_REVIEW","defaultSort":{"field":"scenario","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"scenario","label":"场景","type":"text"},{"field":"recommendation","label":"建议","type":"text"},{"field":"why","label":"理由","type":"text"},{"field":"condition","label":"必须验证","type":"text"}]},
+      {"id":"pilot_table","title":"30天试点计分卡","subtitle":"质量为硬门槛，体验是辅助指标。","dataset":"pilot","sourceId":"S901_REVIEW","defaultSort":{"field":"priority","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"priority","label":"优先级","type":"number"},{"field":"metric","label":"指标","type":"text"},{"field":"definition","label":"定义","type":"text"},{"field":"decision_rule","label":"决策规则","type":"text"}]}
+    ],
+    "sources": [
+      {"id":"S001","label":"GitHub Copilot plans and pricing","href":"https://github.com/features/copilot/plans","query":{"engine":"web","description":"产品表面、功能与隐私FAQ。","executed_at":"2026-07-20","language":"en","tables_used":["workflow","privacy"]}},
+      {"id":"S002","label":"GitHub Copilot organization billing","href":"https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises","query":{"engine":"web","description":"Business/Enterprise价格、Credits与超额。","executed_at":"2026-07-20","language":"en","tables_used":["costs","usage"]}},
+      {"id":"S003","label":"GitHub Copilot model hosting","href":"https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/model-hosting","query":{"engine":"web","description":"模型托管、训练与ZDR边界。","executed_at":"2026-07-20","language":"en","tables_used":["privacy"]}},
+      {"id":"S004","label":"Cursor pricing","href":"https://cursor.com/pricing","query":{"engine":"web","description":"Teams与Enterprise功能边界。","executed_at":"2026-07-20","language":"en","tables_used":["workflow","governance"]}},
+      {"id":"S005","label":"Cursor Teams pricing update","href":"https://cursor.com/blog/teams-pricing-june-2026","query":{"engine":"web","description":"2026-06-01年付/月付、Premium与用量池。","executed_at":"2026-07-20","language":"en","tables_used":["costs","usage","conflicts"]}},
+      {"id":"S006","label":"Cursor Security","href":"https://cursor.com/security","query":{"engine":"web","description":"安全评估与Privacy Mode。","executed_at":"2026-07-20","language":"en","tables_used":["privacy","governance"]}},
+      {"id":"S007","label":"Cursor Data Use & Privacy","href":"https://cursor.com/data-use","query":{"engine":"web","description":"训练、ZDR、滥用例外、索引与缓存。","executed_at":"2026-07-20","language":"en","tables_used":["privacy","conflicts"]}},
+      {"id":"S008","label":"OpenAI Codex pricing","href":"https://learn.chatgpt.com/docs/pricing","query":{"engine":"web","description":"Business价格、表面、credits与管理边界。","executed_at":"2026-07-20","language":"en","tables_used":["workflow","costs","privacy","governance","usage"]}},
+      {"id":"S009","label":"OpenAI Codex team pricing update","href":"https://openai.com/index/codex-flexible-pricing-for-teams/","query":{"engine":"web","description":"Business降价与Codex-only席位停止。","executed_at":"2026-07-20","language":"en","tables_used":["costs","conflicts"]}},
+      {"id":"S010","label":"Claude plans and pricing","href":"https://claude.com/pricing","query":{"engine":"web","description":"Team与Enterprise价格、控制和用量。","executed_at":"2026-07-20","language":"en","tables_used":["costs","governance","usage"]}},
+      {"id":"S011","label":"Claude Code overview","href":"https://code.claude.com/docs/en/overview","query":{"engine":"web","description":"CLI、IDE、桌面、Web、Slack和CI。","executed_at":"2026-07-20","language":"en","tables_used":["workflow"]}},
+      {"id":"S012","label":"Claude Code data usage","href":"https://code.claude.com/docs/en/data-usage","query":{"engine":"web","description":"商业训练、保留、ZDR与本地会话。","executed_at":"2026-07-20","language":"en","tables_used":["privacy"]}},
+      {"id":"S013","label":"Gemini for Google Cloud pricing","href":"https://cloud.google.com/products/gemini/pricing","query":{"engine":"web","description":"Standard/Enterprise费率与能力。","executed_at":"2026-07-20","language":"en","tables_used":["costs","workflow"]}},
+      {"id":"S014","label":"Gemini Code Assist overview","href":"https://docs.cloud.google.com/gemini/docs/codeassist/overview","query":{"engine":"web","description":"版本边界、IDE、代理与私有代码定制。","executed_at":"2026-07-20","language":"en","tables_used":["workflow","governance","conflicts"]}},
+      {"id":"S015","label":"Gemini quotas and limits","href":"https://docs.cloud.google.com/gemini/docs/quotas","query":{"engine":"web","description":"每日code、chat、agent/CLI和GitHub quota。","executed_at":"2026-07-20","language":"en","tables_used":["usage"]}},
+      {"id":"S016","label":"Gemini security, privacy and compliance","href":"https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance","query":{"engine":"web","description":"IAM、无状态处理、遥测、地域和赔偿。","executed_at":"2026-07-20","language":"en","tables_used":["privacy","governance"]}},
+      {"id":"S017","label":"METR early-2025 developer productivity RCT","href":"https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/","query":{"engine":"web","description":"16名开发者、246任务、19%减速与外推限制。","executed_at":"2026-07-20","language":"en","tables_used":["conflicts","pilot"]}},
+      {"id":"S018","label":"METR 2026 experiment design update","href":"https://metr.org/blog/2026-02-24-uplift-update/","query":{"engine":"web","description":"较新工具、选择偏差和并发代理计时。","executed_at":"2026-07-20","language":"en","tables_used":["conflicts","pilot"]}},
+      {"id":"S019","label":"2026 programming productivity meta-analysis","href":"https://arxiv.org/abs/2605.04779","query":{"engine":"paper","description":"23项研究、平均正效应与显著异质性。","executed_at":"2026-07-20","language":"en","tables_used":["conflicts","pilot"]}},
+      {"id":"S020","label":"Selected Codex usage issue","href":"https://github.com/openai/codex/issues/29152","query":{"engine":"github","description":"非代表性consumer用量可见性样本。","executed_at":"2026-07-20","language":"en","tables_used":["usage"]}},
+      {"id":"S021","label":"Selected Claude quota issue with counterexample","href":"https://github.com/anthropics/claude-code/issues/65397","query":{"engine":"github","description":"未验证quota报告与同帖反例。","executed_at":"2026-07-20","language":"en","tables_used":["conflicts"]}},
+      {"id":"S900_CALC","label":"G06价格复算","query":{"engine":"sqlite","sql":"SELECT * FROM headline_metrics; SELECT * FROM costs ORDER BY annual_20;","description":"以price_calculations.py的Decimal结果生成20席12个月基础费与摘要指标。","executed_at":"2026-07-20","language":"sql","tables_used":["price_calculations.py","product_matrix.json","costs","headline_metrics"]}},
+      {"id":"S901_REVIEW","label":"G06多来源证据审计","query":{"engine":"sqlite","sql":"SELECT * FROM workflow; SELECT * FROM privacy; SELECT * FROM governance; SELECT * FROM usage; SELECT * FROM conflicts; SELECT * FROM scenarios; SELECT * FROM pilot ORDER BY priority;","description":"把claims、conflicts和source registry审计结果整理为产品范围、隐私门槛、场景映射与试点表。","executed_at":"2026-07-20","language":"sql","tables_used":["claims.jsonl","conflicts.jsonl","source_registry.json","workflow","privacy","governance","usage","scenarios","pilot"]}}
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-20T18:30:00+08:00",
+    "status": "ready",
+    "datasets": {
+      "headline_metrics": [
+        {"metric_id":"lowest_base","value":4560},
+        {"metric_id":"products","value":5},
+        {"metric_id":"explicit_quota","value":1500},
+        {"metric_id":"evidence_gaps","value":4}
+      ],
+      "workflow": [
+        {"product":"GitHub Copilot","shape":"GitHub原生、多IDE编码平台","surfaces":"GitHub、多IDE、CLI、移动、云代理","agent_work":"Agent mode、PR评审、云端委派、第三方agents","best_fit":"GitHub托管、IDE混用、治理优先"},
+        {"product":"Cursor","shape":"agent-first编辑器平台","surfaces":"Cursor、CLI、云代理、移动、自动化","agent_work":"多文件Agent、Cloud Agents、Automations、Bugbot","best_fit":"愿统一编辑器并深用代理"},
+        {"product":"OpenAI Codex","shape":"本地+云端跨表面编码agent","surfaces":"桌面、Web/移动、CLI、IDE、Cloud","agent_work":"云委派、GitHub评审、SDK/exec、自动化","best_fit":"云端委派与ChatGPT工作台合并采购"},
+        {"product":"Claude Code","shape":"终端优先的跨表面编码agent","surfaces":"终端、VS Code、JetBrains、桌面、Web","agent_work":"本地命令、多文件、Remote、Slack、CI/CD","best_fit":"终端优先、跨IDE、本地执行"},
+        {"product":"Gemini Code Assist","shape":"Google Cloud治理的IDE+CLI助手","surfaces":"VS Code、JetBrains、Android Studio、CLI、Cloud","agent_work":"Agent mode、CLI、GitHub评审、Cloud Assist","best_fit":"Google Cloud、明确quota与IAM"}
+      ],
+      "costs": [
+        {"product":"GitHub Copilot","plan":"Business","annual_seat_month":19,"annual_20":4560,"monthly_20":4560,"not_included":"AI Credits超额、税","sources":"S002"},
+        {"product":"Cursor","plan":"Teams Standard","annual_seat_month":32,"annual_20":7680,"monthly_20":9600,"not_included":"超额/第三方模型、税","sources":"S004/S005"},
+        {"product":"OpenAI Codex","plan":"ChatGPT Business","annual_seat_month":20,"annual_20":4800,"monthly_20":6000,"not_included":"额外ChatGPT credits、API、税","sources":"S008/S009"},
+        {"product":"Claude Code","plan":"Claude Team Standard","annual_seat_month":20,"annual_20":4800,"monthly_20":6000,"not_included":"额外/API用量、税","sources":"S010"},
+        {"product":"Gemini Code Assist","plan":"Standard","annual_seat_month":19,"annual_20":4560,"monthly_20":5472,"not_included":"quota扩容、税","sources":"S013"}
+      ],
+      "privacy": [
+        {"product":"GitHub Copilot","training":"Business/Enterprise数据不训练GitHub模型","retention":"第三方provider分层ZDR","required_setting":"组织Business/Enterprise","caveat":"部分Anthropic预览功能不在GA ZDR边界","sources":"S001/S003"},
+        {"product":"Cursor","training":"Privacy Mode开启时不训练","retention":"provider ZDR；索引元数据可存储","required_setting":"团队强制Privacy Mode","caveat":"滥用调查、非ZDR模型opt-in、请求经Cursor后端","sources":"S006/S007"},
+        {"product":"OpenAI Codex","training":"业务数据默认不训练","retention":"Business细节需采购确认；Enterprise有保留/驻留控制","required_setting":"Business/Enterprise workspace","caveat":"高级审计、SCIM、保留和驻留主要在Enterprise","sources":"S008"},
+        {"product":"Claude Code","training":"商业内容默认不训练","retention":"服务端标准30天；本地明文默认30天","required_setting":"Team/Enterprise/API商业条款","caveat":"ZDR需合格Enterprise单独启用","sources":"S012"},
+        {"product":"Gemini Code Assist","training":"未经许可不训练客户数据","retention":"默认无状态；可选Cloud Logging；保留遥测","required_setting":"Standard/Enterprise Google Cloud服务","caveat":"处理地域不保证，需治理遥测与自选日志","sources":"S016"}
+      ],
+      "governance": [
+        {"product":"GitHub Copilot","team_controls":"席位、策略、模型、预览、用量与预算","enterprise_controls":"Enterprise加GitHub.com定制及更高额度；部分平台控制依赖GHEC","procurement_gate":"若现有GitHub组织控制已满足，先用Business"},
+        {"product":"Cursor","team_controls":"集中账单、分析、Privacy Mode、SAML/OIDC","enterprise_controls":"SCIM、repo/model/MCP、网络、审计、服务账号","procurement_gate":"需要精细网络/审计才升级Enterprise"},
+        {"product":"OpenAI Codex","team_controls":"workspace、SAML、MFA、基础管理员控制","enterprise_controls":"SCIM、EKM、RBAC、Compliance API、保留/驻留","procurement_gate":"硬性审计或驻留要求直接评估Enterprise"},
+        {"product":"Claude Code","team_controls":"集中账单、SSO、connector控制、桌面部署","enterprise_controls":"SCIM、审计、Compliance API、自定义保留、网络/预算","procurement_gate":"标准版先试；ZDR/审计/网络要求触发Enterprise"},
+        {"product":"Gemini Code Assist","team_controls":"Cloud Identity、IAM、group access、VPC-SC、赔偿","enterprise_controls":"私有代码定制、更高agent quota、扩展Cloud集成","procurement_gate":"只有需要私有repo定制/额外Cloud集成才上Enterprise"}
+      ],
+      "usage": [
+        {"product":"GitHub Copilot","public_unit":"1,900 Credits/席/月；组织池；completion不计Credit","overage":"$0.01/Credit，可由管理员关闭","transparency":"高-中","risk":"单次agent任务按模型和复杂度变化"},
+        {"product":"Cursor","public_unit":"first-party与third-party两个池；Standard精确池量未公开","overage":"存在用量付费并有dashboard/alerts","transparency":"中","risk":"高阶模型和power users可能主导成本"},
+        {"product":"OpenAI Codex","public_unit":"Business包含用量；与Work mode共享；固定量未公开","overage":"ChatGPT credits；API另按token","transparency":"中","risk":"工作台与Codex共享，需分解任务级消耗"},
+        {"product":"Claude Code","public_unit":"Standard多于Pro；Premium为5×；固定量未公开","overage":"Enterprise可按API rates计用量","transparency":"中-低","risk":"长会话、缓存和并发使容量难预估"},
+        {"product":"Gemini Code Assist","public_unit":"Standard agent+CLI 1,500请求/人/日；另有6,000 code、960 chat","overage":"多数quota可申请调整；公开页无统一超额单价","transparency":"高","risk":"一次提示可触发多次模型请求"}
+      ],
+      "conflicts": [
+        {"topic":"Cursor价格","evidence_a":"定价页年付$32","evidence_b":"6月公告：年付$32、月付$40","resolution":"按承诺期并存，基准用年付"},
+        {"topic":"Codex-only Business席位","evidence_a":"4月宣布新pay-as-you-go席位","evidence_b":"6月24日起不再向Business新增","resolution":"新采购不采用；老席位单列"},
+        {"topic":"Gemini产品范围","evidence_a":"个人/AI Pro/Ultra IDE与CLI已停服","evidence_b":"Standard/Enterprise继续","resolution":"旧个人版评论不得外推团队版"},
+        {"topic":"生产力方向","evidence_a":"METR早期RCT慢19%","evidence_b":"元分析平均正效应且异质；METR新版证据偏弱","resolution":"不排总名次，以团队试点裁决"},
+        {"topic":"Cursor ZDR","evidence_a":"Privacy Mode有ZDR承诺","evidence_b":"滥用调查与元数据例外","resolution":"同时披露主规则与例外"},
+        {"topic":"Claude quota用户报告","evidence_a":"有人称429导致quota跳升","evidence_b":"同帖有人观察429但未见异常跳升","resolution":"仅保留低置信风险信号，不推断因果/发生率"}
+      ],
+      "scenarios": [
+        {"scenario":"GitHub托管、IDE混用、治理优先","recommendation":"GitHub Copilot Business","why":"平台、PR、CLI、多IDE与组织控制一体，基础费最低并列","condition":"先测Credit burn并限制超额"},
+        {"scenario":"统一agent-first编辑器","recommendation":"Cursor Teams Standard","why":"编辑器、云代理、自动化和Bugbot一体","condition":"确认标准化意愿与两个池实际消耗"},
+        {"scenario":"终端优先与本地执行","recommendation":"Claude Team Standard，少量Premium","why":"CLI一等公民、跨IDE且可混席位","condition":"治理本地明文会话并测quota"},
+        {"scenario":"云委派+通用ChatGPT工作台","recommendation":"ChatGPT Business + Codex","why":"本地、IDE、云、评审和通用工作合并","condition":"测共享用量与credits成本"},
+        {"scenario":"Google Cloud与明确quota","recommendation":"Gemini Standard；需私有代码定制再上Enterprise","why":"IAM、无状态路径和公开日quota","condition":"确认地域与迁移边界"}
+      ],
+      "pilot": [
+        {"priority":1,"metric":"质量守门","definition":"评审返工、escaped defects、测试/安全失败","decision_rule":"任何显著恶化则不扩容"},
+        {"priority":2,"metric":"被接受任务成本","definition":"订阅摊销+credits/token/overage ÷ 被合并且通过质量门的任务","decision_rule":"与基线相比达到预设预算阈值"},
+        {"priority":3,"metric":"周期与主动时间","definition":"从开始到合并的wall time + 开发者主动时间","decision_rule":"同时报告，避免只把等待转移给评审者"},
+        {"priority":4,"metric":"评审负担","definition":"评审分钟、评论轮次、重开PR、维护者返工","decision_rule":"不能用作者速度换取下游负担"},
+        {"priority":5,"metric":"使用与治理","definition":"模型/agent调用、预算告警、越权工具、MCP/网络例外","decision_rule":"成本可解释且无未批准例外"},
+        {"priority":6,"metric":"体验与学习","definition":"任务适配、自报满意度、上手时间","decision_rule":"辅助解释，不单独证明ROI"}
+      ]
+    }
+  },
+  "sources": []
+}

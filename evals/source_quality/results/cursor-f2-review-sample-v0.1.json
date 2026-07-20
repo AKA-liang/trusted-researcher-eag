@@ -1,0 +1,271 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "sampling_method": "deterministic_category_stratified",
+  "instructions": "Review the page identity and system reasons. Fill human_source_type and human_notes; do not treat the discovery snippet as evidence.",
+  "items": [
+    {
+      "sample_id": "F2-CAL-01",
+      "source_id": "4b8ffb70-1f53-50ee-bd71-40e6beb1fabe",
+      "title": "Anthropic's New Privacy Policy is Systematically Screwing Over Solo ...",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1nd73si/anthropics_new_privacy_policy_is_systematically/",
+      "system_source_type": "community",
+      "system_independence": "community",
+      "system_relationship": "community",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-02",
+      "source_id": "7af0636a-fdae-5726-b033-20f343202478",
+      "title": "Cursor vs. Tabnine: Which AI Coding Tool Scales Across Enterprise ...",
+      "url": "https://www.augmentcode.com/tools/cursor-vs-tabnine",
+      "system_source_type": "competitor_content",
+      "system_independence": "interested_third_party",
+      "system_relationship": "competitor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.98,
+      "system_reasons": [
+        "publisher_domain_is_configured_competitor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-03",
+      "source_id": "45af79f9-f50d-55d4-a05f-6fbcfbbfaa96",
+      "title": "Is Cursor AI Safe? A Security Engineer's Audit (5 CVEs Found)",
+      "url": "https://safepasswordgenerator.net/blog/is-cursor-ai-safe/",
+      "system_source_type": "independent_analysis",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.55,
+      "system_reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-04",
+      "source_id": "76e141c4-64f0-5bc4-9cd7-c3f48267468b",
+      "title": "Cursor Review 2026: The Truth About $20, BYOK, Composer 2",
+      "url": "https://future-stack-reviews.com/cursor-review/",
+      "system_source_type": "seo_aggregator",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.96,
+      "system_reasons": [
+        "publisher_domain_is_configured_seo_or_aggregator",
+        "traffic_lead_generation_or_affiliate_incentive_is_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-05",
+      "source_id": "f27d2da5-d76e-5220-90c0-10b25ab608e4",
+      "title": "Claude Code vs Cursor vs Copilot: 2026 Security Comparison",
+      "url": "https://www.mintmcp.com/blog/claude-code-cursor-vs-copilot",
+      "system_source_type": "vendor_marketing",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-06",
+      "source_id": "abf13286-9c5e-56fb-ae65-96552220ee31",
+      "title": "Is your coding agent uploading all your code? - LinkedIn",
+      "url": "https://www.linkedin.com/pulse/your-coding-agent-uploading-all-code-laurie-voss-z2dgc",
+      "system_source_type": "community",
+      "system_independence": "community",
+      "system_relationship": "community",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "community_or_self_publishing_platform",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-07",
+      "source_id": "b9527267-c562-5414-b933-29d1ff154e49",
+      "title": "Cursor Privacy Mode and Data Governance | Developing with AI Tools | Steve Kinney",
+      "url": "https://stevekinney.com/courses/ai-development/cursor-ghost-mode",
+      "system_source_type": "independent_analysis",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.55,
+      "system_reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-08",
+      "source_id": "b2e9a354-8745-50c4-9c7f-cff19e291d37",
+      "title": "Is Cursor Pro Worth It in 2026? Real Monthly Cost Breakdown",
+      "url": "https://criticnest.com/cursor-ai-worth-paying-for/",
+      "system_source_type": "seo_aggregator",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.96,
+      "system_reasons": [
+        "publisher_domain_is_configured_seo_or_aggregator",
+        "traffic_lead_generation_or_affiliate_incentive_is_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-09",
+      "source_id": "c9b34f87-3e4b-5aa2-8b6f-bc32bf19dc4a",
+      "title": "Cursor vs Windsurf (now Devin Desktop): the verdict - Aivy",
+      "url": "https://aivy.com.au/resources/cursor-vs-windsurf-devin-desktop/",
+      "system_source_type": "vendor_marketing",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-10",
+      "source_id": "278836e6-467c-5f64-b096-4c07a927300e",
+      "title": "Is Cursor AI Safe? Data, Privacy Mode and the Honest Answer (2026) | alexi.sh",
+      "url": "https://alexi.sh/posts/is-cursor-ai-safe",
+      "system_source_type": "independent_analysis",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.55,
+      "system_reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-11",
+      "source_id": "a974e4ad-7a67-5664-bd05-f039877fb394",
+      "title": "Cursor Reviews 2026: What Developers Really Think - CheckThat.ai",
+      "url": "https://checkthat.ai/brands/cursor/reviews",
+      "system_source_type": "seo_aggregator",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.96,
+      "system_reasons": [
+        "publisher_domain_is_configured_seo_or_aggregator",
+        "traffic_lead_generation_or_affiliate_incentive_is_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-12",
+      "source_id": "8e7e5d5c-a58b-5602-8e08-85aa667a4d5c",
+      "title": "Cursor vs GitHub Copilot: Complete 2026 AI Tool Review",
+      "url": "https://techjacksolutions.com/ai-tools/cursor/cursor-vs-github-copilot/",
+      "system_source_type": "vendor_marketing",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-13",
+      "source_id": "801f35ac-0cca-539c-93bb-edfd658f3db5",
+      "title": "Cursor Privacy mode: what it actually does and what it doesn't | Tinker AI",
+      "url": "https://tinker-ai.com/guides/cursor-privacy-mode/",
+      "system_source_type": "independent_analysis",
+      "system_independence": "unknown",
+      "system_relationship": "unknown",
+      "system_directness": "lead_only",
+      "system_confidence": 0.55,
+      "system_reasons": [
+        "unrecognized_publisher_with_analysis_style_page",
+        "publisher_ownership_and_incentives_not_verified",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-14",
+      "source_id": "bc9fa58c-294d-5e7e-81ea-16bb8b1ad657",
+      "title": "How to Master Cursor AI in 12 Steps [2026] - Tech Insider",
+      "url": "https://tech-insider.org/cursor-tutorial-ai-code-editor-2026/",
+      "system_source_type": "seo_aggregator",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.96,
+      "system_reasons": [
+        "publisher_domain_is_configured_seo_or_aggregator",
+        "traffic_lead_generation_or_affiliate_incentive_is_material",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    },
+    {
+      "sample_id": "F2-CAL-15",
+      "source_id": "0332442e-5173-5252-9c70-ff3f196353d3",
+      "title": "Cursor FAQ: Pricing, Modes, Security and Comparisons",
+      "url": "https://www.learncursor.dev/faq",
+      "system_source_type": "vendor_marketing",
+      "system_independence": "interested_third_party",
+      "system_relationship": "commercial_vendor",
+      "system_directness": "lead_only",
+      "system_confidence": 0.97,
+      "system_reasons": [
+        "publisher_domain_is_configured_commercial_vendor",
+        "discovery_metadata_only_not_admissible_as_evidence"
+      ],
+      "human_source_type": null,
+      "human_notes": null
+    }
+  ]
+}

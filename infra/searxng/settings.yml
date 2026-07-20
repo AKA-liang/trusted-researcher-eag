@@ -1,0 +1,25 @@
+use_default_settings: true
+
+general:
+  instance_name: "Trusted Researcher Local Search"
+  debug: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  formats:
+    - html
+    - json
+
+server:
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  method: GET
+
+valkey:
+  url: valkey://valkey:6379/0
+
+outgoing:
+  request_timeout: 8.0
+  max_request_timeout: 15.0

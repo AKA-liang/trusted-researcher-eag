@@ -1,0 +1,140 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "cursor-dynamic-regressions-v0.1",
+  "sample_count": 4,
+  "outcome_count": 4,
+  "missing_sample_ids": [],
+  "metrics": {
+    "static_evidence_usable_rate": null,
+    "dynamic_evidence_usable_rate": 1.0,
+    "locator_replay_rate": 1.0,
+    "ssrf_rejected_rate": null,
+    "search_snippet_evidence_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 3,
+  "all_evaluated_gates_passed": true,
+  "full_manifest_evaluated": true,
+  "browser_channel": "chrome",
+  "details": [
+    {
+      "sample_id": "CURSOR-DYN-01",
+      "target": "https://cursor.com/help/account-and-billing/pricing",
+      "final_url": "https://cursor.com/help/account-and-billing/pricing",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 50,
+      "locator_replay_passed": 50,
+      "locator_replay_total": 50,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 50,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "CURSOR-DYN-02",
+      "target": "https://cursor.com/docs/account/teams/members",
+      "final_url": "https://cursor.com/docs/account/teams/members",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 114,
+      "locator_replay_passed": 114,
+      "locator_replay_total": 114,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 114,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "CURSOR-DYN-03",
+      "target": "https://cursor.com/docs/account/teams/setup",
+      "final_url": "https://cursor.com/docs/account/teams/setup",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 38,
+      "locator_replay_passed": 38,
+      "locator_replay_total": 38,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 38,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "CURSOR-DYN-04",
+      "target": "https://cursor.com/docs/account/teams/pricing",
+      "final_url": "https://cursor.com/docs/account/teams/pricing",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 97,
+      "locator_replay_passed": 97,
+      "locator_replay_total": 97,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 97,
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}

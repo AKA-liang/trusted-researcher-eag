@@ -1,0 +1,128 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "小米增长驱动：汽车接棒已验证，持续盈利与手机高端化仍待证明",
+    "description": "截至2026-07-19的四季度证据链研究，拆解手机量价、IoT补贴、汽车交付与盈利、利润质量和现金流。",
+    "generatedAt": "2026-07-19T23:32:00+08:00",
+    "blocks": [
+      {"id":"title","type":"markdown","layout":"full","body":"# 小米增长驱动：汽车接棒已验证，持续盈利与手机高端化仍待证明"},
+      {"id":"executive_summary","type":"markdown","layout":"full","body":"## Executive Summary\n\n**结论：2025Q2—2025Q4，小米的净收入增长越来越依赖智能电动车、AI及其他新业务；到2026Q1，这一引擎仍同比增长，但已不足以抵消手机×AIoT下滑。汽车接棒是事实，稳定盈利不是事实。**\n\n分部增长桥显示，汽车/AI/新业务贡献了Q2净收入增量的55.0%、Q3的93.7%；Q4该分部增加205.5亿元，抵消手机×AIoT减少126.4亿元后仍推动总收入增长。2026Q1总收入同比下降121.5亿元，汽车/AI/新业务只增加12.8亿元，相当于抵消约10.6%的降幅。\n\n手机高端化只得到部分支持。2026Q1 ASP同比上升8.2%至纪录高位，但出货下降19.2%、收入下降12.5%、手机毛利率由12.4%降至10.1%。Counterpoint估计小米全球出货下降19%、中国下降35%，显著弱于行业，说明ASP提升不能单独证明需求端成功。\n\n汽车2026Q1交付80,856辆得到乘联分会月度数据精确交叉验证；但相关分部经营结果从2025Q2亏损3亿元、Q3盈利7亿元、Q4盈利11亿元，再到2026Q1亏损31亿元。财报将回落归因于购置税补贴、库存车、零部件涨价及新品切换，方向有外部背景支持，贡献金额仍不可验证。\n\n本报告不提供买卖评级、目标价或确定性股价预测。当前应跟踪可证伪的经营指标，而不是把单季数据外推成长期结论。"},
+      {"id":"headline_metrics","type":"metric-strip","layout":"full","cardIds":["q1_revenue","q1_phone","q1_ev","q1_cash"]},
+      {"id":"growth_intro","type":"markdown","layout":"full","body":"## 增长桥：汽车从增量主力变为有限缓冲\n\n下图采用同比单季度口径。`汽车贡献率`是分部收入变化占公司净收入变化的算术比例，不是因果份额。Q4超过100%是因为汽车增量同时抵消了手机×AIoT的负增长；Q1显示为负号，是因为汽车正增长在公司总收入下降时发挥抵消作用。"},
+      {"id":"growth_chart","type":"chart","layout":"full","chartId":"revenue_growth_trend"},
+      {"id":"growth_table","type":"table","layout":"full","tableId":"growth_bridge_table"},
+      {"id":"phone_intro","type":"markdown","layout":"full","body":"## 手机：价格和结构改善，需求与毛利没有同步验证\n\nQ2和Q3的手机ASP同比仍下降；Q4全球ASP同比下降2.2%，尽管中国大陆高端机贡献上升；2026Q1全球ASP才同比上升8.2%至1,310.1元。与此同时，Q1出货下降19.2%、收入下降12.5%，手机毛利率同比下降2.3个百分点。\n\n因此更准确的表述是：**高端化在价格/产品组合层面出现证据，但在销量、收入和毛利率共同改善层面尚未闭环。** Counterpoint还指出，小米Q1全球出货下降约19%、收入下降18%，中国区出货下降35%；这削弱了“下降主要来自主动组合优化”的单因解释。"},
+      {"id":"phone_table","type":"table","layout":"full","tableId":"phone_economics_table"},
+      {"id":"ev_intro","type":"markdown","layout":"full","body":"## 汽车：交付可信，盈利轨迹非线性\n\n2026Q1协会月度销量与公司交付量精确一致，这是本案例最强的独立数量验证。但盈利口径必须谨慎：公司披露的是“智能电动车、AI及其他新业务”分部，不能当作纯汽车经营利润。\n\nQ4到Q1，交付由145,115辆降至80,856辆，汽车ASP由249,846元降至235,116元，分部毛利率由22.7%降至20.1%，分部经营结果由盈利11亿元转为亏损31亿元。公司解释包括首代SU7停售、新款切换、购置税补贴、库存车和关键零部件涨价；公开证据不足以拆分各项影响。"},
+      {"id":"ev_chart","type":"chart","layout":"full","chartId":"ev_operating_result_trend"},
+      {"id":"ev_table","type":"table","layout":"full","tableId":"ev_economics_table"},
+      {"id":"other_business","type":"markdown","layout":"full","body":"## IoT与互联网：一个受政策扰动，一个提供稳定利润池\n\nIoT收入从2025Q2的387.1亿元降至Q4的246.0亿元，2026Q1为246.8亿元、同比下降23.7%。公司称中国大陆收入受国家补贴收窄影响；政策原文确认家电补贴从2025年的12类、15%/20%、单件最高2,000元，调整为2026年的6类、仅一级能效15%、单件最高1,500元。数码产品15%、最高500元的核心标准没有降低，因此只能写“家电补贴收窄”，不能泛化为所有补贴下降。\n\n互联网服务四期收入维持约91—99亿元、毛利率约75%—77%，是稳定利润池，但绝对规模不足以抵消硬件业务的大幅波动。"},
+      {"id":"profit_intro","type":"markdown","layout":"full","body":"## 利润质量与现金：不要只看经调整净利润\n\n四期IFRS利润与经调整净利润的高低关系发生反转，说明公允价值、股份支付和基金投资者负债等项目会显著改变表观利润。2025全年公允价值计入损益的收益达到133亿元，更不能把它直接当成主营经营改善。\n\n经营现金流从Q2的235.5亿元降至Q3的54.7亿元、Q4的6.1亿元，2026Q1转为净流出17.9亿元。Q4库存增加95亿元、应付账款减少62亿元是已披露的重要拖累。"},
+      {"id":"profit_table","type":"table","layout":"full","tableId":"profit_quality_table"},
+      {"id":"management_intro","type":"markdown","layout":"full","body":"## 管理层叙事评分：验证结果，而不是复述解释\n\n评分只回答公开证据支持程度，不评价管理层主观动机。`部分支持`表示结果可验证、方向有旁证，但因果贡献缺少可复算拆分。"},
+      {"id":"management_table","type":"table","layout":"full","tableId":"management_claims_table"},
+      {"id":"conflicts_intro","type":"markdown","layout":"full","body":"## 冲突与证据边界\n\n研究系统保留冲突，不用平均数或顺滑叙事消除差异。Omdia与Counterpoint对Q1全球手机市场方向分别给出+1%和-3%；无论采用哪种，小米约-19%的出货表现都明显跑输行业。"},
+      {"id":"conflicts_table","type":"table","layout":"full","tableId":"conflicts_table"},
+      {"id":"monitoring_intro","type":"markdown","layout":"full","body":"## 下一步应监测什么\n\n预测必须从可验证条件开始。下面的指标用于更新结论，不构成证券评级。"},
+      {"id":"monitoring_table","type":"table","layout":"full","tableId":"monitoring_table"},
+      {"id":"methodology","type":"markdown","layout":"full","body":"## 方法、限制与使用说明\n\n本报告基于小米四期正式业绩公告、2025年审计年报、国家政策原文、手机市场追踪机构和乘联分会月度数据。结构化指标通过脚本复算分部回勾、量价恒等式、非IFRS调节和独立销量匹配。\n\n关键限制：缺少手机按地区的季度出货/ASP/sell-through和库存；缺少纯汽车经营利润与车型毛利；补贴影响金额不可量化；分部现金流未充分披露。数据不足处保持unknown。研究截点为2026-07-19。"}
+    ],
+    "cards": [
+      {"id":"q1_revenue","description":"2026Q1单季度总收入与同比变化。","dataset":"headline_metrics","filter":{"metric_id":"q1_revenue"},"metrics":[{"label":"2026Q1收入（百万元）","field":"value","format":"number"},{"label":"同比","field":"comparison","format":"percent"}],"sourceId":"S900_CALC"},
+      {"id":"q1_phone","description":"ASP创高但出货显著下降。","dataset":"headline_metrics","filter":{"metric_id":"q1_phone_asp"},"metrics":[{"label":"手机ASP（元）","field":"value","format":"number"},{"label":"出货同比","field":"comparison","format":"percent"}],"sourceId":"S900_CALC"},
+      {"id":"q1_ev","description":"公司交付与协会月度企业销量加总精确一致。","dataset":"headline_metrics","filter":{"metric_id":"q1_ev_delivery"},"metrics":[{"label":"汽车交付（辆）","field":"value","format":"compact"},{"label":"协会加总（辆）","field":"comparison","format":"compact"}],"sourceId":"S900_CALC"},
+      {"id":"q1_cash","description":"IFRS经营现金流，未与管理层调整口径混用。","dataset":"headline_metrics","filter":{"metric_id":"q1_ocf"},"metrics":[{"label":"经营现金流（百万元）","field":"value","format":"number"},{"label":"Q4（百万元）","field":"comparison","format":"number"}],"sourceId":"S900_CALC"}
+    ],
+    "charts": [
+      {"id":"revenue_growth_trend","title":"总收入同比增速连续下行","subtitle":"2025Q2—2026Q1；单位：%","intent":"trend","question":"增长是否持续，以及何时发生转折？","rationale":"用四个单季度同比值展示增速递减与转负。","comparisonContext":{"grain":"quarter","unit":"percent","denominator":"same quarter prior year"},"type":"horizontalBar","dataset":"growth_bridge","sourceId":"S900_CALC","encodings":{"x":{"field":"period","type":"nominal","aggregate":"none","label":"报告期"},"y":{"field":"revenue_yoy_pct","type":"quantitative","aggregate":"none","format":"number","label":"收入同比","unit":"%"},"tooltip":[{"field":"revenue_yoy_pct","type":"quantitative","format":"number","label":"收入同比%"},{"field":"ev_share_display","type":"text","label":"汽车/AI/新业务对净变动贡献"}]},"xAxisTitle":"报告期","yAxisTitle":"收入同比（%）","valueFormat":"number","unit":"%","layout":"full","labels":{"values":"all"},"palette":{"kind":"categorical","name":"blue"},"settings":{"orientation":"horizontal","sort":"none","showValues":true},"surface":{"surface":"card","compact":false,"showControls":false,"viewMode":"visualization"}},
+      {"id":"ev_operating_result_trend","title":"汽车/AI/新业务分部经营结果并非线性改善","subtitle":"单位：人民币百万元；不是纯汽车经营利润","intent":"trend","question":"分部是否已经稳定跨过盈亏平衡？","rationale":"四个季度正负经营结果可以直接检验持续盈利叙事。","comparisonContext":{"grain":"quarter","unit":"RMB million","denominator":"segment operating result"},"type":"horizontalBar","dataset":"ev_economics","sourceId":"S900_CALC","encodings":{"x":{"field":"period","type":"nominal","aggregate":"none","label":"报告期"},"y":{"field":"operating_result","type":"quantitative","aggregate":"none","format":"number","label":"分部经营结果","unit":"百万元"},"tooltip":[{"field":"operating_result","type":"quantitative","format":"number","label":"经营结果"},{"field":"deliveries","type":"quantitative","format":"number","label":"交付量"},{"field":"gross_margin_pct","type":"quantitative","format":"number","label":"分部毛利率%"}]},"xAxisTitle":"报告期","yAxisTitle":"分部经营结果（百万元）","valueFormat":"number","unit":"百万元","layout":"full","labels":{"values":"all"},"palette":{"kind":"categorical","name":"blue"},"settings":{"orientation":"horizontal","sort":"none","showValues":true},"surface":{"surface":"card","compact":false,"showControls":false,"viewMode":"visualization"}}
+    ],
+    "tables": [
+      {"id":"growth_bridge_table","title":"四期分部增长桥","subtitle":"单位：人民币百万元；贡献率是对公司净收入变化的算术贡献。","dataset":"growth_bridge","sourceId":"S900_CALC","defaultSort":{"field":"period","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"period","label":"报告期","type":"text"},{"field":"revenue_yoy_pct","label":"收入同比%","type":"number"},{"field":"total_change","label":"总收入变化","type":"number"},{"field":"phone_aiot_change","label":"手机×AIoT变化","type":"number"},{"field":"ev_new_change","label":"汽车/AI/新业务变化","type":"number"},{"field":"ev_share_display","label":"对净变动贡献","type":"text"}]},
+      {"id":"phone_economics_table","title":"手机量价与毛利","subtitle":"收入为百万元；出货为百万台；ASP为人民币/台。","dataset":"phone_economics","sourceId":"S900_CALC","defaultSort":{"field":"period","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"period","label":"报告期","type":"text"},{"field":"revenue","label":"收入","type":"number"},{"field":"revenue_yoy","label":"收入同比%","type":"number"},{"field":"shipments","label":"出货量","type":"number"},{"field":"shipment_yoy","label":"出货同比%","type":"number"},{"field":"asp","label":"ASP","type":"number"},{"field":"asp_yoy","label":"ASP同比%","type":"number"},{"field":"gross_margin","label":"毛利率%","type":"number"}]},
+      {"id":"ev_economics_table","title":"汽车交付、量价与分部经济性","subtitle":"分部包含AI与其他新业务；纯汽车收入为公司另行拆分。","dataset":"ev_economics","sourceId":"S900_CALC","defaultSort":{"field":"period","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"period","label":"报告期","type":"text"},{"field":"deliveries","label":"交付量","type":"number"},{"field":"asp","label":"汽车ASP","type":"number"},{"field":"pure_ev_revenue","label":"纯汽车收入","type":"number"},{"field":"segment_revenue","label":"分部收入","type":"number"},{"field":"gross_margin_pct","label":"分部毛利率%","type":"number"},{"field":"operating_result","label":"分部经营结果","type":"number"}]},
+      {"id":"profit_quality_table","title":"IFRS、经调整利润与经营现金流","subtitle":"单位：人民币百万元；经调整利润不是IFRS指标。","dataset":"profit_quality","sourceId":"S900_CALC","defaultSort":{"field":"period","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"period","label":"报告期","type":"text"},{"field":"ifrs_profit","label":"IFRS利润","type":"number"},{"field":"adjusted_profit","label":"经调整净利润","type":"number"},{"field":"difference","label":"IFRS-经调整","type":"number"},{"field":"fair_value_adjustment","label":"调节表公允价值项","type":"number"},{"field":"share_comp","label":"股份支付","type":"number"},{"field":"ocf","label":"经营现金流","type":"number"}]},
+      {"id":"management_claims_table","title":"管理层核心叙事证据评分","subtitle":"评分针对公开证据支持程度。","dataset":"management_claims","sourceId":"S901_REVIEW","defaultSort":{"field":"claim","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"claim","label":"叙事","type":"text"},{"field":"support","label":"支持证据","type":"text"},{"field":"weakening","label":"削弱证据/缺口","type":"text"},{"field":"rating","label":"结论","type":"text"}]},
+      {"id":"conflicts_table","title":"重要冲突与处理","subtitle":"不把定义或方法差异静默合并。","dataset":"conflicts","sourceId":"S902_MULTI","defaultSort":{"field":"topic","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"topic","label":"主题","type":"text"},{"field":"evidence_a","label":"证据A","type":"text"},{"field":"evidence_b","label":"证据B","type":"text"},{"field":"treatment","label":"处理","type":"text"}]},
+      {"id":"monitoring_table","title":"可证伪的监测指标","subtitle":"用于未来更新结论，不是目标价或确定性预测。","dataset":"monitoring","sourceId":"S901_REVIEW","defaultSort":{"field":"priority","direction":"asc"},"density":"spacious","layout":"full","columns":[{"field":"priority","label":"优先级","type":"number"},{"field":"indicator","label":"指标","type":"text"},{"field":"supports_if","label":"何时增强叙事","type":"text"},{"field":"falsifies_if","label":"何时削弱叙事","type":"text"}]}
+    ],
+    "sources": [
+      {"id":"S001","label":"小米2025Q2业绩公告","href":"https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2025/08/19/5-36-23/25Q2%20AC_ENG.pdf","query":{"engine":"document","url":"https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2025/08/19/5-36-23/25Q2%20AC_ENG.pdf","description":"2025Q2财务、分部、经营与非IFRS调节。","executed_at":"2026-07-19","language":"en","tables_used":["quarterly_metrics"]}},
+      {"id":"S002","label":"小米2025Q3业绩公告","href":"https://ir.mi.com/static-files/e4830480-8ce9-45f8-a09d-64e40b2bdfac","query":{"engine":"document","url":"https://ir.mi.com/static-files/e4830480-8ce9-45f8-a09d-64e40b2bdfac","description":"2025Q3财务、分部、经营与非IFRS调节。","executed_at":"2026-07-19","language":"en","tables_used":["quarterly_metrics"]}},
+      {"id":"S003","label":"小米2025年度业绩公告（含Q4）","href":"https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/03/24/5-35-03/25Q4%20EN%20AC%20Xiaomi.pdf","query":{"engine":"document","url":"https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/03/24/5-35-03/25Q4%20EN%20AC%20Xiaomi.pdf","description":"2025Q4直接列示数据与全年业绩。","executed_at":"2026-07-19","language":"en","tables_used":["quarterly_metrics"]}},
+      {"id":"S004","label":"小米2026Q1业绩公告","href":"https://ir.mi.com/static-files/098acc43-1b58-4d1b-b375-9ea25f35477b","query":{"engine":"document","url":"https://ir.mi.com/static-files/098acc43-1b58-4d1b-b375-9ea25f35477b","description":"2026Q1财务、分部、经营、现金流与非IFRS调节。","executed_at":"2026-07-19","language":"en","tables_used":["quarterly_metrics"]}},
+      {"id":"S005","label":"小米2025年审计年报","href":"https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/04/28/5-29-08/Xiaomi%202025%20AR_EN.pdf","query":{"engine":"document","url":"https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/04/28/5-29-08/Xiaomi%202025%20AR_EN.pdf","description":"年度审计复核与会计口径。","executed_at":"2026-07-19","language":"en","tables_used":["source_registry"]}},
+      {"id":"S007","label":"国家发改委、财政部2025以旧换新政策","href":"https://www.ndrc.gov.cn/xxgk/zcfb/tz/202501/t20250108_1395564_ext.html","query":{"engine":"document","url":"https://www.ndrc.gov.cn/xxgk/zcfb/tz/202501/t20250108_1395564_ext.html","description":"2025家电与数码补贴范围和标准。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["management_claims"]}},
+      {"id":"S008","label":"国家发改委、财政部2026以旧换新政策","href":"https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html","query":{"engine":"document","url":"https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html","description":"2026家电与数码补贴范围和标准。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["management_claims"]}},
+      {"id":"S010","label":"Omdia 2026Q1全球手机市场与成本压力","href":"https://omdia.tech.informa.com/pr/2026/apr/global-smartphone-market-edges-up-1percent-in-1q26-beating-expectations-despite-growing-supply-chain-bottlenecks-and-cost-pressures","query":{"engine":"web","url":"https://omdia.tech.informa.com/pr/2026/apr/global-smartphone-market-edges-up-1percent-in-1q26-beating-expectations-despite-growing-supply-chain-bottlenecks-and-cost-pressures","description":"市场总量、存储价格与小米中低端敞口。","executed_at":"2026-07-19","language":"en","tables_used":["conflicts","management_claims"]}},
+      {"id":"S011","label":"Counterpoint 2026Q1中国手机市场","href":"https://counterpointresearch.com/en/insights/china-smartphone-market-q1-2026","query":{"engine":"web","url":"https://counterpointresearch.com/en/insights/china-smartphone-market-q1-2026","description":"小米中国区出货与竞争解释。","executed_at":"2026-07-19","language":"en","tables_used":["management_claims","conflicts"]}},
+      {"id":"S012","label":"乘联分会2026年1月市场分析","href":"https://www.cada.cn/Trends/info_91_10447.html","query":{"engine":"web","url":"https://www.cada.cn/Trends/info_91_10447.html","description":"小米汽车1月企业销量。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["independent_checks"]}},
+      {"id":"S013","label":"乘联分会2026年2月市场分析","href":"https://www.cada.cn/Trends/info_91_10455.html","query":{"engine":"web","url":"https://www.cada.cn/Trends/info_91_10455.html","description":"小米汽车2月企业销量。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["independent_checks"]}},
+      {"id":"S014","label":"乘联分会2026年3月市场分析","href":"https://www.cada.cn/Trends/info_91_10473.html","query":{"engine":"web","url":"https://www.cada.cn/Trends/info_91_10473.html","description":"小米汽车3月企业销量与行业背景。","executed_at":"2026-07-19","language":"zh-CN","tables_used":["independent_checks"]}},
+      {"id":"S015","label":"Counterpoint 2026Q1全球手机量价","href":"https://counterpointresearch.com/en/insights/Global-Smartphone-Revenues-Up-8-percent-YoY-in-Q1-2026","query":{"engine":"web","url":"https://counterpointresearch.com/en/insights/Global-Smartphone-Revenues-Up-8-percent-YoY-in-Q1-2026","description":"小米全球手机出货、收入与行业量价。","executed_at":"2026-07-19","language":"en","tables_used":["phone_economics","management_claims"]}},
+      {"id":"S900_CALC","label":"G08已复核季度指标与计算","query":{"engine":"sqlite","sql":"SELECT * FROM headline_metrics; SELECT * FROM growth_bridge ORDER BY `order`; SELECT * FROM phone_economics ORDER BY `order`; SELECT * FROM ev_economics ORDER BY `order`; SELECT * FROM profit_quality ORDER BY `order`","description":"从四期财报人工复核录入后，运行分部回勾、量价、非IFRS与独立销量检查。","executed_at":"2026-07-19","language":"sql","filters":["2025Q2..2026Q1"],"metric_definitions":["财务单位为RMB million。","贡献率是分部变化占公司净收入变化。"],"tables_used":["headline_metrics","growth_bridge","phone_economics","ev_economics","profit_quality","quarterly_metrics.json","validate_metrics.py"]}},
+      {"id":"S901_REVIEW","label":"G08 Claim级证据综合","query":{"engine":"sqlite","sql":"SELECT * FROM management_claims ORDER BY `order`; SELECT * FROM monitoring ORDER BY priority","description":"只使用source_registry、claims和conflicts中的已核验证据形成评分与监测条件。","executed_at":"2026-07-19","language":"sql","filters":["no buy/sell rating","no target price"],"tables_used":["management_claims","monitoring","claims.jsonl","conflicts.jsonl","research_spec.yaml"]}},
+      {"id":"S902_MULTI","label":"G08冲突登记表","query":{"engine":"sqlite","sql":"SELECT * FROM conflicts ORDER BY `order`","description":"保留公司解释、独立追踪和政策口径之间的冲突与边界。","executed_at":"2026-07-19","language":"sql","tables_used":["conflicts","conflicts.jsonl","source_registry.json"]}}
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-19T23:32:00+08:00",
+    "status": "ready",
+    "datasets": {
+      "headline_metrics": [
+        {"metric_id":"q1_revenue","value":99141.6,"comparison":-0.109,"unit":"RMB million","period":"2026Q1"},
+        {"metric_id":"q1_phone_asp","value":1310.1,"comparison":-0.192,"unit":"RMB per unit","period":"2026Q1"},
+        {"metric_id":"q1_ev_delivery","value":80856,"comparison":80856,"unit":"vehicles","period":"2026Q1"},
+        {"metric_id":"q1_ocf","value":-1792.0,"comparison":614.0,"unit":"RMB million","period":"2026Q1"}
+      ],
+      "growth_bridge": [
+        {"order":1,"period":"2025Q2","revenue_yoy_pct":30.5,"total_change":27068.3,"phone_aiot_change":12173.8,"ev_new_change":14894.5,"ev_share_display":"55.0%"},
+        {"order":2,"period":"2025Q3","revenue_yoy_pct":22.3,"total_change":20614.2,"phone_aiot_change":1301.2,"ev_new_change":19313.0,"ev_share_display":"93.7%"},
+        {"order":3,"period":"2025Q4","revenue_yoy_pct":7.3,"total_change":7911.3,"phone_aiot_change":-12643.1,"ev_new_change":20554.4,"ev_share_display":"259.8%（抵消下滑）"},
+        {"order":4,"period":"2026Q1","revenue_yoy_pct":-10.9,"total_change":-12151.8,"phone_aiot_change":-13436.0,"ev_new_change":1284.3,"ev_share_display":"抵消10.6%降幅"}
+      ],
+      "phone_economics": [
+        {"order":1,"period":"2025Q2","revenue":45520.0,"revenue_yoy":-2.1,"shipments":42.4,"shipment_yoy":0.6,"asp":1073.2,"asp_yoy":-2.7,"gross_margin":11.5},
+        {"order":2,"period":"2025Q3","revenue":45969.0,"revenue_yoy":-3.1,"shipments":43.3,"shipment_yoy":0.5,"asp":1062.8,"asp_yoy":-3.6,"gross_margin":11.1},
+        {"order":3,"period":"2025Q4","revenue":44338.8,"revenue_yoy":-13.6,"shipments":37.7,"shipment_yoy":-11.6,"asp":1176.0,"asp_yoy":-2.2,"gross_margin":8.3},
+        {"order":4,"period":"2026Q1","revenue":44273.3,"revenue_yoy":-12.5,"shipments":33.8,"shipment_yoy":-19.2,"asp":1310.1,"asp_yoy":8.2,"gross_margin":10.1}
+      ],
+      "ev_economics": [
+        {"order":1,"period":"2025Q2","deliveries":81302,"asp":253662,"pure_ev_revenue":20600.0,"segment_revenue":21263.3,"gross_margin_pct":26.4,"operating_result":-300.0},
+        {"order":2,"period":"2025Q3","deliveries":108796,"asp":260053,"pure_ev_revenue":28300.0,"segment_revenue":29010.1,"gross_margin_pct":25.5,"operating_result":700.0},
+        {"order":3,"period":"2025Q4","deliveries":145115,"asp":249846,"pure_ev_revenue":36300.0,"segment_revenue":37216.1,"gross_margin_pct":22.7,"operating_result":1100.0},
+        {"order":4,"period":"2026Q1","deliveries":80856,"asp":235116,"pure_ev_revenue":19000.0,"segment_revenue":19864.4,"gross_margin_pct":20.1,"operating_result":-3100.0}
+      ],
+      "profit_quality": [
+        {"order":1,"period":"2025Q2","ifrs_profit":11873.2,"adjusted_profit":10830.7,"difference":1042.5,"fair_value_adjustment":-2870.1,"share_comp":1269.6,"ocf":23545.2},
+        {"order":2,"period":"2025Q3","ifrs_profit":12256.7,"adjusted_profit":11310.9,"difference":945.8,"fair_value_adjustment":-4900.5,"share_comp":1571.6,"ocf":5473.6},
+        {"order":3,"period":"2025Q4","ifrs_profit":6543.8,"adjusted_profit":6349.1,"difference":194.7,"fair_value_adjustment":-2047.4,"share_comp":1429.8,"ocf":614.0},
+        {"order":4,"period":"2026Q1","ifrs_profit":4734.6,"adjusted_profit":6072.1,"difference":-1337.5,"fair_value_adjustment":-425.4,"share_comp":1410.7,"ocf":-1792.0}
+      ],
+      "management_claims": [
+        {"order":1,"claim":"手机高端化","support":"Q1 ASP同比+8.2%至纪录高位；公司称高端机贡献上升。","weakening":"出货-19.2%、收入-12.5%、毛利率同比-2.3pct；中国出货约-35%。","rating":"部分支持"},
+        {"order":2,"claim":"汽车规模化","support":"交付量获协会数据精确验证；Q3、Q4分部连续盈利。","weakening":"Q1交付环比-44.3%，分部转亏31亿元；纯汽车利润未拆分。","rating":"运营规模已验证，盈利持续性未验证"},
+        {"order":3,"claim":"IoT下滑受补贴收窄","support":"政策确认家电品类、比例和单件上限收窄。","weakening":"不能量化补贴对小米收入的贡献；数码补贴核心标准未下降。","rating":"方向支持，金额未知"},
+        {"order":4,"claim":"手机下滑来自主动组合优化","support":"中低端机出货减少与ASP提升同时发生。","weakening":"独立数据指出核心机型弱、谨慎定价和成本压力；小米明显跑输行业。","rating":"不能作为唯一解释"},
+        {"order":5,"claim":"Human × Car × Home协同驱动增长","support":"多业务收入和用户生态均有公司披露。","weakening":"缺少跨业务获客、留存、ARPU或利润增量的可复算协同指标。","rating":"尚未量化验证"}
+      ],
+      "conflicts": [
+        {"order":1,"topic":"手机下滑原因","evidence_a":"公司：主动优化组合、减少中低端机。","evidence_b":"Counterpoint：核心机型偏弱、谨慎定价、成本压力。","treatment":"两者可并存；不把主动优化写成唯一原因。"},
+        {"order":2,"topic":"全球手机市场方向","evidence_a":"Omdia：2026Q1出货+1%。","evidence_b":"Counterpoint：2026Q1出货-3%。","treatment":"保留追踪口径差异；两者都显示小米约-19%跑输。"},
+        {"order":3,"topic":"汽车数量口径","evidence_a":"公司Q1交付80,856辆。","evidence_b":"协会1—3月企业销量合计80,856辆。","treatment":"该期独立验证通过，不外推其他季度。"},
+        {"order":4,"topic":"补贴是否全面下降","evidence_a":"公司称国家补贴减少影响IoT。","evidence_b":"政策：家电收窄，数码核心标准不变并新增眼镜。","treatment":"限定为家电补贴收窄，影响金额保持unknown。"}
+      ],
+      "monitoring": [
+        {"priority":1,"indicator":"汽车/AI/新业务分部连续两季经营利润","supports_if":"交付恢复后连续为正，且毛利率和ASP未靠一次性补贴维持。","falsifies_if":"交付增长但分部持续亏损或单位经济恶化。"},
+        {"priority":2,"indicator":"手机出货相对行业差、ASP与毛利率","supports_if":"ASP和毛利率同步改善，出货不再显著跑输行业。","falsifies_if":"ASP上升继续伴随份额、销量和毛利率同时下滑。"},
+        {"priority":3,"indicator":"经营现金流/经调整净利润转换","supports_if":"连续两个滚动季度显著改善，库存和应付项正常化。","falsifies_if":"利润稳定但经营现金持续流出。"},
+        {"priority":4,"indicator":"IoT中国收入与海外毛利组合","supports_if":"补贴高基数消退后中国恢复，海外增长同时维持毛利。","falsifies_if":"海外增长只补收入不补利润，中国需求仍弱。"},
+        {"priority":5,"indicator":"生态协同可复算指标","supports_if":"披露跨设备用户、留存、ARPU或交叉销售带来的增量。","falsifies_if":"长期只讲生态规模，不披露单位经济与行为指标。"}
+      ]
+    }
+  },
+  "sources": []
+}

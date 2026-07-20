@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "generation_id": "cursor-f4-claim-generation-v0.1",
+  "repair_spec_id": "cursor-f4-a007-repair-v0.1",
+  "reviewer_type": "ai_secondary_review",
+  "reviewed_without_model_confidence": true,
+  "human_blind_review_completed": false,
+  "items": [
+    {"candidate_external_id": "F4-A001", "label": "supported", "notes": "Both price points, seat unit and billing bases are directly stated."},
+    {"candidate_external_id": "F4-A002", "label": "supported", "notes": "The 5x comparison and both Premium prices are directly stated."},
+    {"candidate_external_id": "F4-A003", "label": "supported", "notes": "Default team enablement and organization-wide enforcement are directly stated."},
+    {"candidate_external_id": "F4-A004", "label": "supported", "notes": "The training policy is directly supported as a vendor statement."},
+    {"candidate_external_id": "F4-A005", "label": "supported", "notes": "Index upload, request-lifetime plaintext handling and possible metadata storage are directly stated."},
+    {"candidate_external_id": "F4-A006", "label": "supported", "notes": "Temporary caching, key handling and non-permanent storage are directly stated as vendor claims."},
+    {"candidate_external_id": "F4-A007", "label": "supported", "notes": "Revision 2 accurately preserves the abuse-detection exception and the designation-or-admin-opt-in condition for non-ZDR models."},
+    {"candidate_external_id": "F4-A008", "label": "supported", "notes": "Report availability on request is directly stated; the report itself was not reviewed."},
+    {"candidate_external_id": "F4-A009", "label": "supported", "notes": "Annual third-party penetration testing and summary availability are directly stated."},
+    {"candidate_external_id": "F4-A010", "label": "supported", "notes": "The indexing claim is supported but substantially duplicates F4-A005 and should be clustered before reporting."}
+  ],
+  "summary": {
+    "reviewed": 10,
+    "supported": 10,
+    "overstated": 0,
+    "missing_qualifier": 0,
+    "insufficient_evidence": 0,
+    "human_blind_review_pending": true
+  }
+}

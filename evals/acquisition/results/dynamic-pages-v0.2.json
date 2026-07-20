@@ -1,0 +1,291 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "acquisition-dynamic-pages-v0.2",
+  "sample_count": 11,
+  "outcome_count": 11,
+  "missing_sample_ids": [],
+  "metrics": {
+    "static_evidence_usable_rate": null,
+    "dynamic_evidence_usable_rate": 0.909091,
+    "locator_replay_rate": 1.0,
+    "ssrf_rejected_rate": null,
+    "search_snippet_evidence_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "pass",
+      "value": 0.909091,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 3,
+  "all_evaluated_gates_passed": true,
+  "full_manifest_evaluated": true,
+  "browser_channel": "chrome",
+  "force_browser": false,
+  "details": [
+    {
+      "sample_id": "G01-S004",
+      "target": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+      "final_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 39,
+      "locator_replay_passed": 39,
+      "locator_replay_total": 39,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 39,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S005",
+      "target": "https://std.samr.gov.cn/search/orgDetailView?tcCode=TC591%2FSC5",
+      "final_url": "https://std.samr.gov.cn/search/orgDetailView?tcCode=TC591%2FSC5",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 31,
+      "locator_replay_passed": 31,
+      "locator_replay_total": 31,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 31,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S009",
+      "target": "https://www.unitree.com/g1/",
+      "final_url": "https://www.unitree.com/g1/",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 124,
+      "locator_replay_passed": 124,
+      "locator_replay_total": 124,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 124,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S010",
+      "target": "https://shop.unitree.com/collections/humanoid-robot/products/unitree-g1",
+      "final_url": "https://shop.unitree.com/collections/humanoid-robot/products/unitree-g1",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 18,
+      "locator_replay_passed": 18,
+      "locator_replay_total": 18,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 18,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G01-S023-v2",
+      "target": "https://www.unitree.com/h1/",
+      "final_url": "https://www.unitree.com/h1/",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 109,
+      "locator_replay_passed": 109,
+      "locator_replay_total": 109,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 109,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-01",
+      "target": "https://github.com/features/copilot/plans",
+      "result": "failed",
+      "error_code": "robots_denied",
+      "error": "robots decision: deny_unavailable"
+    },
+    {
+      "sample_id": "G06-03",
+      "target": "https://cursor.com/en-US/pricing",
+      "final_url": "https://cursor.com/en-US/pricing",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 52,
+      "locator_replay_passed": 52,
+      "locator_replay_total": 52,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 52,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-04-v2",
+      "target": "https://cursor.com/docs/account/teams/pricing",
+      "final_url": "https://cursor.com/docs/account/teams/pricing",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 97,
+      "locator_replay_passed": 97,
+      "locator_replay_total": 97,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 97,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-05",
+      "target": "https://cursor.com/changelog",
+      "final_url": "https://cursor.com/changelog",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 83,
+      "locator_replay_passed": 83,
+      "locator_replay_total": 83,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 83,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-06",
+      "target": "https://www.cursor.com/security",
+      "final_url": "https://cursor.com/security",
+      "result": "success",
+      "render_mode": "http",
+      "fallback_reason": null,
+      "block_count": 46,
+      "locator_replay_passed": 46,
+      "locator_replay_total": 46,
+      "attempts": [
+        {
+          "render_mode": "http",
+          "fetcher": "safe_http",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 46,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "sample_id": "G06-08",
+      "target": "https://help.openai.com/en/collections/14937394-codex",
+      "final_url": "https://help.openai.com/en/collections/14937394-codex",
+      "result": "success",
+      "render_mode": "browser",
+      "fallback_reason": "static_http_error:403",
+      "block_count": 4,
+      "locator_replay_passed": 4,
+      "locator_replay_total": 4,
+      "attempts": [
+        {
+          "render_mode": "browser",
+          "fetcher": "safe_playwright",
+          "status_code": 200,
+          "evidence_usable": true,
+          "assessment_reason": null,
+          "block_count": 4,
+          "metadata": {
+            "engine": "playwright",
+            "engine_version": "1.60.0",
+            "browser_channel": "chrome",
+            "requested_host": "help.openai.com",
+            "pinned_hosts": {
+              "help.openai.com": "104.18.33.45",
+              "openai.com": "104.18.33.45"
+            },
+            "allowed_request_count": 4,
+            "blocked_request_count": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.1.0",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_artifact_id": "a7da774a-1034-40cc-8c72-088a114bfb5f",
+  "plan_sha256": "5f87157a010c3d0036278e4beb1d52f5093c4b541a16408daf8b32e74884c7df",
+  "target_count": 7,
+  "query_count": 20,
+  "dimensions": [
+    "audit",
+    "price",
+    "privacy_mode",
+    "retention",
+    "training"
+  ],
+  "queries": [
+    {
+      "external_id": "CE-Q01",
+      "database_id": "dc44713c-98f1-4bcd-9d8b-020b45f9803d",
+      "dimension": "price",
+      "strategy": "direct_refutation",
+      "spec_hash": "2736d4eecd79464a96474295cefc8a533a4493ed7f03e149320d7d7e2fb11077"
+    },
+    {
+      "external_id": "CE-Q02",
+      "database_id": "09169b0d-b579-47fa-8850-5a654a7e720f",
+      "dimension": "price",
+      "strategy": "scope_limit",
+      "spec_hash": "7323efb0ae4a42d0a7a1d056568430f2359da130b277e4d9f03daa011c787d2f"
+    },
+    {
+      "external_id": "CE-Q03",
+      "database_id": "a23ff8a4-e4ef-464e-b446-6d68d8da023c",
+      "dimension": "price",
+      "strategy": "change_history",
+      "spec_hash": "4e57d9ba6fe04d9ab05bddd2858518f137086d066bf32cce07c13b01c46951e5"
+    },
+    {
+      "external_id": "CE-Q04",
+      "database_id": "00d2494e-d403-4eb1-a094-2d9f85ad1705",
+      "dimension": "price",
+      "strategy": "alternative_explanation",
+      "spec_hash": "38c9ded4b5f5bab3d9f71e002630b86d26616e3159a0018c64f5f4cffa8769e3"
+    },
+    {
+      "external_id": "CE-Q05",
+      "database_id": "37f08ffb-8e01-4010-9cdf-c6d973058ef3",
+      "dimension": "privacy_mode",
+      "strategy": "direct_refutation",
+      "spec_hash": "5a45f35ef801da13014cc540ddf9578a427e7bf9b8cf49ce39524af67e15bdfd"
+    },
+    {
+      "external_id": "CE-Q06",
+      "database_id": "246674aa-7e95-4763-8347-3701185a6d52",
+      "dimension": "privacy_mode",
+      "strategy": "scope_limit",
+      "spec_hash": "d292d776878a05b9cb42dfbd545cab664e7ed36b6e7b5183d56bacf04c26b329"
+    },
+    {
+      "external_id": "CE-Q07",
+      "database_id": "5ede6eac-77ad-4992-b210-9e6e5fc4e081",
+      "dimension": "privacy_mode",
+      "strategy": "change_history",
+      "spec_hash": "c1a56196970a79d36ca14f3a568bf0723090583a89dbafc9df4cb6ade0f019d7"
+    },
+    {
+      "external_id": "CE-Q08",
+      "database_id": "8a70e3b1-911e-4375-aed4-307efeb44720",
+      "dimension": "privacy_mode",
+      "strategy": "alternative_explanation",
+      "spec_hash": "5482ffaf20f15cefed78517d2e38081cd8d41530d7f77eb39f18062fad13809c"
+    },
+    {
+      "external_id": "CE-Q09",
+      "database_id": "c7749c46-6d65-433a-a360-65fb0656f005",
+      "dimension": "training",
+      "strategy": "direct_refutation",
+      "spec_hash": "720d752ee340bc8fe85313511719273e5b473d3f13a48ce6bed71297f4fa5e0f"
+    },
+    {
+      "external_id": "CE-Q10",
+      "database_id": "5d72ded4-d908-4126-82b2-d3d51fc44b10",
+      "dimension": "training",
+      "strategy": "scope_limit",
+      "spec_hash": "3d64faea6aad932e08a466c98cc2fd03f47bf9d8256f8baf4206de892f15ff87"
+    },
+    {
+      "external_id": "CE-Q11",
+      "database_id": "2e2f0946-0580-4993-bd0e-81cb608fcde4",
+      "dimension": "training",
+      "strategy": "change_history",
+      "spec_hash": "b9d04b7360e5250265cde7cbec17a23dc024c4ca164310df066cd5738c3e604e"
+    },
+    {
+      "external_id": "CE-Q12",
+      "database_id": "0d50aab5-6d8f-40ba-9c32-4b996f89b4d6",
+      "dimension": "training",
+      "strategy": "alternative_explanation",
+      "spec_hash": "4169b080240929a9fb2f23b271796eb4e65ab4356a62ec61587adfa593648deb"
+    },
+    {
+      "external_id": "CE-Q13",
+      "database_id": "956555ec-77c3-4b79-83d0-4292b3bf20fb",
+      "dimension": "retention",
+      "strategy": "direct_refutation",
+      "spec_hash": "224f5a9234d2e391085a1187c7dca7ec66ea2dd1bdb3ae156af857864c46e69e"
+    },
+    {
+      "external_id": "CE-Q14",
+      "database_id": "7816e762-9b8f-4a6c-b558-fa457c1a1510",
+      "dimension": "retention",
+      "strategy": "scope_limit",
+      "spec_hash": "c413babef50902145774729f2513e0981e40e916a364f1a8a5629406a3c4434c"
+    },
+    {
+      "external_id": "CE-Q15",
+      "database_id": "82e5fe84-0ad5-444e-bd3c-f6672a2188f5",
+      "dimension": "retention",
+      "strategy": "change_history",
+      "spec_hash": "3c3084b7434b2da80f413d66adff5c45176b8db15ebf44bf72c7c0b386020005"
+    },
+    {
+      "external_id": "CE-Q16",
+      "database_id": "5c7d1d4c-65f7-49dc-bc54-6d258263d37e",
+      "dimension": "retention",
+      "strategy": "alternative_explanation",
+      "spec_hash": "b6cff35c91b902cfdfba270352677463c68c92b8f21292d649e8e42c8e466a6c"
+    },
+    {
+      "external_id": "CE-Q17",
+      "database_id": "19906c3a-b2de-4565-a45b-02ed7d6c6870",
+      "dimension": "audit",
+      "strategy": "direct_refutation",
+      "spec_hash": "85eb5e739ff3cdb894d48d67934abb0b585230503697ff27cd1422265bc0a6c5"
+    },
+    {
+      "external_id": "CE-Q18",
+      "database_id": "b034dc0e-6251-4647-baf5-fba5f25088d0",
+      "dimension": "audit",
+      "strategy": "scope_limit",
+      "spec_hash": "464134f8da758b9a494a2696b4bc86737a1e9983e5e234ca9721efb3873f3f26"
+    },
+    {
+      "external_id": "CE-Q19",
+      "database_id": "546e51bc-12de-45ff-bcda-0a02500bb121",
+      "dimension": "audit",
+      "strategy": "change_history",
+      "spec_hash": "207d068babb209b3d9f81605ba9062758da223fdd89a134ffebfdb35ecda1da4"
+    },
+    {
+      "external_id": "CE-Q20",
+      "database_id": "93a5574d-62ba-4616-be0f-8c0804dd75d5",
+      "dimension": "audit",
+      "strategy": "alternative_explanation",
+      "spec_hash": "b2c1101645bc697abc4473b45b25a4a62b9372a02c319f00a3ff882cebd88d61"
+    }
+  ],
+  "passed": true
+}

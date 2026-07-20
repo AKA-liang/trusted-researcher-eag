@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1.0",
+  "id": "source-quality-v0.1",
+  "frozen": true,
+  "as_of": "2026-07-20",
+  "domain_policy": {
+    "subject_domains": ["cursor.com", "anysphere.inc"],
+    "competitor_domains": ["augmentcode.com"],
+    "vendor_marketing_domains": ["checkmarx.com", "strac.io"],
+    "independent_media_domains": ["reuters.com"],
+    "seo_aggregator_domains": ["aiagentsquare.com", "future-stack-reviews.com"]
+  },
+  "classification_samples": [
+    {"id": "C01", "url": "https://cursor.com/pricing", "title": "Cursor Pricing", "expected_source_type": "official_product"},
+    {"id": "C02", "url": "https://cursor.com/privacy", "title": "Privacy Policy", "expected_source_type": "official_policy"},
+    {"id": "C03", "url": "https://trust.cursor.com/faq", "title": "Cursor Trust Center FAQ", "expected_source_type": "official_policy"},
+    {"id": "C04", "url": "https://www.sec.gov/Archives/edgar/data/example/filing.htm", "title": "Annual filing", "expected_source_type": "regulatory_filing"},
+    {"id": "C05", "url": "https://www.nist.gov/publications/ai-risk", "title": "AI Risk Publication", "expected_source_type": "government"},
+    {"id": "C06", "url": "https://arxiv.org/abs/2601.00001", "title": "A Measurement Study of Coding Assistants", "expected_source_type": "academic"},
+    {"id": "C07", "url": "https://www.reuters.com/technology/example", "title": "Coding assistant market changes", "expected_source_type": "independent_journalism"},
+    {"id": "C08", "url": "https://www.reddit.com/r/programming/comments/example", "title": "My experience with Cursor", "expected_source_type": "community"},
+    {"id": "C09", "url": "https://github.com/example/security-research/issues/1", "title": "Cursor security behavior reproduction", "expected_source_type": "community"},
+    {"id": "C10", "url": "https://www.linkedin.com/pulse/coding-agent-data-example", "title": "Is your coding agent uploading code?", "expected_source_type": "community"},
+    {"id": "C11", "url": "https://www.augmentcode.com/tools/cursor-vs-tabnine", "title": "Cursor vs Tabnine", "expected_source_type": "competitor_content"},
+    {"id": "C12", "url": "https://checkmarx.com/learn/ai-security/cursor-security", "title": "Cursor Security Risks", "expected_source_type": "vendor_marketing"},
+    {"id": "C13", "url": "https://www.strac.io/blog/cursor-data-privacy", "title": "Cursor Data Privacy", "expected_source_type": "vendor_marketing"},
+    {"id": "C14", "url": "https://www.prnewswire.com/news-releases/example.html", "title": "Company announces AI editor", "expected_source_type": "press_release_syndication"},
+    {"id": "C15", "url": "https://aiagentsquare.com/agents/cursor", "title": "Cursor Review 2026", "expected_source_type": "seo_aggregator"},
+    {"id": "C16", "url": "https://future-stack-reviews.com/cursor-review/", "title": "Cursor Review 2026: The Truth About Pricing", "expected_source_type": "seo_aggregator"},
+    {"id": "C17", "url": "https://unknown-lab.example/research/cursor-security", "title": "Independent notes on Cursor security", "expected_source_type": "independent_analysis"},
+    {"id": "C18", "url": "https://another-site.example/reviews/cursor-review", "title": "Complete Guide: Is Cursor Worth It?", "expected_source_type": "seo_aggregator"}
+  ],
+  "duplicate_samples": [
+    {"id": "G01-A", "expected_cluster": "G01", "text": "Cursor announced that its Teams plan costs forty dollars per user each month. The plan includes centralized billing, usage analytics, privacy controls, and role management. Annual billing may use a different effective monthly price. Researchers must record the date and billing cadence when citing the price."},
+    {"id": "G01-B", "expected_cluster": "G01", "text": "Cursor announced that its Teams plan costs forty dollars per user each month. The plan includes centralized billing, usage analytics, privacy controls and role management. Annual billing may use a different effective monthly price. Researchers must record the date and billing cadence when citing the price."},
+    {"id": "G01-C", "expected_cluster": "G01", "text": "Cursor announced that its Teams plan costs forty dollars per user each month. The plan includes centralized billing, usage analytics, privacy controls, and role management. Annual billing may use a different effective monthly price. Researchers must record the date and billing cadence when citing the price. Taxes are outside this comparison."},
+
+    {"id": "G02-A", "expected_cluster": "G02", "text": "Privacy Mode is described as preventing customer code from being used for model training. The public material also identifies operational and abuse monitoring boundaries. This is a vendor commitment, not proof of every processor's retention behavior. Contract documents are still required for enterprise due diligence."},
+    {"id": "G02-B", "expected_cluster": "G02", "text": "Privacy Mode is described as preventing customer code from being used for model training. The public material also identifies operational and abuse-monitoring boundaries. This is a vendor commitment, not proof of every processor's retention behavior. Contract documents are still required for enterprise due diligence."},
+    {"id": "G02-C", "expected_cluster": "G02", "text": "Privacy Mode is described as preventing customer code from being used for model training. The public material also identifies operational and abuse monitoring boundaries. This is a vendor commitment, not proof of every processor's retention behavior. Contract documents are still required for enterprise due diligence. Any unverified processor behavior remains Unknown."},
+
+    {"id": "G03-A", "expected_cluster": "G03", "text": "A security laboratory reproduced five extension vulnerabilities in a controlled environment. The report lists test versions, operating systems, proof steps, and remediation status. A later vendor page links to the report without reproducing the experiment. Only the laboratory report is direct evidence for the test results."},
+    {"id": "G03-B", "expected_cluster": "G03", "text": "A security laboratory reproduced five extension vulnerabilities in a controlled environment. The report lists test versions, operating systems, proof steps and remediation status. A later vendor page links to the report without reproducing the experiment. Only the laboratory report is direct evidence for the test results."},
+    {"id": "G03-C", "expected_cluster": "G03", "text": "A security laboratory reproduced five extension vulnerabilities in a controlled environment. The report lists test versions, operating systems, proof steps, and remediation status. A later vendor page links to the report without reproducing the experiment. Only the laboratory report is direct evidence for the test results. Screenshots alone are insufficient for replay."},
+
+    {"id": "G04-A", "expected_cluster": "G04", "text": "The enterprise feature page lists single sign-on, audit logs, team administration, and organization policies. Availability can depend on plan and contract. A comparison should distinguish included functions from separately negotiated controls. Marketing headings are not a substitute for the detailed product documentation."},
+    {"id": "G04-B", "expected_cluster": "G04", "text": "The enterprise feature page lists single sign-on, audit logs, team administration and organization policies. Availability can depend on plan and contract. A comparison should distinguish included functions from separately negotiated controls. Marketing headings are not a substitute for detailed product documentation."},
+    {"id": "G04-C", "expected_cluster": "G04", "text": "The enterprise feature page lists single sign-on, audit logs, team administration, and organization policies. Availability can depend on plan and contract. A comparison should distinguish included functions from separately negotiated controls. Marketing headings are not a substitute for the detailed product documentation. Regional availability must be checked separately."},
+
+    {"id": "G05-A", "expected_cluster": "G05", "text": "A company press release announced a partnership for code generation services. Several websites republished the release with the same paragraphs and quotations. Page count therefore overstates independent corroboration. The release and its copies must be grouped under one shared upstream source."},
+    {"id": "G05-B", "expected_cluster": "G05", "text": "A company press release announced a partnership for code generation services. Several websites republished the release with the same paragraphs and quotes. Page count therefore overstates independent corroboration. The release and its copies must be grouped under one shared upstream source."},
+    {"id": "G05-C", "expected_cluster": "G05", "text": "A company press release announced a partnership for code generation services. Several websites republished the release with the same paragraphs and quotations. Page count therefore overstates independent corroboration. The release and its copies must be grouped under one shared upstream source. Headline changes do not create a new independent source."},
+
+    {"id": "G06-A", "expected_cluster": "G06", "text": "The June changelog changed request limits and introduced a new billing display. The entry has an explicit publication date and links to current pricing documentation. Historical claims should cite the changelog, while current price claims should cite the live pricing page. Both artifacts must be retained for change analysis."},
+    {"id": "G06-B", "expected_cluster": "G06", "text": "The June changelog changed request limits and introduced a new billing display. The entry has an explicit publication date and links to current pricing documentation. Historical claims should cite the changelog while current price claims should cite the live pricing page. Both artifacts must be retained for change analysis."},
+    {"id": "G06-C", "expected_cluster": "G06", "text": "The June changelog changed request limits and introduced a new billing display. The entry has an explicit publication date and links to current pricing documentation. Historical claims should cite the changelog, while current price claims should cite the live pricing page. Both artifacts must be retained for change analysis. Retrieval time is recorded independently."},
+
+    {"id": "G07-A", "expected_cluster": "G07", "text": "A peer reviewed study measured completion accuracy across four coding assistants using a frozen benchmark. The authors published task definitions, scoring rules, confidence intervals, and model versions. Funding disclosures were present but require human review. The paper is primary evidence for its experiment, not for every workplace deployment."},
+    {"id": "G07-B", "expected_cluster": "G07", "text": "A peer-reviewed study measured completion accuracy across four coding assistants using a frozen benchmark. The authors published task definitions, scoring rules, confidence intervals and model versions. Funding disclosures were present but require human review. The paper is primary evidence for its experiment, not for every workplace deployment."},
+    {"id": "G07-C", "expected_cluster": "G07", "text": "A peer reviewed study measured completion accuracy across four coding assistants using a frozen benchmark. The authors published task definitions, scoring rules, confidence intervals, and model versions. Funding disclosures were present but require human review. The paper is primary evidence for its experiment, not for every workplace deployment. Generalization remains limited."},
+
+    {"id": "G08-A", "expected_cluster": "G08", "text": "The data processing addendum defines controller and processor roles, subprocessors, deletion requests, and transfer mechanisms. Public help pages summarize only part of those obligations. If the signed agreement is unavailable, contract-specific retention must remain unverified. Analysts may not infer negotiated terms from a marketing page."},
+    {"id": "G08-B", "expected_cluster": "G08", "text": "The data-processing addendum defines controller and processor roles, subprocessors, deletion requests and transfer mechanisms. Public help pages summarize only part of those obligations. If the signed agreement is unavailable, contract-specific retention must remain unverified. Analysts may not infer negotiated terms from a marketing page."},
+    {"id": "G08-C", "expected_cluster": "G08", "text": "The data processing addendum defines controller and processor roles, subprocessors, deletion requests, and transfer mechanisms. Public help pages summarize only part of those obligations. If the signed agreement is unavailable, contract-specific retention must remain unverified. Analysts may not infer negotiated terms from a marketing page. Jurisdiction can change the applicable mechanism."},
+
+    {"id": "G09-A", "expected_cluster": "G09", "text": "A product comparison gave one editor a higher score because it supports a preferred workflow. The author disclosed affiliate links and consulting services. Feature observations may still be useful leads, but the ranking is not independent verification. Each factual feature must be checked against a replayable primary source."},
+    {"id": "G09-B", "expected_cluster": "G09", "text": "A product comparison gave one editor a higher score because it supports a preferred workflow. The author disclosed affiliate links and consulting services. Feature observations may still be useful leads but the ranking is not independent verification. Each factual feature must be checked against a replayable primary source."},
+    {"id": "G09-C", "expected_cluster": "G09", "text": "A product comparison gave one editor a higher score because it supports a preferred workflow. The author disclosed affiliate links and consulting services. Feature observations may still be useful leads, but the ranking is not independent verification. Each factual feature must be checked against a replayable primary source. Scores are excluded from evidence counts."},
+
+    {"id": "G10-A", "expected_cluster": "G10", "text": "An incident report states that authentication failed for forty minutes in one region. Status updates provide start, mitigation, recovery, and postmortem times. Social media comments describe wider impact but lack reproducible scope. The report supports the incident timeline while user reports remain contextual evidence."},
+    {"id": "G10-B", "expected_cluster": "G10", "text": "An incident report states that authentication failed for forty minutes in one region. Status updates provide start, mitigation, recovery and postmortem times. Social media comments describe wider impact but lack reproducible scope. The report supports the incident timeline while user reports remain contextual evidence."},
+    {"id": "G10-C", "expected_cluster": "G10", "text": "An incident report states that authentication failed for forty minutes in one region. Status updates provide start, mitigation, recovery, and postmortem times. Social media comments describe wider impact but lack reproducible scope. The report supports the incident timeline while user reports remain contextual evidence. Later uptime statistics are a separate claim."},
+
+    {"id": "U01", "expected_cluster": "U01", "text": "A local deployment guide explains how to start PostgreSQL, object storage, a cache, and a metasearch service with Docker Compose. It focuses on health checks and volume persistence."},
+    {"id": "U02", "expected_cluster": "U02", "text": "A budgeting note estimates model token use under three traffic scenarios and deliberately avoids selecting a budget before quality measurements are available."},
+    {"id": "U03", "expected_cluster": "U03", "text": "A redaction test uses synthetic phone numbers and email addresses to verify that ordinary viewers cannot see sensitive fields while authorized analysts retain raw access."},
+    {"id": "U04", "expected_cluster": "U04", "text": "A browser security test rejects loopback addresses, private networks, credential-bearing URLs, unsafe redirects, and DNS answers that change after validation."},
+    {"id": "U05", "expected_cluster": "U05", "text": "A claim review exercise asks a human to judge support, overstatement, missing qualifications, and insufficient evidence without seeing the model confidence value."}
+  ],
+  "acceptance": {
+    "minimum_classification_accuracy": 0.9,
+    "minimum_near_duplicate_f1": 0.9
+  }
+}

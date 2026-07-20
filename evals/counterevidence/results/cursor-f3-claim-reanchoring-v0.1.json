@@ -1,0 +1,432 @@
+{
+  "schema_version": "0.1.0",
+  "baseline_task_id": "f671ca7c-5ca2-47e6-b7bc-2c04d2e320d1",
+  "target_task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "claim_count": 7,
+  "unique_evidence_reference_count": 8,
+  "matched_count": 8,
+  "missing_count": 0,
+  "ambiguous_count": 0,
+  "content_changed_count": 0,
+  "passed": true,
+  "replay_total": 8,
+  "replay_passed": 8,
+  "replay_failures": [],
+  "claims": [
+    {
+      "claim_id": "7c63fb76-8d67-457f-ad81-ccc3566dffc9",
+      "external_id": "C001",
+      "statement": "Cursor Teams Standard 的公开价格为月付每席位每月 40 美元；年付折算为每席位每月 32 美元。",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "当前定价页给出月付价格，2026 年 6 月官方价格说明同时明确年付和月付口径。",
+      "qualifiers": [
+        "不含税",
+        "Enterprise 为定制价格",
+        "价格可能继续变化"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "0c08b87e-5dca-4d78-943f-6ce606eeb751",
+          "block_id": "5d651ce4-bda2-5d91-9234-f3636935ef52",
+          "relation": "supports",
+          "source_url": "https://cursor.com/pricing",
+          "exact_quote": "$40 / user / mo.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "127d33cd6b7ff8e4ebfb82a935279b69c6a73349fa9c68b6d77615630b2cd7e6",
+            "xpath": "/html[1]/body/main/section[1]/div/div[2]/div[1]/div/div[3]/div/div/p[2]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 16,
+            "exact_quote": "$40 / user / mo.",
+            "prefix": "",
+            "suffix": ""
+          }
+        },
+        {
+          "evidence_span_id": "996e15e8-857c-4f35-b535-db1bbbdf4efe",
+          "block_id": "ef99abe4-8d1e-5bff-8ed4-5406de1c57ab",
+          "relation": "supports",
+          "source_url": "https://cursor.com/blog/teams-pricing-june-2026",
+          "exact_quote": "Standard: Now includes more total usage. $32 per seat per month for annual plans; $40 per seat per month for monthly plans.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "9eaf34b53e93ac40f888a9d4c4e5d58df2910aa64fd19c8c5b34c08387d988d2",
+            "xpath": "/html[1]/body/main/section/article/div[3]/div/div/div/ul/li[1]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 123,
+            "exact_quote": "Standard: Now includes more total usage. $32 per seat per month for annual plans; $40 per seat per month for monthly plans.",
+            "prefix": "Standard: Now includes more total usage. $32 per",
+            "suffix": "plans; $40 per seat per month for monthly plans."
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "866503e2-0045-47cb-8589-acc88bcc25ab",
+      "external_id": "C002",
+      "statement": "Cursor Teams 公开列出的团队能力包含团队级 Privacy Mode。",
+      "status": "verified",
+      "confidence": 0.99,
+      "reasoning": "当前官方定价页直接把 Team-wide privacy mode 列入 Teams 功能。",
+      "qualifiers": [
+        "该条只证明功能被列入套餐，不证明所有安全控制的实现效果"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "a250351a-f37e-4b8d-a0fc-619d6252fae4",
+          "block_id": "ca980235-63eb-5876-a5b8-8d1e27b18d3b",
+          "relation": "supports",
+          "source_url": "https://cursor.com/pricing",
+          "exact_quote": "✓ Team-wide privacy mode",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "127d33cd6b7ff8e4ebfb82a935279b69c6a73349fa9c68b6d77615630b2cd7e6",
+            "xpath": "/html[1]/body/main/section[1]/div/div[2]/div[1]/div/div[3]/div/div/ul/li[6]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 24,
+            "exact_quote": "✓ Team-wide privacy mode",
+            "prefix": "",
+            "suffix": ""
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "4f2a17ba-85e3-43d9-bc16-54aff536c554",
+      "external_id": "C003",
+      "statement": "按照 Cursor 的公开承诺，启用 Privacy Mode 后，Cursor 不会使用客户数据训练模型，并对模型提供商设置技术和合同控制。",
+      "status": "verified",
+      "confidence": 0.96,
+      "reasoning": "安全页给出直接承诺；这是厂商第一方声明，尚未由本任务独立验证执行效果。",
+      "qualifiers": [
+        "厂商声明",
+        "需要合同文本和审计材料验证执行效果"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "bed97f72-3f3f-4d16-a95a-a10bfa419024",
+          "block_id": "587a6bf8-71e8-5af1-a46e-1118299441e3",
+          "relation": "supports",
+          "source_url": "https://cursor.com/security",
+          "exact_quote": "Privacy Mode can be enabled in settings or by a team or enterprise admin. Privacy Mode is available to anyone (free or Pro). New team members inherit the team's Privacy Mode settings. When enabled, we will not train on your data. We also implement technical controls and contractual requirements with our model providers to protect your data.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "84385b17b89b449ad683d077c8c4c20679fe43a8661615aaf9c15b035240cbf9",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[14]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 342,
+            "exact_quote": "Privacy Mode can be enabled in settings or by a team or enterprise admin. Privacy Mode is available to anyone (free or Pro). New team members inherit the team's Privacy Mode settings. When enabled, we will not train on your data. We also implement technical controls and contractual requirements with our model providers to protect your data.",
+            "prefix": "Privacy Mode can be enabled in settings or by a ",
+            "suffix": "s with our model providers to protect your data."
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "00d9dcd7-75c9-46c4-a3fd-f1e3906c5b16",
+      "external_id": "C004",
+      "statement": "Privacy Mode 的零数据留存承诺存在明确边界：滥用检测触发后，提示或对话可能为调查而保存；非 ZDR 模型需要标识或管理员选择启用。",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "Data Use 页面在 ZDR 与不训练承诺之后明确列出风险分类器、调查留存和非 ZDR 模型例外。",
+      "qualifiers": [
+        "留存期限取决于相关提供商政策",
+        "需要核对具体启用模型"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "a10274de-ad4d-40e4-be75-e94a55b0455b",
+          "block_id": "255d8d8c-c7cb-5184-bad6-2908218e9394",
+          "relation": "supports",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[1]/li[1]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 781,
+            "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+            "prefix": "If you enable “ Privacy Mode ” in Cursor’s setti",
+            "suffix": "for more details about their retention policies."
+          }
+        },
+        {
+          "evidence_span_id": "a10274de-ad4d-40e4-be75-e94a55b0455b",
+          "block_id": "255d8d8c-c7cb-5184-bad6-2908218e9394",
+          "relation": "qualifies",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[1]/li[1]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 781,
+            "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+            "prefix": "If you enable “ Privacy Mode ” in Cursor’s setti",
+            "suffix": "for more details about their retention policies."
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "3e3c073b-e9c1-4812-868d-17a45f007e50",
+      "external_id": "C005",
+      "statement": "Cursor 声称文件内容可能被临时缓存；缓存采用客户端生成的唯一密钥加密，密钥仅在单次请求期间存在，Privacy Mode 下不用于训练。",
+      "status": "verified",
+      "confidence": 0.96,
+      "reasoning": "Data Use 页面直接描述临时缓存、密钥和训练用途。",
+      "qualifiers": [
+        "尚未独立验证技术实现",
+        "临时缓存不等于所有业务与安全日志均零留存"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "8546b894-4569-406b-9874-1e76617f8052",
+          "block_id": "3021a057-680a-53b5-96ca-f67932df8bd3",
+          "relation": "supports",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "We temporarily cache file contents on our servers to reduce latency and network usage. The files are encrypted using unique client-generated keys, and these encryption keys only exist on our servers for the duration of a request. All cached file contents are temporary, never permanently stored, and never used as training data when privacy mode is enabled.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[2]/li[3]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 357,
+            "exact_quote": "We temporarily cache file contents on our servers to reduce latency and network usage. The files are encrypted using unique client-generated keys, and these encryption keys only exist on our servers for the duration of a request. All cached file contents are temporary, never permanently stored, and never used as training data when privacy mode is enabled.",
+            "prefix": "We temporarily cache file contents on our server",
+            "suffix": "d as training data when privacy mode is enabled."
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "d7ff4066-e50c-4943-90c9-afeb541e0a47",
+      "external_id": "C006",
+      "statement": "Cursor 声称可按请求提供 SOC 2 Type II 鉴证报告。",
+      "status": "verified",
+      "confidence": 0.98,
+      "reasoning": "安全页明确说明报告可在 trust.cursor.com 申请；本任务没有取得或审阅报告本身。",
+      "qualifiers": [
+        "不能由报告可申请推导所有控制有效",
+        "需要实际审阅报告范围、期间和例外项"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "884dca4e-fe1f-4c0e-82d2-b958b9408863",
+          "block_id": "2b8dd5f3-cdf3-5698-8534-206e5f606db7",
+          "relation": "supports",
+          "source_url": "https://cursor.com/security",
+          "exact_quote": "A SOC 2 Type II attestation report is available on request at trust.cursor.com .",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "84385b17b89b449ad683d077c8c4c20679fe43a8661615aaf9c15b035240cbf9",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[3]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 80,
+            "exact_quote": "A SOC 2 Type II attestation report is available on request at trust.cursor.com .",
+            "prefix": "",
+            "suffix": ""
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "9b7db971-3f88-488e-9bbf-b429d071e19c",
+      "external_id": "C007",
+      "statement": "公开材料不足以支持“使用 Cursor 时所有数据都绝不留存”这一无条件结论。",
+      "status": "qualified",
+      "confidence": 0.99,
+      "reasoning": "Data Use 页面存在滥用调查例外，通用隐私政策也根据运营、合规、安全和争议处理需要决定个人数据留存期限。",
+      "qualifiers": [
+        "应区分模型请求数据、文件缓存、个人数据、安全日志和合同记录"
+      ],
+      "evidence": [
+        {
+          "evidence_span_id": "a10274de-ad4d-40e4-be75-e94a55b0455b",
+          "block_id": "255d8d8c-c7cb-5184-bad6-2908218e9394",
+          "relation": "supports",
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a1a4f5b59da4658c976f0d10b396c167c25352550b7199499253667f3b4c4257",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/ul[1]/li[1]",
+            "tag": "li",
+            "text_start": 0,
+            "text_end": 781,
+            "exact_quote": "If you enable “ Privacy Mode ” in Cursor’s settings: Customer Data will not be used for training by Cursor. Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data. However, please note that subject to their policies, model providers (including Cursor) may run risk classifiers to detect violations of terms and usage policies, and if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies. Non-ZDR models will be designated as such or require an admin to opt-in to enable the model for your workspace. See documentation from SpaceXAI , OpenAI and Anthropic for more details about their retention policies.",
+            "prefix": "If you enable “ Privacy Mode ” in Cursor’s setti",
+            "suffix": "for more details about their retention policies."
+          }
+        },
+        {
+          "evidence_span_id": "f80a4020-ffa0-4ecc-8d5b-558ed362d019",
+          "block_id": "681cba4e-681a-5f92-ae93-ae0cb9e0a178",
+          "relation": "supports",
+          "source_url": "https://cursor.com/privacy",
+          "exact_quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs such as legal compliance, safety, dispute resolution, and enforcement of our agreements. The appropriate retention period varies depending on the purpose for which the personal data was collected, its sensitivity, potential risks associated with its use or exposure, and any applicable legal requirements.",
+          "locator": {
+            "kind": "html_dom",
+            "artifact_sha256": "a9102812e77d0bf2e8e3a04ca9c7b2f7ede610562f271da8c134e1e415fcfa9c",
+            "xpath": "/html[1]/body/main/section/article/div[2]/div/p[16]",
+            "tag": "p",
+            "text_start": 0,
+            "text_end": 448,
+            "exact_quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs such as legal compliance, safety, dispute resolution, and enforcement of our agreements. The appropriate retention period varies depending on the purpose for which the personal data was collected, its sensitivity, potential risks associated with its use or exposure, and any applicable legal requirements.",
+            "prefix": "Anysphere retains your personal data only for as",
+            "suffix": "exposure, and any applicable legal requirements."
+          }
+        }
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "old_block_id": "39a6aeb0-4d5b-5751-a85d-fad7da82bbea",
+      "new_block_id": "5d651ce4-bda2-5d91-9234-f3636935ef52",
+      "source_url": "https://cursor.com/pricing",
+      "artifact_id": "d9eeaa21-0c9e-4803-92fd-0fce2830d5fb",
+      "quote_sha256": "ace73a01f3ec14d80a53a51946700cd9af92dee0bab2568ac41ed60426bf2df9",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C001",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "5cb40590-14ed-5fb2-a4a4-7a7a1988b554",
+      "new_block_id": "ef99abe4-8d1e-5bff-8ed4-5406de1c57ab",
+      "source_url": "https://cursor.com/blog/teams-pricing-june-2026",
+      "artifact_id": "1b770e6f-dc68-43a6-8e56-823c96450663",
+      "quote_sha256": "ecf9a5e364afadbb2eb9a10eefd56ca11707ee83de19d9af174dcd24b3ff48de",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C001",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "34e0c6f2-4c81-54ee-9e16-bc8c70e8b6a5",
+      "new_block_id": "ca980235-63eb-5876-a5b8-8d1e27b18d3b",
+      "source_url": "https://cursor.com/pricing",
+      "artifact_id": "d9eeaa21-0c9e-4803-92fd-0fce2830d5fb",
+      "quote_sha256": "e92b2655c0fbf9cf15f6256f20154b88ba5116c3f544f135e4d5a66708d11ece",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C002",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "86fe468d-82fb-5db5-ad86-a0b98d2c3889",
+      "new_block_id": "587a6bf8-71e8-5af1-a46e-1118299441e3",
+      "source_url": "https://cursor.com/security",
+      "artifact_id": "545016cb-0cce-4536-8784-ccd1ddfc7ee1",
+      "quote_sha256": "638b0835d02d321814e6c7e689f7dbb313e8fa17bd91276554117655e272d46c",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C003",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "f2789fa5-a71a-5fb1-b0d0-bd143ba1a3dc",
+      "new_block_id": "255d8d8c-c7cb-5184-bad6-2908218e9394",
+      "source_url": "https://cursor.com/data-use",
+      "artifact_id": "940d77e2-f2cf-4015-9ed0-8f07b53b3827",
+      "quote_sha256": "cd53b31ae54b63d6fb40a2ba607de97bdaae1c3e6668fbbe9aa192fcc223f4ec",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C004",
+          "relation": "supports"
+        },
+        {
+          "claim_id": "C004",
+          "relation": "qualifies"
+        },
+        {
+          "claim_id": "C007",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "441edaeb-cd24-59eb-a55b-1ac75b8653ff",
+      "new_block_id": "3021a057-680a-53b5-96ca-f67932df8bd3",
+      "source_url": "https://cursor.com/data-use",
+      "artifact_id": "940d77e2-f2cf-4015-9ed0-8f07b53b3827",
+      "quote_sha256": "9e4f72916f99242873ac1097b0d7fa86389bfff6b24e360bb86a9e28cc8ec6ad",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C005",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "aad81316-da00-51e6-be5a-6aedae322192",
+      "new_block_id": "2b8dd5f3-cdf3-5698-8534-206e5f606db7",
+      "source_url": "https://cursor.com/security",
+      "artifact_id": "545016cb-0cce-4536-8784-ccd1ddfc7ee1",
+      "quote_sha256": "0d2fbe27fab689879d15b17b38406c6c92403acbf1a68bcc69dce0537a5593df",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C006",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "old_block_id": "f30fcfb3-dd06-5ac6-8263-c0218b6eb92c",
+      "new_block_id": "681cba4e-681a-5f92-ae93-ae0cb9e0a178",
+      "source_url": "https://cursor.com/privacy",
+      "artifact_id": "e2c54615-6380-4abf-8f59-46cf9755a2dd",
+      "quote_sha256": "ed77e6e5d4fa914aad55cb2073433a8f7015ceaf0f469719ee592c48adffdaae",
+      "status": "matched",
+      "method": "unique_exact_quote_same_url",
+      "content_changed": false,
+      "relation_uses": [
+        {
+          "claim_id": "C007",
+          "relation": "supports"
+        }
+      ]
+    }
+  ]
+}

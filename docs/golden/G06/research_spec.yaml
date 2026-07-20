@@ -1,0 +1,110 @@
+id: G06
+title: AI 编程产品团队选型研究
+version: "0.1"
+status: audited_golden_run
+as_of: "2026-07-20"
+timezone: Asia/Shanghai
+language: zh-CN
+
+user_question: >-
+  截至 2026-07-20，一个处理私有代码的 20 人软件团队，在未来 12 个月应如何选择
+  GitHub Copilot、Cursor、OpenAI Codex、Claude Code 和 Gemini Code Assist？
+  比较产品形态、任务覆盖、基础订阅成本、用量机制、隐私边界和企业管理能力。
+
+decision_context:
+  audience: [产品负责人, 工程负责人, 采购与安全负责人]
+  team_size: 20
+  horizon_months: 12
+  code_sensitivity: private_code
+  default_stack: GitHub-hosted repositories with mixed IDEs
+
+products:
+  - GitHub Copilot
+  - Cursor
+  - OpenAI Codex
+  - Claude Code
+  - Gemini Code Assist
+
+classification_rule: >-
+  比较对象是可采购的产品而非底层模型。产品可跨 IDE、CLI、桌面、Web、云代理和 PR 工作流；
+  同一模型出现在不同产品内，不代表这些产品具有相同能力、控制面或计费口径。
+
+must_cover:
+  - product_surfaces_and_task_coverage
+  - team_plan_and_20_seat_annualized_base_cost
+  - included_usage_overage_and_quota_transparency
+  - private_code_training_retention_and_exceptions
+  - identity_admin_policy_audit_and_spend_controls
+  - repository_ide_cli_cloud_and_pr_integrations
+  - current_version_launch_and_deprecation_boundaries
+  - official_claims_independent_evidence_and_selected_user_reports
+  - scenario_recommendations_and_pilot_design
+
+comparison_rules:
+  currency: USD
+  taxes: excluded
+  base_cost_formula: seat_price_per_month * 20 * 12
+  commitment_basis:
+    primary: annual_commitment_when_publicly_available
+    secondary: monthly_or_month_to_month
+  unknown_rules:
+    - 企业定制报价记为 unknown，不以媒体或历史价格填充。
+    - 未公开的包含用量、token、模型倍率或超额费用记为 unknown。
+    - 基础订阅费与额外用量费分开，不把基础费写成总拥有成本。
+    - 限时促销不计入 12 个月基准成本。
+  time_rules:
+    - 所有价格和配额保存获取日期。
+    - 新公告覆盖旧公告；若旧客户仍受旧规则影响，单独标注过渡边界。
+    - 已停止服务的个人版不得代表仍在售的团队版。
+
+privacy_gates:
+  - commercial_or_team_terms
+  - no_model_training_by_default_or_with_enforced_org_setting
+  - documented_identity_and_access_control
+  - documented_retention_or_explicit_unknown
+  - ability_to_disable_or_govern_high_risk_models_and_tools
+
+evaluation_dimensions:
+  - privacy_and_security
+  - administration_and_governance
+  - workflow_fit
+  - cost_predictability
+  - quota_transparency
+  - platform_fit
+  - evidence_quality
+
+decision_policy: >-
+  不输出脱离场景的总冠军，也不以单一 benchmark 生成总排名。先进行隐私和管理门槛筛选，
+  再按工作流分场景推荐，最后用真实团队试点数据决定是否扩容。
+
+independent_evidence_policy:
+  - 独立生产力研究用于约束“必然提升效率”的泛化主张，不用于给 2026 年产品排总名次。
+  - 公开 GitHub Issue 只作为选定用户报告样本，不代表发生率或总体满意度。
+  - 厂商自建 benchmark 只证明厂商声明，不作为跨产品独立排名。
+
+required_outputs:
+  - answer_first_executive_summary
+  - product_classification_and_surface_matrix
+  - 20_seat_base_cost_table
+  - privacy_and_governance_gate_table
+  - usage_and_cost_risk_table
+  - scenario_recommendations
+  - 30_day_pilot_plan
+  - conflicts_unknowns_and_freshness_log
+  - claim_level_citations
+
+forbidden_outputs:
+  - universal_best_product
+  - model_equals_product_capability
+  - total_cost_without_usage_measurement
+  - productivity_roi_from_vendor_self_report_only
+  - deterministic_forecast_of_savings
+  - legal_or_compliance_certification
+
+golden_acceptance:
+  - 每个价格均能回溯至官方页面并由脚本复算 20 席 12 个月基础成本。
+  - 每个隐私结论同时保存默认状态、开关条件、保留期或例外。
+  - 至少记录一个价格/产品迁移冲突和一个生产力反证尝试。
+  - 区分官方事实、独立研究、用户报告和分析建议。
+  - 未公开用量与企业报价保持 unknown。
+  - 报告能给出可执行试点，而不是仅提供功能清单。

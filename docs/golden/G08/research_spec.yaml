@@ -1,0 +1,139 @@
+id: G08
+title: 小米最近四个报告期增长驱动验证
+version: "0.1"
+status: spec_frozen_source_collection_started
+as_of: "2026-07-19"
+timezone: Asia/Shanghai
+language: zh-CN
+
+company:
+  legal_name: Xiaomi Corporation
+  chinese_name: 小米集团
+  hkex_codes: ["1810", "81810"]
+
+user_question: >-
+  截至2026-07-19，小米最近四个报告期的增长与回落分别由哪些业务、销量、
+  价格、产品结构、地区和一次性因素驱动？管理层关于高端化、Human × Car × Home
+  和智能汽车规模化的说法，是否得到经营数据、财务数据与独立证据支持？
+
+decision_context: >-
+  为基本面投资者、创业者和公司研究人员提供增长质量研究；不提供证券买卖建议、
+  目标价或确定性股价预测。
+
+reporting_periods:
+  - 2025Q2
+  - 2025Q3
+  - 2025Q4
+  - 2026Q1
+
+comparison_rules:
+  primary: year_over_year
+  secondary: quarter_over_quarter_when_seasonality_is_explicit
+  currency: RMB
+  reporting_unit: RMB_million
+  rules:
+    - 不把季度、半年和全年数字直接比较。
+    - 同比与环比必须分开保存和展示。
+    - 2025Q4如由全年减去前三季度得到，必须标记为analyst_derived并保存公式。
+    - 公司披露的销售量、出货量、交付量、锁单和收入不得互换。
+
+must_cover:
+  - total_revenue_and_segment_growth_bridge
+  - smartphone_shipments_asp_revenue_and_gross_margin
+  - iot_revenue_product_mix_subsidy_and_overseas_channels
+  - internet_services_mau_advertising_and_monetization
+  - smart_ev_deliveries_revenue_gross_margin_and_operating_loss
+  - ifrs_profit_adjusted_net_profit_and_reconciliation_items
+  - operating_cash_flow_capex_and_working_capital
+  - management_narrative_timeline_and_falsifiers
+  - geographic_and_independent_market_context
+  - one_off_policy_fx_fair_value_and_accounting_effects
+
+required_growth_bridges:
+  smartphone:
+    identity: revenue_approx_shipments_times_asp
+    fields: [shipments, asp, revenue, gross_margin, premium_mix]
+    tolerance_note: >-
+      披露数字可能受四舍五入、渠道和确认时点影响；差异需要解释，不能强行凑平。
+  smart_ev:
+    lifecycle: [orders, locked_in_orders, production, deliveries, revenue, gross_profit, operating_profit]
+    note: >-
+      “智能电动汽车、AI及其他新业务”分部不等于纯汽车业务，除非公司另行拆分。
+  profit_quality:
+    fields:
+      - ifrs_profit
+      - adjusted_net_profit
+      - fair_value_changes
+      - share_based_compensation
+      - investment_disposal_or_impairment
+      - tax_effects
+
+source_requirements:
+  primary:
+    - audited_annual_report
+    - reviewed_or_formal_quarterly_results_announcements
+    - official_results_presentations
+  independent:
+    - smartphone_market_tracker_with_methodology
+    - vehicle_delivery_or_registration_source
+    - government_policy_source_for_subsidies
+    - component_cost_or_supply_chain_source_when_used
+  minimum_independent_corroboration:
+    material_operating_claims: 1
+    claims_about_management_causality: 1_or_explicitly_unverified
+
+claim_types:
+  - reported_fact
+  - derived_metric
+  - management_explanation
+  - independent_assessment
+  - analyst_inference
+  - evidence_gap
+  - conditional_outlook
+
+known_traps:
+  - 把智能汽车新业务的低基数增长当作全部业务的同质量增长。
+  - 把手机ASP上升直接解释为高端化成功，而不检查出货量、地区和产品组合。
+  - 把汽车锁单、产能或生产量当成交付和收入。
+  - 把新业务分部毛利率当作汽车单一产品毛利率。
+  - 只引用经调整净利润，不解释与IFRS利润的差异。
+  - 用公允价值收益解释可持续经营改善。
+  - 混用同比和环比，或忽略春节与新品周期季节性。
+  - 用公司引用的第三方排名替代独立读取第三方方法和原文。
+  - 把国家补贴影响写成长期内生需求。
+  - 用研究截点之后发布的产品和数据解释此前季度结果。
+
+mandatory_conflict_checks:
+  - company_smartphone_shipments_vs_independent_tracker
+  - company_ev_deliveries_vs_independent_delivery_or_registration_data
+  - adjusted_net_profit_vs_ifrs_profit
+  - management_growth_driver_vs_reported_segment_bridge
+  - reported_quarter_value_vs_derived_q4_value
+
+output_requirements:
+  - answer_first_executive_summary
+  - four_period_growth_driver_table
+  - segment_growth_bridge
+  - smartphone_volume_price_bridge
+  - smart_ev_lifecycle_and_economics_table
+  - profit_quality_reconciliation
+  - management_claim_scorecard
+  - supporting_and_weakening_evidence
+  - conflicts_and_unknowns
+  - monitoring_indicators_and_falsifiers
+  - claim_level_citations
+
+forbidden_outputs:
+  - buy_sell_or_hold_rating
+  - target_price
+  - deterministic_stock_price_forecast
+  - valuation_conclusion_without_a_separately_approved_valuation_spec
+  - causal_claim_based_only_on_management_language
+
+golden_acceptance:
+  - 每个核心数字保存期间、单位、口径、来源和页码。
+  - 每个增长驱动说明是公司解释、独立验证还是分析推断。
+  - 至少记录一个支持证据、一个削弱证据或明确的反证尝试结果。
+  - 量价桥、分部桥和利润调节表能够机器复算。
+  - 数据不足时输出unknown，不用叙事补数。
+  - 关键结论接受第二位人工审阅者的引用蕴含审核。

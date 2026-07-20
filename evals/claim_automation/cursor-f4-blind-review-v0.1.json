@@ -1,0 +1,209 @@
+{
+  "schema_version": "0.2.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "generation_id": "cursor-f4-claim-generation-v0.1",
+  "gate_algorithm_version": "claim-gates-v0.2.0",
+  "instructions": "Do not infer system confidence. For each candidate mark human_label as supported, overstated, missing_qualifier, or insufficient_evidence, and add notes.",
+  "items": [
+    {
+      "candidate_external_id": "F4-A001",
+      "statement": "Standard席位每月每座位的费用为：年付计划$32，月付计划$40。",
+      "source_language_statement": "Standard seats cost $32 per seat per month on annual plans and $40 per seat per month on monthly plans.",
+      "claim_type": "quantitative",
+      "subject": "Standard seat pricing",
+      "temporal_scope": "as of June 2026",
+      "numeric_value": "32 (annual) / 40 (monthly)",
+      "unit": "USD per seat per month",
+      "billing_basis": "per seat per month",
+      "qualifiers": [],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/blog/teams-pricing-june-2026",
+          "exact_quote": "Standard: Now includes more total usage. $32 per seat per month for annual plans; $40 per seat per month for monthly plans.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A002",
+      "statement": "Premium席位是Standard的5倍使用量，每月每座位的费用为：年付计划$96，月付计划$120。",
+      "source_language_statement": "Premium seats offer 5x the usage of Standard and cost $96 per seat per month on annual plans and $120 per seat per month on monthly plans.",
+      "claim_type": "quantitative",
+      "subject": "Premium seat pricing",
+      "temporal_scope": "as of June 2026",
+      "numeric_value": "96 (annual) / 120 (monthly)",
+      "unit": "USD per seat per month",
+      "billing_basis": "per seat per month",
+      "qualifiers": [],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/blog/teams-pricing-june-2026",
+          "exact_quote": "Premium: 5x the usage of Standard. $96 per seat per month for annual plans; $120 per seat per month for monthly plans.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A003",
+      "statement": "对于团队，隐私模式默认启用，管理员可通过组织范围的仪表板执行隐私模式，使成员无法禁用。",
+      "source_language_statement": "For teams, Privacy Mode is enabled by default for all team members. Admins can enforce it organization-wide via dashboard so members cannot disable it.",
+      "claim_type": "policy",
+      "subject": "Teams Privacy Mode default and enforcement",
+      "temporal_scope": "current",
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/help/security-and-privacy/privacy",
+          "exact_quote": "For teams, Privacy Mode is enabled by default for all team members. Admins can enforce it organization-wide via [cursor.com/dashboard](https://cursor.com/dashboard) so members cannot disable it.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A004",
+      "statement": "隐私模式确保您的代码不会被Cursor或其他AI模型提供商用于训练。",
+      "source_language_statement": "Privacy Mode ensures your code is never used for training by Cursor or other AI model providers.",
+      "claim_type": "policy",
+      "subject": "Cursor Privacy Mode training policy",
+      "temporal_scope": "ongoing",
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [
+        "When Privacy Mode is enabled"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/help/security-and-privacy/privacy",
+          "exact_quote": "Privacy Mode ensures your code is never used for training by Cursor or other AI model providers.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A005",
+      "statement": "如果启用了代码库索引，Cursor会将嵌入向量和代码库元数据（哈希值、文件名）存储在数据库中，而用于计算嵌入的明文代码在请求结束后不再存在。",
+      "source_language_statement": "If you choose to index your codebase, Cursor uploads your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+      "claim_type": "retention",
+      "subject": "Cursor codebase indexing retention",
+      "temporal_scope": "ongoing",
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [
+        "If codebase indexing is enabled"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you choose to index your codebase, Cursor will upload your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A006",
+      "statement": "Cursor会在服务器上临时缓存文件内容以减少延迟，文件使用客户端生成的密钥加密，这些密钥仅在请求期间存在于服务器上；所有缓存的文件内容都是临时的，永远不会永久存储。",
+      "source_language_statement": "Cursor temporarily caches file contents on its servers to reduce latency and network usage. The files are encrypted using unique client-generated keys, and these encryption keys only exist on our servers for the duration of a request. All cached file contents are temporary, never permanently stored.",
+      "claim_type": "retention",
+      "subject": "Cursor temporary file caching",
+      "temporal_scope": "ongoing",
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "We temporarily cache file contents on our servers to reduce latency and network usage. The files are encrypted using unique client-generated keys, and these encryption keys only exist on our servers for the duration of a request. All cached file contents are temporary, never permanently stored, and never used as training data when privacy mode is enabled.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A008",
+      "statement": "SOC 2 Type II 认证报告可根据要求通过 trust.cursor.com 获取。",
+      "source_language_statement": "A SOC 2 Type II attestation report is available on request at trust.cursor.com.",
+      "claim_type": "audit",
+      "subject": "SOC 2 Type II attestation report",
+      "temporal_scope": null,
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [
+        "on request"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/en-US/security",
+          "exact_quote": "A SOC 2 Type II attestation report is available on request at trust.cursor.com .",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A009",
+      "statement": "Cursor 承诺至少每年进行由声誉良好的第三方执行的渗透测试，并且最新报告的摘要可根据要求通过信任门户获取。",
+      "source_language_statement": "Cursor commits to at-least-annual penetration testing by reputable third parties, and an executive summary of the latest report is available on request via its trust portal.",
+      "claim_type": "audit",
+      "subject": "penetration testing",
+      "temporal_scope": "annual",
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [
+        "on request"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/en-US/security",
+          "exact_quote": "We commit to at-least-annual penetration testing by reputable third parties. An executive summary of the latest report is also available on request via our trust portal.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    },
+    {
+      "candidate_external_id": "F4-A010",
+      "statement": "如果选择为代码库建立索引，Cursor 会将代码以小块上传到服务器以计算嵌入，但请求结束后所有用于计算嵌入的明文代码会被删除；嵌入和元数据（哈希值、文件名）可能会存储在数据库中。",
+      "source_language_statement": "If you choose to index your codebase, plaintext chunks are uploaded to compute embeddings and cease to exist after the request; embeddings and metadata (hashes, file names) may be stored.",
+      "claim_type": "retention",
+      "subject": "codebase indexing data handling",
+      "temporal_scope": "after request lifecycle",
+      "numeric_value": null,
+      "unit": null,
+      "billing_basis": null,
+      "qualifiers": [
+        "if indexing is enabled",
+        "embeddings and metadata may be stored"
+      ],
+      "evidence": [
+        {
+          "source_url": "https://cursor.com/data-use",
+          "exact_quote": "If you choose to index your codebase, Cursor will upload your codebase in small chunks to our server to compute embeddings, but all plaintext code for computing embeddings ceases to exist after the life of the request. The embeddings and metadata about your codebase (hashes, file names) may be stored in our database.",
+          "relation": "supports"
+        }
+      ],
+      "human_label": null,
+      "human_notes": null
+    }
+  ]
+}

@@ -1,0 +1,1046 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g06-v0.2",
+  "manifest_frozen_at": "2026-07-17",
+  "run_at": "2026-07-17T10:11:46.302683+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "bocha",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "mean_recall_at_k": 0.0,
+      "mean_reciprocal_rank": 0.0,
+      "mean_elapsed_ms": 126.87519158335665,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 214.92702700015798,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://news.zol.com.cn/841/8414006.html",
+            "https://www.sohu.com/a/735210898_114760",
+            "https://www.kejixun.com/article/633153.html",
+            "https://www.isuike.com/archives/34807",
+            "https://www.163.com/dy/article/IJ64KO4M0511B8LM.html",
+            "http://www.cppcns.com/news/roll/638428.html",
+            "http://www.caischina.cn/cj/202212/18798.html",
+            "https://www.leavescn.com/Forums/Detail/17343",
+            "https://www.ithome.com/0/659/878.htm",
+            "https://www.qbitai.com/2023/02/42065.html"
+          ],
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "ok",
+          "elapsed_ms": 99.98068499999135,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://www.mixiujie.cn/item/id/kJe6A3yUYta9nqYd4rtGZzhPtJ-bpQYwYiGP260qQBsWg.html",
+            "https://blog.csdn.net/loongggdroid/article/details/149188027",
+            "https://www.medicalexpo.com.cn/prod/cursor-controls-ltd-4581696.html",
+            "https://mouse.zol.com.cn/manu_more/price_40992.html",
+            "https://www.mouser.cn/ProductDetail/Epson-ICs/S1D13A04B00B200-240?qs=F5EMLAvA7ID7bG8V1Y0law%3D%3D",
+            "https://www.mouser.cn/ProductDetail/Bourns/CDSOD323-T15SC?qs=6S5Watp5UnLvz%2FtnS7XuhA%3D%3D",
+            "https://jingji.zfcg.henan.gov.cn/cmsweb35rc67w/puyang/htysgg/htgg/webinfo/2026/03/1935819.htm",
+            "https://www.chinairn.com/rprint/1407802.html",
+            "https://mouse.zol.com.cn/manu_more/price_46174.html"
+          ],
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 136.2648019999142,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://github.com/ful1e5/apple_cursor/blob/8438ed9020fef6b45431d7a9fe673a3de2e68b6e/CHANGELOG.md",
+            "https://github.com/ful1e5/apple_cursor/blob/f05b3f8ab90fa5e1ac20715e99c62b5987dd7707/CHANGELOG.md",
+            "https://www.snapfiles.com/apphistory/rwcursoreditor_history.html",
+            "https://trac.webkit.org/changeset/95057/trunk/Source/WebCore/ChangeLog",
+            "https://lists.freedesktop.org/archives/cairo-commit/2004-December/001617.html",
+            "https://blog.csdn.net/abcd123596/article/details/146849520",
+            "https://www.cnblogs.com/czha2002/p/archive/2025/07/02",
+            "https://jiwangreal.blog.csdn.net/article/details/146440889",
+            "https://docs.feishu.cn/article/wiki/RnOXwAeJwiAeOSkEBXGcjOi6nbe",
+            "https://limeng.blog.csdn.net/article/details/148457519"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 106.16217500000857,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://cursor-ai.cadn.net.cn/account_privacy.html",
+            "https://blog.csdn.net/vvvvs13/article/details/145783544",
+            "https://modelers.csdn.net/68f1f5f04b11580edfa437bf.html",
+            "https://uaregood.net/article/detail.html?id=101",
+            "https://juejin.cn/post/7484193686429663258",
+            "http://www.xmsumi.com/detail/281",
+            "https://www.coach.com.cn/policyPrivacy",
+            "https://51uos.com/news/industry/10105.html",
+            "http://msdn.microsoft.com/zh-cn/library/microsoft.data.schema.scriptdom.sql.whereclause.cursor.ASPX?cs-lang=vb&cs-save-lang=1",
+            "http://www.coursera.org/about/privacy"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "ok",
+          "elapsed_ms": 112.4069900001814,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://www.ithome.com/0/881/361.htm",
+            "https://www.ofweek.com/ai/recommendfriends-30687521.html",
+            "https://www.thepaper.cn/newsDetail_forward_33179919",
+            "https://www.donews.com/news/detail/1/6099077.html",
+            "https://www.sohu.com/a/1035398474_211762?scm=10001.676_13-100000-0_922.0-0.0-1-0-0-0.a2_5X162X1655",
+            "https://www.163.com/dy/article/KSTRP58F051100B9.html",
+            "https://www.yicai.com/news/103126505.html",
+            "https://www.stcn.com/article/detail/3739726.html",
+            "https://news.qq.com/rain/a/20260514A08IE000"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "ok",
+          "elapsed_ms": 125.39127799982452,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.jb51.net/ai/1025741.html",
+            "https://devpress.csdn.net/user/m0_63203517",
+            "https://aiqdz.com/sites/4792.html",
+            "https://www.jb51.net/softs/1024802.html",
+            "https://blog.csdn.net/nmdbbzcl/article/details/159380122",
+            "https://blog.csdn.net/u012210662/article/details/148993530",
+            "https://jiayinyyds.blog.csdn.net/article/details/145593765",
+            "https://m.php.cn/ai/openai-codex",
+            "https://m.blog.csdn.net/m0_75253143/article/details/142699942",
+            "https://ai-bot.cn/sites/53.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "ok",
+          "elapsed_ms": 111.91120400008003,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.imooc.com/article/395602",
+            "https://www.cnblogs.com/yupi/p/archive/2025/12/25",
+            "https://blog.csdn.net/qq_20042935/article/details/156649482",
+            "https://new.qq.com/rain/a/20250225A04PXJ00",
+            "https://news.qq.com/rain/a/20260207A0403T00",
+            "https://tech.ifeng.com/c/8uapKRahNvL",
+            "https://www.jb51.net/ai/1022564.html",
+            "https://www.jb51.net/ai/1024732.html",
+            "https://blog.csdn.net/liulin_521/article/details/155862222",
+            "https://aicoding.csdn.net/68a29846a6db534ba2c3c555.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "ok",
+          "elapsed_ms": 130.5210709997482,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.jb51.net/ai/1022943.html",
+            "https://juejin.cn/post/7637458747913764905",
+            "https://www.jb51.net/ai/1022564.html",
+            "https://keyboardman.blog.csdn.net/article/details/152402903",
+            "https://www.php.cn/faq/1911361.html",
+            "https://blog.csdn.net/weixin_62244995/article/details/162162906",
+            "https://new.qq.com/rain/a/20250225A04PXJ00",
+            "https://news.qq.com/rain/a/20250804A0204100",
+            "https://news.qq.com/rain/a/20250225A04PXJ00",
+            "https://juejin.cn/post/7632264201230745634"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 104.68152700013889,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://blog.csdn.net/sensen111111/article/details/158618203",
+            "https://devpress.csdn.net/user/2501_93058131",
+            "https://aicoding.csdn.net/68a52b15080e555a88db2e6b.html",
+            "https://blog.csdn.net/2501_93058131/article/details/150546362",
+            "https://cloud.tencent.com/developer/article/2504895?from=15425&frompage=seopage&policyId=20240001&traceId=01jqg1c9y9nsxxax71xtzzknh4",
+            "https://www.php.cn/faq/2078323.html",
+            "https://juejin.cn/post/7634047093713076265",
+            "https://www.cnblogs.com/zeyu1995/p/19661544",
+            "https://www.cnblogs.com/zihao0111/p/19678344",
+            "https://www.imooc.com/article/395027"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 97.17034999994212,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.163.com/dy/article/JP979N9R0511BLFD.html",
+            "https://k.sina.com.cn/article_7857201856_1d45362c0019030f8q.html",
+            "https://www.toutiao.com/article/7475329220546986531/",
+            "https://www.speed4card.com/product/66310.html",
+            "https://next.ithome.com/archiver/833/648.htm",
+            "http://ai.zhiding.cn/2025/0226/3163830.shtml",
+            "https://blog.csdn.net/2501_91868913/article/details/147842349",
+            "https://www.infoq.cn/article/zkXlI2xSpNqf0ygUQiCX",
+            "https://geminiarms.com/",
+            "https://www.ebay.com/b/Gemini-Portable-Pro-Audio-PA-Speaker-Systems/47091/bn_7467969"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 155.06587600020794,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.cnblogs.com/whyNotDIY/p/archive/2025/09/28",
+            "https://www.php.cn/faq/1857657.html",
+            "https://www.php.cn/faq/1950481.html",
+            "https://learnku.com/hub/works/show/gemini-code-assist",
+            "https://www.sohu.com/a/863914642_100289121",
+            "https://www.sohu.com/a/863898288_362225",
+            "https://m.163.com/dy/article/JPB5D55J05566WT8.html",
+            "https://www.51cto.com/aigc/4342.html",
+            "https://new.qq.com/rain/a/20250324A06YXF00",
+            "https://www.infoq.cn/article/zkXlI2xSpNqf0ygUQiCX"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 128.0193140000847,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://www.php.cn/faq/1857657.html",
+            "https://m.163.com/dy/article/JPB5D55J05566WT8.html",
+            "https://www.php.cn/faq/1950481.html",
+            "https://www.pingwest.com/w/302632",
+            "https://www.sohu.com/a/864680375_121902920",
+            "https://www.sohu.com/a/863898288_362225",
+            "https://www.i-programmer.info/news/90-tools/17553-google-releases-gemini-code-assist-enterprise.html",
+            "https://www.163.com/dy/article/JP979N9R0511BLFD.html",
+            "https://www.toutiao.com/article/7475329220546986531/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "exa",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "mean_recall_at_k": 1.0,
+      "mean_reciprocal_rank": 0.8333333333333334,
+      "mean_elapsed_ms": 606.6315972499297,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 1578.737849999925,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://docs.github.com/en/copilot/get-started/plans",
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+            "https://github.com/features/copilot/plans",
+            "https://docs.github.com/en/enterprise-cloud@latest/copilot/tutorials/roll-out-at-scale/assign-licenses/choose-enterprise-plan",
+            "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/github-copilot-licenses",
+            "https://github.com/features/copilot/plans/?wt.mc_id=3reg_webpage_reactor",
+            "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing.md",
+            "https://github.com/features/copilot/copilot-business",
+            "https://github.com/github/docs/blob/main/content/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises.md"
+          ],
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "GH-BILLING",
+            "GH-PRICE"
+          ],
+          "matched_urls": [
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://github.com/features/copilot/plans"
+          ]
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "ok",
+          "elapsed_ms": 1281.3961399997424,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://cursor.com/pricing",
+            "https://cursor.com/docs/models-and-pricing",
+            "https://cursor.com/docs/account/teams/pricing",
+            "https://cursor.com/terms/pricing",
+            "https://cursor.com/blog/teams-pricing-june-2026",
+            "https://pondero.ai/coding/guides/cursor-pricing-plans-july-2026/",
+            "https://cursor.com/blog/june-2025-pricing",
+            "https://cursor.com/blog/aug-2025-pricing-teams",
+            "https://felloai.com/cursor-pricing/",
+            "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026"
+          ],
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-DOC-PRICE",
+            "CURSOR-PRICE"
+          ],
+          "matched_urls": [
+            "https://cursor.com/docs/account/teams/pricing",
+            "https://cursor.com/docs/models-and-pricing",
+            "https://cursor.com/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 814.3095840000569,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://cursor.com/changelog",
+            "https://cursor.com/docs/cli/changelog",
+            "https://cursor.com/changelog/3-0",
+            "https://cursor.com/changelog/05-07-26",
+            "https://cursor.com/changelog/sdk-updates-jun-2026",
+            "https://cursor.com/changelog/2-4",
+            "https://cursor.com/blog",
+            "https://cursor.com/changelog/page/6",
+            "https://cursor.com/changelog/page/7",
+            "https://cursor.com/changelog/page/2"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-CHANGELOG"
+          ],
+          "matched_urls": [
+            "https://cursor.com/changelog"
+          ]
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 707.2147449998738,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://cursor.com/help/security-and-privacy/privacy",
+            "https://cursor.com/security",
+            "https://cursor.com/docs/enterprise/security-hardening",
+            "https://cursor.com/data-use",
+            "https://cursor.com/docs/enterprise",
+            "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+            "https://cursor.com/docs/agent/security",
+            "https://cursor.com/docs/cloud-agent/security-network",
+            "https://cursor.com/docs/agent/security/run-modes",
+            "https://cursor.com/help/security-and-privacy/marketplace-security"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "CURSOR-SECURITY"
+          ],
+          "matched_urls": [
+            "https://cursor.com/security"
+          ]
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "ok",
+          "elapsed_ms": 378.99507800011634,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://chatgpt.com/codex/pricing/?type=team",
+            "https://openai.com/index/codex-flexible-pricing-for-teams/",
+            "https://openai.com/business/pricing/",
+            "https://help.openai.com/en/articles/20001106-codex-rate-card",
+            "https://developers.openai.com/codex/pricing",
+            "https://chatgpt.com/pricing/?type=team",
+            "https://openai.com/business/chatgpt-pricing/",
+            "https://learn.chatgpt.com/docs/pricing",
+            "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+            "https://help.openai.com/en/articles/8792828-what-is-chatgpt-business"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "CODEX-PRICE"
+          ],
+          "matched_urls": [
+            "https://openai.com/index/codex-flexible-pricing-for-teams/"
+          ]
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "ok",
+          "elapsed_ms": 349.65424399979383,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://developers.openai.com/codex/codex-manual.md",
+            "https://help.openai.com/en/articles/11369540-getting-started-with-codex",
+            "https://developers.openai.com/codex/quickstart",
+            "https://developers.openai.com/codex/llms-full.txt",
+            "https://developers.openai.com/codex/cli/reference.md",
+            "https://developers.openai.com/codex/cli/features",
+            "https://developers.openai.com/codex/prompting",
+            "https://developers.openai.com/codex/learn/best-practices",
+            "https://github.com/openai/codex",
+            "https://openai.com/codex/get-started/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "CODEX-HELP"
+          ],
+          "matched_urls": [
+            "https://developers.openai.com/codex/quickstart",
+            "https://help.openai.com/en/articles/11369540-getting-started-with-codex"
+          ]
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "ok",
+          "elapsed_ms": 369.8281849997329,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://code.claude.com/docs/en/quickstart",
+            "https://code.claude.com/docs/en/terminal-guide",
+            "https://code.claude.com/docs/quickstart",
+            "https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code",
+            "https://code.claude.com/docs/en/install",
+            "https://code.claude.com/docs/en",
+            "https://code.claude.com/docs/en/web-quickstart",
+            "https://code.claude.com/docs/en/desktop-quickstart?_rsc=4Vrbm42DZc3Y7r9j",
+            "https://code.claude.com/docs/en/setup",
+            "https://code.claude.com/docs/en/overview?_rsc=1tg4o"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CLAUDE-START"
+          ],
+          "matched_urls": [
+            "https://code.claude.com/docs/en/quickstart",
+            "https://code.claude.com/docs/quickstart"
+          ]
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "ok",
+          "elapsed_ms": 359.45763400013675,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://code.claude.com/docs/en/cli",
+            "https://code.claude.com/docs/en/quickstart",
+            "https://code.claude.com/docs/en/terminal-guide",
+            "https://code.claude.com/docs/en/cli-reference",
+            "https://code.claude.com/docs/en/commands",
+            "https://code.claude.com/docs/en/",
+            "https://code.claude.com/docs/en/quickstart.md",
+            "https://code.claude.com/docs/en/headless",
+            "https://code.claude.com/docs/en/settings",
+            "https://code.claude.com/docs/en/commands.md"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CLAUDE-CLI"
+          ],
+          "matched_urls": [
+            "https://code.claude.com/docs/en/cli",
+            "https://code.claude.com/docs/en/cli-reference"
+          ]
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 349.8271299999942,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://code.claude.com/docs/en/llm-gateway-connect",
+            "https://code.claude.com/docs/en/llm-gateway",
+            "https://code.claude.com/docs/en/llm-gateway-protocol",
+            "https://code.claude.com/docs/en/llm-gateway-rollout",
+            "https://code.claude.com/docs/en/third-party-integrations.md",
+            "https://agentgateway.dev/docs/kubernetes/main/integrations/llm-clients/claude-code/",
+            "https://wso2.com/api-platform/docs/cloud/ai-gateway/llm/ai-tools/claude-code-configuration-with-ai-gateway/",
+            "https://fazm.ai/t/claude-code-llm-gateway-anthropic-base-url-official-docs",
+            "https://code.claude.com/docs/en/bedrock-vertex-proxies",
+            "https://developer.konghq.com/how-to/use-claude-code-with-ai-gateway-openai/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CLAUDE-PROXY"
+          ],
+          "matched_urls": [
+            "https://code.claude.com/docs/en/llm-gateway",
+            "https://code.claude.com/docs/en/llm-gateway-connect"
+          ]
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 363.46525599992674,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://cloud.google.com/products/gemini/pricing",
+            "https://developers.google.com/gemini-code-assist/docs/overview",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+            "https://developers.google.com/gemini-code-assist/docs/manage-licenses",
+            "https://cloud.google.com/gemini/docs/codeassist/request-license",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini",
+            "https://codeassist.google/products/business",
+            "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-code-assist-free/",
+            "https://cloud.google.com/gemini/docs/discover/set-up-gemini",
+            "https://cloudchipr.com/blog/gemini-code-assist"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-PRICE"
+          ],
+          "matched_urls": [
+            "https://cloud.google.com/products/gemini/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 357.861567999862,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://developers.google.com/gemini-code-assist/resources/faqs",
+            "https://developers.google.com/gemini-code-assist/docs/overview",
+            "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+            "https://developers.google.com/gemini-code-assist/docs/chat-gemini",
+            "https://developers.google.com/gemini-code-assist/docs/set-up-gemini",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+            "https://developers.google.com/gemini-code-assist/docs/code-overview",
+            "https://developers.google.com/gemini-code-assist/docs/works",
+            "https://cloud.google.com/gemini/docs/codeassist/chat-gemini",
+            "https://cloud.google.com/gemini/docs/codeassist/release-notes"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-FAQ"
+          ],
+          "matched_urls": [
+            "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+            "https://developers.google.com/gemini-code-assist/resources/faqs"
+          ]
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 368.83175299999493,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://developers.google.com/gemini-code-assist/docs/overview",
+            "https://developers.google.com/gemini-code-assist/docs/code-overview",
+            "https://cloud.google.com/gemini/docs/codeassist/chat-gemini",
+            "https://developers.google.com/gemini-code-assist/docs/works",
+            "https://developers.google.com/gemini-code-assist/docs/write-code-gemini",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+            "https://docs.cloud.google.com/gemini/docs/overview",
+            "https://codeassist.google/products/business",
+            "https://marketplace.visualstudio.com/items?itemName=Google.geminicodeassist",
+            "https://developers.google.cn/gemini-code-assist/docs/overview"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-OVERVIEW"
+          ],
+          "matched_urls": [
+            "https://developers.google.com/gemini-code-assist/docs/overview",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview"
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "searxng",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "mean_recall_at_k": 0.9166666666666666,
+      "mean_reciprocal_rank": 0.875,
+      "mean_elapsed_ms": 3239.451800583349,
+      "queries": [
+        {
+          "query_id": "G06-Q01",
+          "status": "ok",
+          "elapsed_ms": 3006.054476999907,
+          "returned_count": 34,
+          "returned_urls_at_k": [
+            "https://docs.github.com/en/copilot/get-started/plans",
+            "https://github.com/features/copilot/plans",
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/",
+            "https://docs.github.com/copilot/get-started/choosing-your-enterprises-plan-for-github-copilot",
+            "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+            "https://github.com/pricing",
+            "https://www.youtube.com/watch?v=VckNfN_jEYc",
+            "https://ruby-doc.org/blog/github-copilot-business-vs-enterprise-choosing-the-right-plan-for-your-team/",
+            "https://valueaddvc.com/blog/github-copilot-enterprise-vs-individual-which-plan-is-actually-worth-it"
+          ],
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "GH-BILLING",
+            "GH-PRICE"
+          ],
+          "matched_urls": [
+            "https://docs.github.com/en/copilot/concepts/billing/organizations-and-enterprises",
+            "https://github.com/features/copilot/plans"
+          ]
+        },
+        {
+          "query_id": "G06-Q02",
+          "status": "ok",
+          "elapsed_ms": 8004.64551999994,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://cursor.com/pricing",
+            "https://cursor.com/help/account-and-billing/pricing",
+            "https://cursor.com/docs/models-and-pricing",
+            "https://www.cloudzero.com/blog/cursor-ai-pricing/",
+            "https://laracopilot.com/blog/cursor-pricing-2026/",
+            "https://www.eesel.ai/blog/cursor-pricing",
+            "https://www.verdent.ai/guides/cursor-free-trial-free-plan",
+            "https://www.vantage.sh/blog/cursor-pricing-explained",
+            "https://cursor.com/blog/teams-pricing-june-2026",
+            "https://www.reddit.com/r/cursor/comments/1tsb8s6/be_honest_what_are_you_actually_paying_for_cursor/"
+          ],
+          "k": 10,
+          "gold_count": 2,
+          "hit_count": 2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-DOC-PRICE",
+            "CURSOR-PRICE"
+          ],
+          "matched_urls": [
+            "https://cursor.com/docs/models-and-pricing",
+            "https://cursor.com/help/account-and-billing/pricing",
+            "https://cursor.com/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q03",
+          "status": "ok",
+          "elapsed_ms": 8008.6594099998365,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://cursor.com/changelog",
+            "https://cursor.com/changelog/page/2",
+            "https://cursor.com/changelog/page/3",
+            "https://x.com/cursor_ai?lang=en",
+            "https://cursor.com/blog",
+            "https://forum.cursor.com/t/changelog-or-release-notes-not-updated-why/165984",
+            "https://www.youtube.com/watch?v=HTKGyLar8AU&vl=en",
+            "https://cursor.com/",
+            "https://github.com/oslook/cursor-ai-downloads",
+            "https://releasebot.io/updates/cursor"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-CHANGELOG"
+          ],
+          "matched_urls": [
+            "https://cursor.com/changelog"
+          ]
+        },
+        {
+          "query_id": "G06-Q04",
+          "status": "ok",
+          "elapsed_ms": 8011.7520879998665,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://cursor.com/security",
+            "https://cursor.com/privacy",
+            "https://www.truefoundry.com/blog/cursor-security",
+            "https://checkmarx.com/learn/ai-security/cursor-security-risks-practices-4-critical-security-controls/",
+            "https://www.youtube.com/watch?v=K8DOtZmMKQk",
+            "https://www.tothenew.com/blog/the-developers-cursor-checklist-secure-and-smart-practices-for-using-cursor-ai/",
+            "https://witness.ai/blog/cursor-ai-security/",
+            "https://www.youtube.com/watch?v=i3rrh5AeroM&vl=en",
+            "https://bb.com.tr/en/blog/software-development/is-cursor-safe-are-your-code-data-truly-protected",
+            "https://vibeappscanner.com/cursor-privacy-mode"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CURSOR-SECURITY"
+          ],
+          "matched_urls": [
+            "https://cursor.com/security"
+          ]
+        },
+        {
+          "query_id": "G06-Q05",
+          "status": "ok",
+          "elapsed_ms": 2640.329637999912,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://openai.com/index/codex-flexible-pricing-for-teams/",
+            "https://chatgpt.com/codex/pricing/",
+            "https://openai.com/business/pricing/",
+            "https://www.eesel.ai/blog/codex-pricing",
+            "https://developers.openai.com/api/docs/pricing",
+            "https://www.verdent.ai/guides/codex-pricing-2026",
+            "https://uibakery.io/blog/openai-codex-pricing",
+            "https://www.taskade.com/blog/codex-pricing-explained",
+            "https://userjot.com/blog/openai-codex-pricing",
+            "https://help.openai.com/en/articles/20001106-codex-rate-card"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CODEX-PRICE"
+          ],
+          "matched_urls": [
+            "https://openai.com/index/codex-flexible-pricing-for-teams/"
+          ]
+        },
+        {
+          "query_id": "G06-Q06",
+          "status": "ok",
+          "elapsed_ms": 740.6570870002724,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://developers.openai.com/cookbook/topic/codex",
+            "https://openai.com/index/introducing-codex/",
+            "https://openai.com/codex/get-started/",
+            "https://github.com/openai/codex/blob/main/docs/getting-started.md",
+            "https://openai.com/business/guides-and-resources/how-openai-uses-codex/",
+            "https://www.freecodecamp.org/news/the-codex-handbook-a-practical-guide-to-openai-s-coding-platform/",
+            "https://www.youtube.com/watch?v=px7XlbYgk7I",
+            "https://openai.com/codex/",
+            "https://kingy.ai/ai/the-complete-guide-to-openai-codex/",
+            "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G06-Q07",
+          "status": "ok",
+          "elapsed_ms": 1697.5534370003516,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://code.claude.com/docs/en/quickstart",
+            "https://code.claude.com/docs/en/overview",
+            "https://www.youtube.com/watch?v=ntDIxaeo3Wg",
+            "https://platform.claude.com/docs/en/get-started",
+            "https://codesignal.com/learn/courses/claude-code-basics-for-data-visualization/lessons/getting-started-with-claude",
+            "https://anthropic.skilljar.com/claude-code-101",
+            "https://www.youtube.com/watch?v=s-Mc26Ytz10",
+            "https://medium.com/@dan.avila7/claude-code-learning-path-a-practical-guide-to-getting-started-fcc601550476",
+            "https://www.youtube.com/watch?v=qYqIhX9hTQk",
+            "https://condor.depaul.edu/jmoore/claude-code/getting-started.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CLAUDE-START"
+          ],
+          "matched_urls": [
+            "https://code.claude.com/docs/en/quickstart"
+          ]
+        },
+        {
+          "query_id": "G06-Q08",
+          "status": "ok",
+          "elapsed_ms": 2791.8900190002205,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://code.claude.com/docs/en/cli-reference",
+            "https://www.truefoundry.com/blog/claude-code-limits-explained",
+            "https://code.claude.com/docs/en/quickstart",
+            "https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor",
+            "https://www.youtube.com/watch?v=8kFFSdIrcbc&vl=en",
+            "https://sessionwatcher.com/guides/how-to-check-claude-code-usage",
+            "https://ccusage.com/",
+            "https://code.claude.com/docs/en/commands",
+            "https://shipyard.build/blog/claude-code-cheat-sheet/",
+            "https://claude.ai/settings/usage"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CLAUDE-CLI"
+          ],
+          "matched_urls": [
+            "https://code.claude.com/docs/en/cli-reference"
+          ]
+        },
+        {
+          "query_id": "G06-Q09",
+          "status": "ok",
+          "elapsed_ms": 1367.44293799984,
+          "returned_count": 25,
+          "returned_urls_at_k": [
+            "https://code.claude.com/docs/en/llm-gateway",
+            "https://docs.litellm.ai/docs/tutorials/claude_responses_api",
+            "https://medium.com/@brn.pistone/use-claude-code-with-any-llm-running-agentic-coding-with-your-own-models-981ec1b165b8",
+            "https://code.claude.com/docs/en/gateways",
+            "https://medium.com/@michael.hannecke/connecting-claude-code-to-local-llms-two-practical-approaches-faa07f474b0f",
+            "https://developertoolkit.ai/en/claude-code/advanced-techniques/llm-gateway/",
+            "https://github.com/fuergaosi233/claude-code-proxy",
+            "https://www.gravitee.io/blog/routing-claude-code-through-gravitee-llm-proxy?hs_amp=true",
+            "https://www.truefoundry.com/blog/best-ai-gateway-for-claude-code",
+            "https://github.com/feiskyer/claude-code-settings/blob/main/guidances/llm-gateway-litellm.md"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "CLAUDE-PROXY"
+          ],
+          "matched_urls": [
+            "https://code.claude.com/docs/en/gateways",
+            "https://code.claude.com/docs/en/llm-gateway"
+          ]
+        },
+        {
+          "query_id": "G06-Q10",
+          "status": "ok",
+          "elapsed_ms": 872.4185390001367,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://cloud.google.com/products/gemini/pricing",
+            "https://codeassist.google/products/business",
+            "https://sessionwatcher.com/guides/how-much-does-gemini-cost",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+            "https://one.google.com/intl/en_us/about/google-ai-plans/",
+            "https://cloudchipr.com/blog/gemini-code-assist",
+            "https://www.augmentcode.com/tools/cursor-vs-gemini-code-assist",
+            "https://geminicli.com/docs/resources/quota-and-pricing/",
+            "https://developer.android.com/studio/gemini/feature-comparison",
+            "https://cloudinsight.cc/en/blog/gemini-code-assist-pricing"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-PRICE"
+          ],
+          "matched_urls": [
+            "https://cloud.google.com/products/gemini/pricing"
+          ]
+        },
+        {
+          "query_id": "G06-Q11",
+          "status": "ok",
+          "elapsed_ms": 1004.919813000015,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://docs.cloud.google.com/gemini/docs/codeassist/faqs",
+            "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+            "https://codeassist.google/products/business",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+            "https://geminicli.com/docs/resources/faq/",
+            "https://developers.google.com/gemini-code-assist/docs/write-code-gemini",
+            "https://cloud.google.com/blog/products/ai-machine-learning/gemini-code-assist-and-github-ai-code-reviews",
+            "https://cloudchipr.com/blog/gemini-code-assist",
+            "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-code-assist-updates-july-2025/",
+            "https://support.google.com/gemini/thread/356814333/gemini-stopped-working?hl=en"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-FAQ"
+          ],
+          "matched_urls": [
+            "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+            "https://docs.cloud.google.com/gemini/docs/codeassist/faqs"
+          ]
+        },
+        {
+          "query_id": "G06-Q12",
+          "status": "ok",
+          "elapsed_ms": 727.0986409998841,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+            "https://codeassist.google/products/business",
+            "https://developers.google.com/gemini-code-assist/docs/works",
+            "https://developers.google.com/gemini-code-assist/docs/code-overview",
+            "https://cloud.google.com/blog/products/ai-machine-learning/gemini-code-assist-and-github-ai-code-reviews",
+            "https://codelabs.developers.google.com/codelabs/cloud-developer-duetai",
+            "https://developers.googleblog.com/new-in-gemini-code-assist/",
+            "https://marketplace.visualstudio.com/items?itemName=Google.geminicodeassist",
+            "https://www.youtube.com/watch?v=L32shIIHm4I",
+            "https://cloudchipr.com/blog/gemini-code-assist"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "GEMINI-OVERVIEW"
+          ],
+          "matched_urls": [
+            "https://docs.cloud.google.com/gemini/docs/codeassist/overview"
+          ]
+        }
+      ]
+    }
+  ]
+}

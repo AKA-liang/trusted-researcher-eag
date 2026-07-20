@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "sample_item_count": 15,
+  "labeled_count": 0,
+  "invalid_label_sample_ids": [],
+  "correct_count": 0,
+  "accuracy": null,
+  "human_source_type_counts": {},
+  "disagreements": [],
+  "minimum_labels": 10,
+  "minimum_accuracy": 0.9,
+  "gates": {
+    "enough_valid_labels": false,
+    "classification_accuracy": false
+  },
+  "status": "pending_or_failed"
+}

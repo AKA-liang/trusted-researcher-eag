@@ -1,0 +1,845 @@
+{
+  "schema_version": "0.1.0",
+  "evaluation_id": "cursor-f3-eval-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "as_of": "2026-07-20",
+  "workflow_checks": {
+    "planned_claim_count": true,
+    "all_dimensions_process_covered": true,
+    "reanchoring_rate": true,
+    "selected_evidence_replay_rate": true,
+    "search_snippet_evidence_count": true,
+    "all_planned_claims_finalized": true,
+    "no_counterevidence_declarations_gated": true,
+    "explicit_gap_tracking": true,
+    "ai_review_not_mislabeled_human": true
+  },
+  "workflow_passed": true,
+  "research_process_coverage_complete": true,
+  "evidence_complete": false,
+  "external_publication_ready": false,
+  "human_review_completed": false,
+  "planned_claim_count": 7,
+  "finalized_planned_claim_count": 7,
+  "insufficient_claim_ids": [
+    "C003",
+    "C005",
+    "C006"
+  ],
+  "no_counterevidence_claim_ids": [
+    "C001",
+    "C002",
+    "C004",
+    "C007"
+  ],
+  "open_gap_count": 22,
+  "resolved_conflict_count": 1,
+  "search_snippet_evidence_count": 0,
+  "reanchoring_rate": 1.0,
+  "selected_evidence_replay_rate": 1.0,
+  "coverage_matrix": [
+    {
+      "dimension": "price",
+      "claim_ids": [
+        "C001"
+      ],
+      "required_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "completed_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "successful_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "evidence_ids": [
+        "0c08b87e-5dca-4d78-943f-6ce606eeb751",
+        "996e15e8-857c-4f35-b535-db1bbbdf4efe"
+      ],
+      "supporting_evidence_ids": [
+        "0c08b87e-5dca-4d78-943f-6ce606eeb751",
+        "996e15e8-857c-4f35-b535-db1bbbdf4efe"
+      ],
+      "refuting_evidence_ids": [],
+      "qualifying_evidence_ids": [],
+      "context_evidence_ids": [],
+      "conflicts": [],
+      "open_gap_ids": [
+        "F3-FETCH-63b5b95d6b4abefe"
+      ],
+      "process_coverage_passed": true,
+      "status": "covered"
+    },
+    {
+      "dimension": "privacy_mode",
+      "claim_ids": [
+        "C002"
+      ],
+      "required_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "completed_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "successful_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "evidence_ids": [
+        "61f31efd-0f29-4598-8332-fc7fe985b54f",
+        "a12cdf6f-86f1-40dd-bcab-c3936d3de650",
+        "a250351a-f37e-4b8d-a0fc-619d6252fae4"
+      ],
+      "supporting_evidence_ids": [
+        "a12cdf6f-86f1-40dd-bcab-c3936d3de650",
+        "a250351a-f37e-4b8d-a0fc-619d6252fae4"
+      ],
+      "refuting_evidence_ids": [],
+      "qualifying_evidence_ids": [
+        "61f31efd-0f29-4598-8332-fc7fe985b54f"
+      ],
+      "context_evidence_ids": [],
+      "conflicts": [],
+      "open_gap_ids": [
+        "F3-FETCH-0c741e6c4332665c",
+        "F3-FETCH-215600ceed9ac849",
+        "F3-FETCH-990d0d7f1d66c9c8",
+        "F3-FETCH-a10ab62002518ce0",
+        "F3-FETCH-d0c9bf10bd58c1f4",
+        "F3-FETCH-d1ad13235beb82dd"
+      ],
+      "process_coverage_passed": true,
+      "status": "covered"
+    },
+    {
+      "dimension": "training",
+      "claim_ids": [
+        "C003"
+      ],
+      "required_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "completed_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "successful_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "evidence_ids": [
+        "0b0ae3da-c45d-4eb7-a8d4-2260b213c72b",
+        "166eac15-be0f-4c76-9bc7-185a1e29f65f",
+        "2e43a7ad-b93a-4392-9e0f-81ae002f3ed4",
+        "5117f774-8b6e-43af-a1d2-0df1cbd5d40b",
+        "bed97f72-3f3f-4d16-a95a-a10bfa419024"
+      ],
+      "supporting_evidence_ids": [
+        "5117f774-8b6e-43af-a1d2-0df1cbd5d40b",
+        "bed97f72-3f3f-4d16-a95a-a10bfa419024"
+      ],
+      "refuting_evidence_ids": [],
+      "qualifying_evidence_ids": [
+        "0b0ae3da-c45d-4eb7-a8d4-2260b213c72b",
+        "166eac15-be0f-4c76-9bc7-185a1e29f65f",
+        "2e43a7ad-b93a-4392-9e0f-81ae002f3ed4"
+      ],
+      "context_evidence_ids": [],
+      "conflicts": [],
+      "open_gap_ids": [
+        "F3-FETCH-19ad79773d9cb0ee",
+        "F3-FETCH-1b3ff8e6385ed56a",
+        "F3-FETCH-654b1f4256b2fc98",
+        "F3-FETCH-9e485c019725cea4",
+        "F3-GAP-C003-INDEPENDENT-EXECUTION",
+        "F3-GAP-C003-PROVIDER-CONTRACTS"
+      ],
+      "process_coverage_passed": true,
+      "status": "insufficient"
+    },
+    {
+      "dimension": "retention",
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ],
+      "required_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "completed_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "successful_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "evidence_ids": [
+        "09005366-6ecb-4981-b502-9a93d42db31c",
+        "12d714a6-1fc7-4eef-a83c-6aa5d77d8892",
+        "61f31efd-0f29-4598-8332-fc7fe985b54f",
+        "8546b894-4569-406b-9874-1e76617f8052",
+        "a10274de-ad4d-40e4-be75-e94a55b0455b",
+        "a362cdbd-5b6b-4fbe-8c79-43824abd2564",
+        "b0e0408f-a8db-46c6-be39-b880984feccd",
+        "ec9ca34a-992a-46ee-8a5b-3f6b62ad9d67",
+        "f80a4020-ffa0-4ecc-8d5b-558ed362d019"
+      ],
+      "supporting_evidence_ids": [
+        "61f31efd-0f29-4598-8332-fc7fe985b54f",
+        "8546b894-4569-406b-9874-1e76617f8052",
+        "a10274de-ad4d-40e4-be75-e94a55b0455b",
+        "b0e0408f-a8db-46c6-be39-b880984feccd",
+        "f80a4020-ffa0-4ecc-8d5b-558ed362d019"
+      ],
+      "refuting_evidence_ids": [],
+      "qualifying_evidence_ids": [
+        "09005366-6ecb-4981-b502-9a93d42db31c",
+        "12d714a6-1fc7-4eef-a83c-6aa5d77d8892",
+        "61f31efd-0f29-4598-8332-fc7fe985b54f",
+        "a10274de-ad4d-40e4-be75-e94a55b0455b",
+        "f80a4020-ffa0-4ecc-8d5b-558ed362d019"
+      ],
+      "context_evidence_ids": [
+        "a362cdbd-5b6b-4fbe-8c79-43824abd2564",
+        "ec9ca34a-992a-46ee-8a5b-3f6b62ad9d67"
+      ],
+      "conflicts": [
+        {
+          "id": "a296901d-e8fe-4eeb-9d91-e2298ab212e5",
+          "topic": "Cursor 代码库索引向量的存储位置",
+          "status": "resolved"
+        }
+      ],
+      "open_gap_ids": [
+        "F3-FETCH-fdad034dda8ccb23",
+        "F3-GAP-C004-CLOUD-DELETE-SLA",
+        "F3-GAP-C005-INDEPENDENT-TEST"
+      ],
+      "process_coverage_passed": true,
+      "status": "insufficient"
+    },
+    {
+      "dimension": "audit",
+      "claim_ids": [
+        "C006"
+      ],
+      "required_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "completed_strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "successful_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "evidence_ids": [
+        "227a27d1-c9f5-48f2-af03-742b72a73919",
+        "525889d0-4b0f-4cdd-a751-c23e02546789",
+        "884dca4e-fe1f-4c0e-82d2-b958b9408863"
+      ],
+      "supporting_evidence_ids": [
+        "227a27d1-c9f5-48f2-af03-742b72a73919",
+        "884dca4e-fe1f-4c0e-82d2-b958b9408863"
+      ],
+      "refuting_evidence_ids": [],
+      "qualifying_evidence_ids": [
+        "525889d0-4b0f-4cdd-a751-c23e02546789"
+      ],
+      "context_evidence_ids": [],
+      "conflicts": [],
+      "open_gap_ids": [
+        "F3-FETCH-3ac0201e9cda256d",
+        "F3-FETCH-3bd92c1af2b66e20",
+        "F3-FETCH-7c84b87039b795ae",
+        "F3-FETCH-919b3f3026383f93",
+        "F3-FETCH-d3f0b6c18eb09d14",
+        "F3-GAP-C006-SOC2-REPORT"
+      ],
+      "process_coverage_passed": true,
+      "status": "insufficient"
+    }
+  ],
+  "no_counterevidence_gates": [
+    {
+      "claim_external_id": "C001",
+      "dimension": "price",
+      "open_gap_ids": [
+        "F3-FETCH-63b5b95d6b4abefe"
+      ],
+      "checks": {
+        "all_four_strategies_completed": true,
+        "minimum_successful_providers_met": true,
+        "has_acquired_evidence": true,
+        "review_decision_present": true,
+        "selected_evidence_replayed": true,
+        "baseline_evidence_reanchored": true,
+        "search_snippets_not_used_as_evidence": true,
+        "open_gaps_explicitly_recorded": true
+      },
+      "passed": true
+    },
+    {
+      "claim_external_id": "C002",
+      "dimension": "privacy_mode",
+      "open_gap_ids": [
+        "F3-FETCH-0c741e6c4332665c",
+        "F3-FETCH-215600ceed9ac849",
+        "F3-FETCH-990d0d7f1d66c9c8",
+        "F3-FETCH-a10ab62002518ce0",
+        "F3-FETCH-d0c9bf10bd58c1f4",
+        "F3-FETCH-d1ad13235beb82dd"
+      ],
+      "checks": {
+        "all_four_strategies_completed": true,
+        "minimum_successful_providers_met": true,
+        "has_acquired_evidence": true,
+        "review_decision_present": true,
+        "selected_evidence_replayed": true,
+        "baseline_evidence_reanchored": true,
+        "search_snippets_not_used_as_evidence": true,
+        "open_gaps_explicitly_recorded": true
+      },
+      "passed": true
+    },
+    {
+      "claim_external_id": "C004",
+      "dimension": "retention",
+      "open_gap_ids": [
+        "F3-FETCH-19ad79773d9cb0ee",
+        "F3-FETCH-1b3ff8e6385ed56a",
+        "F3-FETCH-215600ceed9ac849",
+        "F3-FETCH-654b1f4256b2fc98",
+        "F3-FETCH-990d0d7f1d66c9c8",
+        "F3-FETCH-9e485c019725cea4",
+        "F3-FETCH-a10ab62002518ce0",
+        "F3-FETCH-fdad034dda8ccb23",
+        "F3-GAP-C003-PROVIDER-CONTRACTS",
+        "F3-GAP-C004-CLOUD-DELETE-SLA"
+      ],
+      "checks": {
+        "all_four_strategies_completed": true,
+        "minimum_successful_providers_met": true,
+        "has_acquired_evidence": true,
+        "review_decision_present": true,
+        "selected_evidence_replayed": true,
+        "baseline_evidence_reanchored": true,
+        "search_snippets_not_used_as_evidence": true,
+        "open_gaps_explicitly_recorded": true
+      },
+      "passed": true
+    },
+    {
+      "claim_external_id": "C007",
+      "dimension": "retention",
+      "open_gap_ids": [
+        "F3-FETCH-19ad79773d9cb0ee",
+        "F3-FETCH-1b3ff8e6385ed56a",
+        "F3-FETCH-215600ceed9ac849",
+        "F3-FETCH-654b1f4256b2fc98",
+        "F3-FETCH-990d0d7f1d66c9c8",
+        "F3-FETCH-9e485c019725cea4",
+        "F3-FETCH-a10ab62002518ce0",
+        "F3-FETCH-fdad034dda8ccb23",
+        "F3-GAP-C004-CLOUD-DELETE-SLA"
+      ],
+      "checks": {
+        "all_four_strategies_completed": true,
+        "minimum_successful_providers_met": true,
+        "has_acquired_evidence": true,
+        "review_decision_present": true,
+        "selected_evidence_replayed": true,
+        "baseline_evidence_reanchored": true,
+        "search_snippets_not_used_as_evidence": true,
+        "open_gaps_explicitly_recorded": true
+      },
+      "passed": true
+    }
+  ],
+  "query_audit": {
+    "CE-Q01": {
+      "dimension": "price",
+      "strategy": "direct_refutation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q02": {
+      "dimension": "price",
+      "strategy": "scope_limit",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q03": {
+      "dimension": "price",
+      "strategy": "change_history",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q04": {
+      "dimension": "price",
+      "strategy": "alternative_explanation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q05": {
+      "dimension": "privacy_mode",
+      "strategy": "direct_refutation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q06": {
+      "dimension": "privacy_mode",
+      "strategy": "scope_limit",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q07": {
+      "dimension": "privacy_mode",
+      "strategy": "change_history",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q08": {
+      "dimension": "privacy_mode",
+      "strategy": "alternative_explanation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q09": {
+      "dimension": "training",
+      "strategy": "direct_refutation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q10": {
+      "dimension": "training",
+      "strategy": "scope_limit",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q11": {
+      "dimension": "training",
+      "strategy": "change_history",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q12": {
+      "dimension": "training",
+      "strategy": "alternative_explanation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q13": {
+      "dimension": "retention",
+      "strategy": "direct_refutation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q14": {
+      "dimension": "retention",
+      "strategy": "scope_limit",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q15": {
+      "dimension": "retention",
+      "strategy": "change_history",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q16": {
+      "dimension": "retention",
+      "strategy": "alternative_explanation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q17": {
+      "dimension": "audit",
+      "strategy": "direct_refutation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q18": {
+      "dimension": "audit",
+      "strategy": "scope_limit",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q19": {
+      "dimension": "audit",
+      "strategy": "change_history",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    },
+    "CE-Q20": {
+      "dimension": "audit",
+      "strategy": "alternative_explanation",
+      "configured_providers": [
+        "exa",
+        "brave",
+        "bocha",
+        "searxng"
+      ],
+      "attempted_providers": [
+        "bocha",
+        "brave",
+        "exa",
+        "searxng"
+      ],
+      "successful_or_empty_providers": [
+        "bocha",
+        "exa",
+        "searxng"
+      ],
+      "all_configured_providers_attempted": true
+    }
+  },
+  "limitations": [
+    "Workflow pass means the F3 process executed and its declarations were gated; it does not mean every material claim is independently verified.",
+    "AI-assisted review is internal and is not labeled as human review.",
+    "Open evidence gaps remain visible and prevent an external-publication-ready result."
+  ],
+  "expectations_passed": true,
+  "artifact_id": "35d67e73-9ff9-4397-93f9-bb8408f2d23a",
+  "sha256": "8139f74932503a627fedee81933975be0b9108fd809494dea22e727731e53eff"
+}

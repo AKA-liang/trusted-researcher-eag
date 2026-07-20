@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cursor-f4-claim-generation-v0.1",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "as_of": "2026-07-20",
+  "provider": "deepseek",
+  "model": "deepseek-v4-pro",
+  "owner_authorized": true,
+  "target_language": "zh-CN",
+  "source_language": "en",
+  "max_input_blocks": 22,
+  "max_output_tokens": 12000,
+  "minimum_claims": 9,
+  "maximum_claims": 10,
+  "required_topic_ids": ["price", "privacy_mode", "training", "retention", "audit", "index_storage"],
+  "pricing": {
+    "currency": "CNY",
+    "input_cache_hit_per_million": 0.025,
+    "input_cache_miss_per_million": 3.0,
+    "output_per_million": 6.0,
+    "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+    "as_of": "2026-07-20"
+  },
+  "batches": [
+    {
+      "id": "commercial-and-privacy-mode",
+      "topic_ids": ["price", "privacy_mode"],
+      "minimum_claims": 3,
+      "maximum_claims": 3,
+      "max_input_blocks": 8,
+      "max_output_tokens": 5000
+    },
+    {
+      "id": "training-and-retention-boundaries",
+      "topic_ids": ["training", "retention"],
+      "minimum_claims": 4,
+      "maximum_claims": 4,
+      "max_input_blocks": 10,
+      "max_output_tokens": 6500
+    },
+    {
+      "id": "audit-and-index-storage",
+      "topic_ids": ["audit", "index_storage"],
+      "minimum_claims": 2,
+      "maximum_claims": 3,
+      "max_input_blocks": 8,
+      "max_output_tokens": 5000
+    }
+  ]
+}

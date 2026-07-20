@@ -1,0 +1,1640 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "candidate_count": 510,
+  "source_pool_count": 566,
+  "ranked_candidate_count": 302,
+  "selected_page_count": 42,
+  "selected_unique_url_count": 42,
+  "selected_by_dimension": {
+    "price": 10,
+    "privacy_mode": 10,
+    "training": 10,
+    "retention": 10,
+    "audit": 10
+  },
+  "requested_per_dimension": 10,
+  "max_pages": 50,
+  "selection_policy": {
+    "includes_subject_owned_primary_sources": true,
+    "requires_subject_entity_or_recognized_upstream": true,
+    "excludes_community_and_seo_from_initial_fetch": true,
+    "deduplicates_within_dimension_by_independence_cluster": true,
+    "keeps_distinct_first_party_documents": true,
+    "snippets_are_ranking_features_not_evidence": true
+  },
+  "selected": [
+    {
+      "url": "https://cursor.com/help/security-and-privacy/compliance",
+      "title": "Security and compliance documents | Cursor Docs",
+      "registrable_domain": "cursor.com",
+      "dimension": "audit",
+      "score": 33.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:6",
+        "exa_result",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q17",
+        "CE-Q19",
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://cursor.com/docs/models-and-pricing",
+      "title": "Models & Pricing | Cursor Docs",
+      "registrable_domain": "cursor.com",
+      "dimension": "price",
+      "score": 32.0,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:6",
+        "exa_result",
+        "provider_rank:7"
+      ],
+      "query_ids": [
+        "CE-Q04"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 7,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://cursor.com/terms/dpa",
+      "title": "Data Processing Addendum - Cursor",
+      "registrable_domain": "cursor.com",
+      "dimension": "audit",
+      "score": 32.0,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:5",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/request-for-soc-2-type-ii-report-security-audit/147210",
+      "title": "Request for SOC 2 Type II Report -> Security Audit - Account & Billing - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "audit",
+      "score": 31.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "exa_result",
+        "provider_rank:5"
+      ],
+      "query_ids": [
+        "CE-Q17",
+        "CE-Q19"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 5,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://felloai.com/cursor-pricing/",
+      "title": "Cursor Pricing 2026: Plans, Free Tier, and Real Costs",
+      "registrable_domain": "felloai.com",
+      "dimension": "price",
+      "score": 31.0,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:6",
+        "provider_consensus:2",
+        "exa_result",
+        "provider_rank:7"
+      ],
+      "query_ids": [
+        "CE-Q01",
+        "CE-Q02",
+        "CE-Q03"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa",
+        "searxng"
+      ],
+      "best_provider_rank": 7,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "e4af849f-1891-459f-b085-8b891f89661e",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/concerns-about-privacy-mode-and-data-storage/5418",
+      "title": "Concerns about Privacy Mode and Data Storage - Discussions",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 30.75,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "provider_consensus:2",
+        "exa_result",
+        "provider_rank:2"
+      ],
+      "query_ids": [
+        "CE-Q05",
+        "CE-Q07",
+        "CE-Q08",
+        "CE-Q11",
+        "CE-Q13",
+        "CE-Q15"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa",
+        "searxng"
+      ],
+      "best_provider_rank": 2,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode",
+        "retention",
+        "training"
+      ],
+      "claim_ids": [
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://cursor.com/help/security-and-privacy/privacy",
+      "title": "Privacy and data | Cursor Docs",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 30.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q06",
+        "CE-Q07",
+        "CE-Q08",
+        "CE-Q09",
+        "CE-Q10",
+        "CE-Q12",
+        "CE-Q15"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode",
+        "retention",
+        "training"
+      ],
+      "claim_ids": [
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://oracore.dev/en/news/cursor-teams-pricing-adds-96-premium-seat-en",
+      "title": "Cursor Teams pricing adds $96 Premium seat - oracore.dev",
+      "registrable_domain": "oracore.dev",
+      "dimension": "price",
+      "score": 30.25,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:6",
+        "provider_consensus:2",
+        "exa_result",
+        "provider_rank:10"
+      ],
+      "query_ids": [
+        "CE-Q01",
+        "CE-Q03"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa",
+        "searxng"
+      ],
+      "best_provider_rank": 10,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "79371ec9-28e2-48c0-bb8f-940f2e519895",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/grok-code-fast-1-data-retention-training-policy-free-period/144249",
+      "title": "Grok-Code-Fast-1 Data Retention/Training Policy (Free Period)",
+      "registrable_domain": "cursor.com",
+      "dimension": "training",
+      "score": 29.5,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:5",
+        "provider_rank:3"
+      ],
+      "query_ids": [
+        "CE-Q10"
+      ],
+      "strategies": [
+        "scope_limit"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 3,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "training"
+      ],
+      "claim_ids": [
+        "C003"
+      ]
+    },
+    {
+      "url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+      "title": "Privacy and Data Governance | Cursor Docs",
+      "registrable_domain": "cursor.com",
+      "dimension": "training",
+      "score": 29.0,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "exa_result",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q05",
+        "CE-Q06",
+        "CE-Q07",
+        "CE-Q08",
+        "CE-Q09",
+        "CE-Q10",
+        "CE-Q11",
+        "CE-Q12",
+        "CE-Q13",
+        "CE-Q14",
+        "CE-Q15",
+        "CE-Q16",
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit",
+        "retention",
+        "training"
+      ],
+      "claim_ids": [
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://ai-cost-estimator.com/blog/cursor-teams-pricing-standard-vs-premium-which-seat-saves-money",
+      "title": "Cursor Teams Pricing Overhaul: Standard $32 vs Premium $96 — Which Seat ...",
+      "registrable_domain": "ai-cost-estimator.com",
+      "dimension": "price",
+      "score": 28.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:8",
+        "provider_rank:6"
+      ],
+      "query_ids": [
+        "CE-Q01",
+        "CE-Q02",
+        "CE-Q03"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 6,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "1cc1d25b-f89b-482e-a02c-d368fe501fe0",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://appscribed.com/cursor-pricing/",
+      "title": "Cursor Pricing 2026: Plans, Spend Limits & Overage Costs | Appscribed",
+      "registrable_domain": "appscribed.com",
+      "dimension": "price",
+      "score": 28.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "provider_consensus:2",
+        "exa_result",
+        "provider_rank:6"
+      ],
+      "query_ids": [
+        "CE-Q04"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa",
+        "searxng"
+      ],
+      "best_provider_rank": 6,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "893c7ed7-dc84-402a-b5d1-ca87dd317bd3",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/can-not-disable-privacy-mode-enforced-by-team/94003",
+      "title": "Can not disable privacy mode enforced by team - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 28.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "exa_result",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q05",
+        "CE-Q07"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://homeland.house.gov/wp-content/uploads/2026/04/2026.04.29-Homeland-China-Select-Letter-to-Anysphere-Inc.pdf",
+      "title": "April 29, 2026 Mr. Michael Truell Co-Founder and Chief Executive ...",
+      "registrable_domain": "house.gov",
+      "dimension": "audit",
+      "score": 28.5,
+      "reasons": [
+        "source_type:government",
+        "independence:independent",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "provider_rank:5"
+      ],
+      "query_ids": [
+        "CE-Q17"
+      ],
+      "strategies": [
+        "direct_refutation"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 5,
+      "source_type": "government",
+      "independence": "independent",
+      "independence_cluster_id": "7915d905-4477-4ffb-95f3-cd7acb76524d",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://trust.cursor.com/faq",
+      "title": "FAQ - Cursor Trust Center",
+      "registrable_domain": "cursor.com",
+      "dimension": "training",
+      "score": 28.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q09",
+        "CE-Q11",
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit",
+        "training"
+      ],
+      "claim_ids": [
+        "C003",
+        "C006"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/privacy-mode-and-codebase-indexing/15445",
+      "title": "Privacy Mode and Codebase Indexing - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 28.25,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "exa_result",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q08"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/team-pricing-clarification-per-seat-usage-vs-shared-usage-pool/146379",
+      "title": "Team Pricing Clarification - Per-Seat Usage vs Shared Usage Pool",
+      "registrable_domain": "cursor.com",
+      "dimension": "price",
+      "score": 28.0,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:5",
+        "provider_rank:9"
+      ],
+      "query_ids": [
+        "CE-Q02"
+      ],
+      "strategies": [
+        "scope_limit"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 9,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://markaicode.com/cursor-privacy-mode-keep-code-off-training-data/",
+      "title": "Cursor Privacy Mode: Keep Your Code Off Training Data | Markaicode",
+      "registrable_domain": "markaicode.com",
+      "dimension": "training",
+      "score": 28.0,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "exa_result",
+        "provider_rank:7"
+      ],
+      "query_ids": [
+        "CE-Q09",
+        "CE-Q10",
+        "CE-Q12",
+        "CE-Q13",
+        "CE-Q14"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 7,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "d4175d1a-ca1f-4051-916f-4563cebb7619",
+      "needs_review": true,
+      "dimensions": [
+        "training"
+      ],
+      "claim_ids": [
+        "C003"
+      ]
+    },
+    {
+      "url": "https://codenote.net/en/posts/cursor-teams-plan-cost-estimation/",
+      "title": "Cost Estimation for Cursor on the Teams Plan - codenote.net",
+      "registrable_domain": "codenote.net",
+      "dimension": "price",
+      "score": 27.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:6",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q02",
+        "CE-Q04"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "scope_limit"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "d0ac3ea4-cde0-4201-964b-429d520b999e",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/privacy-mode-stuck-on-legacy-in-cursor-ide-changes-not-applied-connecterror-invalid-argument/164545",
+      "title": "Privacy Mode stuck on Legacy in Cursor IDE; changes not applied, ConnectError invalid_argument - Bug Reports - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 27.75,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:8"
+      ],
+      "query_ids": [
+        "CE-Q05",
+        "CE-Q07"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 8,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://pondero.ai/coding/guides/cursor-pricing-plans-july-2026/",
+      "title": "Cursor Pricing July 2026: All 6 Plans ($0 to $200/Month) and Which One to Pick | Pondero",
+      "registrable_domain": "pondero.ai",
+      "dimension": "price",
+      "score": 27.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "exa_result",
+        "provider_rank:8"
+      ],
+      "query_ids": [
+        "CE-Q01",
+        "CE-Q02",
+        "CE-Q03"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 8,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "66c1993f-7569-40db-90ec-d421f9162913",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://usagebox.com/articles/cursor-usage-based-pricing-overage-explained-2026",
+      "title": "Cursor's Usage-Based Pricing and Overage, Explained for 2026 | UsageBox",
+      "registrable_domain": "usagebox.com",
+      "dimension": "price",
+      "score": 27.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "provider_consensus:2",
+        "exa_result",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q04"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa",
+        "searxng"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "9f264cb8-1ee1-44bf-a0d6-65a829007646",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/cant-enable-self-hosted-agents/156558",
+      "title": "Can't enable self-hosted agents - Help",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 27.5,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "exa_result",
+        "provider_rank:7"
+      ],
+      "query_ids": [
+        "CE-Q05"
+      ],
+      "strategies": [
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 7,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/does-privacy-mode-still-record-any-metadata-token-usage-errors-teimestamps-etc/145069",
+      "title": "Does Privacy Mode still record any metadata (token usage, errors, teimestamps, etc)? - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "retention",
+      "score": 27.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:1",
+        "exa_result",
+        "provider_rank:3"
+      ],
+      "query_ids": [
+        "CE-Q13"
+      ],
+      "strategies": [
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 3,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "retention"
+      ],
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/retention-of-cloud-agent-sessions/161178",
+      "title": "Retention of cloud agent sessions - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "retention",
+      "score": 27.5,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:9"
+      ],
+      "query_ids": [
+        "CE-Q14"
+      ],
+      "strategies": [
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 9,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "retention"
+      ],
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/cant-change-cloud-agents-team-settings-backend-rejects-own-stored-no-zdr-consent-nozdrmodelconsents-cannot-be-set-via-updateteamadminsettings/162861",
+      "title": "Can't change Cloud Agents team settings — backend rejects own stored no-ZDR consent (\"noZdrModelConsents cannot be set via updateTeamAdminSettings\") - Bug Reports - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 27.25,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:1",
+        "exa_result",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q05"
+      ],
+      "strategies": [
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://swanum.com/category/ai-coding-assistants/cursor/",
+      "title": "Cursor — AI Vendor Security & Compliance Brief | Swanum",
+      "registrable_domain": "swanum.com",
+      "dimension": "audit",
+      "score": 27.25,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "exa_result",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q17",
+        "CE-Q19",
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "66ab7910-b7a9-4ed5-be7b-98db1883b162",
+      "needs_review": true,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://www.neura.market/directories/cursor/guides/cursor-privacy-and-security-keeping-your-code-safe",
+      "title": "Cursor Privacy and Security: Keeping Your Code Safe —…",
+      "registrable_domain": "neura.market",
+      "dimension": "privacy_mode",
+      "score": 27.25,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "exa_result",
+        "provider_rank:10"
+      ],
+      "query_ids": [
+        "CE-Q08"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 10,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "f9f18161-cced-418b-a837-dca51377bc12",
+      "needs_review": true,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/details-on-privacy-mode-with-storage-how-its-different-than-privacy-mode-legacy/108044",
+      "title": "Details on Privacy Mode with storage - how its different than Privacy Mode (legacy) - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 26.75,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q07"
+      ],
+      "strategies": [
+        "change_history"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode"
+      ],
+      "claim_ids": [
+        "C002"
+      ]
+    },
+    {
+      "url": "https://www.finout.io/blog/what-happened-to-cursor-pricing-2026-guide-5-cost-cutting-tips?hs_amp=true",
+      "title": "What Happened to Cursor Pricing? 2026 Guide & 5 Cost Cutting Tips",
+      "registrable_domain": "finout.io",
+      "dimension": "price",
+      "score": 26.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "exa_result",
+        "provider_rank:6"
+      ],
+      "query_ids": [
+        "CE-Q01"
+      ],
+      "strategies": [
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 6,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "95bd67ff-94c9-44ae-986a-1891de5ba802",
+      "needs_review": true,
+      "dimensions": [
+        "price"
+      ],
+      "claim_ids": [
+        "C001"
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/secure-codebase-indexing",
+      "title": "Securely indexing large codebases · Cursor",
+      "registrable_domain": "cursor.com",
+      "dimension": "retention",
+      "score": 26.25,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:0",
+        "exa_result",
+        "provider_rank:2"
+      ],
+      "query_ids": [
+        "CE-Q16"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 2,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "retention"
+      ],
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://cursor.com/docs/cloud-agent/security-network.md",
+      "title": "Security network",
+      "registrable_domain": "cursor.com",
+      "dimension": "privacy_mode",
+      "score": 26.25,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:6"
+      ],
+      "query_ids": [
+        "CE-Q05",
+        "CE-Q14",
+        "CE-Q16"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 6,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "privacy_mode",
+        "retention"
+      ],
+      "claim_ids": [
+        "C002",
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://trust.cursor.com/",
+      "title": "Trust Center - Cursor",
+      "registrable_domain": "cursor.com",
+      "dimension": "audit",
+      "score": 26.0,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:1",
+        "exa_result",
+        "provider_rank:1"
+      ],
+      "query_ids": [
+        "CE-Q19",
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 1,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://trust.cursor.com/resources",
+      "title": "Cursor Trust Center",
+      "registrable_domain": "cursor.com",
+      "dimension": "audit",
+      "score": 25.75,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:1",
+        "exa_result",
+        "provider_rank:2"
+      ],
+      "query_ids": [
+        "CE-Q17",
+        "CE-Q19"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 2,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/does-pro-plan-with-privacy-mode-on-accomplish-same-zero-data-retention-as-the-business-plan/22145",
+      "title": "Does Pro plan with privacy mode on accomplish same zero data retention as the Business plan? - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "retention",
+      "score": 25.25,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:1",
+        "exa_result",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q13"
+      ],
+      "strategies": [
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "retention"
+      ],
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://builder.aws.com/content/3EwTQlWBN95MblRCQCyQbPFCdxO/cursor-on-bedrock-part-3-security-and-privacy",
+      "title": "Cursor on Bedrock — Part 3: Security and Privacy",
+      "registrable_domain": "aws.com",
+      "dimension": "training",
+      "score": 25.0,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "provider_rank:3"
+      ],
+      "query_ids": [
+        "CE-Q07",
+        "CE-Q10"
+      ],
+      "strategies": [
+        "change_history",
+        "scope_limit"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 3,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "638ef232-d345-4fae-a769-4e5e2893555d",
+      "needs_review": true,
+      "dimensions": [
+        "training"
+      ],
+      "claim_ids": [
+        "C003"
+      ]
+    },
+    {
+      "url": "https://tinker-ai.com/guides/cursor-privacy-mode/",
+      "title": "Cursor Privacy mode: what it actually does and what it doesn't | Tinker AI",
+      "registrable_domain": "tinker-ai.com",
+      "dimension": "training",
+      "score": 25.0,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:3",
+        "exa_result",
+        "provider_rank:5"
+      ],
+      "query_ids": [
+        "CE-Q06",
+        "CE-Q07",
+        "CE-Q08",
+        "CE-Q09",
+        "CE-Q10",
+        "CE-Q11",
+        "CE-Q12",
+        "CE-Q13"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 5,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "6040ece2-24b0-472f-84e5-491471154263",
+      "needs_review": true,
+      "dimensions": [
+        "training"
+      ],
+      "claim_ids": [
+        "C003"
+      ]
+    },
+    {
+      "url": "https://alexi.sh/posts/is-cursor-ai-safe",
+      "title": "Is Cursor AI Safe? Data, Privacy Mode and the Honest Answer (2026) | alexi.sh",
+      "registrable_domain": "alexi.sh",
+      "dimension": "training",
+      "score": 24.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:8"
+      ],
+      "query_ids": [
+        "CE-Q12"
+      ],
+      "strategies": [
+        "alternative_explanation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 8,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "25504041-f5f6-4e38-9841-2a8f8ae00111",
+      "needs_review": true,
+      "dimensions": [
+        "training"
+      ],
+      "claim_ids": [
+        "C003"
+      ]
+    },
+    {
+      "url": "https://listiak.dev/blog/anthropics-fable-5-killed-zero-data-retention-and-you-cant-opt-out",
+      "title": "Anthropic's Fable 5 quietly killed your zero-data-retention guarantee",
+      "registrable_domain": "listiak.dev",
+      "dimension": "training",
+      "score": 24.75,
+      "reasons": [
+        "source_type:independent_analysis",
+        "independence:unknown",
+        "subject_entity_match",
+        "dimension_term_overlap:4",
+        "provider_rank:4"
+      ],
+      "query_ids": [
+        "CE-Q10",
+        "CE-Q15"
+      ],
+      "strategies": [
+        "change_history",
+        "scope_limit"
+      ],
+      "providers": [
+        "searxng"
+      ],
+      "best_provider_rank": 4,
+      "source_type": "independent_analysis",
+      "independence": "unknown",
+      "independence_cluster_id": "7efcc8cd-debb-4d5b-9553-d2c90920c604",
+      "needs_review": true,
+      "dimensions": [
+        "training"
+      ],
+      "claim_ids": [
+        "C003"
+      ]
+    },
+    {
+      "url": "https://cursor.com/docs/enterprise/security-hardening",
+      "title": "Security and Privacy Hardening | Cursor Docs",
+      "registrable_domain": "cursor.com",
+      "dimension": "audit",
+      "score": 24.5,
+      "reasons": [
+        "source_type:official_policy",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:1",
+        "exa_result",
+        "provider_rank:7"
+      ],
+      "query_ids": [
+        "CE-Q06",
+        "CE-Q20"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 7,
+      "source_type": "official_policy",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "audit"
+      ],
+      "claim_ids": [
+        "C006"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/data-retention-in-the-business-plan/13301",
+      "title": "Data Retention in the Business Plan - Help - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "retention",
+      "score": 24.25,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:6"
+      ],
+      "query_ids": [
+        "CE-Q13",
+        "CE-Q14",
+        "CE-Q15",
+        "CE-Q16"
+      ],
+      "strategies": [
+        "alternative_explanation",
+        "change_history",
+        "direct_refutation",
+        "scope_limit"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 6,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "retention"
+      ],
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/court-forces-openai-to-keep-data-cursor-zero-retention-chatgpt/100488",
+      "title": "Court forces OpenAI to keep data (Cursor Zero Retention?) (ChatGPT) - Discussions - Cursor - Community Forum",
+      "registrable_domain": "cursor.com",
+      "dimension": "retention",
+      "score": 24.0,
+      "reasons": [
+        "source_type:official_product",
+        "independence:first_party",
+        "subject_entity_match",
+        "dimension_term_overlap:2",
+        "exa_result",
+        "provider_rank:7"
+      ],
+      "query_ids": [
+        "CE-Q13",
+        "CE-Q15"
+      ],
+      "strategies": [
+        "change_history",
+        "direct_refutation"
+      ],
+      "providers": [
+        "exa"
+      ],
+      "best_provider_rank": 7,
+      "source_type": "official_product",
+      "independence": "first_party",
+      "independence_cluster_id": "a3a77940-d1db-4c7d-9cc4-799095a95c28",
+      "needs_review": false,
+      "dimensions": [
+        "retention"
+      ],
+      "claim_ids": [
+        "C004",
+        "C005",
+        "C007"
+      ]
+    }
+  ],
+  "artifact_id": "03535d7b-4b1e-46f9-b4bf-ee72398eeca1"
+}

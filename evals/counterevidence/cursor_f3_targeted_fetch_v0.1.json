@@ -1,0 +1,193 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "44a08bf8-f512-4660-bc5c-76f2593612be",
+  "plan_id": "cursor-f3-counterevidence-v0.1",
+  "discovery_method": "owner_authorized_ai_web_followup",
+  "selection_policy": {
+    "primary_and_upstream_sources_first": true,
+    "snippets_are_not_evidence": true,
+    "all_pages_must_be_acquired_and_replayed_before_use": true
+  },
+  "selected": [
+    {
+      "url": "https://cursor.com/docs/enterprise/privacy-and-data-governance",
+      "title": "Cursor privacy and data governance",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "training", "retention"],
+      "claim_ids": ["C002", "C003", "C004", "C005", "C007"],
+      "query_ids": ["CE-Q06", "CE-Q10", "CE-Q14"],
+      "score": 100,
+      "reasons": ["current_first_party_policy", "defines_privacy_modes_and_data_flows"]
+    },
+    {
+      "url": "https://cursor.com/help/security-and-privacy/privacy",
+      "title": "Cursor privacy help",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "training", "retention"],
+      "claim_ids": ["C002", "C003", "C004", "C005", "C007"],
+      "query_ids": ["CE-Q05", "CE-Q09", "CE-Q13"],
+      "score": 99,
+      "reasons": ["current_first_party_help", "scope_and_mode_definitions"]
+    },
+    {
+      "url": "https://docs.cursor.com/background-agent",
+      "title": "Cursor background agents",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "retention"],
+      "claim_ids": ["C002", "C004", "C005", "C007"],
+      "query_ids": ["CE-Q06", "CE-Q13", "CE-Q16"],
+      "score": 98,
+      "reasons": ["current_first_party_feature_exception", "retention_scope_limit"]
+    },
+    {
+      "url": "https://cursor.com/docs/cloud-agent/security-network.md",
+      "title": "Cursor cloud agent security and network",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "retention", "audit"],
+      "claim_ids": ["C002", "C004", "C006", "C007"],
+      "query_ids": ["CE-Q06", "CE-Q14", "CE-Q20"],
+      "score": 97,
+      "reasons": ["current_first_party_security_docs", "feature_specific_risks"]
+    },
+    {
+      "url": "https://docs.cursor.com/en/account/teams/ai-code-tracking-api",
+      "title": "Cursor AI code tracking API",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "retention", "audit"],
+      "claim_ids": ["C002", "C004", "C006", "C007"],
+      "query_ids": ["CE-Q08", "CE-Q16", "CE-Q20"],
+      "score": 96,
+      "reasons": ["current_first_party_telemetry_schema", "privacy_mode_field_scope"]
+    },
+    {
+      "url": "https://docs.cursor.com/context/rules",
+      "title": "Cursor rules and memories",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode"],
+      "claim_ids": ["C002"],
+      "query_ids": ["CE-Q06"],
+      "score": 95,
+      "reasons": ["current_first_party_feature_limitation"]
+    },
+    {
+      "url": "https://cursor.com/terms/dpa",
+      "title": "Cursor data processing addendum",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["training", "retention", "audit"],
+      "claim_ids": ["C003", "C004", "C005", "C006", "C007"],
+      "query_ids": ["CE-Q10", "CE-Q14", "CE-Q18"],
+      "score": 94,
+      "reasons": ["first_party_contract", "legal_scope"]
+    },
+    {
+      "url": "https://trust.cursor.com/",
+      "title": "Cursor trust center",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["audit"],
+      "claim_ids": ["C006"],
+      "query_ids": ["CE-Q17", "CE-Q19", "CE-Q20"],
+      "score": 93,
+      "reasons": ["first_party_trust_center"]
+    },
+    {
+      "url": "https://trust.cursor.com/faq",
+      "title": "Cursor trust center FAQ",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["training", "retention", "audit"],
+      "claim_ids": ["C003", "C004", "C006", "C007"],
+      "query_ids": ["CE-Q10", "CE-Q14", "CE-Q18"],
+      "score": 92,
+      "reasons": ["first_party_trust_faq"]
+    },
+    {
+      "url": "https://trust.cursor.com/resources",
+      "title": "Cursor trust center resources",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["audit"],
+      "claim_ids": ["C006"],
+      "query_ids": ["CE-Q17", "CE-Q19"],
+      "score": 91,
+      "reasons": ["first_party_audit_resource_index"]
+    },
+    {
+      "url": "https://cursor.com/blog/secure-codebase-indexing",
+      "title": "Secure codebase indexing",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["privacy_mode", "retention"],
+      "claim_ids": ["C002", "C004", "C005", "C007"],
+      "query_ids": ["CE-Q08", "CE-Q16"],
+      "score": 90,
+      "reasons": ["first_party_technical_description", "index_storage_location"]
+    },
+    {
+      "url": "https://cursor.com/docs/models-and-pricing",
+      "title": "Cursor models and pricing",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["price"],
+      "claim_ids": ["C001"],
+      "query_ids": ["CE-Q01", "CE-Q02", "CE-Q03"],
+      "score": 89,
+      "reasons": ["current_first_party_pricing"]
+    },
+    {
+      "url": "https://cursor.com/business/teams",
+      "title": "Cursor teams",
+      "registrable_domain": "cursor.com",
+      "dimensions": ["price", "privacy_mode"],
+      "claim_ids": ["C001", "C002"],
+      "query_ids": ["CE-Q02", "CE-Q05"],
+      "score": 88,
+      "reasons": ["current_first_party_team_plan"]
+    },
+    {
+      "url": "https://privacy.anthropic.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to",
+      "title": "Anthropic zero data retention scope",
+      "registrable_domain": "anthropic.com",
+      "dimensions": ["training", "retention"],
+      "claim_ids": ["C003", "C004", "C007"],
+      "query_ids": ["CE-Q10", "CE-Q14"],
+      "score": 87,
+      "reasons": ["upstream_provider_policy", "zdr_exceptions"]
+    },
+    {
+      "url": "https://openai.com/business-data/",
+      "title": "OpenAI business data commitments",
+      "registrable_domain": "openai.com",
+      "dimensions": ["training", "retention"],
+      "claim_ids": ["C003", "C004", "C007"],
+      "query_ids": ["CE-Q10", "CE-Q14"],
+      "score": 86,
+      "reasons": ["upstream_provider_policy", "training_default_and_retention_controls"]
+    },
+    {
+      "url": "https://openai.com/enterprise-privacy/",
+      "title": "OpenAI enterprise privacy",
+      "registrable_domain": "openai.com",
+      "dimensions": ["training", "retention"],
+      "claim_ids": ["C003", "C004", "C007"],
+      "query_ids": ["CE-Q10", "CE-Q14"],
+      "score": 85,
+      "reasons": ["upstream_provider_policy", "api_retention_scope"]
+    },
+    {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61591",
+      "title": "NVD CVE-2025-61591",
+      "registrable_domain": "nist.gov",
+      "dimensions": ["audit"],
+      "claim_ids": ["C006"],
+      "query_ids": ["CE-Q17", "CE-Q20"],
+      "score": 84,
+      "reasons": ["government_vulnerability_record", "qualifies_security_assurance"]
+    },
+    {
+      "url": "https://github.com/cursor/cursor/security/advisories/GHSA-wj33-264c-j9cq",
+      "title": "Cursor security advisory GHSA-wj33-264c-j9cq",
+      "registrable_domain": "github.com",
+      "dimensions": ["audit"],
+      "claim_ids": ["C006"],
+      "query_ids": ["CE-Q17", "CE-Q20"],
+      "score": 83,
+      "reasons": ["vendor_security_advisory", "patch_status"]
+    }
+  ]
+}

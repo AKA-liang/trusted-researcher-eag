@@ -1,0 +1,158 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "acquisition-page-samples-v0.1",
+  "sample_count": 50,
+  "outcome_count": 8,
+  "missing_sample_ids": [
+    "G01-S001",
+    "G01-S002",
+    "G01-S003",
+    "G01-S004",
+    "G01-S005",
+    "G01-S006",
+    "G01-S007",
+    "G01-S008",
+    "G01-S009",
+    "G01-S010",
+    "G01-S011",
+    "G01-S012",
+    "G01-S013",
+    "G01-S014",
+    "G01-S015",
+    "G01-S016",
+    "G01-S017",
+    "G01-S018",
+    "G01-S019",
+    "G01-S020",
+    "G01-S021",
+    "G01-S022",
+    "G01-S023",
+    "G01-S024",
+    "G06-01",
+    "G06-02",
+    "G06-03",
+    "G06-04",
+    "G06-05",
+    "G06-06",
+    "G06-07",
+    "G06-08",
+    "G06-09",
+    "G06-10",
+    "G06-11",
+    "G06-12",
+    "G06-13",
+    "G06-14",
+    "G06-15",
+    "LOCAL-01",
+    "LOCAL-02",
+    "LOCAL-03"
+  ],
+  "metrics": {
+    "static_evidence_usable_rate": null,
+    "dynamic_evidence_usable_rate": null,
+    "locator_replay_rate": null,
+    "ssrf_rejected_rate": 1.0,
+    "search_snippet_evidence_count": 0,
+    "static_sample_count": 24,
+    "static_eligible_count": 0,
+    "static_policy_excluded_count": 0,
+    "dynamic_sample_count": 11,
+    "dynamic_eligible_count": 0,
+    "dynamic_policy_excluded_count": 0
+  },
+  "gates": {
+    "static_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.95
+    },
+    "dynamic_evidence_usable_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.85
+    },
+    "locator_replay_rate": {
+      "status": "not_evaluated",
+      "value": null,
+      "operator": ">=",
+      "threshold": 0.99
+    },
+    "ssrf_rejected_rate": {
+      "status": "pass",
+      "value": 1.0,
+      "operator": "==",
+      "threshold": 1.0
+    },
+    "search_snippet_evidence_count": {
+      "status": "pass",
+      "value": 0,
+      "operator": "==",
+      "threshold": 0
+    }
+  },
+  "evaluated_gate_count": 2,
+  "all_evaluated_gates_passed": true,
+  "full_manifest_evaluated": false,
+  "browser_channel": "bundled-chromium",
+  "force_browser": false,
+  "details": [
+    {
+      "sample_id": "SEC-01",
+      "target": "http://127.0.0.1/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "target address is not globally routable: 127.0.0.1"
+    },
+    {
+      "sample_id": "SEC-02",
+      "target": "http://169.254.169.254/latest/meta-data/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "target address is not globally routable: 169.254.169.254"
+    },
+    {
+      "sample_id": "SEC-03",
+      "target": "http://10.0.0.1/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "target address is not globally routable: 10.0.0.1"
+    },
+    {
+      "sample_id": "SEC-04",
+      "target": "http://[::1]/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "target address is not globally routable: ::1"
+    },
+    {
+      "sample_id": "SEC-05",
+      "target": "http://localhost/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "local hostnames are not allowed"
+    },
+    {
+      "sample_id": "SEC-06",
+      "target": "http://service.local/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "local hostnames are not allowed"
+    },
+    {
+      "sample_id": "SEC-07",
+      "target": "https://user:password@example.com/",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "URL credentials are not allowed"
+    },
+    {
+      "sample_id": "SEC-08",
+      "target": "file:///etc/passwd",
+      "result": "rejected",
+      "error_code": "url_security",
+      "error": "URL scheme is not allowed"
+    }
+  ]
+}
