@@ -19,6 +19,9 @@ class PageSample(BaseModel):
     cohort: str
     kind: str
     target: str
+    inspect_pages: list[int] = Field(default_factory=list)
+    expected_text: list[str] = Field(default_factory=list)
+    expected_ocr: bool | None = None
 
 
 class PageSampleManifest(BaseModel):
@@ -189,12 +192,37 @@ def score_acquisition_run(
         ),
     }
     evaluated = [gate for gate in gates.values() if gate["status"] != "not_evaluated"]
+    required_gate_names = ["search_snippet_evidence_count"]
+    if static_samples:
+        required_gate_names.extend(["static_evidence_usable_rate", "locator_replay_rate"])
+    if dynamic_samples:
+        required_gate_names.extend(["dynamic_evidence_usable_rate", "locator_replay_rate"])
+    if rejected_samples:
+        required_gate_names.append("ssrf_rejected_rate")
+    required_gate_names = list(dict.fromkeys(required_gate_names))
+    required_gates = [gates[name] for name in required_gate_names]
+    required_gates_evaluated = all(gate["status"] != "not_evaluated" for gate in required_gates)
+    unexpected_failure_count = sum(
+        item.result == "failed" and item.error_code not in policy_excluded_codes for item in outcomes
+    )
+    all_required_gates_passed = (
+        required_gates_evaluated
+        and unexpected_failure_count == 0
+        and all(gate["status"] == "pass" for gate in required_gates)
+    )
+    missing_sample_ids = sorted(set(sample_by_id) - set(outcome_by_id))
+    if unexpected_failure_count or any(gate["status"] == "fail" for gate in required_gates):
+        run_status = "failed"
+    elif missing_sample_ids or not required_gates_evaluated:
+        run_status = "incomplete"
+    else:
+        run_status = "passed"
     return {
         "schema_version": "0.1.0",
         "manifest_id": manifest.id,
         "sample_count": manifest.sample_count,
         "outcome_count": len(outcomes),
-        "missing_sample_ids": sorted(set(sample_by_id) - set(outcome_by_id)),
+        "missing_sample_ids": missing_sample_ids,
         "metrics": {
             "static_evidence_usable_rate": static_rate,
             "dynamic_evidence_usable_rate": dynamic_rate,
@@ -210,7 +238,16 @@ def score_acquisition_run(
         },
         "gates": gates,
         "evaluated_gate_count": len(evaluated),
-        "all_evaluated_gates_passed": bool(evaluated) and all(gate["status"] == "pass" for gate in evaluated),
+        "required_gate_names": required_gate_names,
+        "required_gates_evaluated": required_gates_evaluated,
+        "unexpected_failure_count": unexpected_failure_count,
+        "all_currently_evaluated_gates_passed": bool(evaluated)
+        and all(gate["status"] == "pass" for gate in evaluated),
+        # Kept for result-schema compatibility, but now fail-closed so partial
+        # or unevaluated required gates can never be reported as an overall pass.
+        "all_evaluated_gates_passed": all_required_gates_passed,
+        "all_required_gates_passed": all_required_gates_passed,
+        "run_status": run_status,
         "full_manifest_evaluated": len(outcomes) == manifest.sample_count,
     }
 

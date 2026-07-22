@@ -8,8 +8,11 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID
 
-from .contracts import HTMLLocator, TextLocator
+from .contracts import HTMLLocator, ImageLocator, OfficeLocator, PDFLocator, TextLocator
 from .html_blocks import replay_html_locator
+from .image_extractor import replay_image_locator, replay_image_locators
+from .office_documents import replay_office_locator
+from .pdf_extractor import replay_pdf_locator, replay_pdf_locators
 from .text_blocks import replay_text_locator
 from ..environment import load_env_file
 from ..task_store import TaskStore
@@ -21,6 +24,12 @@ def replay_block(raw: bytes, block: dict[str, Any]) -> dict[str, Any]:
         result = replay_html_locator(raw, HTMLLocator.model_validate(locator))
     elif locator.get("kind") == "text_offset":
         result = replay_text_locator(raw, TextLocator.model_validate(locator))
+    elif locator.get("kind") == "pdf_page_region":
+        result = replay_pdf_locator(raw, PDFLocator.model_validate(locator))
+    elif locator.get("kind") == "office_xml_item":
+        result = replay_office_locator(raw, OfficeLocator.model_validate(locator))
+    elif locator.get("kind") == "image_region":
+        result = replay_image_locator(raw, ImageLocator.model_validate(locator))
     else:
         return {"block_id": block["id"], "matched": False, "reason": "unsupported_locator_kind"}
     return {"block_id": block["id"], "matched": result.matched, "reason": result.reason}
@@ -38,8 +47,30 @@ def replay_task(task_id: UUID, *, persist: bool = True) -> dict[str, Any]:
         replayed = 0
         for artifact_id, blocks in by_artifact.items():
             raw = store.load_artifact_bytes(task_id, artifact_id)
-            for block in blocks:
-                replay = replay_block(raw, block)
+            pdf_blocks = [block for block in blocks if block["locator"].get("kind") == "pdf_page_region"]
+            pdf_results = replay_pdf_locators(
+                raw,
+                [PDFLocator.model_validate(block["locator"]) for block in pdf_blocks],
+            )
+            replay_rows = [
+                {"block_id": block["id"], "matched": result.matched, "reason": result.reason}
+                for block, result in zip(pdf_blocks, pdf_results, strict=True)
+            ]
+            image_blocks = [block for block in blocks if block["locator"].get("kind") == "image_region"]
+            image_results = replay_image_locators(
+                raw,
+                [ImageLocator.model_validate(block["locator"]) for block in image_blocks],
+            )
+            replay_rows.extend(
+                {"block_id": block["id"], "matched": result.matched, "reason": result.reason}
+                for block, result in zip(image_blocks, image_results, strict=True)
+            )
+            replay_rows.extend(
+                replay_block(raw, block)
+                for block in blocks
+                if block["locator"].get("kind") not in {"pdf_page_region", "image_region"}
+            )
+            for replay in replay_rows:
                 replayed += 1
                 if not replay["matched"]:
                     failures.append({"artifact_id": str(artifact_id), **replay})

@@ -1,14 +1,16 @@
 # Trusted Researcher EAG
 
-Trusted Researcher 的证据获取网关（Evidence Acquisition Gateway）。项目面向可追溯、可质疑、可持续更新的研究工作流，负责公开资料采集、来源质量评估、主张提取与重校验、反方证据发现，以及研究过程治理。
+Trusted Researcher 的证据获取与研究控制层（Evidence Acquisition Gateway）。项目面向可追溯、可质疑、可持续更新的研究工作流，把自然语言问题转成研究计划，获取并保存可回放证据，持续检查覆盖缺口，最终为 Claim–Evidence 分析与报告交付提供审计基础。
 
 ## 核心能力
 
-- 通过可替换的数据提供方获取静态网页、动态页面与文档内容
-- 规范化、去重并保存证据及来源元数据
+- 将问题拆解为研究维度、支持证据、反方证据、限制和变化历史查询
+- 通过可替换的数据提供方获取静态网页、动态页面、PDF、Office 文档和图像
+- 支持 GitHub、Hacker News、社交平台及财经、天气、体育、本地信息等专用连接器
+- 规范化、去重并保存不可变原始工件、证据块、定位器及来源元数据
 - 评估来源质量，识别来源关系与证据冲突
 - 自动生成、重锚定和复核可追溯的研究主张
-- 规划并执行反方证据搜索，显式暴露证据缺口
+- 通过动态停止门禁显式暴露覆盖缺口，避免把搜索摘要或未读取链接当作证据
 - 记录模型用量、成本和研究过程中的治理信息
 
 ## 技术栈
@@ -27,11 +29,18 @@ Trusted Researcher 的证据获取网关（Evidence Acquisition Gateway）。项
 Copy-Item .env.example .env
 ```
 
-安装开发依赖并运行测试：
+安装完整开发依赖并运行测试：
 
 ```powershell
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,pdf]"
 python -m pytest
+```
+
+运行研究控制器或关闭报告：
+
+```powershell
+eag-research-run --help
+eag-report-close --help
 ```
 
 启动本地基础设施：
@@ -44,7 +53,7 @@ docker compose up -d
 
 ## 项目状态
 
-当前处于早期研发与验证阶段，接口和数据结构可能继续演进。
+当前版本为 `0.2.0`，处于早期研发与验证阶段，接口和数据结构可能继续演进。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 许可
 

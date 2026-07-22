@@ -38,6 +38,9 @@ class StructuredModelResponse:
     output_tokens: int | None
     total_tokens: int | None
     finish_reason: str | None
+    thinking_enabled: bool = False
+    reasoning_effort: str | None = None
+    reasoning_character_count: int = 0
 
 
 class LLMProvider(ABC):

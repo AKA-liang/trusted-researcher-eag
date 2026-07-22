@@ -5,7 +5,14 @@ from __future__ import annotations
 from time import perf_counter
 
 from ..contracts import SearchPage, SearchQuery
-from .base import SearchProvider, candidate, elapsed_ms, raise_for_provider, response_json
+from .base import (
+    SearchProvider,
+    candidate,
+    elapsed_ms,
+    raise_for_provider,
+    response_json,
+    validate_query_egress,
+)
 
 
 class ExaProvider(SearchProvider):
@@ -17,6 +24,7 @@ class ExaProvider(SearchProvider):
         self.api_key = api_key
 
     async def search(self, query: SearchQuery) -> SearchPage:
+        validate_query_egress(query, self.name)
         started = perf_counter()
         body: dict[str, object] = {
             "query": query.text,

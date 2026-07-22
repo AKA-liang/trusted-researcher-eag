@@ -20,6 +20,7 @@ from .acquisition.network import create_pinned_async_client
 from .acquisition.providers import configured_providers
 from .acquisition.providers.base import ProviderError
 from .acquisition.router import ContentFetcherRouter
+from .acquisition.security import ResilientHostResolver
 from .acquisition.text_blocks import parse_text_blocks
 from .acquisition.urls import normalize_url
 from .environment import load_env_file
@@ -166,9 +167,15 @@ async def run_pilot(
     load_env_file(Path(".env"))
     spec = load_spec(spec_path)
     timeout = httpx.Timeout(20, connect=10)
+    resolver = ResilientHostResolver()
+    connection_trace: list[dict[str, Any]] = []
     with TaskStore() as store:
         async with httpx.AsyncClient(timeout=timeout) as discovery_client:
-            async with create_pinned_async_client(timeout=timeout) as acquisition_client:
+            async with create_pinned_async_client(
+                timeout=timeout,
+                resolver=resolver,
+                connection_trace=connection_trace,
+            ) as acquisition_client:
                 return await _run_pilot_with_resources(
                     spec,
                     discovery_client,
@@ -176,6 +183,8 @@ async def run_pilot(
                     store,
                     output_path,
                     browser_channel=browser_channel,
+                    resolver=resolver,
+                    connection_trace=connection_trace,
                 )
 
 
@@ -187,6 +196,8 @@ async def _run_pilot_with_resources(
     output_path: Path | None,
     *,
     browser_channel: str | None = None,
+    resolver: ResilientHostResolver,
+    connection_trace: list[dict[str, Any]],
 ) -> dict[str, Any]:
         task_id = store.create_task(
             title=spec.title,
@@ -224,11 +235,16 @@ async def _run_pilot_with_resources(
                 }
             )
             selected_urls = select_fetch_urls(spec, discovery)
-            static_fetcher = SafeHTTPFetcher(acquisition_client, allowed_domains=set(spec.allowed_domains))
+            static_fetcher = SafeHTTPFetcher(
+                acquisition_client,
+                allowed_domains=set(spec.allowed_domains),
+                resolver=resolver,
+            )
             browser_fetcher = SafeBrowserFetcher(
                 allowed_domains=set(spec.allowed_domains),
                 robots_fetcher=static_fetcher,
                 browser_channel=browser_channel,
+                resolver=resolver,
             )
             fetcher = ContentFetcherRouter(static_fetcher, browser_fetcher)
             pages: list[dict[str, Any]] = []
@@ -395,6 +411,10 @@ async def _run_pilot_with_resources(
                 "pipeline_acceptance_passed": all(checks.values()),
                 "pages": pages,
                 "failures": failures,
+                "network_trace": {
+                    "resolver_events": resolver.events,
+                    "connection_attempts": connection_trace,
+                },
                 "limitations": [
                     "Dimension coverage is keyword-based evidence presence, not claim validation.",
                     "Independent counterevidence is discovered but not fetched until its domains are reviewed and allowlisted.",

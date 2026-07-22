@@ -18,6 +18,7 @@ from ..acquisition.html_blocks import parse_html_blocks
 from ..acquisition.http_fetcher import FetchFailure, SafeHTTPFetcher
 from ..acquisition.network import create_pinned_async_client
 from ..acquisition.router import ContentFetcherRouter
+from ..acquisition.security import ResilientHostResolver
 from ..acquisition.text_blocks import parse_text_blocks
 from ..environment import load_env_file
 from ..pilot import source_document_family
@@ -42,14 +43,16 @@ async def _fetch_one(
     client: httpx.AsyncClient,
     store: TaskStore,
     browser_channel: str | None,
+    resolver: ResilientHostResolver,
 ) -> dict[str, Any]:
     url = item["url"]
     allowed_domains = {item["registrable_domain"]}
-    static_fetcher = SafeHTTPFetcher(client, allowed_domains=allowed_domains)
+    static_fetcher = SafeHTTPFetcher(client, allowed_domains=allowed_domains, resolver=resolver)
     browser_fetcher = SafeBrowserFetcher(
         allowed_domains=allowed_domains,
         robots_fetcher=static_fetcher,
         browser_channel=browser_channel,
+        resolver=resolver,
     )
     fetcher = ContentFetcherRouter(static_fetcher, browser_fetcher)
     try:
@@ -211,8 +214,14 @@ async def run_fetch_manifest(
     selected = manifest["selected"][:max_pages] if max_pages else manifest["selected"]
     timeout = httpx.Timeout(25, connect=10)
     results = []
+    resolver = ResilientHostResolver()
+    connection_trace: list[dict[str, Any]] = []
     with TaskStore() as store:
-        async with create_pinned_async_client(timeout=timeout) as client:
+        async with create_pinned_async_client(
+            timeout=timeout,
+            resolver=resolver,
+            connection_trace=connection_trace,
+        ) as client:
             for index, item in enumerate(selected, start=1):
                 results.append(
                     await _fetch_one(
@@ -223,6 +232,7 @@ async def run_fetch_manifest(
                         client=client,
                         store=store,
                         browser_channel=browser_channel,
+                        resolver=resolver,
                     )
                 )
         result = {
@@ -236,6 +246,10 @@ async def run_fetch_manifest(
                 item["metadata"]["block_count"] for item in results if item["status"] == "success"
             ),
             "results": results,
+            "network_trace": {
+                "resolver_events": resolver.events,
+                "connection_attempts": connection_trace,
+            },
         }
         result["passed"] = result["successful_page_count"] > 0
         artifact_id, _, digest = store.save_json(

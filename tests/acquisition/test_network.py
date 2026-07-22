@@ -53,6 +53,30 @@ async def test_pinned_backend_connects_by_validated_ip_not_hostname() -> None:
 
 
 @pytest.mark.asyncio
+async def test_pinned_backend_rotates_validated_cdn_address_between_connections() -> None:
+    resolution_count = 0
+
+    async def resolver(host: str, port: int, policy: URLGuardPolicy) -> tuple[str, ...]:
+        nonlocal resolution_count
+        resolution_count += 1
+        return ("184.30.150.153", "23.210.216.169")
+
+    delegate = RecordingBackend()
+    trace: list[dict[str, object]] = []
+    backend = PinnedAsyncNetworkBackend(
+        resolver=resolver,
+        backend=delegate,
+        connection_trace=trace,
+    )
+    await backend.connect_tcp("ir.example.com", 443)
+    await backend.connect_tcp("ir.example.com", 443)
+    assert delegate.hosts == ["184.30.150.153", "23.210.216.169"]
+    assert resolution_count == 1
+    assert [event["address"] for event in trace] == ["184.30.150.153", "23.210.216.169"]
+    assert all(event["result"] == "connected" for event in trace)
+
+
+@pytest.mark.asyncio
 async def test_host_resolution_rejects_when_any_answer_is_private(monkeypatch) -> None:
     def fake_getaddrinfo(host, port, type):
         return [

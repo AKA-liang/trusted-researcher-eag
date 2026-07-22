@@ -53,6 +53,33 @@ class FakeStaticFetcher:
         return self.page
 
 
+class AlternateStaticFetcher:
+    async def fetch(self, url: str) -> FetchedPage:
+        assert url == "https://cursor.com/docs/account/teams/pricing.md"
+        return replace(
+            static_page(
+                b"# Team Pricing\n\nTeams Standard costs $40 per user per month and includes centralized administration."
+            ),
+            requested_url=url,
+            final_url=url,
+            content_type="text/markdown",
+        )
+
+
+class LocalizedRobotsStaticFetcher:
+    async def fetch(self, url: str) -> FetchedPage:
+        if url == "https://cursor.com/zh-Hant/help/security-and-privacy/privacy":
+            raise FetchFailure("robots_denied", "localized path denied")
+        assert url == "https://cursor.com/help/security-and-privacy/privacy"
+        return replace(
+            static_page(
+                b"<html><body><main><h1>Privacy</h1><p>Privacy Mode has documented retention boundaries, abuse-detection exceptions, model-training limits, and administrator-controlled non-ZDR model settings.</p></main></body></html>"
+            ),
+            requested_url=url,
+            final_url=url,
+        )
+
+
 class FakeBrowserFetcher:
     fetcher_version = "test"
 
@@ -63,6 +90,21 @@ class FakeBrowserFetcher:
     async def fetch(self, url: str) -> BrowserPage:
         self.calls += 1
         return self.page
+
+
+class SequenceBrowserFetcher:
+    fetcher_version = "test"
+
+    def __init__(self, pages: list[BrowserPage | Exception]) -> None:
+        self.pages = iter(pages)
+        self.calls = 0
+
+    async def fetch(self, url: str) -> BrowserPage:
+        self.calls += 1
+        value = next(self.pages)
+        if isinstance(value, Exception):
+            raise value
+        return value
 
 
 def test_evidence_assessment_rejects_javascript_shell() -> None:
@@ -118,6 +160,18 @@ async def test_security_failure_never_falls_back_to_browser() -> None:
 
 
 @pytest.mark.asyncio
+async def test_localized_robots_denial_can_use_separately_allowed_canonical_path() -> None:
+    browser = FakeBrowserFetcher(browser_page())
+    router = ContentFetcherRouter(LocalizedRobotsStaticFetcher(), browser)
+    result = await router.fetch(
+        "https://cursor.com/zh-Hant/help/security-and-privacy/privacy"
+    )
+    assert result.selected.page.final_url == "https://cursor.com/help/security-and-privacy/privacy"
+    assert result.fallback_reason == "primary_robots_denied;alternate_representation"
+    assert browser.calls == 0
+
+
+@pytest.mark.asyncio
 async def test_transport_error_can_use_browser_fallback() -> None:
     browser = FakeBrowserFetcher(browser_page())
     router = ContentFetcherRouter(FakeStaticFetcher(error=httpx.ReadError("disconnected")), browser)
@@ -151,3 +205,45 @@ async def test_unusable_browser_result_is_an_explicit_failure() -> None:
     with pytest.raises(FetchFailure) as captured:
         await router.fetch("https://example.com/")
     assert captured.value.code == "evidence_unusable"
+    assert browser.calls == 2
+    assert len(captured.value.attempts) == 3
+
+
+@pytest.mark.asyncio
+async def test_unusable_browser_shell_is_retried_and_attempt_history_is_preserved() -> None:
+    browser = SequenceBrowserFetcher([browser_page(STATIC_SHELL), browser_page(RENDERED)])
+    router = ContentFetcherRouter(FakeStaticFetcher(error=AssertionError("static must not run")), browser)
+
+    result = await router.fetch("https://example.com/", force_browser=True)
+
+    assert browser.calls == 2
+    assert len(result.attempts) == 2
+    assert result.attempts[0].assessment.reason == "no_evidence_blocks"
+    assert result.attempts[1].assessment.evidence_usable is True
+
+
+@pytest.mark.asyncio
+async def test_official_markdown_representation_recovers_after_browser_shells() -> None:
+    browser = SequenceBrowserFetcher([browser_page(STATIC_SHELL), browser_page(STATIC_SHELL)])
+    router = ContentFetcherRouter(AlternateStaticFetcher(), browser)
+
+    result = await router.fetch("https://cursor.com/docs/account/teams/pricing", force_browser=True)
+
+    assert result.selected.render_mode is RenderMode.HTTP
+    assert result.selected.fetcher == "safe_http_alternate_representation"
+    assert result.selected.page.final_url.endswith("pricing.md")
+    assert result.selected.assessment.evidence_usable is True
+    assert len(result.attempts) == 3
+
+
+@pytest.mark.asyncio
+async def test_transient_browser_timeout_is_retried() -> None:
+    browser = SequenceBrowserFetcher(
+        [FetchFailure("browser_timeout", "first attempt timed out"), browser_page(RENDERED)]
+    )
+    router = ContentFetcherRouter(FakeStaticFetcher(error=AssertionError("static must not run")), browser)
+
+    result = await router.fetch("https://example.com/", force_browser=True)
+
+    assert browser.calls == 2
+    assert result.selected.assessment.evidence_usable is True

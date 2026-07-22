@@ -1,0 +1,350 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g01-recovery-v0.2",
+  "manifest_frozen_at": "2026-07-20",
+  "run_at": "2026-07-21T02:55:57.039612+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "brave",
+      "health": "degraded",
+      "query_count": 6,
+      "successful_query_count": 3,
+      "error_query_count": 3,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.6666666666666666,
+      "mean_reciprocal_rank": 0.6666666666666666,
+      "mean_elapsed_ms": 873.544800003098,
+      "queries": [
+        {
+          "query_id": "G01-RQ02",
+          "status": "error",
+          "error": "brave request failed with HTTP 422: provider_http_error",
+          "error_code": "provider_http_error",
+          "error_diagnostics": {},
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-RQ04",
+          "status": "ok",
+          "elapsed_ms": 733.6110000032932,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.ubtrobot.com/en/financial",
+            "https://www.ubtrobot.com/en/announce",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+            "https://www.ubtrobot.com/en/about/company-profile",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902016.pdf",
+            "https://www.ubtrobot.com/en/investor-relations",
+            "https://www.ubtrobot.com/en/",
+            "https://www.ubtrobot.com/en/news-list",
+            "https://www.commercial.ubtrobot.com/en/about-ubtech-robotics/",
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2025/03/19/656370610090053.pdf"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.ubtrobot.com/en/financial",
+              "title": "Financial Reports | UBTECH Robotics",
+              "snippet": "Afghanistan · Albania · Algeria · American Samoa · Andorra · Angola · Anguilla · Antigua and Barbuda · Argentina · Armenia",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/announce",
+              "title": "Latest Announcements | UBTECH Robotics",
+              "snippet": "(1) 2024 REPORT OF THE BOARD OF DIRECTORS; (2) 2024 REPORT OF THE BOARD OF SUPERVISORS; (3) 2024 ANNUAL REPORT; (4) RE-APPOINTMENT OF AUDITOR; (5) REMUNERATION OF DIRECTORS AND SUPERVISORS; (6) 2024 PROFIT DISTRIBUTION PLAN; (7) 2024 CONFIRMATION OF DAILY RELATED-PARTY TRANSACTIONS; (8) 2024 FINANCIAL ACCOUNTS REPORT; (9) 2025 FINANCIAL BUDGET REPORT; (10) GENERAL MANDATE TO ISSUE SHARES; AND NOTICE OF AGM ... VOLUNTARY ANNOUNCEMENT - THE COMPANY&#x27;S FIRST OBTAINING OF PROCUREMENT CONTRACT FOR EMBODIED INTELLIGENT HUMANOID ROBOTS FOR INDUSTRIAL MANUFACTURING SCENARIOS IN SMALL BATCH",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選科技股份 ...",
+              "snippet": "UBTECH · continues to ramp up investment in embodied intelligent humanoid robot R&amp;D, with a · steadfast focus on industrial applications. We have successively launched the industrial · versions of embodied intelligent humanoid robots, Walker S, Walker S1 and Walker S2 (as · an embodied intelligence carrier, the Walker S series is designed and iterated to address real- world industrial application needs; in 2025, the Walker S2 series started mass production and",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/about/company-profile",
+              "title": "About-UBTECH | UBTECH Robotics",
+              "snippet": "<strong>By June 2025, we hold more than 2790 robotic and AI-related patents, with nearly 58% being invention patents</strong>, making us the global leader in effective humanoid robot patents. By continuously developing core technologies of humanoid robots, we have pioneered the deployment of humanoid robots ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902016.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選 ...",
+              "snippet": "Company and its subsidiaries (collectively, the “Group”, “we”, “our”, “us” or “UBTECH”) for the six months ended June 30, 2025 (the “Reporting Period”), together with the",
+              "published_at_hint": "2025-08-29T00:00:00"
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/investor-relations",
+              "title": "Investor Relations | UBTECH Robotics",
+              "snippet": "The mission of UBTech is &#x27;bringing intelligent robots into every family, and making everyday life more convenient and intelligent&#x27;. We recognize the importance of good corporate governance in management and internal procedures, and as a company listed on the Main Board of The Stock Exchange of Hong Kong Limited, we will comply with the Corprate Governance Code and the Listing Rules to protect our Shareholders’ interests.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/",
+              "title": "UBTECH: Humanoid Robot | AI Education Robot | Commercial Robot Solutions | UBTECH Robotics",
+              "snippet": "Drawing from extensive AI industry experience and a proven track record of successful large-scale education projects, UBTECH offers three major solutions to enhance AI literacy among youth in various regions, fostering the next generation of innovators. ... Empowering enterprise intelligent operations and driving business scenario innovation. ... Empowering B2C logistics with AI and robotics.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/news-list",
+              "title": "News-UBTECH | UBTECH Robotics",
+              "snippet": "As Walker S Strikes the Gong, UBTECH Robotics Becomes the First Humanoid Robot Company Listed on the Main Board of the HKEX · UBTECH Robotics Collaborates with the University of Hong Kong for Joint Research on Human-like Visual Perception",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.commercial.ubtrobot.com/en/about-ubtech-robotics/",
+              "title": "Company Profile - UBTECH ROBOTICS CORP LTD.",
+              "snippet": "<strong>As of June 30, 2023, we have more than 1,800 robotic and AI-related patents, of which about 50% are invention patents, and over 380 are oversea patents</strong>. We believe that the future of human lies in human-robot co-existence. With an unwavering commitment to innovations and technology, we envisage ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://owebsite-cdn.ubtrobot.com/resources/file/2025/03/19/656370610090053.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選 ...",
+              "snippet": "The board of directors (the “Board”) of UBTECH ROBOTICS CORP LTD (the “Company”) hereby announces that a meeting of the Board will be held on Sunday, March 30, 2025 for · the purposes of, among other matters, considering and approving the annual results of the ·",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-RQ05",
+          "status": "ok",
+          "elapsed_ms": 1160.2543000044534,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.unitree.com/g1/",
+            "https://blog.robozaps.com/b/unitree-g1-review",
+            "https://humanoid.guide/product/g1/",
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.originofbots.com/robot/unitree-g1-by-unitree-robotics-details-specifications-rating",
+            "https://theresarobotforthat.com/blog/unitree-g1-price/",
+            "https://botinfo.ai/articles/unitree-g1",
+            "https://www.robotsinternational.com/Unitree-G1-Humanoid.htm",
+            "https://www.zmprobots.com/blog/unitree-g1-complete-guide-2026/",
+            "https://motorwatt.com/community/community-groups/humanoids-of-the-future-humanoid-robots/videos/unitree-g1-humanoid-robot-review-and-price"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.unitree.com/g1/",
+              "title": "Humanoid robot G1_Humanoid Robot Functions_Humanoid Robot Price | Unitree Robotics",
+              "snippet": "Unitree Robotics Humanoid Robot G1 has the flexibility beyond normal human, can imitate &amp; reinforce the learning drive, combined with force-position hybrid control, sensitive and reliable, can simulate the human hand to achieve the precise operation of the object, welcome to consult with us to know the price, function and usage of the humanoid robot.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://blog.robozaps.com/b/unitree-g1-review",
+              "title": "Unitree G1 Price 2026: From $13,500, EDU Cost & Full Specs",
+              "snippet": "Here&#x27;s our comprehensive March 2026 verdict on whether the Unitree G1 is worth your investment. The Unitree G1 <strong>starts at $16,000 (base model)</strong> with the EDU version priced significantly higher — making it the most affordable production humanoid ...",
+              "published_at_hint": "2026-07-06T07:46:18"
+            },
+            {
+              "url": "https://humanoid.guide/product/g1/",
+              "title": "Unitree Robotics G1 Specs & Price | Humanoid.guide",
+              "snippet": "Unitree G1: <strong>foldable humanoid at $16,000</strong>. 43 DOF, 2 m/s speed, 3-finger dexterous grippers. One of the most affordable full-size humanoids. Full specs and where to buy.",
+              "published_at_hint": "2025-06-17T21:54:11"
+            },
+            {
+              "url": "https://shop.unitree.com/products/unitree-g1",
+              "title": "Unitree G1 – UnitreeRobotics",
+              "snippet": "Failure to comply with customs clearance may result in shipment return and additional freight charges. ... Equipped with <strong>23 to 43 high-precision joint motors</strong>, G1 redefines movement flexibility—breaking through human limits to deliver extraordinary ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.originofbots.com/robot/unitree-g1-by-unitree-robotics-details-specifications-rating",
+              "title": "Unitree G1 Specs, Price & Review 2026 | OOB",
+              "snippet": "The Unitree G1 is a game-changer in affordable humanoid robotics. With 23 degrees of freedom and cutting-edge AI, it mimics human motion with surprising fluidity. This compact robot is equipped for dynamic environments—ideal for research labs, educational institutions, and light industrial automation.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://theresarobotforthat.com/blog/unitree-g1-price/",
+              "title": "Unitree G1 Price and Specs: The Complete 2026 Profile",
+              "snippet": "Unitree G1 price checked July 2026: <strong>$13,500 official, street prices to $19,000, EDU from $43,900.</strong> Complete verified specs, deployments, safety record.",
+              "published_at_hint": "2026-07-16T18:45:42"
+            },
+            {
+              "url": "https://botinfo.ai/articles/unitree-g1",
+              "title": "Unitree G1 Price 2026: Base $16K, EDU from $43.9K — All 16 Configs",
+              "snippet": "The Unitree G1 costs <strong>between $16,000 and $73,900</strong> in 2026, depending on configuration. There are 16 configurations. The G1 Basic — a demonstration unit with no SDK — starts at $16,000 (listed as low as $13,500 direct from the manufacturer ...",
+              "published_at_hint": "2026-06-10T00:00:00"
+            },
+            {
+              "url": "https://www.robotsinternational.com/Unitree-G1-Humanoid.htm",
+              "title": "Unitree G1 Humanoid: Specs, Price & Use Cases | Robots International",
+              "snippet": "With official pricing from <strong>US $16K</strong> and broad third-party ecosystem support, G1 has become a reference compact humanoid for universities, labs, and competition teams seeking capable hardware at a manageable price and footprint.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.zmprobots.com/blog/unitree-g1-complete-guide-2026/",
+              "title": "Unitree G1 Humanoid Robot: The Complete 2026 Guide | ZMProbots",
+              "snippet": "Humanoid era began with the H1 in 2023 (first Unitree humanoid, first electric humanoid backflip in March 2024). The G1 was announced May 13, 2024 at ICRA in Yokohama at the <strong>$16,000 base price</strong>. Mass production launched August 20, 2024.",
+              "published_at_hint": "2026-05-09T18:25:19"
+            },
+            {
+              "url": "https://motorwatt.com/community/community-groups/humanoids-of-the-future-humanoid-robots/videos/unitree-g1-humanoid-robot-review-and-price",
+              "title": "Unitree G1 Humanoid Robot. Review and price.",
+              "snippet": "Note: There is a distinction between the base/standard G1 (more limited features) and the G1 EDU (advanced computing, dexterous hands, and development support). ... Official Unitree Shop: <strong>Base G1 from $13,500 USD</strong> (tax and shipping excluded).",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S009"
+          ],
+          "exact_matched_source_ids": [
+            "S009"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.unitree.com/g1/"
+          ]
+        },
+        {
+          "query_id": "G01-RQ06",
+          "status": "error",
+          "error": "brave request failed with HTTP 422: provider_http_error",
+          "error_code": "provider_http_error",
+          "error_diagnostics": {},
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-RQ07",
+          "status": "ok",
+          "elapsed_ms": 726.7691000015475,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+            "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+            "https://omdia.tech.informa.com/om143576/ai-cloud-for-embodied-intelligence--china--1h25",
+            "https://omdia.tech.informa.com/blogs/2026/june/humanoid-vision-is-becoming-the-perception-layer-of-physical-ai",
+            "https://omdia.tech.informa.com/om145362/omdia-market-radar-agentic-ai-cloud-titans-in-asia-amp-oceania-2026",
+            "https://omdia.tech.informa.com/advance-your-business/ai/ai-platforms-intelligence-service",
+            "https://omdia.tech.informa.com/om138813/omdia-market-radar-iot-mvnos-2026",
+            "https://omdia.tech.informa.com/om129265/omdia-market-radar-agentic-ai-development-platform-in-asia-amp-oceania-2026",
+            "https://omdia.tech.informa.com/pr/2024/jul/omdia-global-humanoid-robot-shipments-to-exceed-10000-units-by-2027-and-reach-38000-units-in-2030",
+            "https://omdia.tech.informa.com/-/media/tech/omdia/marketing/commissioned-research/pdfs/the-2025-world-humanoid-robot-games.pdf?rev=ac82a97883b740e9b0a1f399c0f22791"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+              "title": "Omdia Market Radar: General-purpose Embodied Intelligent Robots, 2026 Omdia",
+              "snippet": "<strong>Covers the current market development of humanoid robots and embodied intelligence</strong> and provides insights into key enabling technologies, realistic use cases, go-to-market strategies, and industry alliances.",
+              "published_at_hint": "2026-02-15T22:36:03"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+              "title": "Technology Analysis: Humanoid Robots and Embodied Intelligence Omdia",
+              "snippet": "<strong>Covers the current market development of humanoid robots and embodied intelligence</strong> and provides insights into key enabling technologies, realistic use cases, go-to-market strategies, and industry alliances.",
+              "published_at_hint": "2026-03-11T13:00:47"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om143576/ai-cloud-for-embodied-intelligence--china--1h25",
+              "title": "AI Cloud for Embodied Intelligence – China – 1H25 - Omdia",
+              "snippet": "As embodied intelligence continues to grow, <strong>this report explores key dynamics of the general-purpose embodied intelligence robotics industry, its key vendors, their core capabilities, and assesses their technical maturity and market impact</strong>.",
+              "published_at_hint": "2026-02-05T17:40:01"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/blogs/2026/june/humanoid-vision-is-becoming-the-perception-layer-of-physical-ai",
+              "title": "Humanoid vision is becoming the perception layer of physical AI",
+              "snippet": "According to Omdia estimates, <strong>by 2030, general-purpose embodied intelligent robot shipments will exceed 446,000 units</strong>, driving demand for more than 2.2 million RGB/3D cameras and over 400,000 LiDAR units.",
+              "published_at_hint": "2026-06-18T00:00:00"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om145362/omdia-market-radar-agentic-ai-cloud-titans-in-asia-amp-oceania-2026",
+              "title": "Omdia Market Radar: Agentic AI Cloud Titans in Asia & Oceania, 2026 Omdia",
+              "snippet": "Lian Jye is a chief analyst at Omdia, responsible for the orchestration of applied intelligence market research in the Asia &amp; Oceania region. He provides strategic guidance and business intelligence on AI infrastructure, software, and services. Lian Jye is widely quoted in the press and media on various AI- and robotics-related topics including on CNN, the BBC, CNBC, The Straits Times, and Nikkei Asian Review.",
+              "published_at_hint": "2026-05-21T08:27:40"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/advance-your-business/ai/ai-platforms-intelligence-service",
+              "title": "AI Platforms Intelligence Service - Omdia",
+              "snippet": "Ben Caddy, Senior Analyst at Omdia, notes that sustainability is evolving into a more commercial and operational priority for vendors, the channel and their customers. Find out who are leading vendors and what they need to do in 2026 to be champion. Watch Now · Robotics is becoming a bigger force in manufacturing, as advances in AI, machine vision, and edge computing improve flexibility, precision, and autonomy on the factory floor.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om138813/omdia-market-radar-iot-mvnos-2026",
+              "title": "Omdia Market Radar: IoT MVNOs 2026 Omdia",
+              "snippet": "This Omdia Market Radar <strong>identifies key trends in the IoT market as they relate to IoT MVNOs and service providers</strong>. It evaluates the 10 best IoT MVNOs and ranks them according to their strengths.",
+              "published_at_hint": "2026-04-23T19:15:12"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om129265/omdia-market-radar-agentic-ai-development-platform-in-asia-amp-oceania-2026",
+              "title": "Omdia Market Radar: Agentic AI Development Platform in Asia & Oceania, 2026 Omdia",
+              "snippet": "Lian Jye is a chief analyst at Omdia, responsible for the orchestration of applied intelligence market research in the Asia &amp; Oceania region. He provides strategic guidance and business intelligence on AI infrastructure, software, and services. Lian Jye is widely quoted in the press and media on various AI- and robotics-related topics including on CNN, the BBC, CNBC, The Straits Times, and Nikkei Asian Review.",
+              "published_at_hint": "2026-03-11T12:54:26"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/pr/2024/jul/omdia-global-humanoid-robot-shipments-to-exceed-10000-units-by-2027-and-reach-38000-units-in-2030",
+              "title": "Omdia: Global humanoid robot shipments to exceed 10,000 units by 2027 and reach 38,000 units in 2030",
+              "snippet": "Omdia’s latest research, Robotics Hardware Market Forecast – 2021–30, indicates that <strong>global humanoid robot shipments are expected to exceed 10,000 by 2027 and reach 38,000 units in 2030</strong>.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://omdia.tech.informa.com/-/media/tech/omdia/marketing/commissioned-research/pdfs/the-2025-world-humanoid-robot-games.pdf?rev=ac82a97883b740e9b0a1f399c0f22791",
+              "title": "The 2025 World Humanoid Robot Games - Omdia",
+              "snippet": "The Omdia Materials reflect information and opinions from the",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S013"
+          ],
+          "exact_matched_source_ids": [
+            "S013"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026"
+          ]
+        },
+        {
+          "query_id": "G01-RQ12",
+          "status": "error",
+          "error": "brave request failed with HTTP 422: provider_http_error",
+          "error_code": "provider_http_error",
+          "error_diagnostics": {},
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    }
+  ]
+}

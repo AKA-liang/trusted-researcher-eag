@@ -103,6 +103,11 @@ def test_subject_gate_accepts_inflection_but_rejects_unrelated_label() -> None:
     result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
     assert not result["checks"]["subject_present"]
 
+    payload["subject"] = "Cursor"
+    candidate = GeneratedClaim.model_validate(payload)
+    result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
+    assert result["checks"]["subject_present"]
+
 
 def test_gate_rejects_unsupported_exception_words_in_statement_and_qualifier() -> None:
     block = _block()
@@ -112,6 +117,69 @@ def test_gate_rejects_unsupported_exception_words_in_statement_and_qualifier() -
     candidate = GeneratedClaim.model_validate(payload)
     result = validate_candidate(candidate, {str(block["id"]): block}, lambda artifact_id: BODY)
     assert result["gate_status"] == "repair"
+    assert not result["checks"]["negation_grounded"]
+    assert not result["checks"]["qualifiers_grounded"]
+
+
+def test_chinese_source_statement_subject_and_qualifier_are_grounded() -> None:
+    body = "如果您启用隐私模式，将启用零数据保留，我们不会存储或训练您的代码。".encode()
+    raw = b"<meta charset='utf-8'><main><p>" + body + b"</p></main>"
+    block = parse_html_blocks(
+        raw,
+        source_id="https://cursor.example/privacy",
+        artifact_id=ARTIFACT_ID,
+    )[0].model_dump(mode="json")
+    block["source_url"] = "https://cursor.example/privacy"
+    candidate = GeneratedClaim.model_validate(
+        {
+            "external_id": "F4-A001",
+            "statement": "启用隐私模式后，代码不会被存储或用于训练。",
+            "source_language_statement": block["text"],
+            "claim_type": "policy",
+            "subject": "隐私模式",
+            "qualifiers": ["仅在启用隐私模式时有效"],
+            "materiality": "material",
+            "model_confidence": 0.9,
+            "status": "proposed",
+            "evidence": [
+                {"block_id": block["id"], "exact_quote": block["text"], "relation": "supports"}
+            ],
+        }
+    )
+    result = validate_candidate(
+        candidate, {str(block["id"]): block}, lambda _: raw
+    )
+    assert result["checks"]["lexical_entailment_floor"]
+    assert result["checks"]["subject_present"]
+    assert result["checks"]["qualifiers_grounded"]
+    assert result["checks"]["negation_grounded"]
+
+
+def test_chinese_gate_still_rejects_unrelated_subject_and_unsupported_exception() -> None:
+    body = "隐私模式会保护代码。".encode()
+    raw = b"<meta charset='utf-8'><main><p>" + body + b"</p></main>"
+    block = parse_html_blocks(
+        raw, source_id="https://cursor.example/privacy", artifact_id=ARTIFACT_ID
+    )[0].model_dump(mode="json")
+    block["source_url"] = "https://cursor.example/privacy"
+    candidate = GeneratedClaim.model_validate(
+        {
+            "external_id": "F4-A001",
+            "statement": "隐私模式会保护代码，除非管理员覆盖设置。",
+            "source_language_statement": "隐私模式会保护代码，除非管理员覆盖设置。",
+            "claim_type": "policy",
+            "subject": "完全无关的财务审计",
+            "qualifiers": ["除非管理员覆盖设置"],
+            "materiality": "material",
+            "model_confidence": 0.9,
+            "status": "proposed",
+            "evidence": [
+                {"block_id": block["id"], "exact_quote": block["text"], "relation": "supports"}
+            ],
+        }
+    )
+    result = validate_candidate(candidate, {str(block["id"]): block}, lambda _: raw)
+    assert not result["checks"]["subject_present"]
     assert not result["checks"]["negation_grounded"]
     assert not result["checks"]["qualifiers_grounded"]
 
@@ -137,6 +205,181 @@ def test_provider_alias_normalization_does_not_change_evidence_text() -> None:
     assert claim["evidence"][0]["relation"] == "supports"
     assert claim["evidence"][0]["exact_quote"] == "Exact immutable text."
     assert len(repairs) == 5
+
+
+def test_prompt_source_url_metadata_is_removed_without_changing_quote() -> None:
+    payload = {
+        "claims": [
+            {
+                "evidence": [
+                    {
+                        "exact_quote": "Exact immutable text.",
+                        "relation": "supports",
+                        "source_url": "https://example.test/source",
+                    }
+                ]
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert "source_url" not in normalized["claims"][0]["evidence"][0]
+    assert normalized["claims"][0]["evidence"][0]["exact_quote"] == "Exact immutable text."
+    assert repairs == ["claims.0.evidence.0.source_url:prompt_metadata_removed"]
+
+
+def test_report_provider_aliases_preserve_evidence_text_and_record_materiality_mapping() -> None:
+    payload = {
+        "claims": [
+            {
+                "materiality": "medium",
+                "evidence": [
+                    {
+                        "block_id": "00000000-0000-0000-0000-000000000001",
+                        "text": "Complete immutable evidence block.",
+                        "relation": "supports",
+                    }
+                ],
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    claim = normalized["claims"][0]
+    assert claim["materiality"] == "material"
+    assert claim["evidence"][0]["exact_quote"] == "Complete immutable evidence block."
+    assert "text" not in claim["evidence"][0]
+    assert repairs == [
+        "claims.0.materiality:medium_alias_to_material",
+        "claims.0.evidence.0.text:alias_to_exact_quote",
+    ]
+
+
+def test_block_text_alias_preserves_complete_quote_for_later_unique_reanchor() -> None:
+    payload = {
+        "claims": [
+            {
+                "evidence": [
+                    {"block_text": "Complete block text.", "relation": "supports"}
+                ]
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["evidence"][0] == {
+        "exact_quote": "Complete block text.",
+        "relation": "supports",
+    }
+    assert repairs == [
+        "claims.0.evidence.0.block_text:alias_to_exact_quote"
+    ]
+
+
+def test_null_materiality_uses_explicit_contract_default_with_audit() -> None:
+    payload = {
+        "claims": [{"materiality": None, "evidence": []}],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert "materiality" not in normalized["claims"][0]
+    assert repairs == ["claims.0.materiality:null_to_default_material"]
+
+
+def test_evidence_quote_string_becomes_reference_without_guessing_block_id() -> None:
+    payload = {
+        "claims": [{"evidence": "Complete immutable evidence block."}],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["evidence"] == [
+        {"exact_quote": "Complete immutable evidence block.", "relation": "supports"}
+    ]
+    assert repairs == [
+        "claims.0.evidence:single_value_to_list",
+        "claims.0.evidence.0:quote_string_to_reference",
+    ]
+
+
+def test_null_qualifiers_use_empty_list_with_audit() -> None:
+    payload = {
+        "claims": [{"qualifiers": None, "evidence": []}],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["qualifiers"] == []
+    assert repairs == ["claims.0.qualifiers:null_to_empty_list"]
+
+
+def test_empty_object_qualifiers_use_empty_list_with_audit() -> None:
+    payload = {
+        "claims": [{"qualifiers": {}, "evidence": []}],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["qualifiers"] == []
+    assert repairs == ["claims.0.qualifiers:empty_object_to_empty_list"]
+
+
+def test_policy_materiality_evidence_id_and_notes_object_are_audited_aliases() -> None:
+    payload = {
+        "claims": [
+            {
+                "materiality": "policy",
+                "evidence": [
+                    {
+                        "block_id": "00000000-0000-0000-0000-000000000001",
+                        "external_id": "EV-001",
+                        "exact_quote": "Full quote.",
+                        "relation": "supports",
+                    }
+                ],
+            }
+        ],
+        "generation_notes": {"summary": "Preserved note"},
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["materiality"] == "material"
+    assert "external_id" not in normalized["claims"][0]["evidence"][0]
+    assert normalized["generation_notes"] == ["summary: Preserved note"]
+    assert repairs == [
+        "claims.0.materiality:policy_alias_to_material",
+        "claims.0.evidence.0.external_id:metadata_removed",
+        "generation_notes:object_to_keyed_string_list",
+    ]
+
+
+def test_nested_confidence_and_intent_relations_are_explicitly_mapped() -> None:
+    payload = {
+        "claims": [
+            {
+                "model_confidence": {"level": "high"},
+                "evidence": [
+                    {"exact_quote": "History.", "relation": "change_history"},
+                    {"exact_quote": "Boundary.", "relation": "limitation"},
+                ],
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    claim = normalized["claims"][0]
+    assert claim["model_confidence"] == 0.9
+    assert [item["relation"] for item in claim["evidence"]] == ["context", "qualifies"]
+    assert repairs == [
+        "claims.0.model_confidence.level:label_to_number",
+        "claims.0.evidence.0.relation:alias_normalized",
+        "claims.0.evidence.1.relation:alias_normalized",
+    ]
 
 
 def test_generation_batches_must_cover_topics_and_totals_exactly() -> None:

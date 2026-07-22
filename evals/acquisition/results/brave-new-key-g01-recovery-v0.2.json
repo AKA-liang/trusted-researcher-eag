@@ -1,0 +1,582 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g01-recovery-v0.2",
+  "manifest_frozen_at": "2026-07-20",
+  "run_at": "2026-07-21T02:59:37.614653+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "brave",
+      "health": "available",
+      "query_count": 6,
+      "successful_query_count": 6,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.6666666666666666,
+      "mean_reciprocal_rank": 0.5833333333333334,
+      "mean_elapsed_ms": 940.9759166616519,
+      "queries": [
+        {
+          "query_id": "G01-RQ02",
+          "status": "ok",
+          "elapsed_ms": 1355.0643999915337,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html",
+            "https://www.ncsti.gov.cn/kjdt/tzgg/202606/t20260609_249248.html",
+            "https://www.ofweek.com/ai/2026-06/ART-201717-8480-30690645.html",
+            "https://www.news.cn/tech/20260612/a069b3a9948b4e0aaaa94cf3d618e545/c.html",
+            "https://gxt.fujian.gov.cn/zwgk/xw/jxyw/202606/t20260610_7161531.htm",
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html",
+            "https://www.ncsti.gov.cn/kjdt/kjrd/202606/t20260610_249331.html",
+            "https://www.miit-eidc.org.cn/art/2026/6/4/art_1730_12454.html",
+            "https://m.voc.com.cn/xhn/news/202606/32870785.html",
+            "https://zhuanlan.zhihu.com/p/2047657311825564955"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html",
+              "title": "​工业和信息化部办公厅 国务院国资委办公厅关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "为深入贯彻党中央、国务...意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、国务院国资委联合开展2026年度人形机器人与具身智能实景实训专项行动。有...",
+              "published_at_hint": "2026-06-09T08:54:00"
+            },
+            {
+              "url": "https://www.ncsti.gov.cn/kjdt/tzgg/202606/t20260609_249248.html",
+              "title": "两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "为深入贯彻党中央、国务院决策部署，落实人形机器人、具身智能产业创新发展有关指导意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、国务院国资委联合开展2026年度人形机器人与具身智能实景实训专项行动。有关事项通知如下：",
+              "published_at_hint": "2026-06-09T00:00:00"
+            },
+            {
+              "url": "https://www.ofweek.com/ai/2026-06/ART-201717-8480-30690645.html",
+              "title": "两部门联合发布2026年度人形机器人与具身智能实景实训专项行动通知 - OFweek 人工智能网",
+              "snippet": "6月8日，工信部和国资委联合发文（工信厅联科函〔2026〕256号），正式启动2026年度人形机器人与具身智能实景实训专项行动。 · 链接：https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html",
+              "published_at_hint": "2026-06-15T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/tech/20260612/a069b3a9948b4e0aaaa94cf3d618e545/c.html",
+              "title": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动-新华网",
+              "snippet": "6月9日，工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动，<strong>旨在推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展</strong>。",
+              "published_at_hint": "2026-06-12T00:00:00"
+            },
+            {
+              "url": "https://gxt.fujian.gov.cn/zwgk/xw/jxyw/202606/t20260610_7161531.htm",
+              "title": "人形机器人与具身智能实景实训行动启动 _ 工信要闻 _ 省工信厅",
+              "snippet": "记者9日获悉，工业和信...通知，<strong>旨在通过真实场景训练，持续优化具身智能模型算法，积累高质量真机数据，提升本体关键部组件性能，探索构建人形机器人及具身智能产品全生命周期管理和保障机制</strong>。...",
+              "published_at_hint": "2026-06-10T10:23:00"
+            },
+            {
+              "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html",
+              "title": "两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "为深入贯彻党中央、国务...意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、国务院国资委联合开展2026年度人形机器人与具身智能实景实训专项行动。有...",
+              "published_at_hint": "2026-06-09T11:03:00"
+            },
+            {
+              "url": "https://www.ncsti.gov.cn/kjdt/kjrd/202606/t20260610_249331.html",
+              "title": "2026年度人形机器人与具身智能实景实训专项行动启动",
+              "snippet": "行动提出，<strong>到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力</strong>。",
+              "published_at_hint": "2026-06-10T00:00:00"
+            },
+            {
+              "url": "https://www.miit-eidc.org.cn/art/2026/6/4/art_1730_12454.html",
+              "title": "工业和信息化部装备工业发展中心 政策文件 两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "工业和信息化部办公厅 国务院国资委办公厅关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "published_at_hint": "2026-06-04T09:29:00"
+            },
+            {
+              "url": "https://m.voc.com.cn/xhn/news/202606/32870785.html",
+              "title": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动",
+              "snippet": "近日，工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动，聚焦工业、服务、特种等领域重点场景，部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技...",
+              "published_at_hint": "2026-06-10T11:20:21"
+            },
+            {
+              "url": "https://zhuanlan.zhihu.com/p/2047657311825564955",
+              "title": "四问＋一图，读懂2026年度人形机器人与具身智能实景实训专项行动 - 知乎",
+              "snippet": "为进一步明确开展“实景...行动，<strong>推动人形机器人与具身智能在真实生产生活环境中常态化部署、工程化验证、规模化落地，加速构建“训练—迭代—应用—再优化”的产业闭环，支撑人形机器人与具身智能产业高质量发展</strong>。...",
+              "published_at_hint": "2026-06-09T00:00:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S002"
+          ],
+          "exact_matched_source_ids": [
+            "S002"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_cd666691abf8471fb8553d463aa416e3.html",
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html"
+          ]
+        },
+        {
+          "query_id": "G01-RQ04",
+          "status": "ok",
+          "elapsed_ms": 560.2281999890693,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.ubtrobot.com/en/financial",
+            "https://www.ubtrobot.com/en/announce",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+            "https://www.ubtrobot.com/en/about/company-profile",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902016.pdf",
+            "https://www.ubtrobot.com/en/investor-relations",
+            "https://www.ubtrobot.com/en/",
+            "https://www.ubtrobot.com/en/news-list",
+            "https://www.commercial.ubtrobot.com/en/about-ubtech-robotics/",
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2025/03/19/656370610090053.pdf"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.ubtrobot.com/en/financial",
+              "title": "Financial Reports | UBTECH Robotics",
+              "snippet": "Afghanistan · Albania · Algeria · American Samoa · Andorra · Angola · Anguilla · Antigua and Barbuda · Argentina · Armenia",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/announce",
+              "title": "Latest Announcements | UBTECH Robotics",
+              "snippet": "(1) 2024 REPORT OF THE BOARD OF DIRECTORS; (2) 2024 REPORT OF THE BOARD OF SUPERVISORS; (3) 2024 ANNUAL REPORT; (4) RE-APPOINTMENT OF AUDITOR; (5) REMUNERATION OF DIRECTORS AND SUPERVISORS; (6) 2024 PROFIT DISTRIBUTION PLAN; (7) 2024 CONFIRMATION OF DAILY RELATED-PARTY TRANSACTIONS; (8) 2024 FINANCIAL ACCOUNTS REPORT; (9) 2025 FINANCIAL BUDGET REPORT; (10) GENERAL MANDATE TO ISSUE SHARES; AND NOTICE OF AGM ... VOLUNTARY ANNOUNCEMENT - THE COMPANY&#x27;S FIRST OBTAINING OF PROCUREMENT CONTRACT FOR EMBODIED INTELLIGENT HUMANOID ROBOTS FOR INDUSTRIAL MANUFACTURING SCENARIOS IN SMALL BATCH",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選科技股份 ...",
+              "snippet": "UBTECH · continues to ramp up investment in embodied intelligent humanoid robot R&amp;D, with a · steadfast focus on industrial applications. We have successively launched the industrial · versions of embodied intelligent humanoid robots, Walker S, Walker S1 and Walker S2 (as · an embodied intelligence carrier, the Walker S series is designed and iterated to address real- world industrial application needs; in 2025, the Walker S2 series started mass production and",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/about/company-profile",
+              "title": "About-UBTECH | UBTECH Robotics",
+              "snippet": "<strong>By June 2025, we hold more than 2790 robotic and AI-related patents, with nearly 58% being invention patents</strong>, making us the global leader in effective humanoid robot patents. By continuously developing core technologies of humanoid robots, we have pioneered the deployment of humanoid robots ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902016.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選 ...",
+              "snippet": "Company and its subsidiaries (collectively, the “Group”, “we”, “our”, “us” or “UBTECH”) for the six months ended June 30, 2025 (the “Reporting Period”), together with the",
+              "published_at_hint": "2025-08-29T00:00:00"
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/investor-relations",
+              "title": "Investor Relations | UBTECH Robotics",
+              "snippet": "The mission of UBTech is &#x27;bringing intelligent robots into every family, and making everyday life more convenient and intelligent&#x27;. We recognize the importance of good corporate governance in management and internal procedures, and as a company listed on the Main Board of The Stock Exchange of Hong Kong Limited, we will comply with the Corprate Governance Code and the Listing Rules to protect our Shareholders’ interests.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/",
+              "title": "UBTECH: Humanoid Robot | AI Education Robot | Commercial Robot Solutions | UBTECH Robotics",
+              "snippet": "Drawing from extensive AI industry experience and a proven track record of successful large-scale education projects, UBTECH offers three major solutions to enhance AI literacy among youth in various regions, fostering the next generation of innovators. ... Empowering enterprise intelligent operations and driving business scenario innovation. ... Empowering B2C logistics with AI and robotics.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ubtrobot.com/en/news-list",
+              "title": "News-UBTECH | UBTECH Robotics",
+              "snippet": "As Walker S Strikes the Gong, UBTECH Robotics Becomes the First Humanoid Robot Company Listed on the Main Board of the HKEX · UBTECH Robotics Collaborates with the University of Hong Kong for Joint Research on Human-like Visual Perception",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.commercial.ubtrobot.com/en/about-ubtech-robotics/",
+              "title": "Company Profile - UBTECH ROBOTICS CORP LTD.",
+              "snippet": "<strong>As of June 30, 2023, we have more than 1,800 robotic and AI-related patents, of which about 50% are invention patents, and over 380 are oversea patents</strong>. We believe that the future of human lies in human-robot co-existence. With an unwavering commitment to innovations and technology, we envisage ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://owebsite-cdn.ubtrobot.com/resources/file/2025/03/19/656370610090053.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選 ...",
+              "snippet": "The board of directors (the “Board”) of UBTECH ROBOTICS CORP LTD (the “Company”) hereby announces that a meeting of the Board will be held on Sunday, March 30, 2025 for · the purposes of, among other matters, considering and approving the annual results of the ·",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-RQ05",
+          "status": "ok",
+          "elapsed_ms": 1750.7138999935705,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.unitree.com/g1/",
+            "https://blog.robozaps.com/b/unitree-g1-review",
+            "https://humanoid.guide/product/g1/",
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.originofbots.com/robot/unitree-g1-by-unitree-robotics-details-specifications-rating",
+            "https://theresarobotforthat.com/blog/unitree-g1-price/",
+            "https://botinfo.ai/articles/unitree-g1",
+            "https://www.robotsinternational.com/Unitree-G1-Humanoid.htm",
+            "https://www.zmprobots.com/blog/unitree-g1-complete-guide-2026/",
+            "https://motorwatt.com/community/community-groups/humanoids-of-the-future-humanoid-robots/videos/unitree-g1-humanoid-robot-review-and-price"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.unitree.com/g1/",
+              "title": "Humanoid robot G1_Humanoid Robot Functions_Humanoid Robot Price | Unitree Robotics",
+              "snippet": "Unitree Robotics Humanoid Robot G1 has the flexibility beyond normal human, can imitate &amp; reinforce the learning drive, combined with force-position hybrid control, sensitive and reliable, can simulate the human hand to achieve the precise operation of the object, welcome to consult with us to know the price, function and usage of the humanoid robot.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://blog.robozaps.com/b/unitree-g1-review",
+              "title": "Unitree G1 Price 2026: From $13,500, EDU Cost & Full Specs",
+              "snippet": "Here&#x27;s our comprehensive March 2026 verdict on whether the Unitree G1 is worth your investment. The Unitree G1 <strong>starts at $16,000 (base model)</strong> with the EDU version priced significantly higher — making it the most affordable production humanoid ...",
+              "published_at_hint": "2026-07-06T07:46:18"
+            },
+            {
+              "url": "https://humanoid.guide/product/g1/",
+              "title": "Unitree Robotics G1 Specs & Price | Humanoid.guide",
+              "snippet": "Unitree G1: <strong>foldable humanoid at $16,000</strong>. 43 DOF, 2 m/s speed, 3-finger dexterous grippers. One of the most affordable full-size humanoids. Full specs and where to buy.",
+              "published_at_hint": "2025-06-17T21:54:11"
+            },
+            {
+              "url": "https://shop.unitree.com/products/unitree-g1",
+              "title": "Unitree G1 – UnitreeRobotics",
+              "snippet": "Failure to comply with customs clearance may result in shipment return and additional freight charges. ... Equipped with <strong>23 to 43 high-precision joint motors</strong>, G1 redefines movement flexibility—breaking through human limits to deliver extraordinary ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.originofbots.com/robot/unitree-g1-by-unitree-robotics-details-specifications-rating",
+              "title": "Unitree G1 Specs, Price & Review 2026 | OOB",
+              "snippet": "The Unitree G1 is a game-changer in affordable humanoid robotics. With 23 degrees of freedom and cutting-edge AI, it mimics human motion with surprising fluidity. This compact robot is equipped for dynamic environments—ideal for research labs, educational institutions, and light industrial automation.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://theresarobotforthat.com/blog/unitree-g1-price/",
+              "title": "Unitree G1 Price and Specs: The Complete 2026 Profile",
+              "snippet": "Unitree G1 price checked July 2026: <strong>$13,500 official, street prices to $19,000, EDU from $43,900.</strong> Complete verified specs, deployments, safety record.",
+              "published_at_hint": "2026-07-16T18:45:42"
+            },
+            {
+              "url": "https://botinfo.ai/articles/unitree-g1",
+              "title": "Unitree G1 Price 2026: Base $16K, EDU from $43.9K — All 16 Configs",
+              "snippet": "The Unitree G1 costs <strong>between $16,000 and $73,900</strong> in 2026, depending on configuration. There are 16 configurations. The G1 Basic — a demonstration unit with no SDK — starts at $16,000 (listed as low as $13,500 direct from the manufacturer ...",
+              "published_at_hint": "2026-06-10T00:00:00"
+            },
+            {
+              "url": "https://www.robotsinternational.com/Unitree-G1-Humanoid.htm",
+              "title": "Unitree G1 Humanoid: Specs, Price & Use Cases | Robots International",
+              "snippet": "With official pricing from <strong>US $16K</strong> and broad third-party ecosystem support, G1 has become a reference compact humanoid for universities, labs, and competition teams seeking capable hardware at a manageable price and footprint.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.zmprobots.com/blog/unitree-g1-complete-guide-2026/",
+              "title": "Unitree G1 Humanoid Robot: The Complete 2026 Guide | ZMProbots",
+              "snippet": "Humanoid era began with the H1 in 2023 (first Unitree humanoid, first electric humanoid backflip in March 2024). The G1 was announced May 13, 2024 at ICRA in Yokohama at the <strong>$16,000 base price</strong>. Mass production launched August 20, 2024.",
+              "published_at_hint": "2026-05-09T18:25:19"
+            },
+            {
+              "url": "https://motorwatt.com/community/community-groups/humanoids-of-the-future-humanoid-robots/videos/unitree-g1-humanoid-robot-review-and-price",
+              "title": "Unitree G1 Humanoid Robot. Review and price.",
+              "snippet": "Note: There is a distinction between the base/standard G1 (more limited features) and the G1 EDU (advanced computing, dexterous hands, and development support). ... Official Unitree Shop: <strong>Base G1 from $13,500 USD</strong> (tax and shipping excluded).",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S009"
+          ],
+          "exact_matched_source_ids": [
+            "S009"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.unitree.com/g1/"
+          ]
+        },
+        {
+          "query_id": "G01-RQ06",
+          "status": "ok",
+          "elapsed_ms": 727.5064999994356,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.agibot.com.cn/article/188/detail/96.html",
+            "https://www.agibot.com.cn/",
+            "https://genie.agibot.com/",
+            "https://www.agibot.com/",
+            "https://www.agibot.com.cn/article/188/detail/105.html",
+            "https://agibot.com/cases/191/detail/3.html",
+            "https://www.agibot.com.cn/article/315/detail/147.html",
+            "https://www.agibot.com.cn/article/188/detail/49.html",
+            "https://www.agibot.com.cn/article/315/detail/156.html",
+            "https://www.agibot.com/product/169/detail/1.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.agibot.com.cn/article/188/detail/96.html",
+              "title": "智元机器人-智元创新（上海）科技股份有限公司",
+              "snippet": "成立初期，智元机器人快...立联合实验室，与临港集团、科大讯飞等达成战略合作，并智元在<strong>2025年初实现通用机器人量产，累计下线超千台</strong>。其产品搭载自研PowerFlow关节模组和灵巧手，采用模块化设计及开源...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com.cn/",
+              "title": "以智能机器创造无限生产力-智元创新（上海）科技股份有限公司",
+              "snippet": "WAIC 2026智启具身论坛成功举办，全球顶尖力量同台共探物理AI智能涌现之路 · 全球首个！实现自主打乒乓球的全尺寸人形机器人智元远征A3亮相WAIC",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://genie.agibot.com/",
+              "title": "智元机器人",
+              "snippet": "立即咨询 · 查看完整视频",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com/",
+              "title": "AGIBOT Innovation (Shanghai) Technology Co., Ltd. -AGIBOT Innovation (Shanghai) Technology Co., Ltd.",
+              "snippet": "Home page · Products · AGIBOT A2 · AGIBOT X · AGIBOT Genie · AGIBOT D1 · AGIBOT C5 · AGIBOT Accessories · AGIBOT Premium Selection · Document Center",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com.cn/article/188/detail/105.html",
+              "title": "智元精灵G2-智元创新（上海）科技股份有限公司",
+              "snippet": "智元精灵G2是智元机器人于2025年10月16日发布的工业级交互式具身作业机器人，由智元机器人与均普智能联合在宁波全球首发并投产 。该机器人搭载英伟达Jetson Thor T5000芯片，具备2070 TFLOPS本地算力，支持全场景全向避障与高精度力控作业，应用于汽车零部件制造、物流搬运及导览讲解等场景。首批商用落地均胜电子汽车安全带锁芯生产线，并获龙旗科技、均胜集团数亿元订单。",
+              "published_at_hint": "2025-12-26T00:00:00"
+            },
+            {
+              "url": "https://agibot.com/cases/191/detail/3.html",
+              "title": "2023年智元具身智能机器人发布会-AGIBOT Innovation (Shanghai) Technology Co., Ltd.",
+              "snippet": "Home page · Products · AGIBOT A2 · AGIBOT X/D1 · AGIBOT Genie · AGIBOT C5 · AGIBOT Accessories · AGIBOT Premium Selection · Document Center · 智元远征A2 Max 2",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com.cn/article/315/detail/147.html",
+              "title": "智元第10000台通用具身机器人正式下线！-智元创新（上海）科技股份有限公司",
+              "snippet": "智元的本体生产能力，在过去一年半中呈现指数级发展。2025年1月6日至12月8日，实现了从1,000台到5,000台的量产成绩。从2025年12月8月到2026年3月28日，仅用了三个多月的时间，智元便实现了量产5,000台到10,000台的历史性突破。作为中国具身智能产业的领军企业，智元在短短15个月内，完成量产规模的十倍级跨越，增长曲线持续陡峭上扬，不仅再次刷新了全球人形机器人量产速度纪录，更以“制造产能加速攀升、市场需求同步爆发”的态势，印证了人形机器人制造能力与市场真实需求的同频共振。",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com.cn/article/188/detail/49.html",
+              "title": "智元开启通用机器人商用量产-智元创新（上海）科技股份有限公司",
+              "snippet": "大模型 · 全栈技术 · 智元远征 · 远征A3 · 远征A2旗舰版 · 远征A2青春版 · VR遥操作套装 · 智元灵犀 · 灵犀X2 · 灵犀X1",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com.cn/article/315/detail/156.html",
+              "title": "智元荣获上海市创新型企业总部认定-智元创新（上海）科技股份有限公司",
+              "snippet": "智元2025年营收达10.5亿元，是中国最快实现收入超10亿元的具身智能公司；<strong>2026年3月</strong>，智元率先实现第10,000台通用具身机器人量产下线；在4月刚举行的APC 2026智元合作伙伴大会上，智元宣布了“元苼计划”，未来5年计划总投...",
+              "published_at_hint": "2026-05-08T00:00:00"
+            },
+            {
+              "url": "https://www.agibot.com/product/169/detail/1.html",
+              "title": "智元远征A1-AGIBOT Innovation (Shanghai) Technology Co., Ltd.",
+              "snippet": "智元“具身智脑”包括云端超脑、大脑、小脑、脑干等几部分，分别负责任务级、技能级、指令级、伺服级的任务。 · WorkGPT是智元自研的任务级具身多模大模型，赋予了机器人理解用户意图、感知环境、编排任务的能力，...",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-RQ07",
+          "status": "ok",
+          "elapsed_ms": 461.99029999843333,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+            "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+            "https://omdia.tech.informa.com/om143576/ai-cloud-for-embodied-intelligence--china--1h25",
+            "https://omdia.tech.informa.com/blogs/2026/june/humanoid-vision-is-becoming-the-perception-layer-of-physical-ai",
+            "https://omdia.tech.informa.com/om145362/omdia-market-radar-agentic-ai-cloud-titans-in-asia-amp-oceania-2026",
+            "https://omdia.tech.informa.com/advance-your-business/ai/ai-platforms-intelligence-service",
+            "https://omdia.tech.informa.com/om138813/omdia-market-radar-iot-mvnos-2026",
+            "https://omdia.tech.informa.com/om129265/omdia-market-radar-agentic-ai-development-platform-in-asia-amp-oceania-2026",
+            "https://omdia.tech.informa.com/pr/2024/jul/omdia-global-humanoid-robot-shipments-to-exceed-10000-units-by-2027-and-reach-38000-units-in-2030",
+            "https://omdia.tech.informa.com/-/media/tech/omdia/marketing/commissioned-research/pdfs/the-2025-world-humanoid-robot-games.pdf?rev=ac82a97883b740e9b0a1f399c0f22791"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+              "title": "Omdia Market Radar: General-purpose Embodied Intelligent Robots, 2026 Omdia",
+              "snippet": "<strong>Covers the current market development of humanoid robots and embodied intelligence</strong> and provides insights into key enabling technologies, realistic use cases, go-to-market strategies, and industry alliances.",
+              "published_at_hint": "2026-02-15T22:36:03"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+              "title": "Technology Analysis: Humanoid Robots and Embodied Intelligence Omdia",
+              "snippet": "<strong>Covers the current market development of humanoid robots and embodied intelligence</strong> and provides insights into key enabling technologies, realistic use cases, go-to-market strategies, and industry alliances.",
+              "published_at_hint": "2026-03-11T13:00:47"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om143576/ai-cloud-for-embodied-intelligence--china--1h25",
+              "title": "AI Cloud for Embodied Intelligence – China – 1H25 - Omdia",
+              "snippet": "As embodied intelligence continues to grow, <strong>this report explores key dynamics of the general-purpose embodied intelligence robotics industry, its key vendors, their core capabilities, and assesses their technical maturity and market impact</strong>.",
+              "published_at_hint": "2026-02-05T17:40:01"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/blogs/2026/june/humanoid-vision-is-becoming-the-perception-layer-of-physical-ai",
+              "title": "Humanoid vision is becoming the perception layer of physical AI",
+              "snippet": "According to Omdia estimates, <strong>by 2030, general-purpose embodied intelligent robot shipments will exceed 446,000 units</strong>, driving demand for more than 2.2 million RGB/3D cameras and over 400,000 LiDAR units.",
+              "published_at_hint": "2026-06-18T00:00:00"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om145362/omdia-market-radar-agentic-ai-cloud-titans-in-asia-amp-oceania-2026",
+              "title": "Omdia Market Radar: Agentic AI Cloud Titans in Asia & Oceania, 2026 Omdia",
+              "snippet": "Lian Jye is a chief analyst at Omdia, responsible for the orchestration of applied intelligence market research in the Asia &amp; Oceania region. He provides strategic guidance and business intelligence on AI infrastructure, software, and services. Lian Jye is widely quoted in the press and media on various AI- and robotics-related topics including on CNN, the BBC, CNBC, The Straits Times, and Nikkei Asian Review.",
+              "published_at_hint": "2026-05-21T08:27:40"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/advance-your-business/ai/ai-platforms-intelligence-service",
+              "title": "AI Platforms Intelligence Service - Omdia",
+              "snippet": "Ben Caddy, Senior Analyst at Omdia, notes that sustainability is evolving into a more commercial and operational priority for vendors, the channel and their customers. Find out who are leading vendors and what they need to do in 2026 to be champion. Watch Now · Robotics is becoming a bigger force in manufacturing, as advances in AI, machine vision, and edge computing improve flexibility, precision, and autonomy on the factory floor.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om138813/omdia-market-radar-iot-mvnos-2026",
+              "title": "Omdia Market Radar: IoT MVNOs 2026 Omdia",
+              "snippet": "This Omdia Market Radar <strong>identifies key trends in the IoT market as they relate to IoT MVNOs and service providers</strong>. It evaluates the 10 best IoT MVNOs and ranks them according to their strengths.",
+              "published_at_hint": "2026-04-23T19:15:12"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om129265/omdia-market-radar-agentic-ai-development-platform-in-asia-amp-oceania-2026",
+              "title": "Omdia Market Radar: Agentic AI Development Platform in Asia & Oceania, 2026 Omdia",
+              "snippet": "Lian Jye is a chief analyst at Omdia, responsible for the orchestration of applied intelligence market research in the Asia &amp; Oceania region. He provides strategic guidance and business intelligence on AI infrastructure, software, and services. Lian Jye is widely quoted in the press and media on various AI- and robotics-related topics including on CNN, the BBC, CNBC, The Straits Times, and Nikkei Asian Review.",
+              "published_at_hint": "2026-03-11T12:54:26"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/pr/2024/jul/omdia-global-humanoid-robot-shipments-to-exceed-10000-units-by-2027-and-reach-38000-units-in-2030",
+              "title": "Omdia: Global humanoid robot shipments to exceed 10,000 units by 2027 and reach 38,000 units in 2030",
+              "snippet": "Omdia’s latest research, Robotics Hardware Market Forecast – 2021–30, indicates that <strong>global humanoid robot shipments are expected to exceed 10,000 by 2027 and reach 38,000 units in 2030</strong>.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://omdia.tech.informa.com/-/media/tech/omdia/marketing/commissioned-research/pdfs/the-2025-world-humanoid-robot-games.pdf?rev=ac82a97883b740e9b0a1f399c0f22791",
+              "title": "The 2025 World Humanoid Robot Games - Omdia",
+              "snippet": "The Omdia Materials reflect information and opinions from the",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S013"
+          ],
+          "exact_matched_source_ids": [
+            "S013"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026"
+          ]
+        },
+        {
+          "query_id": "G01-RQ12",
+          "status": "ok",
+          "elapsed_ms": 790.3521999978693,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.news.cn/tech/20260108/46b1220e159d4f80bc6a4240eb3b47b5/c.html",
+            "https://www.news.cn/tech/20260610/6db66d9c8c034c3c85434a17e3b348a1/c.html",
+            "https://www.news.cn/tech/20260622/20ac2af7c26643af9daa223e5ae9916a/c.html",
+            "https://www.digitalchina.gov.cn/2026/szzg/xyzx/202606/t20260612_5333251.htm",
+            "https://www.news.cn/tech/20260612/a069b3a9948b4e0aaaa94cf3d618e545/c.html",
+            "https://www.news.cn/tech/20260615/87486c96989544169557981d4a68a244/c.html",
+            "https://www.news.cn/info/20260629/359cbbfbeaf44c3b84954d435d50407f/c.html",
+            "https://www.news.cn/20260609/5109b93d8d9e4850ac2e41180eb2bce4/c.html",
+            "http://www.news.cn/finance/20260611/2acbc76c56554258af2eef3bf3db4bd5/c.html",
+            "https://www.news.cn/world/20260226/163db45492a44a7b9dfc45d1dbe22cbc/c.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.news.cn/tech/20260108/46b1220e159d4f80bc6a4240eb3b47b5/c.html",
+              "title": "2026人形机器人产业展望：10万级量产将至 商业化元年开启-新华网",
+              "snippet": "应用场景加速渗透：工业级落地成破局核心 · 2026年人形机器人要实现规模化放量，除技术迭代与价格下行的双重驱动外，场景的深度拓展与应用的规模化普及，更是决定产业进阶速度的核心突破口。",
+              "published_at_hint": "2026-01-08T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/tech/20260610/6db66d9c8c034c3c85434a17e3b348a1/c.html",
+              "title": "两部门启动实景实训行动 人形机器人产业规模化应用加速落地-新华网",
+              "snippet": "记者6月9日获悉，近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。",
+              "published_at_hint": "2026-06-10T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/tech/20260622/20ac2af7c26643af9daa223e5ae9916a/c.html",
+              "title": "消费级具身智能落地提速 人形机器人上游核心零部件迎新机遇-新华网",
+              "snippet": "国内人形机器人在消费端的加速布局，背后是政策的强力加持。近日，工业和信息化部、国务院国资委正式启动2026年度人形机器人与具身智能实景实训专项行动，明确提出到2026年底凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级落地能力，标志着人形机器人进入规模化发展新阶段。 · 分析人士指出，人形机器人加速规模化商业化落地，将带动上游核心零部件产业迎来结构性变革，特别是精密减速器这一价值链和产业链核心环节，将催生百亿级增量市场。",
+              "published_at_hint": "2026-06-22T00:00:00"
+            },
+            {
+              "url": "https://www.digitalchina.gov.cn/2026/szzg/xyzx/202606/t20260612_5333251.htm",
+              "title": "开启人形机器人作业模式_行业资讯_数字中国建设峰会",
+              "snippet": "实景实训是打通落地堵点...迭代—应用—再优化”的产业闭环，推动人形机器人与具身智能真正适配各行各业需求，实现从“能用”到“好用”的转变。 · 2026年被业界视为人形机器人与具身智能规模化商用元年。此次出台的实景实训政策设定了到2026年底，人形机器人在一批代表性场景中开启“作业模式”的目标，契合行业从小批量量产试水迈向商业化落地的发展节...",
+              "published_at_hint": "2026-06-12T10:37:00"
+            },
+            {
+              "url": "https://www.news.cn/tech/20260612/a069b3a9948b4e0aaaa94cf3d618e545/c.html",
+              "title": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动-新华网",
+              "snippet": "6月9日，工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动，<strong>旨在推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展</strong>。",
+              "published_at_hint": "2026-06-12T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/tech/20260615/87486c96989544169557981d4a68a244/c.html",
+              "title": "人形机器人产业迈入“实习期” -新华网",
+              "snippet": "工业和信息化部、国务院国资委近日联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。这项行动设定了令人振奋的目标：到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。 · 本次专项直指真实工厂、民生场景开展实景实训，标志着我国人形机器人正式踏入产业落地的“实习期”。人形机器人将从实验室的“功夫模式”，全面转向真实场景的“作业模式”。",
+              "published_at_hint": "2026-06-15T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/info/20260629/359cbbfbeaf44c3b84954d435d50407f/c.html",
+              "title": "中国经济面面观｜看具身智能迈向“作业模式”-新华网",
+              "snippet": "近日，工业和信息化部、...明确到<strong>2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力</strong>。...",
+              "published_at_hint": "2026-06-29T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/20260609/5109b93d8d9e4850ac2e41180eb2bce4/c.html",
+              "title": "实景实训行动启动 人形机器人加速开启“作业模式”-新华网",
+              "snippet": "通知明确，<strong>到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力</strong>。",
+              "published_at_hint": "2026-06-09T11:40:03"
+            },
+            {
+              "url": "http://www.news.cn/finance/20260611/2acbc76c56554258af2eef3bf3db4bd5/c.html",
+              "title": "科创“智”高点丨从“道具”到“生产力”：2026人形机器人“确定性”大考-新华网",
+              "snippet": "热度升腾之中，更具分量的产业命题浮现欲出：当政策红利与资本浪潮交汇，这些机器人能否真正从展台走向产线，从“道具”蝶变为“生产力”？答案的追寻，正将行业引向一场关于“确定性”的博弈。从去年机器人马拉松赛场上仍需“吹风扇”散热的电机，到如今能在工厂车间24小时稳定运转，这一技术跃迁的背后，正是产业链对可靠性、一致性等“硬指标”的高标准要求。 · 场景“压力测试”：从舞台光环到产线真章 · 年初在广州市高质量发展大会上，小鹏汽车CEO何小鹏透露一个细节：小鹏人形机器人基地将落地广州天河，全新一代IRON机器人计划在2026年底启动量产，成为“全球第一个规模量产的高阶人形机器人”，今年将率先落地导览、导购等场景。",
+              "published_at_hint": "2026-06-11T00:00:00"
+            },
+            {
+              "url": "https://www.news.cn/world/20260226/163db45492a44a7b9dfc45d1dbe22cbc/c.html",
+              "title": "国际观察丨中国人形机器人频频“破圈” 具身智能迈入应用时代-新华网",
+              "snippet": "业界普遍认为，从实验室演示向规模化商业落地的范式转移，是本年度具身智能发展的首要趋势。德勤公司在最新发布的2026年技术趋势报告中指出，物理AI已经准备好进行主流部署。世界经济论坛的报告说，2026年初，具身智能已开始从研究阶段转向产业落地阶段。",
+              "published_at_hint": "2026-02-26T00:00:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "S024"
+          ],
+          "exact_matched_source_ids": [
+            "S024"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://www.news.cn/tech/20260610/6db66d9c8c034c3c85434a17e3b348a1/c.html"
+          ]
+        }
+      ]
+    }
+  ]
+}

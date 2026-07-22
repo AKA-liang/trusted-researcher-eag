@@ -40,6 +40,22 @@ def test_partial_cohort_is_not_reported_as_a_pass() -> None:
     assert score["metrics"]["static_evidence_usable_rate"] == 1.0
     assert score["gates"]["static_evidence_usable_rate"]["status"] == "not_evaluated"
     assert score["gates"]["locator_replay_rate"]["status"] == "pass"
+    assert score["all_evaluated_gates_passed"] is False
+    assert score["all_required_gates_passed"] is False
+    assert score["run_status"] == "incomplete"
+
+
+def test_failed_selected_sample_cannot_produce_a_green_overall_status() -> None:
+    manifest = load_page_sample_manifest(EVALS / "dynamic_pages_v0.2.json")
+    score = score_acquisition_run(
+        manifest,
+        [AcquisitionSampleOutcome(sample_id="G06-03", result="failed", error_code="browser_error")],
+    )
+    assert score["all_currently_evaluated_gates_passed"] is True
+    assert score["all_evaluated_gates_passed"] is False
+    assert score["all_required_gates_passed"] is False
+    assert score["unexpected_failure_count"] == 1
+    assert score["run_status"] == "failed"
 
 
 def test_security_gate_requires_every_rejected_sample() -> None:

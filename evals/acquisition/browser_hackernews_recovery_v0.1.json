@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "id": "browser-hackernews-recovery-v0.1",
+  "frozen_at": "2026-07-21",
+  "sample_count": 1,
+  "samples": [
+    {
+      "id": "hackernews-counterevidence-browser",
+      "cohort": "community-counterevidence",
+      "kind": "dynamic_html",
+      "target": "https://news.ycombinator.com/item?id=47859379",
+      "expected_text": [],
+      "inspect_pages": []
+    }
+  ]
+}

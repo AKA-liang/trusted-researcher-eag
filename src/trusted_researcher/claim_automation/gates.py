@@ -14,17 +14,28 @@ GATE_ALGORITHM_VERSION = "claim-gates-v0.2.0"
 
 
 _TOKEN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+_CJK_RUN = re.compile(r"[\u3400-\u9fff]+")
 _NUMBER = re.compile(r"(?<![a-z0-9])\$?\d+(?:\.\d+)?%?", re.IGNORECASE)
 _STOP = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have",
     "in", "is", "it", "of", "on", "or", "that", "the", "their", "this", "to", "under",
-    "with", "cursor", "states", "says",
+    "with", "states", "says",
 }
-_NEGATION = {"no", "not", "never", "without", "zero", "unless", "except"}
+_NEGATION = {
+    "no", "not", "never", "without", "zero", "unless", "except",
+    "不", "不会", "不能", "无", "没有", "未", "从不", "零", "除非", "例外",
+}
 
 
 def _tokens(value: str) -> set[str]:
-    return {token for token in _TOKEN.findall(value.lower()) if token not in _STOP and len(token) > 1}
+    lowered = value.lower()
+    tokens = {
+        token for token in _TOKEN.findall(lowered) if token not in _STOP and len(token) > 1
+    }
+    for run in _CJK_RUN.findall(lowered):
+        tokens.update(run)
+        tokens.update(run[index : index + 2] for index in range(len(run) - 1))
+    return tokens
 
 
 def _numbers(value: str) -> set[str]:

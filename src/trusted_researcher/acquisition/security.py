@@ -7,7 +7,10 @@ import ipaddress
 import socket
 from dataclasses import dataclass
 from collections.abc import Awaitable, Callable
+from typing import Any
 from urllib.parse import urlsplit
+
+import httpx
 
 
 class URLSecurityError(ValueError):
@@ -93,10 +96,11 @@ async def resolve_and_validate_host(
     except socket.gaierror as exc:
         raise URLSecurityError(f"hostname resolution failed: {normalized}") from exc
 
-    addresses = sorted(
-        {record[4][0] for record in records},
-        key=lambda value: (ipaddress.ip_address(value).version, ipaddress.ip_address(value).packed),
-    )
+    # Keep resolver preference order.  CDN DNS answers are commonly ordered by
+    # proximity/health; sorting numerically can put unreachable edge nodes
+    # first and turn a healthy origin into a false timeout.  De-duplication is
+    # stable and every retained address is still validated below.
+    addresses = list(dict.fromkeys(record[4][0] for record in records))
     if not addresses:
         raise URLSecurityError(f"hostname returned no addresses: {normalized}")
     for address in addresses:
@@ -105,3 +109,113 @@ async def resolve_and_validate_host(
 
 
 HostResolver = Callable[[str, int, URLGuardPolicy], Awaitable[tuple[str, ...]]]
+
+
+class ResilientHostResolver:
+    """Use system DNS first, then a fixed public DoH resolver when DNS is synthetic.
+
+    VPN/TUN clients commonly return addresses from 198.18.0.0/15 and translate
+    them later.  Such fake IPs must never pass the SSRF guard or become pinned
+    destinations.  The fallback obtains real DNS answers over HTTPS, validates
+    every address as globally routable, and returns only those numeric targets.
+    """
+
+    def __init__(
+        self,
+        *,
+        doh_endpoint: str = "https://dns.google/resolve",
+        doh_transport: httpx.AsyncBaseTransport | None = None,
+        timeout_seconds: float = 10.0,
+        max_addresses: int = 6,
+    ) -> None:
+        self.doh_endpoint = doh_endpoint
+        self.doh_transport = doh_transport
+        self.timeout_seconds = timeout_seconds
+        self.max_addresses = max_addresses
+        self._cache: dict[tuple[str, int], tuple[str, ...]] = {}
+        self.events: list[dict[str, Any]] = []
+
+    async def __call__(
+        self,
+        host: str,
+        port: int,
+        policy: URLGuardPolicy,
+    ) -> tuple[str, ...]:
+        normalized = host.rstrip(".").lower()
+        key = (normalized, port)
+        if key in self._cache:
+            return self._cache[key]
+
+        try:
+            literal = ipaddress.ip_address(normalized)
+        except ValueError:
+            literal = None
+        if literal is not None:
+            _validate_address(normalized, policy)
+            result = (literal.compressed,)
+            self._cache[key] = result
+            return result
+        if normalized == "localhost" or normalized.endswith(".localhost") or normalized.endswith(".local"):
+            raise URLSecurityError("local hostnames are not allowed")
+
+        try:
+            result = await resolve_and_validate_host(normalized, port, policy)
+        except URLSecurityError as system_error:
+            result = await self._resolve_doh(normalized, policy, system_error)
+            source = "doh_fallback"
+        else:
+            source = "system"
+        self._cache[key] = result
+        self.events.append(
+            {
+                "host": normalized,
+                "port": port,
+                "source": source,
+                "validated_addresses": list(result),
+            }
+        )
+        return result
+
+    async def _resolve_doh(
+        self,
+        host: str,
+        policy: URLGuardPolicy,
+        system_error: URLSecurityError,
+    ) -> tuple[str, ...]:
+        answers: list[str] = []
+        try:
+            async with httpx.AsyncClient(
+                timeout=self.timeout_seconds,
+                transport=self.doh_transport,
+                trust_env=False,
+            ) as client:
+                for record_type, record_number in (("A", 1), ("AAAA", 28)):
+                    response = await client.get(
+                        self.doh_endpoint,
+                        params={"name": host, "type": record_type},
+                        headers={"Accept": "application/dns-json"},
+                    )
+                    response.raise_for_status()
+                    payload = response.json()
+                    if not isinstance(payload, dict) or payload.get("Status") not in {0, None}:
+                        continue
+                    records = payload.get("Answer", [])
+                    if not isinstance(records, list):
+                        continue
+                    for item in records:
+                        if not isinstance(item, dict) or item.get("type") != record_number:
+                            continue
+                        address = item.get("data")
+                        if isinstance(address, str):
+                            answers.append(address)
+        except (httpx.HTTPError, ValueError) as error:
+            raise URLSecurityError(
+                f"public DNS fallback failed for {host}: {type(error).__name__}"
+            ) from system_error
+
+        addresses = list(dict.fromkeys(answers))[: self.max_addresses]
+        if not addresses:
+            raise URLSecurityError(f"public DNS fallback returned no addresses: {host}") from system_error
+        for address in addresses:
+            _validate_address(address, policy)
+        return tuple(addresses)
