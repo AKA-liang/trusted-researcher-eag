@@ -162,12 +162,31 @@ class ResearchRunSpec(BaseModel):
     report_max_blocks_per_dimension: int = Field(default=12, ge=4, le=30)
     report_max_claims_per_dimension: int = Field(default=3, ge=1, le=6)
     report_claim_repair_attempts: int = Field(default=2, ge=0, le=2)
+    report_max_parallel_dimensions: int = Field(default=3, ge=0, le=8)
+    report_progress_heartbeat_seconds: int = Field(default=15, ge=5, le=120)
     minimum_saturation_rounds: int = Field(default=2, ge=1, le=5)
+    subject_entities: list[str] = Field(default_factory=list)
     subject_domains: list[str] = Field(default_factory=list)
     required_document_identity_terms: list[str] = Field(default_factory=list)
     competitor_domains: list[str] = Field(default_factory=list)
     independent_media_domains: list[str] = Field(default_factory=list)
     seo_aggregator_domains: list[str] = Field(default_factory=list)
+
+    @field_validator(
+        "title",
+        "question",
+        "language",
+        "created_by",
+        "model",
+    )
+    @classmethod
+    def reject_irrecoverably_corrupted_text(cls, value: str) -> str:
+        if "\ufffd" in value:
+            raise ValueError(
+                "text contains the Unicode replacement character U+FFFD; "
+                "the original input was decoded with the wrong character encoding"
+            )
+        return value
 
     @field_validator("enabled_search_providers")
     @classmethod
@@ -176,6 +195,13 @@ class ResearchRunSpec(BaseModel):
         if not unique:
             raise ValueError("at least one search provider must be enabled")
         return unique
+
+    @field_validator("subject_entities")
+    @classmethod
+    def normalize_subject_entities(cls, values: list[str]) -> list[str]:
+        if any("\ufffd" in value for value in values):
+            raise ValueError("subject_entities contain U+FFFD and cannot be researched reliably")
+        return list(dict.fromkeys(" ".join(value.split()) for value in values if value.strip()))
 
     @field_validator(
         "subject_domains",
@@ -190,11 +216,19 @@ class ResearchRunSpec(BaseModel):
     @field_validator("temporal_target_terms")
     @classmethod
     def normalize_temporal_terms(cls, values: list[str]) -> list[str]:
+        if any("\ufffd" in value for value in values):
+            raise ValueError(
+                "temporal_target_terms contain U+FFFD and cannot be researched reliably"
+            )
         return list(dict.fromkeys(" ".join(value.split()) for value in values if value.strip()))
 
     @field_validator("required_document_identity_terms")
     @classmethod
     def normalize_document_identity_terms(cls, values: list[str]) -> list[str]:
+        if any("\ufffd" in value for value in values):
+            raise ValueError(
+                "required_document_identity_terms contain U+FFFD and cannot be matched reliably"
+            )
         return list(dict.fromkeys(" ".join(value.split()) for value in values if value.strip()))
 
     @model_validator(mode="after")
@@ -330,6 +364,21 @@ class QueryAttempt(BaseModel):
     diagnostics: dict[str, Any] = Field(default_factory=dict)
 
 
+class ProviderRuntimeHealth(BaseModel):
+    """Per-run provider stability rather than a misleading binary availability flag."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    provider: str
+    state: Literal["healthy", "degraded", "unavailable"]
+    attempt_count: int = Field(ge=0)
+    succeeded_count: int = Field(ge=0)
+    failed_count: int = Field(ge=0)
+    zero_candidate_count: int = Field(ge=0)
+    success_rate: float = Field(ge=0, le=1)
+    error_codes: dict[str, int] = Field(default_factory=dict)
+
+
 class EvidenceSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -398,6 +447,11 @@ class TemporalAudit(BaseModel):
     latest_update_checked: bool = False
     latest_update_fresh: bool = False
     latest_evidence_dates: list[str] = Field(default_factory=list)
+    latest_required_dimension_ids: list[str] = Field(default_factory=list)
+    latest_checked_dimension_ids: list[str] = Field(default_factory=list)
+    latest_fresh_dimension_ids: list[str] = Field(default_factory=list)
+    latest_missing_dimension_ids: list[str] = Field(default_factory=list)
+    latest_evidence_dates_by_dimension: dict[str, list[str]] = Field(default_factory=dict)
     freshness_window_days: int = Field(default=90, ge=1)
     newer_event_required: bool = False
     hypothesized_milestones: list[int] = Field(default_factory=list)
@@ -562,6 +616,7 @@ class ResearchRunReport(BaseModel):
     plan: ResearchPlan
     configured_providers: list[str]
     unavailable_providers: list[str]
+    provider_health: list[ProviderRuntimeHealth] = Field(default_factory=list)
     actions: list[ResearchAction]
     query_attempts: list[QueryAttempt]
     evidence_sources: list[EvidenceSource]

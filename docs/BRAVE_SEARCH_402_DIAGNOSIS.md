@@ -4,7 +4,9 @@
 
 ## 结论
 
-当前 Brave Key 有效，项目配置和调用格式正确。HTTP 402 的直接原因是 Search 套餐的月度使用/支出上限已经达到，不是请求头错误，也不是 VPN 问题。
+旧 Brave Key 的 HTTP 402 已由 2026-07-22 提供的新 Key 消除。新 Key 已通过项目自己的 `BraveProvider` 完成真实 Web Search 请求，不需要 VPN。
+
+新 Key 的首轮验证还暴露了另一个问题：中文查询最初混入大量站外噪声，而且 Brave 不保证严格执行 `site:` 操作符。项目现已在 provider 结果归一化阶段再次强制执行 `include_domains` / `exclude_domains`；同一条上交所约束查询只保留 `sse.com.cn` 及其子域结果。域名过滤是检索边界，不再只依赖搜索引擎理解查询语法。
 
 ## 验证结果
 
@@ -39,4 +41,3 @@
 - Brave 无效 Token 的 HTTP 422 上报 `invalid_token`。
 - 任意响应正文、未知 metadata 和凭证不会写入诊断。
 - bakeoff 会把不可恢复的认证/额度错误传播到后续查询的 skipped 状态，避免重复消耗和误判。
-

@@ -26,6 +26,8 @@ from ..acquisition.contracts import RenderMode, SearchQuery
 from ..acquisition.html_blocks import parse_html_blocks, replay_html_locator
 from ..acquisition.hacker_news import fetch_hacker_news_thread, hacker_news_item_id
 from ..acquisition.github_connector import github_followup_routes, github_primary_route
+from ..acquisition.market_data_routes import derive_market_data_routes
+from ..acquisition.official_filing_routes import derive_official_filing_routes
 from ..acquisition.http_fetcher import FetchFailure, SafeHTTPFetcher
 from ..acquisition.image_extractor import (
     GoogleCloudVisionClient,
@@ -46,6 +48,7 @@ from ..acquisition.pdf_extractor import (
     PDFExtractionError,
     extract_pdf_blocks,
     replay_pdf_locators,
+    select_pdf_locator_replay_sample,
 )
 from ..acquisition.providers import configured_providers
 from ..acquisition.providers.base import ProviderError
@@ -74,6 +77,7 @@ from .contracts import (
     DynamicStopAudit,
     EvidenceSource,
     NavigationLead,
+    ProviderRuntimeHealth,
     QueryAttempt,
     QueryIntent,
     ResearchAction,
@@ -87,6 +91,7 @@ from .contracts import (
 )
 from .navigation_frontier import extract_publication_metadata, rank_navigation_links
 from .document_identity import build_document_identity_audit
+from .intake import ResearchScopeCard, confirm_scope_card, intake_question
 from .planner import plan_research
 from .reporting import run_report_closure
 from .temporal import (
@@ -234,6 +239,7 @@ async def _await_with_progress_deadlines(
     hard_seconds: float,
     maximum_progress_extensions: int = 0,
     absolute_hard_seconds: float | None = None,
+    cancellation_grace_seconds: float = 5.0,
 ) -> Any:
     """Renew a bounded work lease on real progress while retaining an absolute ceiling."""
 
@@ -291,8 +297,36 @@ async def _await_with_progress_deadlines(
             return await task
     progress.cancel_requested.set()
     task.cancel()
-    with suppress(asyncio.CancelledError):
-        await task
+    done, _ = await asyncio.wait({task}, timeout=max(0.01, cancellation_grace_seconds))
+    if task not in done:
+        progress.update(
+            "candidate_cancellation_stalled",
+            {
+                "grace_seconds": cancellation_grace_seconds,
+                "original_deadline_code": code,
+            },
+        )
+        # A second cancellation interrupts cleanup code that swallowed the
+        # first cancellation (observed with pending Playwright route handlers).
+        # Do not await it without another bound or the whole research task can
+        # hang after its candidate budget has already expired.
+        task.cancel()
+
+        def consume_result(completed: asyncio.Task[Any]) -> None:
+            with suppress(asyncio.CancelledError, Exception):
+                completed.result()
+
+        task.add_done_callback(consume_result)
+        raise _CandidateDeadlineExceeded(
+            "candidate_cancellation_stalled",
+            (
+                "candidate exceeded its deadline and did not stop within "
+                f"the {cancellation_grace_seconds:.3f}-second cancellation grace"
+            ),
+            progress,
+        )
+    with suppress(asyncio.CancelledError, Exception):
+        task.result()
     raise _CandidateDeadlineExceeded(code, message, progress)
 
 
@@ -674,20 +708,47 @@ def _inject_subject_seeds(
 
     if not spec.subject_domains or not plan.dimensions:
         return
-    all_dimension_ids = {dimension.id for dimension in plan.dimensions}
-    all_support_query_ids = {
-        query.id
-        for dimension in plan.dimensions
-        for query in dimension.queries
-        if query.intent == QueryIntent.SUPPORT
-    }
-    all_topic_keywords = {
-        keyword for dimension in plan.dimensions for keyword in dimension.keywords
-    }
     for configured_domain in spec.subject_domains:
         domain = configured_domain.casefold().strip().rstrip(".")
         if not domain:
             continue
+        domain_parts = [
+            part
+            for part in domain.split(".")
+            if part not in {"www", "news", "com", "org", "net", "gov", "cn", "kr", "co"}
+        ]
+        entity_token = re.sub(r"[^a-z0-9]+", "", domain_parts[0]) if domain_parts else ""
+        related_dimensions = []
+        for dimension in plan.dimensions:
+            directly_scoped = any(
+                any(
+                    domain == root or domain.endswith(f".{root}") or root.endswith(f".{domain}")
+                    for root in query.include_domains
+                )
+                for query in dimension.queries
+            )
+            dimension_text = re.sub(
+                r"[^a-z0-9]+",
+                "",
+                " ".join(
+                    [dimension.label, dimension.research_goal, *dimension.keywords]
+                ).casefold(),
+            )
+            entity_scoped = len(entity_token) >= 4 and entity_token in dimension_text
+            if directly_scoped or entity_scoped:
+                related_dimensions.append(dimension)
+        if not related_dimensions:
+            continue
+        related_dimension_ids = {dimension.id for dimension in related_dimensions}
+        related_support_query_ids = {
+            query.id
+            for dimension in related_dimensions
+            for query in dimension.queries
+            if query.intent == QueryIntent.SUPPORT
+        }
+        related_topic_keywords = {
+            keyword for dimension in related_dimensions for keyword in dimension.keywords
+        }
         for url, priority, relation in (
             (f"https://{domain}/", 65.0, "official_seed"),
             (f"https://{domain}/sitemap.xml", 45.0, "site_structure_seed"),
@@ -705,10 +766,10 @@ def _inject_subject_seeds(
                     discovery_methods=set(),
                 ),
             )
-            candidate.query_ids.update(all_support_query_ids)
-            candidate.dimension_ids.update(all_dimension_ids)
+            candidate.query_ids.update(related_support_query_ids)
+            candidate.dimension_ids.update(related_dimension_ids)
             candidate.intents.add(QueryIntent.SUPPORT)
-            candidate.topic_keywords.update(all_topic_keywords)
+            candidate.topic_keywords.update(related_topic_keywords)
             candidate.providers.add("configured_seed")
             candidate.discovery_methods.add("configured_subject_seed")
             candidate.navigation_relations.add(relation)
@@ -718,13 +779,149 @@ def _inject_subject_seeds(
                 for item in (
                     candidate.discovery_text,
                     domain,
-                    *(dimension.label for dimension in plan.dimensions),
-                    *(dimension.research_goal for dimension in plan.dimensions),
+                    *(dimension.label for dimension in related_dimensions),
+                    *(dimension.research_goal for dimension in related_dimensions),
                 )
                 if item
             )[:4000]
-            for dimension_id in all_dimension_ids:
+            for dimension_id in related_dimension_ids:
                 candidate_urls_by_dimension.setdefault(dimension_id, set()).add(normalized)
+
+
+def _inject_market_data_seeds(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+) -> None:
+    """Add deterministic price-history APIs for explicit exchange identifiers."""
+
+    routes = derive_market_data_routes(
+        spec.question,
+        as_of=spec.as_of,
+        subject_entities=spec.subject_entities,
+    )
+    if not routes:
+        return
+    price_markers = {
+        "share price", "stock price", "price history", "historical price", "drawdown",
+        "股价", "股票价格", "历史价格", "涨跌", "回撤", "峰值", "谷值",
+    }
+    for route in routes:
+        related_dimensions = []
+        for dimension in plan.dimensions:
+            corpus = " ".join(
+                [dimension.label, dimension.research_goal, *dimension.keywords]
+            ).casefold()
+            identifier_match = (
+                route.identifier.casefold() in corpus
+                or route.symbol.casefold() in corpus
+            )
+            price_match = any(marker in corpus for marker in price_markers)
+            if identifier_match or price_match:
+                related_dimensions.append(dimension)
+        if not related_dimensions:
+            continue
+        normalized = normalize_url(route.url)
+        candidate = pool.setdefault(
+            normalized,
+            _PooledCandidate(
+                url=normalized,
+                title=f"{route.symbol} structured daily market price history",
+                best_rank=0,
+                navigation_priority=99.0,
+                discovery_text=(
+                    f"{route.exchange}:{route.identifier} {route.symbol} share price stock price "
+                    f"股价 历史价格 峰值 谷值 回撤 {route.start_date} {route.end_date}"
+                ),
+                discovery_methods=set(),
+            ),
+        )
+        candidate.providers.add(route.provider)
+        candidate.discovery_methods.add("deterministic_market_data_route")
+        candidate.navigation_relations.add("structured_market_history")
+        candidate.navigation_priority = max(candidate.navigation_priority, 99.0)
+        for dimension in related_dimensions:
+            candidate.dimension_ids.add(dimension.id)
+            candidate.topic_keywords.update(dimension.keywords)
+            price_queries = [
+                query
+                for query in dimension.queries
+                if query.intent in {QueryIntent.SUPPORT, QueryIntent.CHANGE_HISTORY}
+            ]
+            candidate.query_ids.update(query.id for query in price_queries)
+            candidate.intents.update(query.intent for query in price_queries)
+            candidate_urls_by_dimension.setdefault(dimension.id, set()).add(normalized)
+
+
+def _inject_official_filing_seeds(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+    observed_texts: list[str] | tuple[str, ...] = (),
+) -> int:
+    """Add exchange status APIs and identifiers discovered by earlier hops."""
+
+    routes = derive_official_filing_routes(
+        question=spec.question,
+        subject_entities=spec.subject_entities,
+        as_of=spec.as_of,
+        observed_texts=observed_texts,
+    )
+    if not routes:
+        return 0
+    markers = {
+        "上市", "发行", "招股", "注册", "披露", "公告", "ipo", "listing",
+        "prospectus", "filing", "event status", "latest update", "事件状态",
+        "最新进展",
+    }
+    related_dimensions = [
+        dimension
+        for dimension in plan.dimensions
+        if any(
+            marker in " ".join(
+                [dimension.label, dimension.research_goal, *dimension.keywords]
+            ).casefold()
+            for marker in markers
+        )
+    ]
+    if not related_dimensions:
+        related_dimensions = plan.dimensions[:1]
+    added = 0
+    for route in routes:
+        normalized = normalize_url(route.url)
+        if normalized not in pool:
+            added += 1
+        candidate = pool.setdefault(
+            normalized,
+            _PooledCandidate(
+                url=normalized,
+                title=route.label,
+                best_rank=0,
+                navigation_priority=route.priority,
+                discovery_text=f"{route.label} official issuance listing status files latest",
+                discovery_methods=set(),
+            ),
+        )
+        candidate.providers.add(f"official_{route.exchange}_connector")
+        candidate.discovery_methods.add(route.kind)
+        candidate.navigation_relations.add("official_issuance_listing_status")
+        candidate.navigation_priority = max(candidate.navigation_priority, route.priority)
+        for dimension in related_dimensions:
+            candidate.dimension_ids.add(dimension.id)
+            candidate.topic_keywords.update(dimension.keywords)
+            relevant_queries = [
+                query
+                for query in dimension.queries
+                if query.intent in {QueryIntent.SUPPORT, QueryIntent.CHANGE_HISTORY}
+            ]
+            candidate.query_ids.update(query.id for query in relevant_queries)
+            candidate.intents.update(query.intent for query in relevant_queries)
+            candidate_urls_by_dimension.setdefault(dimension.id, set()).add(normalized)
+    return added
 
 
 def _select_candidates(
@@ -735,6 +932,7 @@ def _select_candidates(
     selected_domains: set[str],
     dimension_keywords: dict[str, list[str]],
     limit: int,
+    dimension_fetch_counts: dict[str, int] | None = None,
     preferred_domains: set[str] | None = None,
     temporal_target_already_observed: bool = False,
 ) -> list[_PooledCandidate]:
@@ -743,12 +941,13 @@ def _select_candidates(
     provisional_pairs = set(selected_pairs)
     provisional_domains = set(selected_domains)
     preferred_domains = preferred_domains or set()
+    dimension_fetch_counts = dimension_fetch_counts or {}
     generic_keywords = {
         "annual report", "report", "pdf", "official", "financial", "document", "download",
         "\u5e74\u62a5", "\u5e74\u5ea6\u62a5\u544a", "\u62a5\u544a", "\u5b98\u65b9", "\u8d22\u52a1", "\u6587\u6863", "\u4e0b\u8f7d",
     }
     while remaining and len(selected) < limit:
-        def score(candidate: _PooledCandidate) -> tuple[int, int, int, int, int, int, int, int, int, int, int, int, int, str]:
+        def score(candidate: _PooledCandidate) -> tuple:
             uncovered = sum(
                 (dimension_id, intent) not in provisional_pairs
                 for dimension_id in candidate.dimension_ids
@@ -780,14 +979,25 @@ def _select_candidates(
             # otherwise independent candidate from a still-uncovered dimension.
             advances_requested_object = bool(
                 candidate.navigation_relations
-                & {"target_event", "annual_report", "document_hub"}
+                & {
+                    "target_event",
+                    "annual_report",
+                    "document_hub",
+                    "structured_market_history",
+                }
+            )
+            least_covered_dimension = min(
+                (dimension_fetch_counts.get(item, 0) for item in candidate.dimension_ids),
+                default=0,
             )
             return (
                 int(candidate.temporal_target_title_match and not temporal_target_already_observed),
                 int(candidate.temporal_target_match and not temporal_target_already_observed),
+                -least_covered_dimension,
                 int(advances_requested_object),
                 uncovered,
                 int(preferred),
+                int(specific_relevance > 0),
                 specific_relevance,
                 relevance,
                 int(candidate.navigation_priority >= 80),
@@ -809,6 +1019,57 @@ def _select_candidates(
             for intent in chosen.intents
         )
     return selected
+
+
+def _runtime_unavailable_providers(
+    configured: list[str], query_attempts: list[QueryAttempt]
+) -> list[str]:
+    """Report providers that were configured but never succeeded in this run."""
+
+    attempts_by_provider: dict[str, list[QueryAttempt]] = {
+        provider: [] for provider in configured
+    }
+    for attempt in query_attempts:
+        attempts_by_provider.setdefault(attempt.provider, []).append(attempt)
+    return sorted(
+        provider
+        for provider, attempts in attempts_by_provider.items()
+        if attempts and not any(attempt.status == "succeeded" for attempt in attempts)
+    )
+
+
+def _provider_runtime_health(
+    configured: list[str], query_attempts: list[QueryAttempt]
+) -> list[ProviderRuntimeHealth]:
+    health: list[ProviderRuntimeHealth] = []
+    for provider in sorted(configured):
+        attempts = [item for item in query_attempts if item.provider == provider]
+        effective = [item for item in attempts if item.status != "deduplicated"]
+        succeeded = sum(item.status == "succeeded" for item in effective)
+        failed = sum(item.status in {"failed", "unavailable"} for item in effective)
+        errors: dict[str, int] = {}
+        for item in effective:
+            if item.error_code:
+                errors[item.error_code] = errors.get(item.error_code, 0) + 1
+        if not effective or succeeded == 0:
+            state = "unavailable"
+        elif failed:
+            state = "degraded"
+        else:
+            state = "healthy"
+        health.append(
+            ProviderRuntimeHealth(
+                provider=provider,
+                state=state,
+                attempt_count=len(effective),
+                succeeded_count=succeeded,
+                failed_count=failed,
+                zero_candidate_count=errors.get("zero_candidates", 0),
+                success_rate=(succeeded / len(effective) if effective else 0.0),
+                error_codes=errors,
+            )
+        )
+    return health
 
 
 def _merge_navigation_leads(
@@ -888,6 +1149,36 @@ def _merge_navigation_leads(
     return added
 
 
+def _navigation_lead_is_obligation(
+    lead: NavigationLead,
+    *,
+    temporal_audit: TemporalAudit,
+    document_identity_audit: DocumentIdentityAudit,
+) -> bool:
+    """Promote a lead to a blocking obligation only after evidence establishes the need.
+
+    A page may expose dozens of adjacent filings, archive documents, canonical
+    hints, or version links.  Discovery makes those useful candidates, but it
+    does not make every intermediate node mandatory.
+    """
+
+    if lead.relation == "target_event":
+        return bool(temporal_audit.target_terms) and not temporal_audit.target_event_found
+    if document_identity_audit.required_document_type is not None:
+        return lead.relation in {
+            "annual_report",
+            "document_download",
+            "document_hub",
+            "version_history",
+        }
+    if lead.relation == "version_history":
+        return (
+            temporal_audit.latest_update_required
+            and not temporal_audit.latest_update_fresh
+        )
+    return False
+
+
 def _build_temporal_audit(
     *,
     spec: ResearchRunSpec,
@@ -897,14 +1188,6 @@ def _build_temporal_audit(
     block_texts_by_url: dict[str, list[str]],
 ) -> TemporalAudit:
     requirement = derive_temporal_requirement(spec.question, spec.temporal_target_terms)
-    latest_required = spec.require_latest_update_check and (
-        requirement.active or query_checks_latest(spec.question)
-    )
-    if not requirement.active and not latest_required:
-        return TemporalAudit()
-    successful_queries = {
-        attempt.query_id for attempt in query_attempts if attempt.status == "succeeded"
-    }
     target_query_ids = {
         query.id for query in plan.queries if query.temporal_role == "target_event"
     }
@@ -912,6 +1195,31 @@ def _build_temporal_audit(
         query.id
         for query in plan.queries
         if query.temporal_role == "latest_update" or query_checks_latest(query.text)
+    }
+    latest_query_ids_by_dimension = {
+        dimension.id: {
+            query.id
+            for query in dimension.queries
+            if query.temporal_role == "latest_update" or query_checks_latest(query.text)
+        }
+        for dimension in plan.dimensions
+    }
+    latest_query_ids_by_dimension = {
+        dimension_id: query_ids
+        for dimension_id, query_ids in latest_query_ids_by_dimension.items()
+        if query_ids
+    }
+    # The planner can establish a current-state obligation for a particular
+    # dimension even when the user's wording does not literally contain
+    # "latest".  Derive applicability from the materialized plan before the
+    # early return, otherwise those planned checks become silently inert.
+    latest_required = spec.require_latest_update_check and bool(
+        latest_query_ids_by_dimension
+    )
+    if not requirement.active and not latest_required:
+        return TemporalAudit()
+    successful_queries = {
+        attempt.query_id for attempt in query_attempts if attempt.status == "succeeded"
     }
     fetched_query_ids = {
         query_id
@@ -941,7 +1249,15 @@ def _build_temporal_audit(
         for source in evidence_sources
     )
     latest_attempted = bool(latest_query_ids & successful_queries)
-    latest_checked = latest_attempted and bool(latest_query_ids & fetched_query_ids)
+    latest_checked_dimensions = sorted(
+        dimension_id
+        for dimension_id, query_ids in latest_query_ids_by_dimension.items()
+        if query_ids & successful_queries and query_ids & fetched_query_ids
+    )
+    latest_required_dimensions = sorted(latest_query_ids_by_dimension)
+    latest_checked = bool(latest_required_dimensions) and (
+        latest_checked_dimensions == latest_required_dimensions
+    )
     question_lower = spec.question.casefold()
     newer_required = any(
         marker in question_lower
@@ -951,58 +1267,56 @@ def _build_temporal_audit(
             "after", "subsequent", "newer milestone",
         )
     )
-    latest_dates: set[date] = set()
-    dated_sources = [
-        source
-        for source in evidence_sources
-        if source.status == "fetched"
-        and source.replayable_block_count > 0
-        and (
-            (
-                newer_required
-                and bool(
-                    newer_milestones(
-                        block_texts_by_url.get(source.requested_url, []), requirement
-                    )
-                )
-            )
-            or (
-                not newer_required
-                and bool(latest_query_ids.intersection(source.query_ids))
-            )
-        )
-    ]
-    for source in dated_sources:
-        date_inputs = [
-            source.published_at or "",
-            source.updated_at or "",
-            source.final_url or source.requested_url,
-            *block_texts_by_url.get(source.requested_url, [])[:30],
+    latest_dates_by_dimension: dict[str, set[date]] = {
+        dimension_id: set() for dimension_id in latest_required_dimensions
+    }
+    for dimension_id, dimension_query_ids in latest_query_ids_by_dimension.items():
+        dated_sources = [
+            source
+            for source in evidence_sources
+            if source.status == "fetched"
+            and source.replayable_block_count > 0
+            and dimension_id in source.dimension_ids
+            and bool(dimension_query_ids.intersection(source.query_ids))
         ]
-        for value in date_inputs:
-            for match in re.finditer(
-                r"(?<!\d)(20\d{2})\s*[-./\u5e74]\s*(\d{1,2})\s*[-./\u6708]\s*(\d{1,2})(?:\u65e5)?(?!\d)",
-                value,
-            ):
-                try:
-                    parsed = date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
-                except ValueError:
-                    continue
-                if parsed <= spec.as_of:
-                    latest_dates.add(parsed)
-            for match in re.finditer(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)", value):
-                try:
-                    parsed = date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
-                except ValueError:
-                    continue
-                if parsed <= spec.as_of:
-                    latest_dates.add(parsed)
-    latest_date = max(latest_dates) if latest_dates else None
-    latest_fresh = bool(
-        latest_checked
-        and latest_date is not None
-        and 0 <= (spec.as_of - latest_date).days <= spec.latest_update_max_age_days
+        for source in dated_sources:
+            date_inputs = [
+                source.published_at or "",
+                source.updated_at or "",
+                source.final_url or source.requested_url,
+                *block_texts_by_url.get(source.requested_url, [])[:30],
+            ]
+            for value in date_inputs:
+                for match in re.finditer(
+                    r"(?<!\d)(20\d{2})\s*[-./\u5e74]\s*(\d{1,2})\s*[-./\u6708]\s*(\d{1,2})(?:\u65e5)?(?!\d)",
+                    value,
+                ):
+                    try:
+                        parsed = date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+                    except ValueError:
+                        continue
+                    if parsed <= spec.as_of:
+                        latest_dates_by_dimension[dimension_id].add(parsed)
+                for match in re.finditer(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)", value):
+                    try:
+                        parsed = date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+                    except ValueError:
+                        continue
+                    if parsed <= spec.as_of:
+                        latest_dates_by_dimension[dimension_id].add(parsed)
+    latest_dates = {
+        value for values in latest_dates_by_dimension.values() for value in values
+    }
+    latest_fresh_dimensions = sorted(
+        dimension_id
+        for dimension_id, values in latest_dates_by_dimension.items()
+        if values
+        and 0 <= (spec.as_of - max(values)).days <= spec.latest_update_max_age_days
     )
+    latest_missing_dimensions = sorted(
+        set(latest_required_dimensions) - set(latest_fresh_dimensions)
+    )
+    latest_fresh = bool(latest_required_dimensions) and not latest_missing_dimensions
     hypothesis_numbers = hypothesized_milestones(spec.question, requirement)
     observed_numbers = observed_milestones(all_texts, requirement)
     if target_found and requirement.target_number is not None:
@@ -1038,6 +1352,14 @@ def _build_temporal_audit(
         latest_update_checked=latest_checked,
         latest_update_fresh=latest_fresh,
         latest_evidence_dates=[value.isoformat() for value in sorted(latest_dates)],
+        latest_required_dimension_ids=latest_required_dimensions,
+        latest_checked_dimension_ids=latest_checked_dimensions,
+        latest_fresh_dimension_ids=latest_fresh_dimensions,
+        latest_missing_dimension_ids=latest_missing_dimensions,
+        latest_evidence_dates_by_dimension={
+            dimension_id: [value.isoformat() for value in sorted(values)]
+            for dimension_id, values in latest_dates_by_dimension.items()
+        },
         freshness_window_days=spec.latest_update_max_age_days,
         newer_event_required=newer_required,
         hypothesized_milestones=hypothesis_numbers,
@@ -1371,7 +1693,15 @@ async def _fetch_candidate(
     fallback_reason: str | None = None
     try:
         try:
-            static_page = await static.fetch(target_url)
+            request_headers = (
+                {
+                    "Referer": "https://star.sse.com.cn/listing/renewal/ipo/",
+                    "Accept": "application/json,*/*;q=0.1",
+                }
+                if host == "query.sse.com.cn"
+                else None
+            )
+            static_page = await static.fetch(target_url, request_headers=request_headers)
         except (FetchFailure, httpx.HTTPError) as static_error:
             if browser is None:
                 raise
@@ -1535,7 +1865,9 @@ async def _fetch_candidate(
         if _is_structured_content(selected_page.content_type, selected_page.body):
             try:
                 structured = normalize_structured_document(
-                    selected_page.body, selected_page.content_type
+                    selected_page.body,
+                    selected_page.content_type,
+                    source_url=selected_page.final_url,
                 )
             except (UnicodeError, ValueError, json.JSONDecodeError) as error:
                 raise FetchFailure(
@@ -1620,18 +1952,34 @@ async def _fetch_candidate(
                 should_cancel=should_cancel,
             )
             blocks = list(extraction.blocks)
-            progress_callback("pdf_locator_replay_started", {"block_count": len(blocks)})
+            replay_sample = select_pdf_locator_replay_sample(blocks, maximum=64)
+            progress_callback(
+                "pdf_locator_replay_started",
+                {
+                    "block_count": len(blocks),
+                    "sample_count": len(replay_sample),
+                    "mode": (
+                        "full" if len(replay_sample) == len(blocks)
+                        else "deterministic_document_wide_sample"
+                    ),
+                },
+            )
             replay = await asyncio.to_thread(
                 replay_pdf_locators,
                 selected_page.body,
-                [block.locator for block in blocks],
+                [block.locator for block in replay_sample],
                 progress_callback=progress_callback,
                 should_cancel=should_cancel,
             )
             replay_passed = sum(item.matched for item in replay)
             progress_callback(
                 "pdf_locator_replay_completed",
-                {"block_count": len(blocks), "replay_passed": replay_passed},
+                {
+                    "block_count": len(blocks),
+                    "sample_count": len(replay_sample),
+                    "replay_passed": replay_passed,
+                    "accepted": bool(replay_sample) and replay_passed == len(replay_sample),
+                },
             )
             extraction_summary = {
                 "page_count": extraction.page_count,
@@ -1640,6 +1988,14 @@ async def _fetch_candidate(
                 "unusable_page_count": extraction.unusable_page_count,
                 "warnings": list(extraction.warnings),
                 "pages": [asdict(page) for page in extraction.pages],
+                "locator_population_count": len(blocks),
+                "locator_replay_sample_count": len(replay_sample),
+                "locator_replay_sample_passed": replay_passed,
+                "locator_replay_mode": (
+                    "full" if len(replay_sample) == len(blocks)
+                    else "deterministic_document_wide_sample"
+                ),
+                "cited_locator_policy": "every_report_citation_is_replayed_against_raw_artifact",
             }
         elif detect_office_kind(selected_page.body, selected_page.content_type) is not None:
             office_extraction = await asyncio.to_thread(
@@ -1787,6 +2143,7 @@ async def _fetch_candidate(
                 intents=candidate.intents,
                 topic_keywords=candidate.topic_keywords,
                 subject_domains=spec.subject_domains,
+                document_identity_terms=spec.required_document_identity_terms,
                 temporal_requirement=temporal,
                 minimum_priority=spec.minimum_navigation_priority,
                 limit=spec.maximum_navigation_leads_per_page,
@@ -1877,6 +2234,14 @@ async def _fetch_candidate(
             access_policy={"audience": "task_members", "raw_visible": True},
         )
         saved_ids.append(parsed_artifact_id)
+        replay_total = (
+            int(extraction_summary["locator_replay_sample_count"])
+            if extraction_summary is not None
+            else len(blocks)
+        )
+        replay_accepted = replay_passed > 0 and (
+            extraction_summary is None or replay_passed == replay_total
+        )
         metadata_id, _, _ = store.save_json(
             task_id=task_id,
             artifact_kind="research_fetch_metadata",
@@ -1909,7 +2274,8 @@ async def _fetch_candidate(
                 "parsed_blocks_artifact_id": str(parsed_artifact_id),
                 "block_count": len(blocks),
                 "locator_replay_passed": replay_passed,
-                "locator_replay_total": len(blocks),
+                "locator_replay_total": replay_total,
+                "locator_population_total": len(blocks),
                 "fallback_reason": fallback_reason,
                 "attempts": attempt_records,
                 "pdf_extraction": extraction_summary,
@@ -1940,14 +2306,14 @@ async def _fetch_candidate(
             status=(
                 "discovery_only"
                 if discovery_only
-                else "fetched" if replay_passed > 0 else "failed"
+                else "fetched" if replay_accepted else "failed"
             ),
             content_type=selected_page.content_type,
             render_mode=selected_mode,
             raw_artifact_id=selected_artifact_id,
             parsed_blocks_artifact_id=parsed_artifact_id,
             replayable_block_count=0 if discovery_only else replay_passed,
-            error_code=None if discovery_only or replay_passed > 0 else "locator_replay_failed",
+            error_code=None if discovery_only or replay_accepted else "locator_replay_failed",
             navigation_hop=candidate.navigation_hop,
             discovered_from_urls=sorted(candidate.discovered_from_urls),
             navigation_relations=sorted(candidate.navigation_relations),
@@ -2041,7 +2407,45 @@ async def _run_with_resources(
         client=discovery_client,
         actions=actions,
     )
+    unavailable = sorted(
+        set(unavailable)
+        | set(_runtime_unavailable_providers(configured, query_attempts))
+    )
+    provider_health = _provider_runtime_health(configured, query_attempts)
+    provider_health_id, _, _ = store.save_json(
+        task_id=task_id,
+        artifact_kind="research_provider_health",
+        filename="research-provider-health.json",
+        value=[item.model_dump(mode="json") for item in provider_health],
+        sensitivity=spec.sensitivity,
+        parent_artifact_id=plan_artifact_id,
+    )
+    degraded_providers = [
+        item.provider for item in provider_health if item.state != "healthy"
+    ]
+    store.append_event(
+        task_id,
+        "research.providers.assessed",
+        "research-controller",
+        {
+            "artifact_id": str(provider_health_id),
+            "degraded_or_unavailable": degraded_providers,
+            "health": [item.model_dump(mode="json") for item in provider_health],
+        },
+    )
     _inject_subject_seeds(
+        spec=spec,
+        plan=plan,
+        pool=pool,
+        candidate_urls_by_dimension=candidates_by_dimension,
+    )
+    _inject_market_data_seeds(
+        spec=spec,
+        plan=plan,
+        pool=pool,
+        candidate_urls_by_dimension=candidates_by_dimension,
+    )
+    _inject_official_filing_seeds(
         spec=spec,
         plan=plan,
         pool=pool,
@@ -2052,6 +2456,9 @@ async def _run_with_resources(
     visited: set[str] = set()
     selected_pairs: set[tuple[str, QueryIntent]] = set()
     selected_domains: set[str] = set()
+    dimension_fetch_counts: dict[str, int] = {
+        dimension.id: 0 for dimension in plan.dimensions
+    }
     dimension_keywords = {
         dimension.id: dimension.keywords for dimension in plan.dimensions
     }
@@ -2078,11 +2485,11 @@ async def _run_with_resources(
         round_start_high_value_leads = {
             lead.url
             for lead in navigation_leads
-            if lead.relation
-            in {
-                "canonical", "target_event", "annual_report", "document_download",
-                "document_hub", "version_history",
-            }
+            if _navigation_lead_is_obligation(
+                lead,
+                temporal_audit=temporal_audit,
+                document_identity_audit=document_identity_audit,
+            )
         }
         round_budget = min(per_round, spec.maximum_fetches - len(visited))
         newly_replayable = 0
@@ -2099,13 +2506,24 @@ async def _run_with_resources(
                 selected_domains=selected_domains,
                 dimension_keywords=dimension_keywords,
                 limit=1,
-                preferred_domains=set(spec.subject_domains),
+                dimension_fetch_counts=dimension_fetch_counts,
+                preferred_domains=set(spec.subject_domains)
+                | {
+                    domain
+                    for dimension in plan.dimensions
+                    for query in dimension.queries
+                    for domain in query.include_domains
+                },
                 temporal_target_already_observed=temporal_target_observed,
             )
             if not selected:
                 break
             candidate = selected[0]
             visited.add(candidate.url)
+            for dimension_id in candidate.dimension_ids:
+                dimension_fetch_counts[dimension_id] = (
+                    dimension_fetch_counts.get(dimension_id, 0) + 1
+                )
             round_fetches += 1
             fetch_index += 1
             for lead in navigation_leads:
@@ -2222,6 +2640,14 @@ async def _run_with_resources(
             source.document_identity_label = candidate.title or None
             evidence_sources.append(source)
             block_texts_by_url[candidate.url] = texts
+            if texts:
+                _inject_official_filing_seeds(
+                    spec=spec,
+                    plan=plan,
+                    pool=pool,
+                    candidate_urls_by_dimension=candidates_by_dimension,
+                    observed_texts=texts,
+                )
             if any(
                 text_matches_target(text, run_temporal_requirement)
                 for text in texts
@@ -2343,9 +2769,14 @@ async def _run_with_resources(
             block_texts_by_url=block_texts_by_url,
             navigation_leads=navigation_leads,
         )
-        essential_relations = {
-            "canonical", "target_event", "annual_report", "document_download",
-            "document_hub", "version_history",
+        obligation_urls = {
+            lead.url
+            for lead in navigation_leads
+            if _navigation_lead_is_obligation(
+                lead,
+                temporal_audit=temporal_audit,
+                document_identity_audit=document_identity_audit,
+            )
         }
         pending_navigation_by_dimension: dict[str, int] = {}
         for dimension in plan.dimensions:
@@ -2353,7 +2784,7 @@ async def _run_with_resources(
                 lead.url
                 for lead in navigation_leads
                 if dimension.id in lead.dimension_ids
-                and lead.relation in essential_relations
+                and lead.url in obligation_urls
                 and lead.url not in visited
                 and lead.url in pool
             }
@@ -2382,7 +2813,7 @@ async def _run_with_resources(
         current_high_value_leads = {
             lead.url
             for lead in navigation_leads
-            if lead.relation in essential_relations
+            if lead.url in obligation_urls
         }
         round_progress.append(
             ResearchRoundProgress(
@@ -2542,6 +2973,7 @@ async def _run_with_resources(
         plan=plan,
         configured_providers=configured,
         unavailable_providers=unavailable,
+        provider_health=provider_health,
         actions=actions,
         query_attempts=query_attempts,
         evidence_sources=evidence_sources,
@@ -2612,6 +3044,7 @@ async def run_research(
     spec: ResearchRunSpec,
     *,
     browser_channel: str | None = None,
+    scope_card: ResearchScopeCard | None = None,
 ) -> ResearchRunReport:
     load_env_file(Path(".env"))
     timeout = httpx.Timeout(20, connect=10, read=20)
@@ -2636,6 +3069,14 @@ async def run_research(
             },
         )
         store.set_task_status(task_id, "running")
+        if scope_card is not None:
+            store.save_json(
+                task_id=task_id,
+                artifact_kind="research_scope_card",
+                filename="research-scope-card-confirmed.json",
+                value=scope_card.model_dump(mode="json"),
+                sensitivity=spec.sensitivity,
+            )
         store.save_json(
             task_id=task_id,
             artifact_kind="research_run_spec",
@@ -2674,9 +3115,130 @@ async def run_research(
             raise
 
 
+class IntakeConfirmationRequired(RuntimeError):
+    """The scope card is saved, but a material ambiguity blocks autonomous research."""
+
+    def __init__(self, task_id: UUID, scope_card: ResearchScopeCard) -> None:
+        super().__init__("research intake requires confirmation")
+        self.task_id = task_id
+        self.scope_card = scope_card
+
+
+async def run_question(
+    question: str,
+    *,
+    as_of: date,
+    language: str = "zh-CN",
+    sensitivity: str = "public",
+    created_by: str = "local-dev",
+    owner_authorized: bool = False,
+    model: str = "deepseek-v4-pro",
+    enabled_search_providers: list[str] | None = None,
+    browser_channel: str | None = None,
+) -> ResearchRunReport:
+    """Resolve a raw question inside the task, then run the existing research loop."""
+
+    load_env_file(Path(".env"))
+    timeout = httpx.Timeout(20, connect=10, read=20)
+    resolver = ResilientHostResolver()
+    connection_trace: list[dict[str, Any]] = []
+    with TaskStore() as store:
+        task_id = store.create_task(
+            title=question[:200],
+            task_type="question_driven_research",
+            sensitivity=sensitivity,
+            created_by=created_by,
+            policy={
+                "as_of": as_of.isoformat(),
+                "public_sources_only": sensitivity == "public",
+                "snippet_is_evidence": False,
+                "research_intake": "automatic_audited_scope_card",
+            },
+        )
+        store.set_task_status(task_id, "running")
+        provider = DeepSeekProvider(
+            api_key=os.environ["DEEPSEEK_API_KEY"],
+            base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+            model=model,
+        )
+        try:
+            scope_card, spec, _, _ = await asyncio.to_thread(
+                intake_question,
+                question,
+                as_of=as_of,
+                language=language,
+                sensitivity=sensitivity,
+                created_by=created_by,
+                owner_authorized=owner_authorized,
+                task_id=task_id,
+                store=store,
+                provider=provider,
+                enabled_search_providers=enabled_search_providers,
+            )
+        except Exception as error:
+            store.set_task_status(task_id, "failed")
+            store.append_event(
+                task_id,
+                "research.intake.controller_failed",
+                "research-controller",
+                {
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error_type": type(error).__name__,
+                },
+            )
+            raise
+        if not scope_card.safe_to_proceed:
+            store.set_task_status(task_id, "review")
+            store.append_event(
+                task_id,
+                "research.intake.confirmation_required",
+                "research-controller",
+                {"reasons": scope_card.confirmation_reasons},
+            )
+            raise IntakeConfirmationRequired(task_id, scope_card)
+        try:
+            async with httpx.AsyncClient(timeout=timeout, trust_env=True) as discovery_client:
+                async with create_pinned_async_client(
+                    timeout=timeout,
+                    resolver=resolver,
+                    connection_trace=connection_trace,
+                ) as acquisition_client:
+                    return await _run_with_resources(
+                        spec,
+                        store=store,
+                        task_id=task_id,
+                        discovery_client=discovery_client,
+                        acquisition_client=acquisition_client,
+                        resolver=resolver,
+                        connection_trace=connection_trace,
+                        browser_channel=browser_channel,
+                    )
+        except Exception as error:
+            store.set_task_status(task_id, "failed")
+            store.append_event(
+                task_id,
+                "research.controller.failed",
+                "research-controller",
+                {
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error_type": type(error).__name__,
+                },
+            )
+            raise
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run a real question-driven research acquisition loop")
-    parser.add_argument("--spec", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--spec", type=Path)
+    source.add_argument("--question")
+    source.add_argument("--scope-card", type=Path)
+    parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
+    parser.add_argument("--language", default="zh-CN")
+    parser.add_argument("--sensitivity", choices=("public", "internal", "confidential", "restricted"), default="public")
+    parser.add_argument("--created-by", default="local-dev")
+    parser.add_argument("--owner-authorized", action="store_true")
+    parser.add_argument("--model", default="deepseek-v4-pro")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--browser-channel")
     return parser
@@ -2684,8 +3246,55 @@ def _parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = _parser().parse_args()
-    spec = ResearchRunSpec.model_validate_json(args.spec.read_text(encoding="utf-8"))
-    report = asyncio.run(run_research(spec, browser_channel=args.browser_channel))
+    try:
+        if args.spec:
+            spec = ResearchRunSpec.model_validate_json(args.spec.read_text(encoding="utf-8"))
+            report = asyncio.run(run_research(spec, browser_channel=args.browser_channel))
+        elif args.scope_card:
+            scope_card = ResearchScopeCard.model_validate_json(
+                args.scope_card.read_text(encoding="utf-8")
+            )
+            confirmed_card, spec = confirm_scope_card(
+                scope_card,
+                sensitivity=args.sensitivity,
+                created_by=args.created_by,
+                owner_authorized=args.owner_authorized,
+                model=args.model,
+            )
+            report = asyncio.run(
+                run_research(
+                    spec,
+                    browser_channel=args.browser_channel,
+                    scope_card=confirmed_card,
+                )
+            )
+        else:
+            report = asyncio.run(
+                run_question(
+                    args.question,
+                    as_of=args.as_of,
+                    language=args.language,
+                    sensitivity=args.sensitivity,
+                    created_by=args.created_by,
+                    owner_authorized=args.owner_authorized,
+                    model=args.model,
+                    browser_channel=args.browser_channel,
+                )
+            )
+    except IntakeConfirmationRequired as error:
+        value = {
+            "task_id": str(error.task_id),
+            "status": "needs_confirmation",
+            "scope_card": error.scope_card.model_dump(mode="json"),
+        }
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(
+                json.dumps(value, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        print(json.dumps(value, ensure_ascii=False))
+        return 2
     value = report.model_dump(mode="json")
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -2698,7 +3307,13 @@ def main() -> int:
                 "replayable_sources": sum(
                     source.status == "fetched" for source in report.evidence_sources
                 ),
-                "blocking_gaps": len(report.stop_decision.unresolved_gaps),
+                "acquisition_blocking_gaps": len(report.stop_decision.unresolved_gaps),
+                "dynamic_blocking_gates": list(
+                    report.dynamic_stop_audit.blocking_gate_ids
+                    if report.dynamic_stop_audit is not None
+                    else []
+                ),
+                "report_status": report.report_status,
                 "report_artifact_id": str(report.report_artifact_id),
             },
             ensure_ascii=False,

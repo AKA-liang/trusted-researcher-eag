@@ -629,5 +629,46 @@ def replay_pdf_locators(
     return results
 
 
+def select_pdf_locator_replay_sample(
+    blocks: Iterable[ParsedBlock],
+    *,
+    maximum: int = 64,
+) -> list[ParsedBlock]:
+    """Choose a deterministic, document-wide locator audit sample.
+
+    Full replay re-runs page and table extraction. Replaying every block in a
+    long filing therefore duplicates the entire parse and can monopolize a
+    research run. The report gate still replays every block it actually cites;
+    this sample is the bounded ingestion audit used before that final gate.
+    """
+
+    ordered = list(blocks)
+    if maximum < 1:
+        raise ValueError("maximum must be at least one")
+    if len(ordered) <= maximum:
+        return ordered
+
+    selected_indices: set[int] = {0, len(ordered) - 1}
+    methods: dict[str, list[int]] = {}
+    for index, block in enumerate(ordered):
+        methods.setdefault(block.locator.extraction_method, []).append(index)
+    for indices in methods.values():
+        selected_indices.add(indices[0])
+        selected_indices.add(indices[-1])
+
+    remaining = maximum - len(selected_indices)
+    if remaining > 0:
+        for position in range(remaining):
+            index = int(((position + 0.5) * len(ordered)) / remaining)
+            selected_indices.add(min(len(ordered) - 1, index))
+
+    if len(selected_indices) < maximum:
+        for index in range(len(ordered)):
+            selected_indices.add(index)
+            if len(selected_indices) == maximum:
+                break
+    return [ordered[index] for index in sorted(selected_indices)[:maximum]]
+
+
 def replay_pdf_locator(raw_pdf: bytes, locator: PDFLocator) -> ReplayResult:
     return replay_pdf_locators(raw_pdf, [locator])[0]

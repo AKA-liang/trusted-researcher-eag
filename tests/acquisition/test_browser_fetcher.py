@@ -3,6 +3,7 @@ from pathlib import Path
 
 from trusted_researcher.acquisition import browser_fetcher
 from trusted_researcher.acquisition.http_fetcher import RobotsCheck
+from trusted_researcher.acquisition.http_fetcher import FetchFailure
 from trusted_researcher.acquisition.security import URLSecurityError
 
 
@@ -25,6 +26,19 @@ def test_browser_pin_rules_bracket_ipv6_and_prefer_ipv4_candidates() -> None:
     assert browser_fetcher.browser_pin_candidates(
         ("209.216.230.207", "2606:7100:1:67::26")
     ) == ("209.216.230.207",)
+
+
+@pytest.mark.parametrize("value", ["chrome-error://chromewebdata/", "about:blank", "data:text/plain,error"])
+def test_browser_internal_final_url_is_a_classified_failure(value: str) -> None:
+    with pytest.raises(FetchFailure) as caught:
+        browser_fetcher.normalize_browser_final_url(value)
+    assert caught.value.code == "browser_invalid_final_url"
+
+
+def test_browser_http_final_url_is_normalized() -> None:
+    assert browser_fetcher.normalize_browser_final_url("https://Example.com/path#fragment") == (
+        "https://example.com/path"
+    )
 
 
 @pytest.mark.asyncio

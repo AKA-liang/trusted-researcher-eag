@@ -6,10 +6,16 @@ import hashlib
 import json
 import argparse
 import os
+import re
+import sys
+import threading
+import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 from urllib.parse import urlsplit
 from uuid import UUID
 
@@ -24,6 +30,7 @@ from ..governance import ModelAccessRequest, ModelDeployment, Sensitivity, decid
 from ..llm import LLMProvider, ModelProviderError, StructuredModelResponse
 from ..source_quality.classification import classify_source, registrable_domain
 from ..source_quality.contracts import (
+    ClassificationMethod,
     DomainPolicy,
     EvidenceDirectness,
     Independence,
@@ -31,6 +38,7 @@ from ..source_quality.contracts import (
     SourceDocument,
     SourceObservation,
     SourceType,
+    ReviewStatus,
 )
 from ..source_quality.fingerprints import build_content_fingerprint
 from ..source_quality.graph import build_source_graph
@@ -78,6 +86,25 @@ not use outside knowledge. If any meaning differs, set equivalent=false and prov
 target-language statement that adds nothing beyond the source-language Claim and evidence. Do not
 expose private chain-of-thought; return only issue codes and a short review summary.
 """
+
+
+class _SynchronizedStore:
+    """Serialize one connection-backed store while model HTTP calls run concurrently."""
+
+    def __init__(self, store: Any) -> None:
+        self._store = store
+        self._lock = threading.RLock()
+
+    def __getattr__(self, name: str) -> Any:
+        value = getattr(self._store, name)
+        if not callable(value):
+            return value
+
+        def synchronized(*args: Any, **kwargs: Any) -> Any:
+            with self._lock:
+                return value(*args, **kwargs)
+
+        return synchronized
 
 
 class ReportSourceRecord(BaseModel):
@@ -204,6 +231,54 @@ def _domain_policy(spec: ResearchRunSpec, plan: ResearchPlan) -> DomainPolicy:
     )
 
 
+def _apply_planned_domain_review(
+    assessment: Any,
+    *,
+    source: EvidenceSource,
+    plan: ResearchPlan,
+) -> Any:
+    """Resolve only the review state for an explicitly planned and fetched domain.
+
+    The model's domain role does not change directness, independence, or conflict
+    risk.  It only supplies an auditable automatic review decision so an
+    autonomous report is not impossible for every publisher absent from a
+    hand-maintained allowlist.
+    """
+
+    if not assessment.needs_review:
+        return assessment
+    associated_query_ids = set(source.query_ids)
+    domain = source.registrable_domain.casefold()
+    matched_roles: set[str] = set()
+    for query in plan.queries:
+        if query.id not in associated_query_ids:
+            continue
+        planned_domains = {
+            registrable_domain(f"https://{planned.casefold().strip('.')}")
+            for planned in query.include_domains
+        }
+        if domain in planned_domains:
+            matched_roles.add(query.source_intent.value)
+    if not matched_roles:
+        return assessment
+    return assessment.model_copy(
+        update={
+            "classification_method": ClassificationMethod.MODEL_SUGGESTION,
+            "classification_confidence": min(
+                assessment.classification_confidence, 0.7
+            ),
+            "review_status": ReviewStatus.AUTO_CONFIRMED,
+            "needs_review": False,
+            "reasons": [
+                *assessment.reasons,
+                "publisher_domain_was_explicitly_scoped_by_the_research_plan",
+                f"planned_source_roles:{','.join(sorted(matched_roles))}",
+                "automatic_role_confirmation_does_not_establish_independence_or_truth",
+            ],
+        }
+    )
+
+
 def _assess_sources(
     *,
     spec: ResearchRunSpec,
@@ -240,6 +315,11 @@ def _assess_sources(
             ),
             policy,
             as_of=spec.as_of,
+        )
+        assessment = _apply_planned_domain_review(
+            assessment,
+            source=source,
+            plan=plan,
         )
         fingerprint = build_content_fingerprint(body_text or url)
         document = SourceDocument(
@@ -303,16 +383,73 @@ def _assess_sources(
     return records, assessments_by_url, artifact_value
 
 
-def _block_score(block: dict[str, Any], keywords: list[str]) -> tuple[int, int, str, int]:
+def _block_score(
+    block: dict[str, Any], keywords: list[str], identity_terms: list[str] | None = None
+) -> tuple[int, int, int, int, int, int, str, int]:
     text = str(block.get("text", ""))
     lowered = text.casefold()
     keyword_hits = sum(keyword.casefold() in lowered for keyword in keywords if keyword.strip())
+    identity_hits = sum(
+        term.casefold() in lowered for term in (identity_terms or []) if term.strip()
+    )
+    block_type = str(block.get("block_type", ""))
+    substance_score = {
+        "paragraph": 3,
+        "table_cell": 2,
+        "code": 2,
+        "list_item": 0,
+        "heading": 0,
+    }.get(block_type, 1)
     intents = set(block.get("intents", []))
     adversarial = int(bool(intents & {"counterevidence", "limitation", "change_history"}))
     assessment = block.get("source_assessment") or {}
     directness = assessment.get("evidence_directness")
     directness_score = {"primary": 3, "secondary": 2, "tertiary": 0}.get(directness, 1)
-    return (-keyword_hits, -adversarial, -directness_score, str(block.get("source_url", "")), int(block.get("sequence", 0)))
+    reviewed_score = int(
+        assessment.get("needs_review") is not True
+        and assessment.get("review_status") != ReviewStatus.PENDING.value
+    )
+    return (
+        -reviewed_score,
+        -identity_hits,
+        -substance_score,
+        -keyword_hits,
+        -directness_score,
+        -adversarial,
+        str(block.get("source_url", "")),
+        int(block.get("sequence", 0)),
+    )
+
+
+def _dimension_relevance_terms(dimension: Any) -> list[str]:
+    """Expand a small, auditable cross-language research vocabulary for lexical reranking."""
+
+    terms = list(dimension.keywords)
+    context = " ".join(
+        [
+            str(dimension.label),
+            str(dimension.research_goal),
+            *[str(item) for item in dimension.keywords],
+            *[str(query.text) for query in dimension.queries],
+        ]
+    ).casefold()
+    aliases = (
+        (("业绩", "财务结果"), ("financial results", "business results", "earnings", "quarterly results")),
+        (("投资者", "投资人"), ("investor relations", "investor communication")),
+        (("电话会议",), ("earnings call", "conference call", "transcript")),
+        (("风险",), ("risk factor", "risk factors")),
+        (("竞争",), ("competition", "competitor", "competitive")),
+        (("监管", "申报", "年报"), ("filing", "annual report", "20-f", "10-k")),
+        (("长鑫",), ("cxmt", "changxin memory", "changxin")),
+        (("股价", "股票价格"), ("share price", "stock price")),
+        (("上市",), ("ipo", "listing", "listed")),
+        (("市场份额",), ("market share",)),
+        (("产能",), ("capacity", "production capacity")),
+    )
+    for triggers, expansions in aliases:
+        if any(trigger in context for trigger in triggers):
+            terms.extend(expansions)
+    return list(dict.fromkeys(term for term in terms if term.strip()))
 
 
 def _select_evidence_blocks(
@@ -321,6 +458,7 @@ def _select_evidence_blocks(
     all_blocks: list[dict[str, Any]],
     assessments_by_url: dict[str, dict[str, Any]],
     limit_per_dimension: int,
+    identity_terms: list[str] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     selected: dict[str, list[dict[str, Any]]] = {}
     for dimension in plan.dimensions:
@@ -341,15 +479,28 @@ def _select_evidence_blocks(
                     "source_assessment": assessments_by_url.get(normalized_source_url, {}),
                 }
             )
-        candidates.sort(key=lambda item: _block_score(item, dimension.keywords))
+        relevance_terms = _dimension_relevance_terms(dimension)
+        candidates.sort(key=lambda item: _block_score(item, relevance_terms, identity_terms))
         chosen: list[dict[str, Any]] = []
         chosen_ids: set[str] = set()
+        chosen_texts: set[str] = set()
+        chosen_per_url: dict[str, int] = defaultdict(int)
+        max_blocks_per_url = max(2, min(4, limit_per_dimension // 4))
 
         def add(item: dict[str, Any]) -> None:
             block_id = str(item["id"])
-            if block_id not in chosen_ids and len(chosen) < limit_per_dimension:
+            source_url = str(item.get("source_url", ""))
+            normalized_text = " ".join(str(item.get("text", "")).casefold().split())
+            if (
+                block_id not in chosen_ids
+                and normalized_text not in chosen_texts
+                and len(chosen) < limit_per_dimension
+                and chosen_per_url[source_url] < max_blocks_per_url
+            ):
                 chosen.append(item)
                 chosen_ids.add(block_id)
+                chosen_texts.add(normalized_text)
+                chosen_per_url[source_url] += 1
 
         for required_intent in (
             "support",
@@ -391,6 +542,8 @@ def _model_call(
     policy_decision: dict[str, Any],
     max_tokens: int,
     parent_artifact_id: UUID | None = None,
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
+    progress_context: dict[str, Any] | None = None,
 ) -> tuple[StructuredModelResponse, UUID, UUID]:
     input_id, _, input_digest = store.save_json(
         task_id=task_id,
@@ -402,7 +555,14 @@ def _model_call(
     )
     prompt_hash = hashlib.sha256(system_prompt.encode("utf-8")).hexdigest()
     recoverable_codes = {"invalid_structured_response", "invalid_response_shape", "transport_error"}
+    context = dict(progress_context or {})
     for attempt in range(1, 3):
+        call_started = time.monotonic()
+        if progress_callback is not None:
+            progress_callback(
+                "model_call_started",
+                {**context, "purpose": purpose, "attempt": attempt},
+            )
         model_run_id = store.start_model_run(
             task_id=task_id,
             provider=provider.name,
@@ -421,6 +581,27 @@ def _model_call(
                 "reasoning_effort": getattr(provider, "reasoning_effort", None),
             },
         )
+        heartbeat_stop = threading.Event()
+        heartbeat_thread: threading.Thread | None = None
+        if progress_callback is not None:
+            def heartbeat() -> None:
+                while not heartbeat_stop.wait(spec.report_progress_heartbeat_seconds):
+                    progress_callback(
+                        "model_call_heartbeat",
+                        {
+                            **context,
+                            "purpose": purpose,
+                            "attempt": attempt,
+                            "elapsed_seconds": round(time.monotonic() - call_started, 3),
+                        },
+                    )
+
+            heartbeat_thread = threading.Thread(
+                target=heartbeat,
+                name=f"report-heartbeat-{purpose}",
+                daemon=True,
+            )
+            heartbeat_thread.start()
         try:
             response = provider.generate_json(
                 system_prompt=system_prompt,
@@ -446,6 +627,20 @@ def _model_call(
                 parent_artifact_id=input_id,
             )
         except ModelProviderError as error:
+            heartbeat_stop.set()
+            if heartbeat_thread is not None:
+                heartbeat_thread.join(timeout=1)
+            if progress_callback is not None:
+                progress_callback(
+                    "model_call_failed",
+                    {
+                        **context,
+                        "purpose": purpose,
+                        "attempt": attempt,
+                        "error_code": error.code,
+                        "elapsed_seconds": round(time.monotonic() - call_started, 3),
+                    },
+                )
             diagnostics = error.diagnostics or {}
             failure_id, _, _ = store.save_json(
                 task_id=task_id,
@@ -479,6 +674,10 @@ def _model_call(
             if attempt < 2 and error.code in recoverable_codes:
                 continue
             raise
+        finally:
+            heartbeat_stop.set()
+            if heartbeat_thread is not None and heartbeat_thread.is_alive():
+                heartbeat_thread.join(timeout=1)
         store.finish_model_run(
             task_id=task_id,
             model_run_id=model_run_id,
@@ -494,6 +693,18 @@ def _model_call(
             cost_basis=None,
             error_code=None,
         )
+        if progress_callback is not None:
+            progress_callback(
+                "model_call_completed",
+                {
+                    **context,
+                    "purpose": purpose,
+                    "attempt": attempt,
+                    "elapsed_seconds": round(time.monotonic() - call_started, 3),
+                    "input_tokens": response.input_tokens,
+                    "output_tokens": response.output_tokens,
+                },
+            )
         return response, input_id, output_id
     raise AssertionError("model retry loop exited without a response")
 
@@ -533,11 +744,18 @@ As of: {spec.as_of}. Target language: {spec.language}.
 Research dimension {dimension.id}: {dimension.label}
 Goal: {dimension.research_goal}
 Generate 1 to {spec.report_max_claims_per_dimension} candidate Claims only when directly supported.
+For a material Claim, cite two distinct publisher domains when the supplied blocks support the
+same atomic fact; if only one admissible source supports it, keep the Claim narrowly attributed.
 Use sequential external IDs starting at F4-A{external_id_start:03d}.
 Return exactly this top-level shape: schema_version, claims, generation_notes,
 omitted_uncertain_topics. Each Claim must contain external_id, statement,
 source_language_statement, claim_type, subject, temporal_scope, numeric_value, unit,
 billing_basis, qualifiers, materiality, model_confidence, status, evidence.
+For every quantitative Claim, billing_basis is the measurement basis (for example closing price,
+daily percentage change, year-over-year growth, market share, or annual billing); it is required
+even when the Claim is not about a subscription price.
+materiality must be exactly material|non_material. model_confidence must be a
+number from 0 to 1, never a label such as high, moderate, or low.
 claim_type is quantitative|capability|policy|retention|audit|limitation|conflict.
 Evidence relation is supports|refutes|qualifies|context. Copy complete block text.
 {feedback}Evidence blocks:
@@ -625,6 +843,11 @@ def _quality_validation(
         "source_assessment_present": bool(assessments) and all(assessments),
         "not_discovery_snippet": bool(cited),
         "not_low_quality_only": bool(admissible),
+        "no_pending_source_review": not any(
+            assessment.get("needs_review") is True
+            or assessment.get("review_status") == "pending"
+            for assessment in assessments
+        ),
         "policy_retention_has_primary_source": (
             candidate.claim_type not in {ClaimType.POLICY, ClaimType.RETENTION}
             or any(
@@ -683,6 +906,7 @@ def _repair_claim(
     policy_decision: dict[str, Any],
     dimension_id: str,
     repair_number: int,
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> tuple[GeneratedClaim | None, dict[str, Any]]:
     evidence_blocks = [blocks_by_id[str(item.block_id)] for item in candidate.evidence]
     input_value = {
@@ -696,6 +920,8 @@ def _repair_claim(
 {json.dumps(validation.get('failure_reasons', []), ensure_ascii=False)}
 Return exactly {{"claim": <complete Claim object>, "change_summary": [<short strings>]}}.
 Keep evidence, external_id, and status byte-for-byte/field-for-field unchanged.
+If qualifiers_grounded failed, remove or narrow only the unsupported qualifier text and record that
+change explicitly in change_summary; never change the immutable quote to make a qualifier pass.
 Original candidate:
 {json.dumps(candidate.model_dump(mode='json'), ensure_ascii=False, separators=(',', ':'))}
 Immutable evidence blocks:
@@ -715,6 +941,8 @@ Immutable evidence blocks:
         filename_stem=f"report-{dimension_id}-repair-{repair_number:02d}-{candidate.external_id}",
         policy_decision=policy_decision,
         max_tokens=12000,
+        progress_callback=progress_callback,
+        progress_context={"dimension_id": dimension_id, "claim_id": candidate.external_id},
     )
     audit = {"proposal": response.content, "evidence_immutable": False}
     try:
@@ -747,6 +975,7 @@ def _counter_review(
     store: Any,
     provider: LLMProvider,
     policy_decision: dict[str, Any],
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> tuple[GeneratedClaim | None, dict[str, Any]]:
     if not counter_blocks:
         return None, {
@@ -769,11 +998,16 @@ def _counter_review(
     }
     prompt = f"""Adversarially review this candidate Claim:
 {json.dumps(candidate.model_dump(mode='json'), ensure_ascii=False, separators=(',', ':'))}
-Return exactly: decision, revised_claim, rationale_summary, unresolved_questions.
+Return exactly: decision, revised_claim, rationale_summary, unresolved_questions, blocking_conflicts.
 decision must be uphold|qualify|refute|insufficient. revised_claim must be null for uphold or
 insufficient; for qualify/refute it must be a complete proposed Claim and may cite the original
 evidence plus supplied counterevidence using complete exact quotes.
-Counterevidence/limitation/change blocks:
+unresolved_questions is a JSON array of useful open questions or limitations. blocking_conflicts is
+a JSON array containing only material contradictions among the acquired sources that remain
+unreconciled and would make publication misleading. A future uncertainty, limitation already
+expressed in revised_claim, or a useful follow-up question is not a blocking conflict.
+Review context blocks (counterevidence, limitations, change history, plus bounded primary context
+when available):
 {json.dumps(packet, ensure_ascii=False, separators=(',', ':'))}
 """
     response, _, _ = _model_call(
@@ -790,13 +1024,26 @@ Counterevidence/limitation/change blocks:
         filename_stem=f"report-{dimension_id}-counter-{candidate.external_id}",
         policy_decision=policy_decision,
         max_tokens=12000,
+        progress_callback=progress_callback,
+        progress_context={"dimension_id": dimension_id, "claim_id": candidate.external_id},
     )
     value = response.content
     decision = str(value.get("decision", "")).lower()
+    unresolved_questions = value.get("unresolved_questions") or []
+    if isinstance(unresolved_questions, str):
+        unresolved_questions = [unresolved_questions]
+    elif not isinstance(unresolved_questions, list):
+        unresolved_questions = [str(unresolved_questions)]
+    blocking_conflicts = value.get("blocking_conflicts") or []
+    if isinstance(blocking_conflicts, str):
+        blocking_conflicts = [blocking_conflicts]
+    elif not isinstance(blocking_conflicts, list):
+        blocking_conflicts = [str(blocking_conflicts)]
     audit = {
         "decision": decision,
         "rationale_summary": value.get("rationale_summary"),
-        "unresolved_questions": value.get("unresolved_questions") or [],
+        "unresolved_questions": unresolved_questions,
+        "blocking_conflicts": blocking_conflicts,
         "supplied_block_ids": [item["block_id"] for item in packet],
     }
     if decision == "uphold":
@@ -859,6 +1106,7 @@ Counterevidence/limitation/change blocks:
             policy_decision=policy_decision,
             dimension_id=dimension_id,
             repair_number=1,
+            progress_callback=progress_callback,
         )
         audit["post_review_repair"] = repair_audit
         if repaired is not None:
@@ -888,6 +1136,7 @@ def _translation_review(
     store: Any,
     provider: LLMProvider,
     policy_decision: dict[str, Any],
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> tuple[GeneratedClaim | None, dict[str, Any]]:
     """Require a separately audited semantic-equivalence decision for translated Claims."""
 
@@ -936,6 +1185,8 @@ Evidence:
             filename_stem=f"report-{dimension_id}-translation-{candidate.external_id}-{attempt:02d}",
             policy_decision=policy_decision,
             max_tokens=8000,
+            progress_callback=progress_callback,
+            progress_context={"dimension_id": dimension_id, "claim_id": candidate.external_id},
         )
         value = response.content
         issue_codes = value.get("issue_codes") or []
@@ -1106,6 +1357,27 @@ def _claim_gap_records(audits: list[ClaimAuditRecord]) -> list[dict[str, Any]]:
     ]
 
 
+def _finalize_generation_gaps(
+    gaps: list[dict[str, Any]], audits: list[ClaimAuditRecord]
+) -> list[dict[str, Any]]:
+    """An invalid sibling output is nonblocking once its dimension has a verified Claim."""
+
+    accepted_dimension_ids = {
+        audit.dimension_id for audit in audits if audit.outcome == "accepted"
+    }
+    return [
+        {
+            **gap,
+            "blocking": (
+                False
+                if gap.get("dimension_id") in accepted_dimension_ids
+                else gap.get("blocking", True)
+            ),
+        }
+        for gap in gaps
+    ]
+
+
 def _conflict_gap_records(audits: list[ClaimAuditRecord]) -> list[dict[str, Any]]:
     """Keep semantically reviewed but still-open conflicts out of verified reports."""
 
@@ -1114,7 +1386,7 @@ def _conflict_gap_records(audits: list[ClaimAuditRecord]) -> list[dict[str, Any]
             "dimension_id": audit.dimension_id,
             "kind": "key_conflict_unresolved",
             "reason": "; ".join(
-                str(item) for item in (audit.counter_review or {}).get("unresolved_questions", [])
+                str(item) for item in (audit.counter_review or {}).get("blocking_conflicts", [])
             ),
             "blocking": True,
             "claim_id": (
@@ -1125,8 +1397,563 @@ def _conflict_gap_records(audits: list[ClaimAuditRecord]) -> list[dict[str, Any]
         }
         for audit in audits
         if (audit.counter_review or {}).get("decision") in {"qualify", "refute"}
-        and (audit.counter_review or {}).get("unresolved_questions")
+        and (audit.counter_review or {}).get("blocking_conflicts")
     ]
+
+
+def _deterministic_verbatim_claim(
+    *,
+    dimension_blocks: list[dict[str, Any]],
+    spec: ResearchRunSpec,
+    dimension_keywords: list[str],
+    external_id: str,
+) -> GeneratedClaim | None:
+    """Build one auditable fallback candidate without inventing or paraphrasing facts."""
+
+    subject_terms = list(
+        dict.fromkeys(
+            [
+                *spec.subject_entities,
+                *spec.required_document_identity_terms,
+            ]
+        )
+    )
+    if not subject_terms:
+        return None
+    for block in dimension_blocks:
+        text = str(block.get("text", "")).strip()
+        if len(text) < 20:
+            continue
+        segments = [
+            item.strip()
+            for item in re.split(r"(?<=[.!?。！？])\s+", text)
+            if len(item.strip()) >= 20
+        ]
+        candidates = segments or [text]
+        quote = next(
+            (
+                item
+                for item in candidates
+                if any(term.casefold() in item.casefold() for term in subject_terms if term.strip())
+            ),
+            None,
+        )
+        if quote is None:
+            continue
+        subject = next(
+            (
+                term
+                for term in subject_terms
+                if term.strip() and term.casefold() in quote.casefold()
+            ),
+            None,
+        )
+        if not subject:
+            continue
+        return GeneratedClaim(
+            external_id=external_id,
+            statement=quote,
+            source_language_statement=quote,
+            claim_type=ClaimType.CAPABILITY,
+            subject=subject,
+            qualifiers=[],
+            materiality="material",
+            model_confidence=0.5,
+            status="proposed",
+            evidence=[
+                {
+                    "block_id": block["id"],
+                    "exact_quote": quote,
+                    "relation": "supports",
+                }
+            ],
+        )
+    return None
+
+
+def _generation_failure_gap(
+    *,
+    dimension: Any,
+    validation_feedback: str | None,
+    last_normalized: dict[str, Any] | None,
+    explicit_evidence_abstention: bool,
+) -> dict[str, Any]:
+    if explicit_evidence_abstention:
+        payload = last_normalized or {}
+        return {
+            "dimension_id": dimension.id,
+            "kind": "claim_generation_abstained_no_supported_claim",
+            "reason": json.dumps(
+                {
+                    "generation_notes": payload.get("generation_notes", []),
+                    "omitted_uncertain_topics": payload.get(
+                        "omitted_uncertain_topics", []
+                    ),
+                },
+                ensure_ascii=False,
+            ),
+            "blocking": dimension.importance != "medium",
+        }
+    return {
+        "dimension_id": dimension.id,
+        "kind": "claim_generation_invalid_after_retry",
+        "reason": validation_feedback or "Claim generation failed validation.",
+        "blocking": True,
+    }
+
+
+@dataclass(slots=True)
+class _DimensionGenerationResult:
+    dimension: Any
+    batch: GeneratedClaimBatch | None
+    gaps: list[dict[str, Any]]
+
+
+def _generate_report_dimension(
+    *,
+    dimension: Any,
+    dimension_blocks: list[dict[str, Any]],
+    external_id_start: int,
+    spec: ResearchRunSpec,
+    store: Any,
+    task_id: UUID,
+    provider: LLMProvider,
+    policy_decision: dict[str, Any],
+    evidence_packet_id: UUID,
+    progress_callback: Callable[[str, dict[str, Any]], None] | None,
+) -> _DimensionGenerationResult:
+    gaps: list[dict[str, Any]] = []
+    if progress_callback is not None:
+        progress_callback(
+            "dimension_generation_started",
+            {
+                "dimension_id": dimension.id,
+                "dimension_label": dimension.label,
+                "block_count": len(dimension_blocks),
+            },
+        )
+    if not dimension_blocks:
+        gaps.append(
+            {
+                "dimension_id": dimension.id,
+                "kind": "no_report_evidence_packet",
+                "reason": "No replayable, bounded evidence block was suitable for Claim generation.",
+                "blocking": True,
+            }
+        )
+        return _DimensionGenerationResult(dimension=dimension, batch=None, gaps=gaps)
+
+    batch: GeneratedClaimBatch | None = None
+    validation_feedback: str | None = None
+    last_normalized: dict[str, Any] | None = None
+    last_repairs: list[str] = []
+    for generation_attempt in range(1, 3):
+        user_prompt, input_value = _claim_prompt(
+            spec=spec,
+            dimension=dimension,
+            blocks=dimension_blocks,
+            external_id_start=external_id_start,
+            validation_feedback=validation_feedback,
+        )
+        response, _, _ = _model_call(
+            task_id=task_id,
+            spec=spec,
+            store=store,
+            provider=provider,
+            purpose="research_dimension_claim_generation",
+            system_prompt=CLAIM_SYSTEM_PROMPT,
+            user_prompt=user_prompt,
+            input_value=input_value,
+            input_kind="research_claim_generation_input",
+            output_kind="research_claim_generation_model_output",
+            filename_stem=f"report-{dimension.id}-generation-{generation_attempt:02d}",
+            policy_decision=policy_decision,
+            max_tokens=12000,
+            parent_artifact_id=evidence_packet_id,
+            progress_callback=progress_callback,
+            progress_context={"dimension_id": dimension.id, "stage": "claim_generation"},
+        )
+        try:
+            normalized, repairs = normalize_model_payload(response.content)
+            last_normalized = normalized
+            last_repairs = repairs
+            repairs.extend(_anchor_missing_evidence_block_ids(normalized, dimension_blocks))
+            claims = normalized.get("claims", [])
+            for offset, claim in enumerate(claims):
+                expected_id = f"F4-A{external_id_start + offset:03d}"
+                if claim.get("external_id") != expected_id:
+                    claim["external_id"] = expected_id
+                    repairs.append(f"claims.{offset}.external_id:deterministic_assignment")
+            batch = GeneratedClaimBatch.model_validate(normalized)
+            if len(batch.claims) > spec.report_max_claims_per_dimension:
+                raise ValueError("model returned more Claims than the dimension limit")
+            if repairs:
+                store.save_json(
+                    task_id=task_id,
+                    artifact_kind="research_claim_generation_normalization",
+                    filename=f"report-{dimension.id}-generation-{generation_attempt:02d}-normalization.json",
+                    value={"repairs": repairs, "normalized_payload": normalized},
+                    sensitivity=spec.sensitivity,
+                    parent_artifact_id=evidence_packet_id,
+                )
+        except (ValidationError, ValueError) as error:
+            validation_feedback = str(error)[:1600]
+            batch = None
+            continue
+        break
+
+    if batch is None:
+        valid_claims: list[GeneratedClaim] = []
+        invalid_claims: list[dict[str, Any]] = []
+        if last_normalized is not None:
+            for claim_index, raw_claim in enumerate(last_normalized.get("claims", [])):
+                if not isinstance(raw_claim, dict):
+                    invalid_claims.append(
+                        {"claim_index": claim_index, "error": "claim is not an object"}
+                    )
+                    continue
+                candidate_value = dict(raw_claim)
+                candidate_value["external_id"] = (
+                    f"F4-A{external_id_start + len(valid_claims):03d}"
+                )
+                try:
+                    valid_claims.append(GeneratedClaim.model_validate(candidate_value))
+                except ValidationError as error:
+                    invalid_claims.append(
+                        {"claim_index": claim_index, "error": str(error)[:1600]}
+                    )
+        if valid_claims:
+            batch = GeneratedClaimBatch(
+                schema_version=str(last_normalized.get("schema_version", "0.1.0")),
+                claims=valid_claims,
+                generation_notes=last_normalized.get("generation_notes", []),
+                omitted_uncertain_topics=last_normalized.get("omitted_uncertain_topics", []),
+            )
+            store.save_json(
+                task_id=task_id,
+                artifact_kind="research_claim_generation_partial_recovery",
+                filename=f"report-{dimension.id}-generation-partial-recovery.json",
+                value={
+                    "repairs": last_repairs,
+                    "valid_claim_count": len(valid_claims),
+                    "invalid_claims": invalid_claims,
+                    "policy": "retain individually valid claims and audit rejected siblings",
+                },
+                sensitivity=spec.sensitivity,
+                parent_artifact_id=evidence_packet_id,
+            )
+            gaps.append(
+                {
+                    "dimension_id": dimension.id,
+                    "kind": "claim_generation_partial_invalid",
+                    "reason": json.dumps(invalid_claims, ensure_ascii=False),
+                    "blocking": True,
+                }
+            )
+
+    explicit_evidence_abstention = bool(
+        last_normalized is not None
+        and isinstance(last_normalized.get("claims"), list)
+        and not last_normalized.get("claims")
+    )
+    if batch is None and not explicit_evidence_abstention:
+        fallback_claim = _deterministic_verbatim_claim(
+            dimension_blocks=dimension_blocks,
+            spec=spec,
+            dimension_keywords=dimension.keywords,
+            external_id=f"F4-A{external_id_start:03d}",
+        )
+        if fallback_claim is not None:
+            batch = GeneratedClaimBatch(
+                claims=[fallback_claim],
+                generation_notes=[
+                    "deterministic verbatim fallback used after model generation returned no valid Claim"
+                ],
+                omitted_uncertain_topics=[],
+            )
+            store.save_json(
+                task_id=task_id,
+                artifact_kind="research_claim_generation_deterministic_fallback",
+                filename=f"report-{dimension.id}-generation-deterministic-fallback.json",
+                value={
+                    "reason": validation_feedback or "model returned no valid Claim",
+                    "policy": "verbatim evidence candidate; normal gates and reviews still required",
+                    "claim": fallback_claim.model_dump(mode="json"),
+                },
+                sensitivity=spec.sensitivity,
+                parent_artifact_id=evidence_packet_id,
+            )
+    if batch is None:
+        gaps.append(
+            _generation_failure_gap(
+                dimension=dimension,
+                validation_feedback=validation_feedback,
+                last_normalized=last_normalized,
+                explicit_evidence_abstention=explicit_evidence_abstention,
+            )
+        )
+    if progress_callback is not None:
+        progress_callback(
+            "dimension_generation_completed",
+            {
+                "dimension_id": dimension.id,
+                "claim_count": len(batch.claims) if batch is not None else 0,
+                "gap_count": len(gaps),
+            },
+        )
+    return _DimensionGenerationResult(dimension=dimension, batch=batch, gaps=gaps)
+
+
+def _audit_report_claim(
+    *,
+    dimension: Any,
+    dimension_blocks: list[dict[str, Any]],
+    original: GeneratedClaim,
+    blocks_by_id: dict[str, dict[str, Any]],
+    spec: ResearchRunSpec,
+    store: Any,
+    task_id: UUID,
+    provider: LLMProvider,
+    policy_decision: dict[str, Any],
+    progress_callback: Callable[[str, dict[str, Any]], None] | None,
+) -> ClaimAuditRecord:
+    if progress_callback is not None:
+        progress_callback(
+            "claim_audit_started",
+            {"dimension_id": dimension.id, "claim_id": original.external_id},
+        )
+    candidate = original
+    revisions: list[dict[str, Any]] = []
+    validation = validate_candidate(
+        candidate,
+        blocks_by_id,
+        lambda artifact_id: store.load_artifact_bytes(task_id, artifact_id),
+    )
+    validation = _quality_validation(candidate, validation, blocks_by_id)
+    for repair_number in range(1, spec.report_claim_repair_attempts + 1):
+        if validation["gate_status"] in {"passed", "rejected"}:
+            break
+        revised, repair_audit = _repair_claim(
+            candidate=candidate,
+            validation=validation,
+            blocks_by_id=blocks_by_id,
+            task_id=task_id,
+            spec=spec,
+            store=store,
+            provider=provider,
+            policy_decision=policy_decision,
+            dimension_id=dimension.id,
+            repair_number=repair_number,
+            progress_callback=progress_callback,
+        )
+        revisions.append(
+            {
+                "revision_number": repair_number,
+                "from_candidate": candidate.model_dump(mode="json"),
+                **repair_audit,
+            }
+        )
+        if revised is None:
+            break
+        candidate = revised
+        validation = validate_candidate(
+            candidate,
+            blocks_by_id,
+            lambda artifact_id: store.load_artifact_bytes(task_id, artifact_id),
+        )
+        validation = _quality_validation(candidate, validation, blocks_by_id)
+        revisions[-1]["revalidation"] = validation
+    if validation["gate_status"] != "passed":
+        result = ClaimAuditRecord(
+            dimension_id=dimension.id,
+            original_candidate=original.model_dump(mode="json"),
+            revisions=revisions,
+            grounding_validation=validation,
+            outcome=("repair_exhausted" if validation["gate_status"] == "repair" else "rejected"),
+        )
+    else:
+        counter_blocks = [
+            block
+            for block in dimension_blocks
+            if set(block.get("intents", []))
+            & {"counterevidence", "limitation", "change_history"}
+        ]
+        primary_context_blocks = [
+            block
+            for block in dimension_blocks
+            if (block.get("source_assessment") or {}).get("evidence_directness")
+            == EvidenceDirectness.PRIMARY.value
+            and block not in counter_blocks
+        ][:3]
+        reviewed_candidate, counter_audit = _counter_review(
+            candidate=candidate,
+            dimension_id=dimension.id,
+            counter_blocks=[*counter_blocks, *primary_context_blocks],
+            blocks_by_id=blocks_by_id,
+            task_id=task_id,
+            spec=spec,
+            store=store,
+            provider=provider,
+            policy_decision=policy_decision,
+            progress_callback=progress_callback,
+        )
+        if reviewed_candidate is None:
+            result = ClaimAuditRecord(
+                dimension_id=dimension.id,
+                original_candidate=original.model_dump(mode="json"),
+                revisions=revisions,
+                grounding_validation=validation,
+                counter_review=counter_audit,
+                outcome="counter_review_failed",
+            )
+        else:
+            final_validation = validate_candidate(
+                reviewed_candidate,
+                blocks_by_id,
+                lambda artifact_id: store.load_artifact_bytes(task_id, artifact_id),
+            )
+            final_validation = _quality_validation(
+                reviewed_candidate, final_validation, blocks_by_id
+            )
+            if final_validation["gate_status"] != "passed":
+                counter_audit["final_validation"] = final_validation
+                result = ClaimAuditRecord(
+                    dimension_id=dimension.id,
+                    original_candidate=original.model_dump(mode="json"),
+                    revisions=revisions,
+                    grounding_validation=final_validation,
+                    counter_review=counter_audit,
+                    outcome="counter_review_failed",
+                )
+            else:
+                translated_candidate, translation_audit = _translation_review(
+                    candidate=reviewed_candidate,
+                    dimension_id=dimension.id,
+                    blocks_by_id=blocks_by_id,
+                    task_id=task_id,
+                    spec=spec,
+                    store=store,
+                    provider=provider,
+                    policy_decision=policy_decision,
+                    progress_callback=progress_callback,
+                )
+                if translated_candidate is None:
+                    result = ClaimAuditRecord(
+                        dimension_id=dimension.id,
+                        original_candidate=original.model_dump(mode="json"),
+                        revisions=revisions,
+                        grounding_validation=final_validation,
+                        counter_review=counter_audit,
+                        translation_review=translation_audit,
+                        outcome="translation_review_failed",
+                    )
+                else:
+                    result = ClaimAuditRecord(
+                        dimension_id=dimension.id,
+                        original_candidate=original.model_dump(mode="json"),
+                        revisions=revisions,
+                        final_candidate=translated_candidate.model_dump(mode="json"),
+                        grounding_validation=final_validation,
+                        counter_review=counter_audit,
+                        translation_review=translation_audit,
+                        outcome="accepted",
+                        confidence=_confidence(
+                            reviewed_candidate, final_validation, blocks_by_id
+                        ),
+                    )
+    if progress_callback is not None:
+        progress_callback(
+            "claim_audit_completed",
+            {
+                "dimension_id": dimension.id,
+                "claim_id": original.external_id,
+                "outcome": result.outcome,
+            },
+        )
+    return result
+
+
+def _run_parallel_report_dimensions(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    packets: dict[str, list[dict[str, Any]]],
+    blocks_by_id: dict[str, dict[str, Any]],
+    store: Any,
+    task_id: UUID,
+    provider: LLMProvider,
+    policy_decision: dict[str, Any],
+    evidence_packet_id: UUID,
+    progress_callback: Callable[[str, dict[str, Any]], None],
+) -> tuple[list[ClaimAuditRecord], list[dict[str, Any]]]:
+    worker_count = min(spec.report_max_parallel_dimensions, len(plan.dimensions))
+    generation_by_dimension: dict[str, _DimensionGenerationResult] = {}
+    with ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="report-generate") as pool:
+        futures = {
+            pool.submit(
+                _generate_report_dimension,
+                dimension=dimension,
+                dimension_blocks=packets.get(dimension.id, []),
+                external_id_start=(index * spec.report_max_claims_per_dimension) + 1,
+                spec=spec,
+                store=store,
+                task_id=task_id,
+                provider=provider,
+                policy_decision=policy_decision,
+                evidence_packet_id=evidence_packet_id,
+                progress_callback=progress_callback,
+            ): dimension.id
+            for index, dimension in enumerate(plan.dimensions)
+        }
+        for future in as_completed(futures):
+            result = future.result()
+            generation_by_dimension[result.dimension.id] = result
+
+    ordered_generations = [generation_by_dimension[item.id] for item in plan.dimensions]
+    gaps = [gap for item in ordered_generations for gap in item.gaps]
+    claim_jobs = [
+        (item.dimension, candidate)
+        for item in ordered_generations
+        if item.batch is not None
+        for candidate in item.batch.claims
+    ]
+    audits_by_id: dict[str, ClaimAuditRecord] = {}
+    if claim_jobs:
+        with ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="report-audit") as pool:
+            futures = {
+                pool.submit(
+                    _audit_report_claim,
+                    dimension=dimension,
+                    dimension_blocks=packets.get(dimension.id, []),
+                    original=candidate,
+                    blocks_by_id=blocks_by_id,
+                    spec=spec,
+                    store=store,
+                    task_id=task_id,
+                    provider=provider,
+                    policy_decision=policy_decision,
+                    progress_callback=progress_callback,
+                ): candidate.external_id
+                for dimension, candidate in claim_jobs
+            }
+            for future in as_completed(futures):
+                audit = future.result()
+                external_id = (
+                    audit.final_candidate or audit.original_candidate
+                ).get("external_id", futures[future])
+                audits_by_id[str(external_id)] = audit
+    audits = [audits_by_id[candidate.external_id] for _, candidate in claim_jobs]
+    for dimension in plan.dimensions:
+        dimension_audits = [item for item in audits if item.dimension_id == dimension.id]
+        progress_callback(
+            "dimension_completed",
+            {
+                "dimension_id": dimension.id,
+                "accepted_claim_count": sum(item.outcome == "accepted" for item in dimension_audits),
+                "rejected_claim_count": sum(item.outcome != "accepted" for item in dimension_audits),
+            },
+        )
+    return audits, gaps
 
 
 def run_report_closure(
@@ -1140,9 +1967,46 @@ def run_report_closure(
     task_id: UUID,
     provider: LLMProvider,
     parent_artifact_id: UUID,
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> ReportClosureResult:
     """Run the bounded report loop without silently promoting or dropping failed Claims."""
 
+    if spec.report_max_parallel_dimensions > 0 and not isinstance(store, _SynchronizedStore):
+        store = _SynchronizedStore(store)
+    report_started = time.monotonic()
+    progress_lock = threading.Lock()
+    progress_sequence = 0
+
+    def emit_progress(phase: str, detail: dict[str, Any] | None = None) -> None:
+        nonlocal progress_sequence
+        with progress_lock:
+            progress_sequence += 1
+            payload = {
+                "sequence": progress_sequence,
+                "phase": phase,
+                "elapsed_seconds": round(time.monotonic() - report_started, 3),
+                **(detail or {}),
+            }
+            store.append_event(
+                task_id,
+                "research.report.progress",
+                "research-controller",
+                payload,
+            )
+            if progress_callback is not None:
+                try:
+                    progress_callback(phase, payload)
+                except Exception:
+                    # UI/logging callbacks cannot invalidate research artifacts.
+                    pass
+
+    emit_progress(
+        "report_started",
+        {
+            "dimension_count": len(plan.dimensions),
+            "max_parallel_dimensions": spec.report_max_parallel_dimensions,
+        },
+    )
     sensitivity = Sensitivity(spec.sensitivity)
     decision = decide_model_access(
         ModelAccessRequest(
@@ -1180,6 +2044,7 @@ def run_report_closure(
         all_blocks=all_blocks,
         assessments_by_url=assessments_by_url,
         limit_per_dimension=spec.report_max_blocks_per_dimension,
+        identity_terms=[*spec.subject_entities, *spec.required_document_identity_terms],
     )
     evidence_packet_value = {
         "schema_version": "0.1.0",
@@ -1208,14 +2073,45 @@ def run_report_closure(
         sensitivity=spec.sensitivity,
         parent_artifact_id=source_quality_id,
     )
+    emit_progress(
+        "evidence_packet_ready",
+        {
+            "dimension_count": len(packets),
+            "block_count": sum(len(items) for items in packets.values()),
+        },
+    )
     blocks_by_id: dict[str, dict[str, Any]] = {
         str(block["id"]): block for blocks in packets.values() for block in blocks
     }
     audits: list[ClaimAuditRecord] = []
     next_external_id = 1
     generation_gaps: list[dict[str, Any]] = []
-    for dimension in plan.dimensions:
+    dimensions_to_process = plan.dimensions
+    if spec.report_max_parallel_dimensions > 0:
+        audits, generation_gaps = _run_parallel_report_dimensions(
+            spec=spec,
+            plan=plan,
+            packets=packets,
+            blocks_by_id=blocks_by_id,
+            store=store,
+            task_id=task_id,
+            provider=provider,
+            policy_decision=policy_decision,
+            evidence_packet_id=evidence_packet_id,
+            progress_callback=emit_progress,
+        )
+        dimensions_to_process = []
+    for dimension in dimensions_to_process:
+        dimension_started = time.monotonic()
         dimension_blocks = packets.get(dimension.id, [])
+        emit_progress(
+            "dimension_started",
+            {
+                "dimension_id": dimension.id,
+                "dimension_label": dimension.label,
+                "block_count": len(dimension_blocks),
+            },
+        )
         if not dimension_blocks:
             generation_gaps.append(
                 {
@@ -1228,6 +2124,8 @@ def run_report_closure(
             continue
         batch: GeneratedClaimBatch | None = None
         validation_feedback: str | None = None
+        last_normalized: dict[str, Any] | None = None
+        last_repairs: list[str] = []
         for generation_attempt in range(1, 3):
             user_prompt, input_value = _claim_prompt(
                 spec=spec,
@@ -1251,9 +2149,16 @@ def run_report_closure(
                 policy_decision=policy_decision,
                 max_tokens=12000,
                 parent_artifact_id=evidence_packet_id,
+                progress_callback=emit_progress,
+                progress_context={
+                    "dimension_id": dimension.id,
+                    "stage": "claim_generation",
+                },
             )
             try:
                 normalized, repairs = normalize_model_payload(response.content)
+                last_normalized = normalized
+                last_repairs = repairs
                 repairs.extend(
                     _anchor_missing_evidence_block_ids(normalized, dimension_blocks)
                 )
@@ -1281,13 +2186,96 @@ def run_report_closure(
                 continue
             break
         if batch is None:
-            generation_gaps.append(
-                {
-                    "dimension_id": dimension.id,
-                    "kind": "claim_generation_invalid_after_retry",
-                    "reason": validation_feedback or "Claim generation failed validation.",
-                    "blocking": True,
+            valid_claims: list[GeneratedClaim] = []
+            invalid_claims: list[dict[str, Any]] = []
+            if last_normalized is not None:
+                for claim_index, raw_claim in enumerate(last_normalized.get("claims", [])):
+                    if not isinstance(raw_claim, dict):
+                        invalid_claims.append(
+                            {"claim_index": claim_index, "error": "claim is not an object"}
+                        )
+                        continue
+                    candidate_value = dict(raw_claim)
+                    candidate_value["external_id"] = (
+                        f"F4-A{next_external_id + len(valid_claims):03d}"
+                    )
+                    try:
+                        valid_claims.append(GeneratedClaim.model_validate(candidate_value))
+                    except ValidationError as error:
+                        invalid_claims.append(
+                            {"claim_index": claim_index, "error": str(error)[:1600]}
+                        )
+            if valid_claims:
+                batch = GeneratedClaimBatch(
+                    schema_version=str(last_normalized.get("schema_version", "0.1.0")),
+                    claims=valid_claims,
+                    generation_notes=last_normalized.get("generation_notes", []),
+                    omitted_uncertain_topics=last_normalized.get(
+                        "omitted_uncertain_topics", []
+                    ),
+                )
+                recovery_value = {
+                    "repairs": last_repairs,
+                    "valid_claim_count": len(valid_claims),
+                    "invalid_claims": invalid_claims,
+                    "policy": "retain individually valid claims and audit rejected siblings",
                 }
+                store.save_json(
+                    task_id=task_id,
+                    artifact_kind="research_claim_generation_partial_recovery",
+                    filename=f"report-{dimension.id}-generation-partial-recovery.json",
+                    value=recovery_value,
+                    sensitivity=spec.sensitivity,
+                    parent_artifact_id=evidence_packet_id,
+                )
+                generation_gaps.append(
+                    {
+                        "dimension_id": dimension.id,
+                        "kind": "claim_generation_partial_invalid",
+                        "reason": json.dumps(invalid_claims, ensure_ascii=False),
+                        "blocking": True,
+                    }
+                )
+        explicit_evidence_abstention = bool(
+            last_normalized is not None
+            and isinstance(last_normalized.get("claims"), list)
+            and not last_normalized.get("claims")
+        )
+        if batch is None and not explicit_evidence_abstention:
+            fallback_claim = _deterministic_verbatim_claim(
+                dimension_blocks=dimension_blocks,
+                spec=spec,
+                dimension_keywords=dimension.keywords,
+                external_id=f"F4-A{next_external_id:03d}",
+            )
+            if fallback_claim is not None:
+                batch = GeneratedClaimBatch(
+                    claims=[fallback_claim],
+                    generation_notes=[
+                        "deterministic verbatim fallback used after model generation returned no valid Claim"
+                    ],
+                    omitted_uncertain_topics=[],
+                )
+                store.save_json(
+                    task_id=task_id,
+                    artifact_kind="research_claim_generation_deterministic_fallback",
+                    filename=f"report-{dimension.id}-generation-deterministic-fallback.json",
+                    value={
+                        "reason": validation_feedback or "model returned no valid Claim",
+                        "policy": "verbatim evidence candidate; normal gates and reviews still required",
+                        "claim": fallback_claim.model_dump(mode="json"),
+                    },
+                    sensitivity=spec.sensitivity,
+                    parent_artifact_id=evidence_packet_id,
+                )
+        if batch is None:
+            generation_gaps.append(
+                _generation_failure_gap(
+                    dimension=dimension,
+                    validation_feedback=validation_feedback,
+                    last_normalized=last_normalized,
+                    explicit_evidence_abstention=explicit_evidence_abstention,
+                )
             )
             continue
         next_external_id += len(batch.claims)
@@ -1316,6 +2304,7 @@ def run_report_closure(
                     policy_decision=policy_decision,
                     dimension_id=dimension.id,
                     repair_number=repair_number,
+                    progress_callback=emit_progress,
                 )
                 revisions.append(
                     {
@@ -1353,16 +2342,25 @@ def run_report_closure(
                 if set(block.get("intents", []))
                 & {"counterevidence", "limitation", "change_history"}
             ]
+            primary_context_blocks = [
+                block
+                for block in dimension_blocks
+                if (block.get("source_assessment") or {}).get("evidence_directness")
+                == EvidenceDirectness.PRIMARY.value
+                and block not in counter_blocks
+            ][:3]
+            review_blocks = [*counter_blocks, *primary_context_blocks]
             reviewed_candidate, counter_audit = _counter_review(
                 candidate=candidate,
                 dimension_id=dimension.id,
-                counter_blocks=counter_blocks,
+                counter_blocks=review_blocks,
                 blocks_by_id=blocks_by_id,
                 task_id=task_id,
                 spec=spec,
                 store=store,
                 provider=provider,
                 policy_decision=policy_decision,
+                progress_callback=emit_progress,
             )
             if reviewed_candidate is None:
                 audits.append(
@@ -1406,6 +2404,7 @@ def run_report_closure(
                 store=store,
                 provider=provider,
                 policy_decision=policy_decision,
+                progress_callback=emit_progress,
             )
             if translated_candidate is None:
                 audits.append(
@@ -1433,6 +2432,23 @@ def run_report_closure(
                     confidence=_confidence(reviewed_candidate, final_validation, blocks_by_id),
                 )
             )
+        emit_progress(
+            "dimension_completed",
+            {
+                "dimension_id": dimension.id,
+                "accepted_claim_count": sum(
+                    item.outcome == "accepted" and item.dimension_id == dimension.id
+                    for item in audits
+                ),
+                "rejected_claim_count": sum(
+                    item.outcome != "accepted" and item.dimension_id == dimension.id
+                    for item in audits
+                ),
+                "elapsed_seconds_dimension": round(
+                    time.monotonic() - dimension_started, 3
+                ),
+            },
+        )
     claim_audit_id, _, _ = store.save_json(
         task_id=task_id,
         artifact_kind="research_claim_audit",
@@ -1466,6 +2482,7 @@ def run_report_closure(
         for gap in item.gaps
         if gap.blocking
     ]
+    generation_gaps = _finalize_generation_gaps(generation_gaps, audits)
     claim_gaps = _claim_gap_records(audits)
     conflict_gaps = _conflict_gap_records(audits)
     unresolved = [*acquisition_gaps, *generation_gaps, *claim_gaps, *conflict_gaps]
@@ -1590,6 +2607,14 @@ def run_report_closure(
             "closure_artifact_id": str(closure_id),
         },
     )
+    emit_progress(
+        "report_completed",
+        {
+            "status": status,
+            "accepted_claim_count": len(accepted),
+            "rejected_claim_count": len(rejected),
+        },
+    )
     return ReportClosureResult(
         status=status,
         accepted_claim_count=len(accepted),
@@ -1611,6 +2636,11 @@ def _retry_parser() -> argparse.ArgumentParser:
     parser.add_argument("--task-id", type=UUID, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--claim-repair-attempts", type=int, choices=(0, 1, 2))
+    parser.add_argument(
+        "--use-latest-gate-reassessment",
+        action="store_true",
+        help="Use the latest task-scoped corrected gate reassessment for report publication status.",
+    )
     return parser
 
 
@@ -1632,6 +2662,18 @@ def main() -> int:
                 update={"report_claim_repair_attempts": args.claim_repair_attempts}
             )
         controller_report = ResearchRunReport.model_validate(report_values[-1])
+        report_stop_decision = controller_report.stop_decision
+        gate_reassessment_artifact_id: str | None = None
+        if args.use_latest_gate_reassessment:
+            reassessments = store.load_json_artifacts(
+                args.task_id, "research_corrected_gate_reassessment"
+            )
+            if not reassessments:
+                raise ValueError("task does not contain a corrected gate reassessment")
+            report_stop_decision = StopDecision.model_validate(
+                reassessments[-1]["stop_decision"]
+            )
+            gate_reassessment_artifact_id = "latest:research_corrected_gate_reassessment"
         provider = DeepSeekProvider(
             api_key=os.environ["DEEPSEEK_API_KEY"],
             base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
@@ -1653,19 +2695,32 @@ def main() -> int:
                 "model": spec.model,
                 "thinking_enabled": True,
                 "reasoning_effort": "high",
+                "gate_reassessment_artifact_id": gate_reassessment_artifact_id,
             },
         )
         try:
+            def cli_progress(phase: str, payload: dict[str, Any]) -> None:
+                print(
+                    json.dumps(
+                        {"event": "research.report.progress", "phase": phase, **payload},
+                        ensure_ascii=False,
+                        default=str,
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
+
             result = run_report_closure(
                 spec=spec,
                 plan=controller_report.plan,
                 evidence_sources=controller_report.evidence_sources,
                 coverage=controller_report.dimension_coverage,
-                stop_decision=controller_report.stop_decision,
+                stop_decision=report_stop_decision,
                 store=store,
                 task_id=args.task_id,
                 provider=provider,
                 parent_artifact_id=controller_report.plan_artifact_id,
+                progress_callback=cli_progress,
             )
         except Exception as error:
             store.append_event(
@@ -1689,6 +2744,7 @@ def main() -> int:
             "closure_artifact_id": str(result.closure_artifact_id),
             "final_report_json_artifact_id": str(result.final_report_json_artifact_id),
             "final_report_markdown_artifact_id": str(result.final_report_markdown_artifact_id),
+            "gate_reassessment_artifact_id": gate_reassessment_artifact_id,
         }
         store.save_json(
             task_id=args.task_id,

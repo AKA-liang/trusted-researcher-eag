@@ -6,6 +6,7 @@ from abc import ABC, abstractmethod
 import re
 from time import perf_counter
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -101,6 +102,13 @@ def candidate(
     try:
         normalized_url = normalize_url(url)
     except ValueError:
+        return None
+    host = (urlsplit(normalized_url).hostname or "").casefold().rstrip(".")
+    if query.include_domains and not any(
+        host == domain or host.endswith(f".{domain}") for domain in query.include_domains
+    ):
+        return None
+    if any(host == domain or host.endswith(f".{domain}") for domain in query.exclude_domains):
         return None
     return CandidateSource(
         query_id=query.id,

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import re
+import threading
+import time
 from datetime import date
 from typing import Any
 from uuid import UUID, uuid4
@@ -25,12 +27,25 @@ from trusted_researcher.research_controller.reporting import (
     ClaimAuditRecord,
     _anchor_missing_evidence_block_ids,
     _claim_gap_records,
+    _finalize_generation_gaps,
     _conflict_gap_records,
+    _deterministic_verbatim_claim,
+    _dimension_relevance_terms,
+    _generation_failure_gap,
     _model_call,
+    _apply_planned_domain_review,
+    _block_score,
     _quality_validation,
     _restore_truncated_quotes_for_known_blocks,
     _translation_review,
     run_report_closure,
+)
+from trusted_researcher.source_quality.classification import classify_source
+from trusted_researcher.source_quality.contracts import (
+    DomainPolicy,
+    ReviewStatus,
+    SourceAccessStatus,
+    SourceObservation,
 )
 
 
@@ -106,8 +121,16 @@ class ClosureProvider:
 
     def __init__(self, block: dict[str, Any]) -> None:
         self.block = block
+        self._activity_lock = threading.Lock()
+        self.active_calls = 0
+        self.max_active_calls = 0
 
     def generate_json(self, *, user_prompt: str, **_: Any) -> StructuredModelResponse:
+        with self._activity_lock:
+            self.active_calls += 1
+            self.max_active_calls = max(self.max_active_calls, self.active_calls)
+        # Make overlapping calls observable without materially slowing the suite.
+        time.sleep(0.02)
         if user_prompt.startswith("Verify target-language"):
             content = {
                 "equivalent": True,
@@ -154,21 +177,25 @@ class ClosureProvider:
                 "generation_notes": [],
                 "omitted_uncertain_topics": [],
             }
-        return StructuredModelResponse(
-            content=content,
-            model=self.model,
-            request_id="test-request",
-            latency_ms=1.0,
-            input_tokens=10,
-            prompt_cache_hit_tokens=0,
-            prompt_cache_miss_tokens=10,
-            output_tokens=20,
-            total_tokens=30,
-            finish_reason="stop",
-            thinking_enabled=True,
-            reasoning_effort="high",
-            reasoning_character_count=20,
-        )
+        try:
+            return StructuredModelResponse(
+                content=content,
+                model=self.model,
+                request_id="test-request",
+                latency_ms=1.0,
+                input_tokens=10,
+                prompt_cache_hit_tokens=0,
+                prompt_cache_miss_tokens=10,
+                output_tokens=20,
+                total_tokens=30,
+                finish_reason="stop",
+                thinking_enabled=True,
+                reasoning_effort="high",
+                reasoning_character_count=20,
+            )
+        finally:
+            with self._activity_lock:
+                self.active_calls -= 1
 
 
 def test_structured_model_call_retries_and_preserves_invalid_output_audit() -> None:
@@ -237,6 +264,62 @@ def test_structured_model_call_retries_and_preserves_invalid_output_audit() -> N
     assert provider.calls == 2
     assert store.model_run_count == 2
     assert "test_output_failure" in store.kinds
+
+
+def test_model_call_emits_heartbeats_while_provider_is_still_working() -> None:
+    store = MemoryStore([])
+    progress_events: list[dict[str, Any]] = []
+
+    class SlowProvider:
+        name = "deepseek"
+        model = "deepseek-v4-pro"
+        thinking_enabled = True
+        reasoning_effort = "high"
+
+        def generate_json(self, **_: Any) -> StructuredModelResponse:
+            time.sleep(0.05)
+            return StructuredModelResponse(
+                content={"ok": True},
+                model=self.model,
+                request_id="slow-success",
+                latency_ms=50.0,
+                input_tokens=5,
+                prompt_cache_hit_tokens=0,
+                prompt_cache_miss_tokens=5,
+                output_tokens=5,
+                total_tokens=10,
+                finish_reason="stop",
+            )
+
+    spec = ResearchRunSpec(
+        question="Does a slow report call remain observable?",
+        minimum_dimensions=2,
+        maximum_dimensions=2,
+        maximum_queries=8,
+    ).model_copy(update={"report_progress_heartbeat_seconds": 0.01})
+    _model_call(
+        task_id=uuid4(),
+        spec=spec,
+        store=store,
+        provider=SlowProvider(),
+        purpose="test_heartbeat",
+        system_prompt="Return JSON.",
+        user_prompt="Test.",
+        input_value={"test": True},
+        input_kind="test_input",
+        output_kind="test_output",
+        filename_stem="test-heartbeat",
+        policy_decision={"allowed": True},
+        max_tokens=100,
+        progress_callback=lambda phase, payload: progress_events.append(
+            {"phase": phase, **payload}
+        ),
+    )
+
+    phases = [event["phase"] for event in progress_events]
+    assert phases[0] == "model_call_started"
+    assert "model_call_heartbeat" in phases
+    assert phases[-1] == "model_call_completed"
 
 
 def test_missing_block_id_is_reanchored_only_by_unique_complete_quote() -> None:
@@ -330,6 +413,184 @@ def test_policy_claim_cannot_publish_from_unknown_secondary_mirror_alone() -> No
     assert not result["source_quality_checks"]["policy_retention_has_primary_source"]
 
 
+def test_material_claim_cannot_publish_while_its_only_source_needs_review() -> None:
+    candidate = GeneratedClaim.model_validate(
+        {
+            "external_id": "F4-A002",
+            "statement": "该未知发布者声称存在竞争冲击。",
+            "source_language_statement": "The unknown publisher claims a competitive impact.",
+            "claim_type": "capability",
+            "subject": "competitive impact",
+            "qualifiers": [],
+            "materiality": "material",
+            "model_confidence": 0.6,
+            "status": "proposed",
+            "evidence": [
+                {
+                    "block_id": "00000000-0000-0000-0000-000000000098",
+                    "exact_quote": "The unknown publisher claims a competitive impact.",
+                    "relation": "supports",
+                }
+            ],
+        }
+    )
+    result = _quality_validation(
+        candidate,
+        {"gate_status": "passed", "failure_reasons": []},
+        {
+            "00000000-0000-0000-0000-000000000098": {
+                "source_assessment": {
+                    "source_type": "independent_analysis",
+                    "evidence_directness": "secondary",
+                    "independence": "unknown",
+                    "review_status": "pending",
+                    "needs_review": True,
+                    "independence_cluster": "unknown-publisher-cluster",
+                }
+            }
+        },
+    )
+
+    assert result["gate_status"] == "rejected"
+    assert not result["source_quality_checks"]["no_pending_source_review"]
+
+
+def test_explicit_planned_domain_gets_auditable_automatic_role_review() -> None:
+    spec = ResearchRunSpec(
+        question="Assess the market impact.",
+        minimum_dimensions=2,
+        maximum_dimensions=2,
+        maximum_queries=8,
+    )
+    plan = materialize_plan(
+        PlannerDraft.model_validate(
+            {"dimensions": [_dimension("Impact", "impact"), _dimension("Limits", "limits")]}
+        ),
+        spec=spec,
+        planner_provider="deepseek",
+        planner_model="deepseek-v4-pro",
+    )
+    source = EvidenceSource(
+        requested_url="https://example.com/analysis",
+        final_url="https://example.com/analysis",
+        registrable_domain="example.com",
+        query_ids=[plan.dimensions[0].queries[0].id],
+        dimension_ids=[plan.dimensions[0].id],
+        intents=[QueryIntent.SUPPORT],
+        status="fetched",
+        replayable_block_count=1,
+    )
+    pending = classify_source(
+        SourceObservation(
+            url=source.final_url,
+            access_status=SourceAccessStatus.FETCHED,
+            discovery_only=False,
+        ),
+        DomainPolicy(),
+    )
+    assert pending.needs_review
+
+    reviewed = _apply_planned_domain_review(pending, source=source, plan=plan)
+    assert reviewed.review_status == ReviewStatus.AUTO_CONFIRMED
+    assert reviewed.needs_review is False
+    assert "automatic_role_confirmation_does_not_establish_independence_or_truth" in reviewed.reasons
+
+
+def test_evidence_selection_prefers_reviewed_admissible_source() -> None:
+    pending = {
+        "source_url": "https://unknown.example/analysis",
+        "text": "impact impact impact",
+        "sequence": 1,
+        "intents": ["support"],
+        "source_assessment": {
+            "evidence_directness": "secondary",
+            "review_status": "pending",
+            "needs_review": True,
+        },
+    }
+    reviewed = {
+        "source_url": "https://planned.example/report",
+        "text": "impact",
+        "sequence": 2,
+        "intents": ["support"],
+        "source_assessment": {
+            "evidence_directness": "secondary",
+            "review_status": "auto_confirmed",
+            "needs_review": False,
+        },
+    }
+    assert _block_score(reviewed, ["impact"]) < _block_score(pending, ["impact"])
+
+
+def test_evidence_selection_prefers_subject_relevance_within_same_review_tier() -> None:
+    common = {
+        "source_assessment": {
+            "needs_review": False,
+            "review_status": "confirmed",
+            "evidence_directness": "primary",
+        },
+        "intents": ["support"],
+        "source_url": "https://example.test/source",
+        "sequence": 1,
+    }
+    irrelevant = {**common, "text": "Taejong Yu, President of an institute."}
+    relevant = {
+        **common,
+        "text": "SK hynix reported strong HBM demand in its quarterly results.",
+    }
+    assert _block_score(relevant, ["quarterly"], ["SK hynix"]) < _block_score(
+        irrelevant, ["quarterly"], ["SK hynix"]
+    )
+
+
+def test_evidence_selection_prefers_substantive_paragraph_over_navigation_list_item() -> None:
+    common = {
+        "source_assessment": {
+            "needs_review": False,
+            "review_status": "confirmed",
+            "evidence_directness": "primary",
+        },
+        "intents": ["support"],
+        "source_url": "https://example.test/results",
+        "sequence": 1,
+    }
+    navigation = {
+        **common,
+        "block_type": "list_item",
+        "text": "SK hynix financial results PRESS IR quarterly earnings",
+    }
+    paragraph = {
+        **common,
+        "block_type": "paragraph",
+        "text": "SK hynix stated that stable supply capability is a key competitive advantage.",
+    }
+    assert _block_score(paragraph, ["competitive"], ["SK hynix"]) < _block_score(
+        navigation, ["financial results", "quarterly earnings"], ["SK hynix"]
+    )
+
+
+def test_dimension_relevance_terms_add_auditable_cross_language_finance_aliases() -> None:
+    plan = materialize_plan(
+        PlannerDraft(
+            dimensions=[
+                _dimension("投资者关系与业绩电话会议", "风险因素"),
+                _dimension("竞争格局", "市场份额"),
+            ],
+        ),
+        spec=ResearchRunSpec(
+            question="Investigate market developments.",
+            minimum_dimensions=2,
+        ),
+        planner_provider="test",
+        planner_model="test-model",
+    )
+    terms = _dimension_relevance_terms(plan.dimensions[0])
+    assert "financial results" in terms
+    assert "investor relations" in terms
+    assert "earnings call" in terms
+    assert "risk factors" in terms
+
+
 def test_rejected_candidate_is_nonblocking_only_when_dimension_has_accepted_claim() -> None:
     accepted = ClaimAuditRecord(
         dimension_id="D01",
@@ -356,6 +617,26 @@ def test_rejected_candidate_is_nonblocking_only_when_dimension_has_accepted_clai
     assert gaps[1]["blocking"] is True
 
 
+def test_partial_generation_error_is_nonblocking_after_dimension_has_accepted_claim() -> None:
+    accepted = ClaimAuditRecord(
+        dimension_id="D01",
+        original_candidate={"external_id": "F4-A001"},
+        final_candidate={"external_id": "F4-A001"},
+        grounding_validation={"failure_reasons": []},
+        outcome="accepted",
+        confidence="moderate",
+    )
+    gaps = _finalize_generation_gaps(
+        [
+            {"dimension_id": "D01", "kind": "partial_invalid", "blocking": True},
+            {"dimension_id": "D02", "kind": "partial_invalid", "blocking": True},
+        ],
+        [accepted],
+    )
+    assert gaps[0]["blocking"] is False
+    assert gaps[1]["blocking"] is True
+
+
 def test_unresolved_semantic_conflict_blocks_verified_report_status() -> None:
     audit = ClaimAuditRecord(
         dimension_id="D01",
@@ -364,7 +645,8 @@ def test_unresolved_semantic_conflict_blocks_verified_report_status() -> None:
         grounding_validation={"failure_reasons": []},
         counter_review={
             "decision": "qualify",
-            "unresolved_questions": ["The effective date still differs across primary sources."],
+            "unresolved_questions": ["Which source will publish the next update?"],
+            "blocking_conflicts": ["The effective date still differs across primary sources."],
         },
         outcome="accepted",
         confidence="moderate",
@@ -379,6 +661,97 @@ def test_unresolved_semantic_conflict_blocks_verified_report_status() -> None:
             "claim_id": "F4-A001",
         }
     ]
+
+
+def test_open_follow_up_question_is_not_misclassified_as_key_conflict() -> None:
+    audit = ClaimAuditRecord(
+        dimension_id="D01",
+        original_candidate={"external_id": "F4-A001"},
+        final_candidate={"external_id": "F4-A001"},
+        grounding_validation={"failure_reasons": []},
+        counter_review={
+            "decision": "qualify",
+            "unresolved_questions": ["Will the trend persist next year?"],
+            "blocking_conflicts": [],
+        },
+        outcome="accepted",
+        confidence="moderate",
+    )
+    assert _conflict_gap_records([audit]) == []
+
+
+def test_deterministic_verbatim_fallback_uses_replayable_text_without_paraphrase() -> None:
+    block_id = UUID("00000000-0000-0000-0000-000000000099")
+    quote = "SK hynix reported that HBM demand remained strong during the quarter."
+    claim = _deterministic_verbatim_claim(
+        dimension_blocks=[
+            {
+                "id": UUID("00000000-0000-0000-0000-000000000098"),
+                "text": "Taejong Yu, President of an unrelated institute.",
+            },
+            {"id": block_id, "text": quote},
+        ],
+        spec=ResearchRunSpec(
+            question="Investigate SK hynix market developments.",
+            subject_entities=["SK hynix"],
+        ),
+        dimension_keywords=["HBM"],
+        external_id="F4-A001",
+    )
+    assert claim is not None
+    assert claim.statement == quote
+    assert claim.source_language_statement == quote
+    assert claim.subject == "SK hynix"
+    assert claim.evidence[0].block_id == block_id
+    assert claim.evidence[0].exact_quote == quote
+
+
+def test_deterministic_verbatim_fallback_refuses_blocks_without_research_subject() -> None:
+    claim = _deterministic_verbatim_claim(
+        dimension_blocks=[
+            {
+                "id": UUID("00000000-0000-0000-0000-000000000098"),
+                "text": "Taejong Yu, President of an unrelated institute.",
+            }
+        ],
+        spec=ResearchRunSpec(
+            question="Investigate SK hynix market developments.",
+            required_document_identity_terms=["SK hynix"],
+        ),
+        dimension_keywords=["official communication"],
+        external_id="F4-A001",
+    )
+    assert claim is None
+
+
+def test_explicit_model_abstention_is_disclosed_without_forcing_medium_dimension_claim() -> None:
+    plan = materialize_plan(
+        PlannerDraft(
+            dimensions=[
+                _dimension("Core evidence", "core"),
+                {**_dimension("Optional official commentary", "commentary"), "importance": "medium"},
+            ],
+        ),
+        spec=ResearchRunSpec(
+            question="Investigate market developments.", minimum_dimensions=2
+        ),
+        planner_provider="test",
+        planner_model="test-model",
+    )
+    optional = plan.dimensions[1]
+    gap = _generation_failure_gap(
+        dimension=optional,
+        validation_feedback="claims list was empty",
+        last_normalized={
+            "claims": [],
+            "generation_notes": ["No direct official statement in supplied evidence."],
+            "omitted_uncertain_topics": ["Direct competitor commentary"],
+        },
+        explicit_evidence_abstention=True,
+    )
+    assert gap["kind"] == "claim_generation_abstained_no_supported_claim"
+    assert gap["blocking"] is False
+    assert "No direct official statement" in gap["reason"]
 
 
 def test_translation_review_corrects_then_requires_second_pass() -> None:
@@ -531,6 +904,8 @@ def test_report_closure_requires_replay_quality_and_counter_review() -> None:
         total_replayable_sources=1,
     )
 
+    provider = ClosureProvider(parsed)
+    progress_events: list[dict[str, Any]] = []
     result = run_report_closure(
         spec=spec,
         plan=plan,
@@ -539,13 +914,27 @@ def test_report_closure_requires_replay_quality_and_counter_review() -> None:
         stop_decision=stop,
         store=store,
         task_id=uuid4(),
-        provider=ClosureProvider(parsed),
+        provider=provider,
         parent_artifact_id=uuid4(),
+        progress_callback=lambda _phase, event: progress_events.append(event),
     )
 
     assert result.status == "verified"
     assert result.accepted_claim_count == 2
     assert result.rejected_claim_count == 0
+    assert provider.max_active_calls >= 2
+    assert [claim["claim_id"] for claim in result.final_report.answer] == [
+        "F4-A001",
+        "F4-A004",
+    ]
+    progress_phases = {event["phase"] for event in progress_events}
+    assert {
+        "report_started",
+        "model_call_started",
+        "dimension_generation_completed",
+        "claim_audit_completed",
+        "report_completed",
+    } <= progress_phases
     assert result.final_report.publication_gate["passed"] is True
     assert result.final_report.publication_gate["requirements"]["all_published_quotes_exact"]
     assert result.final_report.publication_gate["requirements"][

@@ -12,7 +12,12 @@ dist/
 build/
 .venv/
 
+# JavaScript
+node_modules/
+.npm-cache/
+
 # Local runtime state and exports
 data/
 output/
+artifacts/
 *.log

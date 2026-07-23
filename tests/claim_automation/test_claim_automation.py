@@ -10,7 +10,7 @@ from trusted_researcher.claim_automation.contracts import (
     GeneratedClaim,
 )
 from trusted_researcher.claim_automation.evaluator import match_expected_claim
-from trusted_researcher.claim_automation.gates import validate_candidate
+from trusted_researcher.claim_automation.gates import _numbers, validate_candidate
 from trusted_researcher.claim_automation.runner import normalize_model_payload
 from trusted_researcher.claim_automation.repairer import apply_repair_patch
 from trusted_researcher.llm.pricing import estimate_token_cost
@@ -22,6 +22,45 @@ BODY = (
     b"<main><p>Cursor Teams Standard costs $32 per seat per month annually "
     b"and $40 per seat per month monthly.</p></main>"
 )
+
+
+def test_grouped_and_ungrouped_numeric_values_are_equivalent() -> None:
+    assert _numbers("The price was 2,186,000 won.") == {"2186000"}
+    assert _numbers("2186000") <= _numbers("The price was 2,186,000 won.")
+
+
+def test_translated_subject_can_be_grounded_by_target_language_statement() -> None:
+    raw = "<main><p>SK하이닉스 주식 가격 변동 공시</p></main>".encode()
+    block = parse_html_blocks(
+        raw,
+        source_id="https://exchange.example/notice",
+        artifact_id=ARTIFACT_ID,
+    )[0].model_dump(mode="json")
+    block["source_url"] = "https://exchange.example/notice"
+    candidate = GeneratedClaim.model_validate(
+        {
+            "external_id": "F4-A009",
+            "statement": "SK海力士发布了股票价格波动公告。",
+            "source_language_statement": block["text"],
+            "claim_type": "capability",
+            "subject": "SK海力士",
+            "qualifiers": [],
+            "materiality": "material",
+            "model_confidence": 0.8,
+            "status": "proposed",
+            "evidence": [
+                {
+                    "block_id": str(block["id"]),
+                    "exact_quote": block["text"],
+                    "relation": "supports",
+                }
+            ],
+        }
+    )
+    result = validate_candidate(
+        candidate, {str(block["id"]): block}, lambda _: raw
+    )
+    assert result["checks"]["subject_present"] is True
 
 
 def _block() -> dict:
@@ -207,6 +246,73 @@ def test_provider_alias_normalization_does_not_change_evidence_text() -> None:
     assert len(repairs) == 5
 
 
+def test_temporal_scope_range_object_is_normalized_without_losing_boundaries() -> None:
+    payload = {
+        "claims": [
+            {
+                "temporal_scope": {"start": "2017-01-01", "end": "2017-12-31"},
+                "evidence": [],
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["temporal_scope"] == "2017-01-01 to 2017-12-31"
+    assert repairs == ["claims.0.temporal_scope:object_to_string"]
+
+
+def test_evidence_relationship_alias_is_normalized_to_relation() -> None:
+    payload = {
+        "claims": [
+            {
+                "evidence": [
+                    {
+                        "block_id": "00000000-0000-0000-0000-000000000001",
+                        "exact_quote": "Exact immutable text.",
+                        "relationship": "support",
+                    }
+                ]
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    evidence = normalized["claims"][0]["evidence"][0]
+    assert evidence["relation"] == "supports"
+    assert "relationship" not in evidence
+    assert repairs == [
+        "claims.0.evidence.0.relationship:alias_to_relation",
+        "claims.0.evidence.0.relation:alias_normalized",
+    ]
+
+
+def test_counter_review_relation_and_status_aliases_preserve_proposed_contract() -> None:
+    payload = {
+        "claims": [
+            {
+                "status": "revised",
+                "evidence": [
+                    {
+                        "exact_quote": "Exact counterevidence text.",
+                        "relation": "contradicts",
+                    }
+                ],
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["status"] == "proposed"
+    assert normalized["claims"][0]["evidence"][0]["relation"] == "refutes"
+    assert repairs == [
+        "claims.0.status:revised_to_proposed",
+        "claims.0.evidence.0.relation:alias_normalized",
+    ]
+
+
 def test_prompt_source_url_metadata_is_removed_without_changing_quote() -> None:
     payload = {
         "claims": [
@@ -254,6 +360,33 @@ def test_report_provider_aliases_preserve_evidence_text_and_record_materiality_m
     assert repairs == [
         "claims.0.materiality:medium_alias_to_material",
         "claims.0.evidence.0.text:alias_to_exact_quote",
+    ]
+
+
+def test_chinese_materiality_and_excerpt_aliases_are_audited_not_retried() -> None:
+    payload = {
+        "claims": [
+            {
+                "materiality": "高",
+                "evidence": [
+                    {
+                        "block_id": "00000000-0000-0000-0000-000000000001",
+                        "excerpt": "完整且不可变的证据块。",
+                        "relation": "supports",
+                    }
+                ],
+            }
+        ],
+        "generation_notes": [],
+        "omitted_uncertain_topics": [],
+    }
+    normalized, repairs = normalize_model_payload(payload)
+    assert normalized["claims"][0]["materiality"] == "material"
+    assert normalized["claims"][0]["evidence"][0]["exact_quote"] == "完整且不可变的证据块。"
+    assert "excerpt" not in normalized["claims"][0]["evidence"][0]
+    assert repairs == [
+        "claims.0.materiality:高_alias_to_material",
+        "claims.0.evidence.0.excerpt:alias_to_exact_quote",
     ]
 
 
@@ -501,3 +634,22 @@ def test_repair_patch_preserves_evidence_and_proposed_status() -> None:
     assert revised.statement == "修订后的价格表述"
     assert revised.evidence == original.evidence
     assert revised.status == "proposed"
+
+
+def test_descriptive_materiality_and_moderate_confidence_are_audited_aliases() -> None:
+    payload = {
+        "claims": [
+            {
+                "materiality": "key price level",
+                "model_confidence": "moderate",
+                "evidence": [],
+            }
+        ]
+    }
+
+    normalized, repairs = normalize_model_payload(payload)
+
+    assert normalized["claims"][0]["materiality"] == "material"
+    assert normalized["claims"][0]["model_confidence"] == 0.6
+    assert "claims.0.materiality:descriptive_alias_to_material" in repairs
+    assert "claims.0.model_confidence:label_to_number" in repairs

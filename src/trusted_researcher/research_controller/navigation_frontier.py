@@ -120,6 +120,7 @@ def rank_navigation_links(
     intents: Iterable[QueryIntent],
     topic_keywords: Iterable[str],
     subject_domains: Iterable[str],
+    document_identity_terms: Iterable[str] = (),
     temporal_requirement: TemporalRequirement,
     minimum_priority: float,
     limit: int,
@@ -130,6 +131,9 @@ def rank_navigation_links(
     source_domain = registrable_domain(base_url)
     configured_subjects = set(subject_domains)
     topic_keywords = tuple(topic_keywords)
+    document_identity_terms = tuple(
+        term.casefold().strip() for term in document_identity_terms if term.strip()
+    )
     keyword_tokens = set().union(*(_tokens(item) for item in topic_keywords)) if topic_keywords else set()
     specific_keywords = tuple(
         keyword.casefold()
@@ -192,8 +196,19 @@ def rank_navigation_links(
             if keyword != temporal_entity
         )
         target_match = text_matches_target(combined, temporal_requirement)
+        document_identity_match = any(
+            _phrase_match(term, combined) for term in document_identity_terms
+        )
 
         if (is_pdf or is_office) and not (target_match or direct_topic_match):
+            continue
+        if (
+            (is_pdf or is_office)
+            and document_identity_terms
+            and not (target_match or document_identity_match)
+        ):
+            # Generic filing words occur on exchange pages for hundreds of
+            # unrelated issuers. Sharing the exchange domain is not identity.
             continue
 
         if configured_subjects:
@@ -255,6 +270,9 @@ def rank_navigation_links(
         if specific_match:
             score += 3.0
             reasons.append("specific_entity_or_topic_match")
+        if document_identity_match:
+            score += 5.0
+            reasons.append("requested_document_identity_match")
         if target_match:
             score += 2.0
             reasons.append("exact_temporal_target")

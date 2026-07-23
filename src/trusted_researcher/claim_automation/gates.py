@@ -15,7 +15,10 @@ GATE_ALGORITHM_VERSION = "claim-gates-v0.2.0"
 
 _TOKEN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 _CJK_RUN = re.compile(r"[\u3400-\u9fff]+")
-_NUMBER = re.compile(r"(?<![a-z0-9])\$?\d+(?:\.\d+)?%?", re.IGNORECASE)
+_NUMBER = re.compile(
+    r"(?<![a-z0-9])\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?",
+    re.IGNORECASE,
+)
 _STOP = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have",
     "in", "is", "it", "of", "on", "or", "that", "the", "their", "this", "to", "under",
@@ -39,7 +42,10 @@ def _tokens(value: str) -> set[str]:
 
 
 def _numbers(value: str) -> set[str]:
-    return {item.lower().lstrip("$").rstrip("%") for item in _NUMBER.findall(value)}
+    return {
+        item.lower().lstrip("$").rstrip("%").replace(",", "")
+        for item in _NUMBER.findall(value)
+    }
 
 
 def _morphologically_related(left: str, right: str) -> bool:
@@ -133,7 +139,7 @@ def validate_candidate(
     checks["status_is_proposed"] = candidate.status == "proposed"
     subject_tokens = _tokens(candidate.subject)
     subject_context = _tokens(
-        f"{candidate.source_language_statement} {evidence_text} "
+        f"{candidate.statement} {candidate.source_language_statement} {evidence_text} "
         + " ".join(block.get("source_url", "") for block in resolved_blocks)
     )
     grounded_subject_tokens = {

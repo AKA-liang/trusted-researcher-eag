@@ -71,6 +71,19 @@ def browser_pin_candidates(addresses: tuple[str, ...]) -> tuple[str, ...]:
     return ipv4 or addresses
 
 
+def normalize_browser_final_url(value: str) -> str:
+    """Classify Chromium internal/error pages as acquisition failures."""
+
+    try:
+        return normalize_url(value)
+    except (TypeError, ValueError) as error:
+        scheme = urlsplit(value).scheme.casefold() if isinstance(value, str) else ""
+        raise FetchFailure(
+            "browser_invalid_final_url",
+            f"browser ended on a non-HTTP(S) page ({scheme or 'missing-scheme'})",
+        ) from error
+
+
 async def add_optional_domain_pins(
     pinned_hosts: dict[str, str],
     allowed_domains: set[str],
@@ -304,6 +317,7 @@ class SafeBrowserFetcher:
         redirect_chain: list[str] = []
         response_headers: dict[str, str] = {}
         status_code = 0
+        last_navigation_response: Any = None
         try:
             async with async_playwright() as playwright:
                 browser = await playwright.chromium.launch(
@@ -372,7 +386,9 @@ class SafeBrowserFetcher:
                 await page.route("**/*", route_request)
 
                 def record_response(response) -> None:
+                    nonlocal last_navigation_response
                     if response.request.is_navigation_request():
+                        last_navigation_response = response
                         normalized = normalize_url(response.url)
                         if not redirect_chain or redirect_chain[-1] != normalized:
                             redirect_chain.append(normalized)
@@ -399,7 +415,7 @@ class SafeBrowserFetcher:
                     dom_stability = await wait_for_dom_stability(
                         page, minimum_wait_ms=self.settle_ms
                     )
-                final_url = normalize_url(page.url)
+                final_url = normalize_browser_final_url(page.url)
                 final_host = urlsplit(final_url).hostname or ""
                 if final_host not in pinned_hosts or not domain_is_allowed(final_host, self.allowed_domains):
                     raise FetchFailure("browser_redirect_not_allowed", "browser navigated outside the pinned task host")
@@ -408,13 +424,58 @@ class SafeBrowserFetcher:
                 final_robots = await self.robots_fetcher.check_robots(final_url)
                 if not final_robots.decision.startswith("allow"):
                     raise FetchFailure("robots_denied", f"final URL robots decision: {final_robots.decision}")
-                html = await page.content()
-                body = html.encode("utf-8")
+                final_content_type = response_headers.get("content-type", "text/html").split(";", 1)[0].lower()
+                if last_navigation_response is not None:
+                    latest_headers = await last_navigation_response.all_headers()
+                    latest_content_type = latest_headers.get("content-type", "").split(";", 1)[0].lower()
+                    if latest_content_type:
+                        final_content_type = latest_content_type
+                        response_headers = latest_headers
+                    status_code = last_navigation_response.status
+                if final_content_type == "application/pdf" and last_navigation_response is not None:
+                    body = await last_navigation_response.body()
+                else:
+                    html = await page.content()
+                    body = html.encode("utf-8")
+                cookie_replay: dict[str, Any] = {"attempted": False}
+                if final_content_type == "application/pdf" and not body.lstrip().startswith(b"%PDF-"):
+                    # Chrome's PDF extension exposes a small viewer HTML document
+                    # instead of the protected response bytes. Reuse only the
+                    # scoped challenge cookies through the guarded, DNS-pinned
+                    # HTTP fetcher; cookie values are never logged or persisted.
+                    cookies = await context.cookies(requested)
+                    cookie_header = "; ".join(
+                        f"{item['name']}={item['value']}"
+                        for item in cookies
+                        if item.get("name") and item.get("value")
+                    )
+                    cookie_replay = {
+                        "attempted": bool(cookie_header),
+                        "cookie_count": len(cookies),
+                        "succeeded": False,
+                    }
+                    if cookie_header:
+                        replayed = await self.robots_fetcher.fetch(
+                            requested,
+                            request_headers={
+                                "Cookie": cookie_header,
+                                "Referer": requested,
+                                "Accept": "application/pdf,*/*;q=0.8",
+                            },
+                        )
+                        if replayed.body.lstrip().startswith(b"%PDF-"):
+                            body = replayed.body
+                            final_content_type = "application/pdf"
+                            status_code = replayed.status_code
+                            cookie_replay["succeeded"] = True
+                            cookie_replay["byte_count"] = len(body)
                 if len(body) > self.max_bytes:
                     raise FetchFailure("content_too_large", f"rendered DOM exceeds {self.max_bytes} bytes")
                 screenshot = await page.screenshot(full_page=False) if self.capture_screenshot else None
                 interaction_discovery = interaction_discovery_payload(
                     discover_interactions(body, base_url=final_url)
+                    if final_content_type == "text/html"
+                    else []
                 )
                 if status_code >= 400:
                     raise FetchFailure("http_error", f"browser HTTP {status_code}", status_code=status_code)
@@ -423,7 +484,7 @@ class SafeBrowserFetcher:
                     final_url=final_url,
                     redirect_chain=tuple(redirect_chain[:-1]),
                     status_code=status_code,
-                    content_type=response_headers.get("content-type", "text/html").split(";", 1)[0].lower(),
+                    content_type=final_content_type,
                     body=body,
                     sha256=hashlib.sha256(body).hexdigest(),
                     robots=final_robots,
@@ -450,6 +511,7 @@ class SafeBrowserFetcher:
                         "storage_state_loaded": bool(self.storage_state_path),
                         "allowed_request_count": allowed_requests,
                         "blocked_request_count": blocked_requests,
+                        "browser_cookie_replay": cookie_replay,
                     },
                 )
         except FetchFailure:

@@ -178,6 +178,7 @@ class SafeHTTPFetcher:
         limit: int,
         *,
         user_agent: str,
+        request_headers: dict[str, str] | None = None,
     ) -> tuple[httpx.Response, bytes]:
         await self._validate(url)
         chunks: list[bytes] = []
@@ -186,10 +187,17 @@ class SafeHTTPFetcher:
         self._progress("http_request_started", url=url, byte_count=0)
         try:
             async with asyncio.timeout(self.max_request_seconds):
+                headers = {
+                    "User-Agent": user_agent,
+                    "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
+                }
+                for key, value in (request_headers or {}).items():
+                    if key.casefold() in {"cookie", "referer", "accept"} and value:
+                        headers[key] = value
                 async with self.client.stream(
                     "GET",
                     url,
-                    headers={"User-Agent": user_agent, "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1"},
+                    headers=headers,
                     follow_redirects=False,
                 ) as response:
                     self._progress(
@@ -241,13 +249,24 @@ class SafeHTTPFetcher:
                 f"request exceeded bounded total time of {self.max_request_seconds:g} seconds"
             ) from error
 
-    async def _request_bytes_with_retries(self, url: str, limit: int) -> tuple[httpx.Response, bytes]:
+    async def _request_bytes_with_retries(
+        self,
+        url: str,
+        limit: int,
+        *,
+        request_headers: dict[str, str] | None = None,
+    ) -> tuple[httpx.Response, bytes]:
         last_error: httpx.TransportError | None = None
         for attempt in range(self.max_transient_retries + 1):
             profile = "identity" if attempt == 0 else "curl_compatible_identity"
             user_agent = USER_AGENT if attempt == 0 else COMPATIBILITY_USER_AGENT
             try:
-                response, body = await self._request_bytes(url, limit, user_agent=user_agent)
+                response, body = await self._request_bytes(
+                    url,
+                    limit,
+                    user_agent=user_agent,
+                    request_headers=request_headers,
+                )
             except httpx.TransportError as error:
                 self.request_trace.append(
                     {
@@ -306,7 +325,9 @@ class SafeHTTPFetcher:
         self._robots[cache_key] = record
         return record
 
-    async def fetch(self, url: str) -> FetchedPage:
+    async def fetch(
+        self, url: str, *, request_headers: dict[str, str] | None = None
+    ) -> FetchedPage:
         requested = normalize_url(url)
         robots = await self.check_robots(requested)
         if not robots.decision.startswith("allow"):
@@ -317,7 +338,15 @@ class SafeHTTPFetcher:
         current = requested
         redirects: list[str] = []
         for _ in range(self.max_redirects + 1):
-            response, body = await self._request_bytes_with_retries(current, self.max_bytes)
+            current_headers = (
+                request_headers
+                if (urlsplit(current).hostname or "").casefold()
+                == (urlsplit(requested).hostname or "").casefold()
+                else None
+            )
+            response, body = await self._request_bytes_with_retries(
+                current, self.max_bytes, request_headers=current_headers
+            )
             if response.status_code in {301, 302, 303, 307, 308}:
                 location = response.headers.get("location")
                 if not location:

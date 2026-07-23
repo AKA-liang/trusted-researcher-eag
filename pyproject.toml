@@ -48,6 +48,7 @@ eag-claim-evaluate = "trusted_researcher.claim_automation.evaluator:main"
 eag-claim-repair = "trusted_researcher.claim_automation.repairer:main"
 eag-f5-validate = "trusted_researcher.workflow.f5_validation:main"
 eag-research-run = "trusted_researcher.research_controller.controller:main"
+eag-research-intake = "trusted_researcher.research_controller.intake:main"
 eag-report-close = "trusted_researcher.research_controller.reporting:main"
 
 [tool.setuptools.packages.find]

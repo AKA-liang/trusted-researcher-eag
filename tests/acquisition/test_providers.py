@@ -153,6 +153,28 @@ def test_searxng_adapter() -> None:
     assert_candidate_contract(page, "searxng")
 
 
+def test_searxng_filters_zero_overlap_noise_and_reranks_relevant_results() -> None:
+    def handler(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"results": [
+            {"title": "Unrelated craft marketplace", "url": "https://noise.example/", "content": "Gift ideas", "engine": "bing"},
+            {"title": "SK海力士股价波动分析", "url": "https://relevant.example/hynix", "content": "半导体市场", "engine": "bing"},
+            {"title": "SK海力士", "url": "https://relevant.example/company", "content": "公司资料", "engine": "bing"},
+        ]})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await SearXNGProvider(client, "https://search.internal").search(
+                SearchQuery(id="Q1", text="SK海力士 股价 波动")
+            )
+
+    page = asyncio.run(run())
+    assert [item.url for item in page.candidates] == [
+        "https://relevant.example/hynix",
+        "https://relevant.example/company",
+    ]
+    assert page.candidates[0].provider_metadata["lexical_relevance_score"] > 0
+
+
 def test_searxng_retries_empty_default_with_explicit_stable_engines() -> None:
     calls = []
 
@@ -160,7 +182,7 @@ def test_searxng_retries_empty_default_with_explicit_stable_engines() -> None:
         calls.append(dict(request.url.params))
         if len(calls) == 1:
             return httpx.Response(200, json={"results": [], "unresponsive_engines": [["duckduckgo", "CAPTCHA"]]})
-        assert request.url.params["engines"] == "360search,bing"
+        assert request.url.params["engines"] == "naver,360search,bing"
         assert "categories" not in request.url.params
         return httpx.Response(
             200,
@@ -183,10 +205,81 @@ def test_searxng_empty_default_and_fallback_is_a_diagnostic_failure() -> None:
     assert captured.value.diagnostics["fallback_used"] is True
 
 
+def test_searxng_simplifies_a_long_zero_recall_query() -> None:
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(dict(request.url.params))
+        if len(calls) < 3:
+            return httpx.Response(200, json={"results": []})
+        assert request.url.params["q"] == "SK hynix stock large move event"
+        return httpx.Response(
+            200,
+            json={"results": [{
+                "url": "https://example.com/market-event",
+                "title": "Market event",
+                "content": "Full result",
+                "engine": "bing",
+            }]},
+        )
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await SearXNGProvider(client, "https://search.internal").search(
+                SearchQuery(
+                    id="Q1",
+                    text="SK hynix stock large move event date volume coverage analysis",
+                )
+            )
+
+    page = asyncio.run(run())
+    assert page.candidates
+    assert page.diagnostics["simplified_query_used"] is True
+    assert page.diagnostics["attempted_query_count"] == 3
+
+
+def test_searxng_simplification_drops_temporal_planner_boilerplate() -> None:
+    assert SearXNGProvider._simplified_text(
+        "latest current update as of 2026-07-22 SK海力士 历史 股价 冲击 事件 对比"
+    ) == "SK海力士 历史 股价 冲击 事件 对比"
+
+
+def test_searxng_uses_identifier_only_local_domain_fallback() -> None:
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(dict(request.url.params))
+        if len(calls) < 3:
+            return httpx.Response(200, json={"results": []})
+        assert request.url.params["q"] == "000660 site:finance.naver.com"
+        assert request.url.params["language"] == "all"
+        assert request.url.params["engines"] == "naver"
+        return httpx.Response(200, json={"results": [{
+            "url": "https://finance.naver.com/item/main.naver?code=000660",
+            "title": "SK hynix 000660",
+            "content": "Market page",
+            "engine": "naver",
+        }]})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await SearXNGProvider(client, "https://search.internal").search(
+                SearchQuery(
+                    id="Q1",
+                    text="SK海力士 000660.KS 历史股价",
+                    include_domains=["finance.naver.com"],
+                )
+            )
+
+    page = asyncio.run(run())
+    assert page.candidates
+    assert page.diagnostics["attempted_engines"][-1] == "naver"
+
+
 @pytest.mark.parametrize(
     "vertical,category,engines",
     [
-        (SearchVertical.NEWS, "news", "duckduckgo news,wikinews"),
+        (SearchVertical.NEWS, "news", "bing news,duckduckgo news,naver news"),
         (SearchVertical.IMAGES, "images", "bing images,duckduckgo images"),
     ],
 )
@@ -345,3 +438,28 @@ def test_bocha_domain_constraints_use_documented_natural_language_style() -> Non
             )
 
     asyncio.run(run())
+
+
+def test_provider_domain_constraints_are_enforced_after_retrieval() -> None:
+    def handler(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"web": {"results": [
+            {"url": "https://unrelated.example/noise", "title": "Noise"},
+            {"url": "https://news.official.example/evidence", "title": "Evidence"},
+            {"url": "https://spam.example/blocked", "title": "Blocked"},
+        ]}})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await BraveProvider(client, "secret").search(
+                SearchQuery(
+                    id="Q-domain-enforced",
+                    text="official evidence",
+                    include_domains=["official.example", "spam.example"],
+                    exclude_domains=["spam.example"],
+                )
+            )
+
+    page = asyncio.run(run())
+    assert [item.url for item in page.candidates] == [
+        "https://news.official.example/evidence"
+    ]

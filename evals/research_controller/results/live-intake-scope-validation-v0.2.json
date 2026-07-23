@@ -1,0 +1,270 @@
+{
+  "task_id": "0bd71511-168a-4c90-a2f8-ac698e890221",
+  "status": "ready_with_disclosed_assumptions",
+  "safe_to_proceed": true,
+  "scope_card_artifact_id": "faab056c-d5fc-4174-b112-4dbff3f831be",
+  "spec_artifact_id": "7686bfd5-60f6-499c-affe-4686b3bd4fdf",
+  "scope_card": {
+    "schema_version": "0.1.0",
+    "original_question": "关于海力士的股价大幅波动以及后续长鑫科技上市后对其的冲击调查",
+    "normalized_question": "原始问题：关于海力士的股价大幅波动以及后续长鑫科技上市后对其的冲击调查\n\n自动生成的研究范围（所有默认解释和事件状态均需证据核验）：As of 2026-07-22, the user requests an investigation into two aspects: (1) the significant stock price volatility of SK hynix (海力士) that has been observed, potentially during the period leading up to the date; and (2) the competitive impact on SK hynix that would follow or has followed the potential initial public offering (IPO) of Changxin Memory Technologies (长鑫科技). The research must verify the magnitude and causes of SK hynix's past stock price fluctuations, and determine whether Changxin Memory Technologies has already completed its IPO, or if it is a future event, thereby assessing the actual or projected effects on SK hynix's stock performance, market position, and financial health.",
+    "title": "Investigation into SK hynix stock volatility and impact of Changxin Technology listing",
+    "as_of": "2026-07-22",
+    "language": "zh-CN",
+    "entities": [
+      {
+        "mention": "海力士",
+        "selected_name": "SK hynix Inc.",
+        "entity_type": "company",
+        "identifiers": {
+          "stock_ticker": "000660",
+          "isin": "KR7000660001"
+        },
+        "aliases": [
+          "SK hynix",
+          "海力士半导体",
+          "HYNIX"
+        ],
+        "candidate_official_domains": [
+          "skhynix.com"
+        ],
+        "confidence": 0.85,
+        "resolution_status": "assumed_pending_verification",
+        "alternatives": [],
+        "rationale": "Common Chinese-language abbreviation for South Korea's SK hynix, a major DRAM and NAND manufacturer."
+      },
+      {
+        "mention": "长鑫科技",
+        "selected_name": "Changxin Memory Technologies",
+        "entity_type": "company",
+        "identifiers": {
+          "stock_ticker": "",
+          "isin": ""
+        },
+        "aliases": [
+          "CXMT",
+          "长鑫存储",
+          "Hefei Changxin"
+        ],
+        "candidate_official_domains": [
+          "changxinmemory.com",
+          "cxmt.com"
+        ],
+        "confidence": 0.85,
+        "resolution_status": "assumed_pending_verification",
+        "alternatives": [],
+        "rationale": "The leading Chinese DRAM manufacturer, likely competitor to SK hynix; '长鑫科技' is commonly used in media."
+      }
+    ],
+    "time_scope": {
+      "as_of": "2026-07-22",
+      "lookback_start": null,
+      "lookback_description": "The period of observed stock price volatility for SK hynix, likely in the months or years leading up to 2026-07-22.",
+      "forecast_horizon_months": null,
+      "rationale": "The volatility may have occurred during a specific timeframe (e.g., 2025-2026); the impact analysis extends from the IPO date (if occurred) or anticipated listing date into the future."
+    },
+    "focus_areas": [
+      {
+        "label": "SK hynix stock price volatility (2025-2026)",
+        "objective": "Analyze the magnitude, duration, causes, and timing of significant stock price fluctuations in SK hynix shares leading up to 2026-07-22.",
+        "importance": "high",
+        "source_needs": [
+          "Financial databases (Bloomberg",
+          "Reuters)",
+          "Korean stock exchange data",
+          "news archives."
+        ]
+      },
+      {
+        "label": "Impact of Changxin Technology listing on SK hynix",
+        "objective": "Assess the effect (if any) of Changxin Memory Technologies' initial public offering on SK hynix's stock price, market share, and competitive position.",
+        "importance": "high",
+        "source_needs": [
+          "IPO prospectus",
+          "market analyses",
+          "post-listing trading data",
+          "industry reports."
+        ]
+      }
+    ],
+    "assumptions": [
+      {
+        "statement": "SK hynix stock price experienced significant volatility.",
+        "basis": "User's phrasing '股价大幅波动' implies it is an observed fact.",
+        "materiality": "high",
+        "must_verify": true,
+        "requires_confirmation": true
+      },
+      {
+        "statement": "Changxin Technology will conduct an IPO and become a listed company.",
+        "basis": "User's reference to '长鑫科技上市后' suggests a listing event is part of the scenario.",
+        "materiality": "high",
+        "must_verify": true,
+        "requires_confirmation": true
+      },
+      {
+        "statement": "默认将“海力士”解释为“SK hynix Inc.”，该对应关系仍需一手资料核验。",
+        "basis": "Common Chinese-language abbreviation for South Korea's SK hynix, a major DRAM and NAND manufacturer.",
+        "materiality": "high",
+        "must_verify": true,
+        "requires_confirmation": false
+      },
+      {
+        "statement": "默认将“长鑫科技”解释为“Changxin Memory Technologies”，该对应关系仍需一手资料核验。",
+        "basis": "The leading Chinese DRAM manufacturer, likely competitor to SK hynix; '长鑫科技' is commonly used in media.",
+        "materiality": "high",
+        "must_verify": true,
+        "requires_confirmation": false
+      },
+      {
+        "statement": "“长鑫科技上市”是待核验的unknown_status事件，不能预设为已发生。",
+        "basis": "Confirm whether Changxin Memory Technologies has completed an initial public offering as of 2026-07-22. Identify exchange, date, and market reception if occurred. If not, ascertain announced plans or probability.",
+        "materiality": "high",
+        "must_verify": true,
+        "requires_confirmation": false
+      }
+    ],
+    "ambiguities": [
+      {
+        "question": "Is '海力士' referring to SK hynix Inc.?",
+        "options": [
+          "SK hynix Inc.",
+          "HYNIX (former name)",
+          "other local entity"
+        ],
+        "selected_default": "SK hynix Inc.",
+        "materiality": "medium",
+        "blocking": false,
+        "resolvable_by_research": true,
+        "rationale": "Common Chinese abbreviation; context of semiconductor industry strongly suggests SK hynix."
+      },
+      {
+        "question": "Is '长鑫科技' referring to Changxin Memory Technologies?",
+        "options": [
+          "Changxin Memory Technologies",
+          "Hefei Changxin",
+          "other technology company"
+        ],
+        "selected_default": "Changxin Memory Technologies",
+        "materiality": "high",
+        "blocking": false,
+        "resolvable_by_research": true,
+        "rationale": "In the memory chip sector, CXMT is the primary entity matching the name; likely competitor to SK hynix."
+      },
+      {
+        "question": "Has Changxin Technology's IPO been completed as of 2026-07-22?",
+        "options": [
+          "Yes, listed on a stock exchange",
+          "No, listing is planned/future",
+          "Status unclear or rumored"
+        ],
+        "selected_default": null,
+        "materiality": "high",
+        "blocking": false,
+        "resolvable_by_research": true,
+        "rationale": "The phrase '上市后' could indicate a future event; verification against public filings is required to determine whether the impact analysis is retrospective or prospective."
+      },
+      {
+        "question": "What does '冲击' encompass?",
+        "options": [
+          "Stock price impact only",
+          "Broad competitive impact (market share, revenue, tech)"
+        ],
+        "selected_default": "Broad competitive impact",
+        "materiality": "medium",
+        "blocking": false,
+        "resolvable_by_research": true,
+        "rationale": "The question likely expects a comprehensive assessment of competitive disruption, but could be narrowed by user clarification."
+      }
+    ],
+    "conditioned_events": [
+      {
+        "mention": "长鑫科技上市",
+        "classification": "unknown_status",
+        "evidence_status": "unverified",
+        "research_requirement": "Confirm whether Changxin Memory Technologies has completed an initial public offering as of 2026-07-22. Identify exchange, date, and market reception if occurred. If not, ascertain announced plans or probability."
+      }
+    ],
+    "status": "ready_with_disclosed_assumptions",
+    "safe_to_proceed": true,
+    "confirmation_reasons": [],
+    "scope_decisions": [],
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "response_repairs": [
+      "entities.0.confidence:label_to_score",
+      "entities.1.confidence:label_to_score",
+      "focus_areas.0.importance:description_to_enum",
+      "focus_areas.0.source_needs:string_to_list",
+      "focus_areas.1.importance:description_to_enum",
+      "focus_areas.1.source_needs:string_to_list",
+      "conditioned_events.0.classification:label_to_status"
+    ],
+    "generated_at": "2026-07-22T10:02:18.247065Z"
+  },
+  "research_spec": {
+    "id": "intake-20260722T100218Z",
+    "title": "Investigation into SK hynix stock volatility and impact of Changxin Technology listing",
+    "question": "原始问题：关于海力士的股价大幅波动以及后续长鑫科技上市后对其的冲击调查\n\n自动生成的研究范围（所有默认解释和事件状态均需证据核验）：As of 2026-07-22, the user requests an investigation into two aspects: (1) the significant stock price volatility of SK hynix (海力士) that has been observed, potentially during the period leading up to the date; and (2) the competitive impact on SK hynix that would follow or has followed the potential initial public offering (IPO) of Changxin Memory Technologies (长鑫科技). The research must verify the magnitude and causes of SK hynix's past stock price fluctuations, and determine whether Changxin Memory Technologies has already completed its IPO, or if it is a future event, thereby assessing the actual or projected effects on SK hynix's stock performance, market position, and financial health.",
+    "as_of": "2026-07-22",
+    "language": "zh-CN",
+    "sensitivity": "public",
+    "created_by": "local-dev",
+    "owner_authorized": false,
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "enabled_search_providers": [
+      "bocha",
+      "brave",
+      "exa",
+      "searxng"
+    ],
+    "minimum_dimensions": 2,
+    "maximum_dimensions": 3,
+    "maximum_rounds": 2,
+    "maximum_queries": 24,
+    "results_per_provider": 5,
+    "maximum_fetches": 24,
+    "maximum_seconds_per_candidate": 120,
+    "maximum_candidate_idle_seconds": 45,
+    "maximum_candidate_progress_extensions": 2,
+    "maximum_acquisition_seconds": 600,
+    "maximum_navigation_hops": 2,
+    "maximum_navigation_leads_per_page": 12,
+    "maximum_navigation_candidates": 40,
+    "minimum_navigation_priority": 60.0,
+    "temporal_target_terms": [],
+    "require_latest_update_check": true,
+    "latest_update_max_age_days": 90,
+    "interactive_browser_rules": [],
+    "minimum_distinct_domains_per_dimension": 1,
+    "use_browser_fallback": true,
+    "enable_pdf_ocr": true,
+    "enable_social_discovery": true,
+    "social_source_intent_only": true,
+    "enable_report_closure": true,
+    "report_max_blocks_per_dimension": 12,
+    "report_max_claims_per_dimension": 3,
+    "report_claim_repair_attempts": 2,
+    "minimum_saturation_rounds": 2,
+    "subject_entities": [
+      "海力士",
+      "SK hynix Inc.",
+      "SK hynix",
+      "海力士半导体",
+      "HYNIX",
+      "000660",
+      "KR7000660001",
+      "长鑫科技",
+      "Changxin Memory Technologies",
+      "CXMT",
+      "长鑫存储",
+      "Hefei Changxin"
+    ],
+    "subject_domains": [],
+    "required_document_identity_terms": [],
+    "competitor_domains": [],
+    "independent_media_domains": [],
+    "seo_aggregator_domains": []
+  }
+}

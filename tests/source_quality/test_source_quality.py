@@ -83,6 +83,23 @@ def test_unknown_publisher_does_not_get_false_independence() -> None:
     assert assessment.needs_review
 
 
+def test_known_independent_media_is_automatically_classified_but_not_primary() -> None:
+    assessment = classify_source(
+        SourceObservation(
+            url="https://www.reuters.com/markets/example",
+            title="Market report",
+            body_text="A sourced market report.",
+            access_status=SourceAccessStatus.FETCHED,
+            discovery_only=False,
+        ),
+        POLICY,
+    )
+    assert assessment.source_type == SourceType.INDEPENDENT_JOURNALISM
+    assert assessment.evidence_directness == EvidenceDirectness.SECONDARY
+    assert assessment.independence == Independence.INDEPENDENT
+    assert assessment.needs_review is False
+
+
 def test_configured_commercial_vendor_is_not_independent() -> None:
     assessment = classify_source(
         SourceObservation(url="https://checkmarx.com/learn/cursor-security", title="Cursor Security"),

@@ -14,6 +14,7 @@ from trusted_researcher.acquisition.pdf_extractor import (
     parse_tesseract_tsv,
     render_pdf_page,
     replay_pdf_locator,
+    select_pdf_locator_replay_sample,
 )
 from trusted_researcher.acquisition.replay import replay_block
 
@@ -90,3 +91,28 @@ def test_non_pdf_is_rejected_before_parser_work() -> None:
     with pytest.raises(PDFExtractionError) as captured:
         extract_pdf_blocks(b"<html>not a pdf</html>", source_id="x", artifact_id=uuid4())
     assert captured.value.code == "not_pdf"
+
+
+def test_long_pdf_locator_replay_sample_is_bounded_and_spans_document() -> None:
+    result = extract_pdf_blocks(
+        _native_pdf(),
+        source_id="https://official.example/long.pdf",
+        artifact_id=uuid4(),
+        enable_ocr=False,
+    )
+    template = result.blocks[0]
+    blocks = [
+        template.model_copy(
+            update={
+                "locator": template.locator.model_copy(update={"page_number": page_number})
+            }
+        )
+        for page_number in range(1, 81)
+    ]
+
+    sample = select_pdf_locator_replay_sample(blocks, maximum=16)
+
+    assert len(sample) == 16
+    assert sample[0].locator.page_number == 1
+    assert sample[-1].locator.page_number == 80
+    assert len({block.locator.page_number for block in sample}) == 16

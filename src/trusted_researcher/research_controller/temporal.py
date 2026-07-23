@@ -133,11 +133,16 @@ def hypothesized_milestones(question: str, requirement: TemporalRequirement) -> 
         values.add(int(_compact(match.group("number"))))
     for match in _EN_MILESTONE.finditer(question):
         values.add(int(_compact(match.group("number"))))
-    for sequence in _MILESTONE_SEQUENCE.findall(question):
-        for value in re.findall(r"\d[\d,，\s]*", sequence):
-            compact = _compact(value)
-            if compact:
-                values.add(int(compact))
+    # A bare numeric range is commonly a forecast horizon (for example
+    # "12—36 months"), price range, or budget. It is not a milestone chain.
+    # Only expand arrow/sequence shorthand after an explicit typed milestone
+    # has established the entity and unit.
+    if requirement.target_number is not None and requirement.unit is not None:
+        for sequence in _MILESTONE_SEQUENCE.findall(question):
+            for value in re.findall(r"\d[\d,，\s]*", sequence):
+                compact = _compact(value)
+                if compact:
+                    values.add(int(compact))
     return sorted(values)
 
 

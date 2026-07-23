@@ -82,6 +82,7 @@ class ClassificationMethod(StrEnum):
 class ReviewStatus(StrEnum):
     PENDING = "pending"
     CONFIRMED = "confirmed"
+    AUTO_CONFIRMED = "auto_confirmed"
     OVERRIDDEN = "overridden"
 
 

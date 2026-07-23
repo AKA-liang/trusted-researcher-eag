@@ -72,6 +72,39 @@ def assess_evidence_usability(
     source_url: str,
     minimum_characters: int = 80,
 ) -> EvidenceAssessment:
+    normalized_type = content_type.split(";", 1)[0].strip().casefold()
+    stripped = body.lstrip()
+    # The router only decides whether downstream deterministic extractors can
+    # consume a representation.  It must not reject a browser-recovered PDF or
+    # a structured/Office response merely because it is not HTML text.
+    if normalized_type == "application/pdf" or stripped.startswith(b"%PDF-"):
+        if stripped.startswith(b"%PDF-"):
+            return EvidenceAssessment(True, 1, 0, None)
+        return EvidenceAssessment(False, 0, 0, "invalid_pdf_signature")
+    if normalized_type in {
+        "application/json",
+        "application/xml",
+        "text/xml",
+        "application/rss+xml",
+        "application/atom+xml",
+    } or normalized_type.endswith("+json"):
+        return EvidenceAssessment(bool(body.strip()), 1 if body.strip() else 0, 0, None if body.strip() else "empty_structured_document")
+    if normalized_type in {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    }:
+        return EvidenceAssessment(bool(body), 1 if body else 0, 0, None if body else "empty_office_document")
+    lowered_prefix = body[:32_000].lower()
+    challenge_markers = (
+        b"acw_sc__v2",
+        b"captcha",
+        b"cf-chl-",
+        b"challenge-platform",
+        b"document.location.reload",
+    )
+    if any(marker in lowered_prefix for marker in challenge_markers):
+        return EvidenceAssessment(False, 0, 0, "anti_bot_challenge")
     try:
         if "html" in content_type:
             blocks = parse_html_blocks(body, source_id=source_url, artifact_id=_ASSESSMENT_ARTIFACT_ID)
@@ -194,7 +227,12 @@ class ContentFetcherRouter:
             try:
                 browser_page = await self.browser_fetcher.fetch(url)
             except FetchFailure as error:
-                retryable = error.code in {"browser_timeout", "browser_error", "browser_no_response"} or (
+                retryable = error.code in {
+                    "browser_timeout",
+                    "browser_error",
+                    "browser_no_response",
+                    "browser_invalid_final_url",
+                } or (
                     error.code == "http_error"
                     and error.status_code is not None
                     and (error.status_code == 429 or error.status_code >= 500)

@@ -41,6 +41,7 @@ class StructuredModelResponse:
     thinking_enabled: bool = False
     reasoning_effort: str | None = None
     reasoning_character_count: int = 0
+    structured_response_repairs: tuple[str, ...] = ()
 
 
 class LLMProvider(ABC):

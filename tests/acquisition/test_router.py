@@ -113,6 +113,23 @@ def test_evidence_assessment_rejects_javascript_shell() -> None:
     assert assessment.reason == "no_evidence_blocks"
 
 
+def test_evidence_assessment_rejects_javascript_anti_bot_challenge() -> None:
+    challenge = b"<html><script>var x='acw_sc__v2';document.location.reload()</script></html>"
+    assessment = assess_evidence_usability(
+        challenge, content_type="text/html", source_url="https://static.sse.com.cn/file.pdf"
+    )
+    assert assessment.evidence_usable is False
+    assert assessment.reason == "anti_bot_challenge"
+
+
+def test_browser_recovered_pdf_is_routed_to_the_downstream_pdf_extractor() -> None:
+    assessment = assess_evidence_usability(
+        b"%PDF-1.7\nbody", content_type="application/pdf", source_url="https://example.com/file.pdf"
+    )
+    assert assessment.evidence_usable is True
+    assert assessment.reason is None
+
+
 def test_browser_host_rules_are_deterministic() -> None:
     assert host_resolver_rules({"docs.cursor.com": "1.1.1.1", "cursor.com": "2.2.2.2"}) == (
         "MAP cursor.com 2.2.2.2, MAP docs.cursor.com 1.1.1.1"
@@ -147,6 +164,22 @@ async def test_javascript_shell_upgrades_to_browser() -> None:
     assert result.fallback_reason == "no_evidence_blocks"
     assert len(result.attempts) == 2
     assert browser.calls == 1
+
+
+@pytest.mark.asyncio
+async def test_javascript_challenge_can_upgrade_to_browser_recovered_pdf() -> None:
+    challenge = b"<html><script>var x='acw_sc__v2';document.location.reload()</script></html>"
+    recovered = replace(
+        browser_page(b"%PDF-1.7\nbody"),
+        final_url="https://example.com/prospectus.pdf",
+        content_type="application/pdf",
+    )
+    browser = FakeBrowserFetcher(recovered)
+    router = ContentFetcherRouter(FakeStaticFetcher(static_page(challenge)), browser)
+    result = await router.fetch("https://example.com/prospectus.pdf")
+    assert result.selected.render_mode is RenderMode.BROWSER
+    assert result.selected.page.body.startswith(b"%PDF-")
+    assert result.fallback_reason == "anti_bot_challenge"
 
 
 @pytest.mark.asyncio
@@ -242,6 +275,24 @@ async def test_transient_browser_timeout_is_retried() -> None:
         [FetchFailure("browser_timeout", "first attempt timed out"), browser_page(RENDERED)]
     )
     router = ContentFetcherRouter(FakeStaticFetcher(error=AssertionError("static must not run")), browser)
+
+    result = await router.fetch("https://example.com/", force_browser=True)
+
+    assert browser.calls == 2
+    assert result.selected.assessment.evidence_usable is True
+
+
+@pytest.mark.asyncio
+async def test_browser_internal_error_page_is_retried() -> None:
+    browser = SequenceBrowserFetcher(
+        [
+            FetchFailure("browser_invalid_final_url", "chrome error page"),
+            browser_page(RENDERED),
+        ]
+    )
+    router = ContentFetcherRouter(
+        FakeStaticFetcher(error=AssertionError("static must not run")), browser
+    )
 
     result = await router.fetch("https://example.com/", force_browser=True)
 

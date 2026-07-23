@@ -49,7 +49,7 @@ engines:
   - name: brave
     disabled: true
   - name: bing news
-    disabled: true
+    disabled: false
   - name: google news
     disabled: true
   - name: brave.news
@@ -57,6 +57,10 @@ engines:
   - name: startpage news
     disabled: true
   - name: duckduckgo news
+    disabled: false
+  - name: naver
+    disabled: false
+  - name: naver news
     disabled: false
   - name: wikinews
     disabled: false

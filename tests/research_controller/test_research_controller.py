@@ -7,11 +7,13 @@ from uuid import UUID, uuid4
 
 import pytest
 import httpx
+from pydantic import ValidationError
 
-from trusted_researcher.llm.base import StructuredModelResponse
+from trusted_researcher.llm.base import ModelProviderError, StructuredModelResponse
 from trusted_researcher.acquisition.contracts import SearchPage
 from trusted_researcher.research_controller import controller as controller_module
 from trusted_researcher.research_controller.assessment import (
+    _dimension_primary_requirement,
     assess_coverage,
     build_dynamic_stop_audit,
     decide_stop,
@@ -24,12 +26,17 @@ from trusted_researcher.research_controller.controller import (
     _apply_document_navigation_policy,
     _build_temporal_audit,
     _inject_subject_seeds,
+    _inject_market_data_seeds,
     _merge_navigation_leads,
+    _navigation_lead_is_obligation,
+    _provider_runtime_health,
+    _runtime_unavailable_providers,
     _select_candidates,
 )
 from trusted_researcher.research_controller.contracts import (
     EvidenceSource,
     DocumentIdentityAudit,
+    GapKind,
     NavigationLead,
     QueryAttempt,
     QueryIntent,
@@ -41,6 +48,7 @@ from trusted_researcher.research_controller.contracts import (
 from trusted_researcher.research_controller.navigation_frontier import rank_navigation_links
 from trusted_researcher.research_controller.temporal import (
     derive_temporal_requirement,
+    hypothesized_milestones,
     text_matches_target,
 )
 from trusted_researcher.research_controller.planner import (
@@ -84,6 +92,42 @@ def _spec() -> ResearchRunSpec:
     )
 
 
+def test_research_spec_rejects_irrecoverably_corrupted_question_text() -> None:
+    with pytest.raises(ValidationError, match="U\\+FFFD"):
+        ResearchRunSpec(
+            question="Investigate ���� corrupted input",
+            minimum_dimensions=2,
+            maximum_dimensions=2,
+            maximum_queries=8,
+            enabled_search_providers=["exa"],
+        )
+
+
+def test_research_spec_rejects_corrupted_matching_terms() -> None:
+    with pytest.raises(ValidationError, match="U\\+FFFD"):
+        ResearchRunSpec(
+            question="Investigate the documented market event",
+            minimum_dimensions=2,
+            maximum_dimensions=2,
+            maximum_queries=8,
+            enabled_search_providers=["exa"],
+            required_document_identity_terms=["CXMT", "����"],
+        )
+
+
+def test_planner_rejects_primary_role_without_primary_query() -> None:
+    values = [_dimension("Issuer status", "issuer"), _dimension("Market", "market")]
+    values[0]["queries"][0]["source_intent"] = "news"
+    draft = PlannerDraft.model_validate({"dimensions": values})
+    with pytest.raises(ValueError, match="no official or filing query"):
+        materialize_plan(
+            draft,
+            spec=_spec(),
+            planner_provider="fake",
+            planner_model="fake-model",
+        )
+
+
 def _plan():
     draft = PlannerDraft.model_validate(
         {"dimensions": [_dimension("Retention", "retention"), _dimension("Training", "training")]}
@@ -101,6 +145,170 @@ def test_materialize_plan_assigns_stable_ids_and_all_query_intents() -> None:
     assert [item.id for item in plan.dimensions] == ["D01", "D02"]
     assert [item.id for item in plan.queries] == [f"Q{index:03d}" for index in range(1, 9)]
     assert all({query.intent for query in item.queries} == set(QueryIntent) for item in plan.dimensions)
+
+
+def test_runtime_provider_with_no_success_is_reported_unavailable() -> None:
+    attempts = [
+        QueryAttempt(
+            round_number=1,
+            query_id="Q001",
+            provider="brave",
+            status="failed",
+            error_code="usage_limit_exceeded",
+        ),
+        QueryAttempt(
+            round_number=1,
+            query_id="Q001",
+            provider="searxng",
+            status="failed",
+            error_code="zero_candidates",
+        ),
+        QueryAttempt(
+            round_number=1,
+            query_id="Q001",
+            provider="exa",
+            status="succeeded",
+            candidate_count=1,
+        ),
+    ]
+
+    assert _runtime_unavailable_providers(
+        ["brave", "exa", "searxng"], attempts
+    ) == ["brave", "searxng"]
+
+    health = {item.provider: item for item in _provider_runtime_health(
+        ["brave", "exa", "searxng"], attempts
+    )}
+    assert health["exa"].state == "healthy"
+    assert health["brave"].state == "unavailable"
+    assert health["searxng"].zero_candidate_count == 1
+
+
+def test_provider_partial_zero_recall_is_reported_degraded() -> None:
+    attempts = [
+        QueryAttempt(
+            round_number=1,
+            query_id="Q001",
+            provider="searxng",
+            status="succeeded",
+            candidate_count=3,
+        ),
+        QueryAttempt(
+            round_number=1,
+            query_id="Q002",
+            provider="searxng",
+            status="failed",
+            error_code="zero_candidates",
+        ),
+    ]
+    health = _provider_runtime_health(["searxng"], attempts)[0]
+    assert health.state == "degraded"
+    assert health.success_rate == 0.5
+    assert health.error_codes == {"zero_candidates": 1}
+
+
+def test_primary_domains_are_scoped_to_the_dimension_not_the_global_subject_list() -> None:
+    first = _dimension("Exchange price", "price")
+    first["required_source_roles"] = ["交易所价格数据"]
+    first["queries"][0]["source_intent"] = "general"
+    first["queries"][0]["include_domains"] = ["krx.co.kr", "finance.yahoo.com"]
+    second = _dimension("IPO filing", "prospectus")
+    second["required_source_roles"] = ["公司招股文件", "交易所公告"]
+    second["queries"][0]["source_intent"] = "filing"
+    second["queries"][0]["include_domains"] = ["sse.com.cn"]
+    plan = materialize_plan(
+        PlannerDraft.model_validate({"dimensions": [first, second]}),
+        spec=_spec(),
+        planner_provider="fake",
+        planner_model="fake-model",
+    )
+    required, roots = _dimension_primary_requirement(plan.dimensions[0])
+    assert required is True
+    assert roots == {"krx.co.kr", "yahoo.com"}
+    required, roots = _dimension_primary_requirement(plan.dimensions[1])
+    assert required is True
+    assert roots == {"sse.com.cn"}
+
+
+def test_counterevidence_media_domain_is_not_misclassified_as_primary() -> None:
+    dimension = _dimension("IPO status", "listing")
+    dimension["queries"][0]["source_intent"] = "official"
+    dimension["queries"][0]["include_domains"] = ["sse.com.cn"]
+    dimension["queries"][1]["source_intent"] = "counterevidence"
+    dimension["queries"][1]["include_domains"] = ["reuters.com", "caixin.com"]
+    plan = materialize_plan(
+        PlannerDraft.model_validate(
+            {"dimensions": [dimension, _dimension("Context", "market")]}
+        ),
+        spec=_spec(),
+        planner_provider="fake",
+        planner_model="fake-model",
+    )
+    required, roots = _dimension_primary_requirement(plan.dimensions[0])
+    assert required is True
+    assert roots == {"sse.com.cn"}
+
+
+def test_primary_role_cannot_be_satisfied_by_paper_domain_alone() -> None:
+    dimension = _dimension("Competition", "memory")
+    dimension["queries"][0]["source_intent"] = "paper"
+    dimension["queries"][0]["include_domains"] = ["analysis.example"]
+    with pytest.raises(ValueError, match="no official or filing query"):
+        materialize_plan(
+            PlannerDraft.model_validate(
+                {"dimensions": [dimension, _dimension("Context", "market")]}
+            ),
+            spec=_spec(),
+            planner_provider="fake",
+            planner_model="fake-model",
+        )
+
+
+def test_coverage_cannot_use_an_unrelated_subject_domain_as_primary_evidence() -> None:
+    first = _dimension("SK hynix price", "SK hynix")
+    first["required_source_roles"] = ["交易所价格数据"]
+    first["queries"][0]["include_domains"] = ["krx.co.kr"]
+    second = _dimension("CXMT filing", "CXMT")
+    second["required_source_roles"] = ["公司招股文件", "交易所公告"]
+    second["queries"][0]["source_intent"] = "filing"
+    second["queries"][0]["include_domains"] = ["sse.com.cn"]
+    plan = materialize_plan(
+        PlannerDraft.model_validate({"dimensions": [first, second]}),
+        spec=_spec(),
+        planner_provider="fake",
+        planner_model="fake-model",
+    )
+    source_url = "https://skhynix.com/"
+    sources = [
+        EvidenceSource(
+            requested_url=source_url,
+            final_url=source_url,
+            registrable_domain="skhynix.com",
+            dimension_ids=[plan.dimensions[1].id],
+            query_ids=[plan.dimensions[1].queries[0].id],
+            intents=[QueryIntent.SUPPORT],
+            status="fetched",
+            content_type="text/html",
+            render_mode="http",
+            replayable_block_count=1,
+        )
+    ]
+    coverage = assess_coverage(
+        spec=_spec().model_copy(
+            update={"subject_domains": ["skhynix.com", "sse.com.cn"]}
+        ),
+        plan=plan,
+        query_attempts=[],
+        evidence_sources=sources,
+        candidate_urls_by_dimension={plan.dimensions[1].id: {sources[0].requested_url}},
+        block_texts_by_url={sources[0].requested_url: ["CXMT filing research text"]},
+    )
+    second_coverage = next(
+        item for item in coverage if item.dimension_id == plan.dimensions[1].id
+    )
+    assert GapKind.REQUIRED_SOURCE_ROLE_MISSING in {
+        gap.kind for gap in second_coverage.gaps
+    }
 
 
 def test_duplicate_intent_cannot_pass_as_a_complete_dimension() -> None:
@@ -305,6 +513,80 @@ def test_planner_persists_input_output_plan_and_model_completion() -> None:
     assert len(plan.queries) == 8
 
 
+def test_planner_persists_invalid_json_and_retries() -> None:
+    class FlakyProvider(_FakeProvider):
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def generate_json(self, **kwargs: Any) -> StructuredModelResponse:
+            self.calls += 1
+            if self.calls == 1:
+                raise ModelProviderError(
+                    "invalid_structured_response",
+                    "invalid JSON",
+                    raw_content='{"dimensions":',
+                    diagnostics={
+                        "json_error_line": 1,
+                        "json_error_column": 15,
+                        "latency_ms": 2.0,
+                        "output_tokens": 20,
+                        "finish_reason": "length",
+                    },
+                )
+            assert "Previous output validation failed" in kwargs["user_prompt"]
+            return super().generate_json(**kwargs)
+
+    store = _FakeStore()
+    provider = FlakyProvider()
+    plan, artifact_id = plan_research(
+        _spec(), task_id=uuid4(), store=store, provider=provider
+    )
+    assert artifact_id
+    assert provider.calls == 2
+    assert [item["artifact_kind"] for item in store.saved] == [
+        "research_planning_input",
+        "research_planning_invalid_model_output",
+        "research_planning_model_output",
+        "research_plan",
+    ]
+    assert store.saved[1]["value"]["raw_content"] == '{"dimensions":'
+    assert [item["error_code"] for item in store.finished] == [
+        "invalid_structured_response",
+        None,
+    ]
+    assert len(plan.queries) == 8
+
+
+def test_planner_uses_auditable_deterministic_fallback_after_three_invalid_responses() -> None:
+    class BrokenProvider(_FakeProvider):
+        def generate_json(self, **_: Any) -> StructuredModelResponse:
+            raise ModelProviderError(
+                "invalid_structured_response",
+                "invalid JSON",
+                raw_content='{"dimensions":',
+                diagnostics={"json_error_line": 1, "json_error_column": 15},
+            )
+
+    store = _FakeStore()
+    plan, artifact_id = plan_research(
+        _spec(), task_id=uuid4(), store=store, provider=BrokenProvider()
+    )
+    assert artifact_id
+    assert plan.planner_provider == "deterministic_fallback"
+    assert plan.planner_model == "template-v1"
+    assert len(plan.dimensions) == _spec().minimum_dimensions
+    assert all({query.intent for query in dimension.queries} == set(QueryIntent) for dimension in plan.dimensions)
+    assert [item["artifact_kind"] for item in store.saved][-2:] == [
+        "research_planning_fallback",
+        "research_plan",
+    ]
+    assert [item["error_code"] for item in store.finished] == [
+        "invalid_structured_response",
+        "invalid_structured_response",
+        "invalid_structured_response",
+    ]
+
+
 def test_candidate_selection_does_not_mark_failed_paths_as_covered_before_fetch() -> None:
     first = _PooledCandidate(
         url="https://example.com/blocked",
@@ -407,6 +689,35 @@ def test_annual_report_links_become_ranked_navigation_candidates() -> None:
     assert all(lead.recommended_route == "pdf_extract_and_render" for lead in annual_reports)
     assert all(lead.link_text_is_evidence is False for lead in leads)
     assert not any("careers" in lead.url for lead in leads)
+
+
+def test_adjacent_document_download_is_not_a_mandatory_intermediate_node() -> None:
+    lead = NavigationLead(
+        url="https://exchange.example/adjacent-filing.pdf",
+        from_url="https://exchange.example/issuer/files",
+        hop=1,
+        anchor_text="Adjacent filing",
+        relation="document_download",
+        resource_type="pdf",
+        recommended_route="pdf_extract_and_render",
+        priority=100,
+        dimension_ids=["D01"],
+        query_ids=["Q001"],
+        intents=[QueryIntent.SUPPORT],
+    )
+    assert not _navigation_lead_is_obligation(
+        lead,
+        temporal_audit=TemporalAudit(),
+        document_identity_audit=DocumentIdentityAudit(),
+    )
+    assert _navigation_lead_is_obligation(
+        lead,
+        temporal_audit=TemporalAudit(),
+        document_identity_audit=DocumentIdentityAudit(
+            required_document_type="annual_report",
+            required_document_acquired=False,
+        ),
+    )
 
 
 def test_generic_annual_report_and_social_share_links_cannot_cross_entity_boundary() -> None:
@@ -547,9 +858,83 @@ def test_uncovered_search_path_outranks_archive_navigation_candidate() -> None:
     assert selected == [exchange]
 
 
+def test_uncovered_dimension_outranks_repeated_official_support_candidate() -> None:
+    repeated_official = _PooledCandidate(
+        url="https://exchange.example/issuer/another-supporting-file.pdf",
+        title="Issuer supporting filing",
+        best_rank=1,
+        dimension_ids={"D01"},
+        intents={QueryIntent.SUPPORT},
+        discovery_text="Issuer supporting filing",
+    )
+    uncovered_independent = _PooledCandidate(
+        url="https://independent.example/counter-analysis",
+        title="Independent counter-analysis",
+        best_rank=8,
+        dimension_ids={"D02"},
+        intents={QueryIntent.COUNTEREVIDENCE},
+        discovery_text="Independent counter-analysis",
+    )
+
+    selected = _select_candidates(
+        {
+            repeated_official.url: repeated_official,
+            uncovered_independent.url: uncovered_independent,
+        },
+        visited=set(),
+        selected_pairs={("D01", QueryIntent.SUPPORT)},
+        selected_domains={"exchange.example"},
+        dimension_keywords={"D01": ["issuer"], "D02": ["counter-analysis"]},
+        limit=1,
+        preferred_domains={"exchange.example"},
+    )
+
+    assert selected == [uncovered_independent]
+
+
+def test_candidate_budget_is_fair_across_dimensions_before_priority_tiebreaks() -> None:
+    repeated_high_priority = _PooledCandidate(
+        url="https://official.example/another-document.pdf",
+        title="Another official supporting document",
+        best_rank=1,
+        dimension_ids={"D01"},
+        intents={QueryIntent.SUPPORT},
+        discovery_text="official supporting document",
+        navigation_priority=100,
+        navigation_relations={"document_hub"},
+    )
+    unfetched_dimension = _PooledCandidate(
+        url="https://independent.example/market-impact",
+        title="Market impact analysis",
+        best_rank=20,
+        dimension_ids={"D02"},
+        intents={QueryIntent.SUPPORT},
+        discovery_text="market impact analysis",
+    )
+
+    selected = _select_candidates(
+        {
+            repeated_high_priority.url: repeated_high_priority,
+            unfetched_dimension.url: unfetched_dimension,
+        },
+        visited=set(),
+        selected_pairs=set(),
+        selected_domains=set(),
+        dimension_keywords={"D01": ["official"], "D02": ["market impact"]},
+        dimension_fetch_counts={"D01": 5, "D02": 0},
+        limit=1,
+    )
+
+    assert selected == [unfetched_dimension]
+
+
 def test_configured_subject_domains_add_deterministic_official_seeds() -> None:
+    issuer_dimension = _dimension("Official source", "annual report")
+    issuer_dimension["queries"][0]["include_domains"] = ["issuer.example"]
+    exchange_dimension = _dimension("Filing", "filing")
+    exchange_dimension["queries"][0]["include_domains"] = ["exchange.example"]
     draft = PlannerDraft(
-        dimensions=[_dimension("Official source", "annual report"), _dimension("Filing", "filing")]
+        dimensions=[issuer_dimension, exchange_dimension]
     )
     plan = materialize_plan(
         draft,
@@ -574,6 +959,64 @@ def test_configured_subject_domains_add_deterministic_official_seeds() -> None:
         "configured_subject_seed"
     }
     assert pool["https://issuer.example/"].intents == {QueryIntent.SUPPORT}
+    assert pool["https://issuer.example/"].dimension_ids == {"D01"}
+    assert pool["https://exchange.example/"].dimension_ids == {"D02"}
+
+
+def test_unrelated_subject_seed_is_not_attached_to_every_dimension() -> None:
+    hynix = _dimension("SK hynix results", "SK hynix")
+    cxmt = _dimension("CXMT IPO", "CXMT")
+    plan = materialize_plan(
+        PlannerDraft(dimensions=[hynix, cxmt]),
+        spec=_spec(),
+        planner_provider="test",
+        planner_model="test",
+    )
+    spec = _spec().model_copy(
+        update={"subject_domains": ["skhynix.com", "cxmt.com"]}
+    )
+    pool: dict[str, _PooledCandidate] = {}
+    candidates = {dimension.id: set() for dimension in plan.dimensions}
+    _inject_subject_seeds(
+        spec=spec,
+        plan=plan,
+        pool=pool,
+        candidate_urls_by_dimension=candidates,
+    )
+    assert pool["https://skhynix.com/"].dimension_ids == {"D01"}
+    assert pool["https://cxmt.com/"].dimension_ids == {"D02"}
+
+
+def test_explicit_exchange_identifier_adds_structured_market_history_to_price_dimension() -> None:
+    price = _dimension("SK hynix share-price volatility", "000660")
+    filing = _dimension("CXMT IPO filing", "CXMT")
+    spec = _spec().model_copy(
+        update={
+            "question": "调查 SK hynix（KRX: 000660）过去12个月股价、峰值、谷值和回撤，并核验 CXMT IPO",
+            "as_of": date(2026, 7, 22),
+        }
+    )
+    plan = materialize_plan(
+        PlannerDraft(dimensions=[price, filing]),
+        spec=spec,
+        planner_provider="test",
+        planner_model="test",
+    )
+    pool: dict[str, _PooledCandidate] = {}
+    candidates = {dimension.id: set() for dimension in plan.dimensions}
+    _inject_market_data_seeds(
+        spec=spec,
+        plan=plan,
+        pool=pool,
+        candidate_urls_by_dimension=candidates,
+    )
+    market = next(iter(pool.values()))
+    assert market.url.startswith(
+        "https://api.stock.naver.com/chart/domestic/item/000660/day?"
+    )
+    assert market.dimension_ids == {"D01"}
+    assert market.discovery_methods == {"deterministic_market_data_route"}
+    assert market.navigation_priority == 99.0
 
 
 def test_annual_report_document_year_uses_report_year_not_release_date() -> None:
@@ -615,6 +1058,31 @@ def test_official_financial_page_is_a_high_priority_document_hub() -> None:
     )
     assert leads[0].relation == "document_hub"
     assert leads[0].priority >= 99
+
+
+def test_exchange_navigation_rejects_adjacent_issuer_pdf_without_identity_match() -> None:
+    body = """<html><head><meta charset='utf-8'></head><body>
+    <a href='https://static.sse.com.cn/002170.pdf'>另一公司首次公开发行招股说明书</a>
+    <a href='https://static.sse.com.cn/688825.pdf'>长鑫科技首次公开发行招股意向书</a>
+    </body></html>""".encode("utf-8")
+    _, leads = rank_navigation_links(
+        body=body,
+        content_type="text/html",
+        base_url="https://www.sse.com.cn/listing/ipo/",
+        hop=1,
+        query_ids=["Q001"],
+        dimension_ids=["D01"],
+        intents=[QueryIntent.SUPPORT],
+        topic_keywords=["IPO", "发行", "招股书"],
+        subject_domains=["sse.com.cn"],
+        document_identity_terms=["CXMT", "长鑫科技", "长鑫存储"],
+        temporal_requirement=derive_temporal_requirement("核验长鑫科技 IPO"),
+        minimum_priority=60,
+        limit=10,
+    )
+
+    assert [lead.url for lead in leads] == ["https://static.sse.com.cn/688825.pdf"]
+    assert "requested_document_identity_match" in leads[0].reasons
 
 
 def test_latest_annual_report_policy_downgrades_archives_and_adjacent_pdfs() -> None:
@@ -751,8 +1219,10 @@ def test_exact_milestone_is_not_replaced_by_newer_event() -> None:
     )
     assert audit.target_query_attempted is True
     assert audit.target_event_found is False
-    assert audit.latest_update_checked is True
-    assert audit.latest_update_fresh is True
+    assert audit.latest_update_checked is False
+    assert audit.latest_checked_dimension_ids == ["D01"]
+    assert audit.latest_missing_dimension_ids == ["D02"]
+    assert audit.latest_update_fresh is False
     assert audit.newer_event_required is True
     assert audit.newer_milestones == [10000]
 
@@ -882,6 +1352,18 @@ def test_explicit_intermediate_milestone_is_a_hypothesis_not_a_presumed_fact() -
         gap.kind.value == "milestone_hypothesis_not_checked"
         for gap in coverage[0].gaps
     )
+
+
+def test_forecast_horizon_range_is_not_promoted_to_milestone_hypotheses() -> None:
+    requirement = derive_temporal_requirement(
+        "评估 CXMT 对 SK hynix 未来 12—36 个月的潜在冲击"
+    )
+
+    assert requirement.target_number is None
+    assert hypothesized_milestones(
+        "评估 CXMT 对 SK hynix 未来 12—36 个月的潜在冲击",
+        requirement,
+    ) == []
 
 
 def test_official_original_requirement_is_bound_to_exact_target_event() -> None:
@@ -1065,6 +1547,39 @@ async def test_idle_and_hard_deadlines_are_distinct() -> None:
     assert hard_error.value.code == "candidate_hard_deadline_exceeded"
 
 
+@pytest.mark.asyncio
+async def test_deadline_has_a_second_bound_when_cleanup_ignores_first_cancel() -> None:
+    progress = _CandidateProgress()
+    first_cancel_seen = asyncio.Event()
+    finally_stopped = asyncio.Event()
+
+    async def cancellation_resistant_cleanup() -> None:
+        try:
+            await asyncio.sleep(1)
+        except asyncio.CancelledError:
+            first_cancel_seen.set()
+            try:
+                await asyncio.sleep(1)
+            finally:
+                finally_stopped.set()
+
+    with pytest.raises(_CandidateDeadlineExceeded) as caught:
+        await _await_with_progress_deadlines(
+            cancellation_resistant_cleanup(),
+            progress=progress,
+            idle_seconds=0.2,
+            hard_seconds=0.01,
+            cancellation_grace_seconds=0.02,
+        )
+    assert caught.value.code == "candidate_cancellation_stalled"
+    assert first_cancel_seen.is_set()
+    await asyncio.wait_for(finally_stopped.wait(), timeout=0.2)
+    assert any(
+        item["phase"] == "candidate_cancellation_stalled"
+        for item in progress.events
+    )
+
+
 def _closure_ready_inputs():
     spec = _spec().model_copy(update={"maximum_fetches": 8})
     plan = _plan()
@@ -1116,6 +1631,7 @@ def _closure_ready_inputs():
 
 def test_dynamic_stop_requires_a_confirmation_round_then_closes_generically() -> None:
     spec, plan, attempts, sources, coverage = _closure_ready_inputs()
+    spec = spec.model_copy(update={"maximum_rounds": 3, "minimum_saturation_rounds": 2})
     progress = [
         ResearchRoundProgress(
             round_number=1,
@@ -1155,7 +1671,7 @@ def test_dynamic_stop_requires_a_confirmation_round_then_closes_generically() ->
     progress.append(
         ResearchRoundProgress(
             round_number=2,
-            newly_replayable_sources=1,
+            newly_replayable_sources=0,
             new_distinct_domains=0,
             new_dimension_intent_pairs=0,
             new_high_value_navigation_leads=0,
@@ -1175,17 +1691,117 @@ def test_dynamic_stop_requires_a_confirmation_round_then_closes_generically() ->
         round_progress=progress,
         previous_audit=first,
     )
-    assert second.all_applicable_gates_passed
-    decision = decide_stop(
+    assert not second.all_applicable_gates_passed
+    assert next(
+        gate for gate in second.gates if gate.id == "marginal_information_gain"
+    ).status.value == "pending"
+    second_decision = decide_stop(
         round_number=2,
         spec=spec,
         coverage=coverage,
         query_attempts=attempts,
-        newly_replayable_sources=1,
+        newly_replayable_sources=0,
         remaining_candidate_count=3,
         closure_audit=second,
     )
+    assert second_decision.outcome == StopOutcome.CONTINUE
+
+    progress.append(
+        ResearchRoundProgress(
+            round_number=3,
+            newly_replayable_sources=0,
+            new_distinct_domains=0,
+            new_dimension_intent_pairs=0,
+            new_high_value_navigation_leads=0,
+            remaining_candidate_count=3,
+        )
+    )
+    third = build_dynamic_stop_audit(
+        round_number=3,
+        spec=spec,
+        plan=plan,
+        coverage=coverage,
+        evidence_sources=sources,
+        temporal_audit=TemporalAudit(),
+        document_identity_audit=DocumentIdentityAudit(),
+        pending_high_value_navigation_count=0,
+        remaining_candidate_count=3,
+        round_progress=progress,
+        previous_audit=second,
+    )
+    assert third.all_applicable_gates_passed
+    decision = decide_stop(
+        round_number=3,
+        spec=spec,
+        coverage=coverage,
+        query_attempts=attempts,
+        newly_replayable_sources=0,
+        remaining_candidate_count=3,
+        closure_audit=third,
+    )
     assert decision.outcome == StopOutcome.ACQUISITION_SUFFICIENT
+
+
+def test_saturation_counts_duplicate_sources_as_zero_material_gain() -> None:
+    spec, plan, _, sources, coverage = _closure_ready_inputs()
+    spec = spec.model_copy(update={"maximum_rounds": 3, "minimum_saturation_rounds": 2})
+    progress = [
+        ResearchRoundProgress(
+            round_number=2,
+            newly_replayable_sources=5,
+            remaining_candidate_count=8,
+        ),
+        ResearchRoundProgress(
+            round_number=3,
+            newly_replayable_sources=3,
+            remaining_candidate_count=5,
+        ),
+    ]
+
+    audit = build_dynamic_stop_audit(
+        round_number=3,
+        spec=spec,
+        plan=plan,
+        coverage=coverage,
+        evidence_sources=sources,
+        temporal_audit=TemporalAudit(),
+        document_identity_audit=DocumentIdentityAudit(),
+        pending_high_value_navigation_count=0,
+        remaining_candidate_count=5,
+        round_progress=progress,
+    )
+
+    marginal = next(
+        gate for gate in audit.gates if gate.id == "marginal_information_gain"
+    )
+    assert marginal.status.value == "passed"
+    assert marginal.evidence["consecutive_low_gain_rounds_observed"] == 2
+
+
+def test_official_query_affiliation_cannot_cross_satisfy_another_dimension() -> None:
+    spec, plan, _, sources, coverage = _closure_ready_inputs()
+    first_dimension_query_ids = [query.id for query in plan.dimensions[0].queries]
+    crossed_sources = [
+        source.model_copy(update={"query_ids": first_dimension_query_ids})
+        if source.dimension_ids == [plan.dimensions[1].id]
+        else source
+        for source in sources
+    ]
+    audit = build_dynamic_stop_audit(
+        round_number=1,
+        spec=spec,
+        plan=plan,
+        coverage=coverage,
+        evidence_sources=crossed_sources,
+        temporal_audit=TemporalAudit(),
+        document_identity_audit=DocumentIdentityAudit(),
+        pending_high_value_navigation_count=0,
+        remaining_candidate_count=1,
+        round_progress=[ResearchRoundProgress(round_number=1)],
+    )
+    primary = next(gate for gate in audit.gates if gate.id == "primary_sources")
+    assert primary.status.value == "failed"
+    assert primary.evidence["missing_dimensions"] == [plan.dimensions[1].id]
 
 
 def test_temporal_gate_activates_only_for_evidence_established_target() -> None:
@@ -1228,7 +1844,8 @@ def test_latest_only_question_activates_freshness_without_inventing_an_event() -
         planner_model="fake-model",
     )
     latest_queries = [query for query in plan.queries if query.temporal_role == "latest_update"]
-    assert len(latest_queries) == 1
+    assert len(latest_queries) == 2
+    assert {query.dimension_id for query in latest_queries} == {"D01", "D02"}
     assert "latest current update as of" in latest_queries[0].text
     assert not any(query.temporal_role == "target_event" for query in plan.queries)
     audit = _build_temporal_audit(
@@ -1241,6 +1858,43 @@ def test_latest_only_question_activates_freshness_without_inventing_an_event() -
     assert audit.target_terms == []
     assert audit.latest_update_required is True
     assert audit.latest_update_checked is False
+
+
+def test_planned_current_status_dimension_activates_freshness_without_magic_word() -> None:
+    spec = _spec().model_copy(
+        update={"question": "Assess the issuer listing process and its market impact."}
+    )
+    draft = PlannerDraft.model_validate(
+        {
+            "dimensions": [
+                _dimension("Listing status", "issuer listing"),
+                _dimension("Impact methodology", "impact method"),
+            ]
+        }
+    )
+    plan = materialize_plan(
+        draft,
+        spec=spec,
+        planner_provider="fake",
+        planner_model="fake-model",
+    )
+
+    latest_dimensions = {
+        query.dimension_id
+        for query in plan.queries
+        if query.temporal_role == "latest_update"
+    }
+    assert latest_dimensions == {"D01"}
+
+    audit = _build_temporal_audit(
+        spec=spec,
+        plan=plan,
+        query_attempts=[],
+        evidence_sources=[],
+        block_texts_by_url={},
+    )
+    assert audit.latest_update_required is True
+    assert audit.latest_required_dimension_ids == ["D01"]
 
 
 def test_only_identified_conflicts_become_resolution_obligations() -> None:

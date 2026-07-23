@@ -4,7 +4,7 @@
 
 六项缺口已经进入实际代码路径，并完成单元、容器和公网分层验证。这里的“完成”指：存在可调用实现、失败会显式上报、输出可审计，并至少完成 mock 或真实环境验证；不把缺少第三方凭据时的路径写成成功。
 
-仍需外部配置才能启用的能力只有三类：X 官方 recent-search 需要 `X_BEARER_TOKEN`，Mastodon 全文状态搜索需要目标实例的 `MASTODON_ACCESS_TOKEN`，Google Cloud Vision 的网页匹配/Logo/视觉标签需要 `GOOGLE_CLOUD_VISION_API_KEY`。缺少它们时系统记录 `unavailable` 或 `not_configured`，同时保留 X/微信的站点约束网页检索、Bluesky 公共 API、本地 OCR 和图像检索路径。
+2026-07-22 配置状态更新：Mastodon 已在 `mastodon.social` 完成令牌账户验证和项目连接器全文搜索实测；一次 `AI coding tools` 查询返回 10 条标准化候选。X 官方 recent-search 和 Google Cloud Vision 因当前无法取得凭据而主动暂缓，保持为空配置，并分别记录为 `unavailable` / `not_configured`，不得阻塞研究任务或被写成已成功。替代路径继续保留 X/微信站点约束网页检索、Bluesky 公共 API、本地 OCR、图像去重和普通图像搜索。
 
 ## 1. 社交平台发现与覆盖均衡采样
 

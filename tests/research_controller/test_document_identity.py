@@ -132,3 +132,43 @@ def test_official_request_rejects_non_subject_mirror() -> None:
     )
     assert audit.required_document_acquired is False
     assert audit.rejected_mismatched_urls == [url]
+
+
+def test_prospectus_obligation_uses_the_nearby_entity_not_an_unrelated_issuer() -> None:
+    cxmt_url = "https://static.sse.com.cn/cxmt-prospectus.pdf"
+    hynix_url = "https://www.skhynix.com/us-prospectus.html"
+    spec = ResearchRunSpec(
+        question="核验 CXMT 的招股说明书和监管文件，并评估其对 SK hynix 的影响。",
+        minimum_dimensions=2,
+        maximum_dimensions=2,
+        maximum_queries=8,
+        enabled_search_providers=["brave"],
+        subject_domains=["sse.com.cn", "skhynix.com"],
+        required_document_identity_terms=["CXMT", "SK hynix"],
+    )
+    hynix_source = _source(hynix_url).model_copy(
+        update={"registrable_domain": "skhynix.com", "content_type": "text/html"}
+    )
+    missing = build_document_identity_audit(
+        spec=spec,
+        evidence_sources=[hynix_source],
+        block_texts_by_url={hynix_url: ["SK hynix public offering prospectus"]},
+        navigation_leads=[],
+    )
+    assert missing.required_document_type == "prospectus_or_regulatory_filing"
+    assert missing.required_document_acquired is False
+    assert missing.rejected_mismatched_urls == [hynix_url]
+
+    cxmt_source = _source(cxmt_url).model_copy(
+        update={"registrable_domain": "sse.com.cn"}
+    )
+    acquired = build_document_identity_audit(
+        spec=spec,
+        evidence_sources=[cxmt_source],
+        block_texts_by_url={
+            cxmt_url: ["CXMT 长鑫科技首次公开发行股票并在科创板上市招股意向书"]
+        },
+        navigation_leads=[],
+    )
+    assert acquired.required_document_acquired is True
+    assert acquired.acquired_matching_urls == [cxmt_url]

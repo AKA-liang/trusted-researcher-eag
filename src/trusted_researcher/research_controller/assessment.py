@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from ..source_quality.classification import registrable_domain
+
 from .contracts import (
     ClosureGate,
     ClosureGateStatus,
@@ -18,6 +20,7 @@ from .contracts import (
     ResearchPlan,
     ResearchRoundProgress,
     ResearchRunSpec,
+    SourceIntent,
     StopDecision,
     StopOutcome,
     TemporalAudit,
@@ -26,6 +29,68 @@ from .contracts import (
 
 def _domain_matches(domain: str, roots: set[str]) -> bool:
     return any(domain == root or domain.endswith(f".{root}") for root in roots)
+
+
+def _canonical_domain(domain: str) -> str:
+    value = domain.casefold().strip().lstrip(".").rstrip(".")
+    resolved = registrable_domain(f"https://{value}")
+    # Public-suffix libraries intentionally cannot resolve private or reserved
+    # suffixes. Preserve the configured host instead of collapsing
+    # official.example and mirror.example into the same synthetic root.
+    return resolved if "." in resolved else value
+
+
+_PRIMARY_ROLE_TOKENS = (
+    "official",
+    "primary",
+    "exchange",
+    "regulator",
+    "government",
+    "company filing",
+    "company statement",
+    "交易所",
+    "监管",
+    "政府",
+    "公司财报",
+    "公司招股",
+    "公司公开",
+    "一手",
+    "官方",
+)
+
+
+def _dimension_primary_requirement(dimension: object) -> tuple[bool, set[str]]:
+    """Resolve primary evidence requirements without mixing unrelated subjects.
+
+    A run may configure official domains for several entities.  Those global
+    domains must not let one issuer homepage satisfy a different dimension's
+    exchange-price, regulator-filing, or competitor-document obligation.
+    """
+
+    queries = list(getattr(dimension, "queries", []))
+    roles = " ".join(getattr(dimension, "required_source_roles", [])).casefold()
+    primary_queries = [
+        query
+        for query in queries
+        if query.source_intent in {SourceIntent.OFFICIAL, SourceIntent.FILING}
+    ]
+    role_required = any(token in roles for token in _PRIMARY_ROLE_TOKENS)
+    required = role_required or bool(primary_queries)
+    roots = {
+        _canonical_domain(domain)
+        for query in queries
+        if query.include_domains
+        and (
+            query in primary_queries
+            or (
+                not primary_queries
+                and query.intent == QueryIntent.SUPPORT
+                and query.source_intent == SourceIntent.GENERAL
+            )
+        )
+        for domain in query.include_domains
+    }
+    return required, roots
 
 
 def build_dynamic_stop_audit(
@@ -101,26 +166,26 @@ def build_dynamic_stop_audit(
     ]
     official_dimensions: list[str] = []
     missing_primary: list[str] = []
-    subject_domains = set(spec.subject_domains)
+    primary_domains_by_dimension: dict[str, list[str]] = {}
     for dimension in plan.dimensions:
-        roles = " ".join(dimension.required_source_roles).casefold()
-        official_required = bool(subject_domains) or any(
-            token in roles for token in ("official", "primary", "官方", "一手")
-        )
+        official_required, primary_domains = _dimension_primary_requirement(dimension)
         if not official_required:
             continue
         official_dimensions.append(dimension.id)
+        primary_domains_by_dimension[dimension.id] = sorted(primary_domains)
         dimension_sources = [source for source in replayable if dimension.id in source.dimension_ids]
-        if subject_domains:
+        if primary_domains:
             present = any(
-                _domain_matches(source.registrable_domain, subject_domains)
+                _domain_matches(source.registrable_domain, primary_domains)
                 for source in dimension_sources
             )
         else:
             present = any(
                 any(
                     query_by_id.get(query_id) is not None
-                    and query_by_id[query_id].source_intent.value == "official"
+                    and query_by_id[query_id].dimension_id == dimension.id
+                    and query_by_id[query_id].source_intent
+                    in {SourceIntent.OFFICIAL, SourceIntent.FILING}
                     for query_id in source.query_ids
                 )
                 for source in dimension_sources
@@ -140,7 +205,7 @@ def build_dynamic_stop_audit(
             evidence={
                 "applicable_dimensions": official_dimensions,
                 "missing_dimensions": missing_primary,
-                "configured_subject_domains": sorted(subject_domains),
+                "primary_domains_by_dimension": primary_domains_by_dimension,
                 "fallback_when_domains_unknown": "successful_official_query_path",
             },
         )
@@ -152,10 +217,16 @@ def build_dynamic_stop_audit(
             reason="the plan does not require an identifiable official or primary source role",
         )
 
-    seo_domains = set(spec.seo_aggregator_domains)
+    seo_domains = {
+        _canonical_domain(domain) for domain in spec.seo_aggregator_domains
+    }
+    subject_domains = {
+        _canonical_domain(domain) for domain in spec.subject_domains
+    }
     corroboration_missing: list[str] = []
     corroboration_domains: dict[str, list[str]] = {}
     for dimension in plan.dimensions:
+        primary_required, primary_domains = _dimension_primary_requirement(dimension)
         domains = sorted(
             {
                 source.registrable_domain
@@ -165,12 +236,35 @@ def build_dynamic_stop_audit(
             }
         )
         corroboration_domains[dimension.id] = domains
-        if subject_domains:
-            has_primary = any(_domain_matches(domain, subject_domains) for domain in domains)
-            has_independent = any(not _domain_matches(domain, subject_domains) for domain in domains)
+        if primary_required:
+            if primary_domains:
+                has_primary = any(
+                    _domain_matches(domain, primary_domains) for domain in domains
+                )
+            else:
+                dimension_sources = [
+                    source for source in replayable if dimension.id in source.dimension_ids
+                ]
+                has_primary = any(
+                    any(
+                        query_by_id.get(query_id) is not None
+                        and query_by_id[query_id].dimension_id == dimension.id
+                        and query_by_id[query_id].source_intent
+                        in {SourceIntent.OFFICIAL, SourceIntent.FILING}
+                        for query_id in source.query_ids
+                    )
+                    for source in dimension_sources
+                )
+            has_independent = any(
+                not _domain_matches(domain, subject_domains | primary_domains)
+                for domain in domains
+            )
             corroborated = has_primary and has_independent
         else:
-            corroborated = len(domains) >= 2
+            independent_domains = {
+                domain for domain in domains if not _domain_matches(domain, subject_domains)
+            }
+            corroborated = len(independent_domains) >= 2
         if not corroborated:
             corroboration_missing.append(dimension.id)
     corroboration_gate = ClosureGate(
@@ -259,7 +353,24 @@ def build_dynamic_stop_audit(
     )
 
     document_active = bool(document_identity_audit.required_document_type)
-    navigation_active = document_active or pending_high_value_navigation_count > 0
+    acquired_document_or_second_hop = any(
+        source.status == "fetched"
+        and source.replayable_block_count > 0
+        and (
+            source.navigation_hop > 0
+            or source.content_type == "application/pdf"
+            or bool(
+                set(source.navigation_relations)
+                & {"document_download", "document_hub", "version_history"}
+            )
+        )
+        for source in evidence_sources
+    )
+    navigation_active = (
+        document_active
+        or pending_high_value_navigation_count > 0
+        or acquired_document_or_second_hop
+    )
     navigation_passed = (
         pending_high_value_navigation_count == 0
         and (
@@ -289,6 +400,7 @@ def build_dynamic_stop_audit(
         ),
         evidence={
             "pending_high_value_navigation_count": pending_high_value_navigation_count,
+            "acquired_document_or_second_hop": acquired_document_or_second_hop,
             "document_identity_audit": document_identity_audit.model_dump(mode="json"),
             "activation_policy": "question_or_acquired_link_only",
         },
@@ -347,15 +459,14 @@ def build_dynamic_stop_audit(
         )
     last_progress = round_progress[-1] if round_progress else None
     frontier_exhausted = remaining_candidate_count == 0
+    recent_progress = round_progress[-spec.minimum_saturation_rounds :]
+    consecutive_low_gain_rounds = bool(
+        len(recent_progress) >= spec.minimum_saturation_rounds
+        and all(item.material_gain_score == 0 for item in recent_progress)
+    )
     saturation_observed = bool(
         frontier_exhausted
-        or (
-            last_progress is not None
-            and round_number >= spec.minimum_saturation_rounds
-            and last_progress.new_dimension_intent_pairs == 0
-            and last_progress.new_high_value_navigation_leads == 0
-            and not last_progress.material_obligations_resolved
-        )
+        or consecutive_low_gain_rounds
     )
     marginal_gate = ClosureGate(
         id="marginal_information_gain",
@@ -368,12 +479,19 @@ def build_dynamic_stop_audit(
         reason=(
             "candidate frontier is exhausted"
             if frontier_exhausted
-            else "a confirmation round added no new obligation, intent coverage, or high-value lead"
+            else (
+                f"{spec.minimum_saturation_rounds} consecutive confirmation rounds added "
+                "no new domain, obligation, intent coverage, or high-value lead; any additional "
+                "replayable sources were duplicative for closure purposes"
+            )
             if saturation_observed
             else "another bounded round is required to demonstrate diminishing information gain"
         ),
         evidence={
             "minimum_saturation_rounds": spec.minimum_saturation_rounds,
+            "consecutive_low_gain_rounds_observed": (
+                spec.minimum_saturation_rounds if consecutive_low_gain_rounds else 0
+            ),
             "remaining_candidate_count": remaining_candidate_count,
             "latest_round_progress": (
                 last_progress.model_dump(mode="json") if last_progress else None
@@ -507,36 +625,54 @@ def assess_coverage(
                         if specific_keywords
                         else "fetched full text contains none of the planner's dimension keywords"
                     ),
+                    # A model-proposed medium-priority methodology/definition
+                    # dimension is visible but cannot become an independent
+                    # hard obligation just because a generic source omits the
+                    # subject name.
+                    blocking=dimension.importance != "medium",
                     suggested_query_intents=[QueryIntent.SUPPORT],
                 )
             )
-        expected_subject_domains = set(spec.subject_domains) | {
-            domain
-            for query in dimension.queries
-            if query.source_intent.value == "official"
-            for domain in query.include_domains
-        }
-        required_roles = " ".join(dimension.required_source_roles).casefold()
-        requires_official = any(
-            marker in required_roles
-            for marker in ("official", "primary", "官方", "一手")
+        requires_official, expected_subject_domains = _dimension_primary_requirement(
+            dimension
         )
-        has_official = any(
-            any(
-                source.registrable_domain == domain
-                or source.registrable_domain.endswith(f".{domain}")
-                for domain in expected_subject_domains
+        if (
+            requires_official
+            and not expected_subject_domains
+            and len(spec.subject_domains) == 1
+        ):
+            # A single configured subject is unambiguous.  Multi-entity runs
+            # must scope primary domains in the plan instead of allowing one
+            # issuer to satisfy every dimension.
+            expected_subject_domains = {
+                _canonical_domain(domain)
+                for domain in spec.subject_domains
+            }
+        if expected_subject_domains:
+            has_official = any(
+                _domain_matches(source.registrable_domain, expected_subject_domains)
+                for source in sources
             )
-            for source in sources
-        )
-        if requires_official and expected_subject_domains and not has_official:
+        else:
+            has_official = any(
+                any(
+                    query_by_id.get(query_id) is not None
+                    and query_by_id[query_id].dimension_id == dimension.id
+                    and query_by_id[query_id].source_intent
+                    in {SourceIntent.OFFICIAL, SourceIntent.FILING}
+                    for query_id in source.query_ids
+                )
+                for source in sources
+            )
+        if requires_official and not has_official:
             gaps.append(
                 ResearchGap(
                     dimension_id=dimension.id,
                     kind=GapKind.REQUIRED_SOURCE_ROLE_MISSING,
                     reason=(
-                        "required official/primary source role has no replayable source from "
-                        f"the configured subject domains: {sorted(expected_subject_domains)}"
+                        "required official/primary source role has no dimension-matched "
+                        "replayable source from the planned primary domains or filing path: "
+                        f"{sorted(expected_subject_domains)}"
                     ),
                     suggested_query_intents=[QueryIntent.SUPPORT],
                 )
@@ -620,8 +756,23 @@ def assess_coverage(
                             ],
                         )
                     )
-            if temporal_audit.latest_update_required:
-                if not temporal_audit.latest_update_checked:
+            dimension_latest_required = (
+                dimension.id in temporal_audit.latest_required_dimension_ids
+                if temporal_audit.latest_required_dimension_ids
+                else temporal_audit.latest_update_required
+            )
+            dimension_latest_checked = (
+                dimension.id in temporal_audit.latest_checked_dimension_ids
+                if temporal_audit.latest_required_dimension_ids
+                else temporal_audit.latest_update_checked
+            )
+            dimension_latest_fresh = (
+                dimension.id in temporal_audit.latest_fresh_dimension_ids
+                if temporal_audit.latest_required_dimension_ids
+                else temporal_audit.latest_update_fresh
+            )
+            if dimension_latest_required:
+                if not dimension_latest_checked:
                     gaps.append(
                         ResearchGap(
                             dimension_id=dimension.id,
@@ -633,7 +784,7 @@ def assess_coverage(
                             suggested_query_intents=[QueryIntent.CHANGE_HISTORY],
                         )
                     )
-                elif not temporal_audit.latest_update_fresh:
+                elif not dimension_latest_fresh:
                     gaps.append(
                         ResearchGap(
                             dimension_id=dimension.id,
@@ -641,7 +792,8 @@ def assess_coverage(
                             reason=(
                                 "latest-update full text was acquired, but no verifiable evidence "
                                 f"date falls within {temporal_audit.freshness_window_days} days of "
-                                f"the as-of date; observed dates: {temporal_audit.latest_evidence_dates}"
+                                "the as-of date; observed dates: "
+                                f"{temporal_audit.latest_evidence_dates_by_dimension.get(dimension.id, [])}"
                             ),
                             suggested_query_intents=[QueryIntent.CHANGE_HISTORY],
                         )

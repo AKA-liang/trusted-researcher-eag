@@ -1,0 +1,1678 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "859c7e0b-8b82-46c1-938c-bb80ba24f04d",
+  "prior_report_status": "draft_with_gaps",
+  "new_report_status": "verified",
+  "accepted_claim_count": 10,
+  "rejected_claim_count": 4,
+  "closure_artifact_id": "116d3ed6-c4fd-4fd5-be5c-3668303d6d47",
+  "final_report_json_artifact_id": "a2034e86-3a9f-45d4-aed3-f22c73a73118",
+  "final_report_markdown_artifact_id": "01d8d8a6-463f-4200-bf7e-46170ef519de",
+  "gate_reassessment_artifact_id": "latest:research_corrected_gate_reassessment",
+  "final_report": {
+    "schema_version": "0.1.0",
+    "task_id": "859c7e0b-8b82-46c1-938c-bb80ba24f04d",
+    "question": "原始问题：关于海力士的股价大幅波动以及后续长鑫科技上市后对其的冲击调查\n\n自动生成的研究范围（所有默认解释和事件状态均需证据核验）：关于SK海力士（海力士）的股价大幅波动现象，以及长鑫科技（长鑫存储）上市后对海力士的冲击调查。需明确区分已观察到的股价波动事实与长鑫科技上市事件及其影响假设，并验证实体身份、事件状态、时间范围及因果关系。",
+    "as_of": "2026-07-22",
+    "generated_at": "2026-07-22T17:17:39.104293Z",
+    "status": "verified",
+    "answer": [
+      {
+        "claim_id": "F4-A002",
+        "dimension_id": "D01",
+        "dimension_label": "SK海力士股价波动事实核实",
+        "statement": "SK海力士在韩国股市某一交易日收盘时下跌15.37%，较6月历史高点回撤35%，总市值跌破9000亿美元。",
+        "source_language_statement": "韩国股市“半导体双雄”均大跌，SK海力士收盘跌15.37%，较6月历史高点回撤35%，总市值跌破9000亿美元；三星电子跌10.70%，自6月19日高点回落超30%。",
+        "claim_type": "quantitative",
+        "qualifiers": [
+          "参考6月历史高点"
+        ],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "953a0812-55c9-5410-b725-9d06a1e5c136",
+            "source_url": "https://36kr.com/p/3894847545556229",
+            "exact_quote": "韩国股市“半导体双雄”均大跌，SK海力士收盘跌15.37%，较6月历史高点回撤35%，总市值跌破9000亿美元；三星电子跌10.70%，自6月19日高点回落超30%。",
+            "relation": "supports",
+            "raw_artifact_id": "856b4eb3-ecfa-45cf-a039-3ff5d626e21d",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "47c03f290750d4dd66a92ea0fd42e49fe8f31fad2ec86faea7e5d998438e90dc",
+              "xpath": "/html/body/div/div/div[1]/div/div[2]/div[3]/div/div/div/div[1]/div/div[1]/div[1]/div/div/div[3]/div/p[3]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 83,
+              "exact_quote": "韩国股市“半导体双雄”均大跌，SK海力士收盘跌15.37%，较6月历史高点回撤35%，总市值跌破9000亿美元；三星电子跌10.70%，自6月19日高点回落超30%。",
+              "prefix": "",
+              "suffix": ""
+            },
+            "source_assessment": {
+              "source_type": "independent_journalism",
+              "evidence_directness": "secondary",
+              "independence": "independent",
+              "publisher_relationship": "media",
+              "timeliness": "undated",
+              "conflict_risk": "low",
+              "classification_method": "rules",
+              "classification_confidence": 0.95,
+              "reasons": [
+                "publisher_domain_is_known_independent_media"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "f3b74f10-ecef-4cca-ae05-b3b63b3c3d7b",
+              "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A004",
+        "dimension_id": "D02",
+        "dimension_label": "长鑫科技上市状态与细节调查",
+        "statement": "长鑫科技于2026年7月10日左右正式披露了科创板招股意向书，计划募集资金295亿元。",
+        "source_language_statement": "长鑫科技于2026年7月10日左右正式披露了科创板招股意向书，计划募集资金295亿元。",
+        "claim_type": "quantitative",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "8b3bb3c0-7a4c-541d-a68f-bb88a47b11b6",
+            "source_url": "https://opinion.caixin.com/2026-07-14/102464028.html",
+            "exact_quote": "2026年7月10日，全球第二大存储芯片厂商SK海力士正式以ADR形式在纳斯达克挂牌上市，凭借高达72%的单季营业利润率和超万亿美元的市值，在美股受到疯狂追捧。而几乎同一时间，中国DRAM龙头 长鑫科技 也正式披露了科创板招股意向书，拟募资295亿元，成为 A股 近年最大的IPO之一。",
+            "relation": "supports",
+            "raw_artifact_id": "4b079215-02b2-42b8-8473-e3d2ef81ee3f",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "789670ca35c27f9af4f434df2bd6c0bda6c45e1ede6b43540d14a6d950effbc4",
+              "xpath": "/html/body/div[2]/div[1]/div[4]/div[4]/div/div/p[2]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 143,
+              "exact_quote": "2026年7月10日，全球第二大存储芯片厂商SK海力士正式以ADR形式在纳斯达克挂牌上市，凭借高达72%的单季营业利润率和超万亿美元的市值，在美股受到疯狂追捧。而几乎同一时间，中国DRAM龙头 长鑫科技 也正式披露了科创板招股意向书，拟募资295亿元，成为 A股 近年最大的IPO之一。",
+              "prefix": "2026年7月10日，全球第二大存储芯片厂商SK海力士正式以ADR形式在纳斯达克挂牌上市，凭借高",
+              "suffix": "头 长鑫科技 也正式披露了科创板招股意向书，拟募资295亿元，成为 A股 近年最大的IPO之一。"
+            },
+            "source_assessment": {
+              "source_type": "independent_journalism",
+              "evidence_directness": "secondary",
+              "independence": "independent",
+              "publisher_relationship": "media",
+              "timeliness": "undated",
+              "conflict_risk": "low",
+              "classification_method": "rules",
+              "classification_confidence": 0.95,
+              "reasons": [
+                "publisher_domain_is_known_independent_media"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "0a30abfc-8209-432d-9101-b2715817124b",
+              "independence_cluster": "independence:5af721499a9b2b06e3b4d3c2"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A006",
+        "dimension_id": "D03",
+        "dimension_label": "长鑫科技上市对SK海力士的竞争影响分析",
+        "statement": "长鑫科技是全球DRAM主要厂商之一。",
+        "source_language_statement": "全球 DRAM 主要厂商三星电子、SK海力士、美光科技、长鑫科技和南亚科技等均采用",
+        "claim_type": "capability",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "b3c21b29-c534-5280-9311-ae3c5b1eaf06",
+            "source_url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202512/002170_20251230_B8QS.pdf",
+            "exact_quote": "全球 DRAM 主要厂商三星电子、SK海力士、美光科技、长鑫科技和南亚科技等均采用",
+            "relation": "supports",
+            "raw_artifact_id": "7eb1365a-33f6-4d1c-89ca-fd5ad85f3894",
+            "locator": {
+              "kind": "pdf_page_region",
+              "artifact_sha256": "6cd8378e6a553474e186e4f0f34d9d479d2de9f6cbe8b16f7c3bb47ace58c421",
+              "page_number": 129,
+              "bbox": [
+                72.0,
+                196.472,
+                523.348,
+                209.372
+              ],
+              "coordinate_space": "pdf_points",
+              "extraction_method": "native_text",
+              "item_index": 6,
+              "table_index": null,
+              "row_index": null,
+              "exact_quote": "全球 DRAM 主要厂商三星电子、SK海力士、美光科技、长鑫科技和南亚科技等均采用",
+              "prefix": "",
+              "suffix": "",
+              "engine": "pdfplumber",
+              "engine_version": "0.11.9",
+              "ocr_language": null
+            },
+            "source_assessment": {
+              "source_type": "official_product",
+              "evidence_directness": "primary",
+              "independence": "first_party",
+              "publisher_relationship": "subject",
+              "timeliness": "undated",
+              "conflict_risk": "high",
+              "classification_method": "rules",
+              "classification_confidence": 0.99,
+              "reasons": [
+                "publisher_domain_matches_research_subject",
+                "official_product_material"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "64bae2e6-9a20-45c9-8759-ae6eb5823ef0",
+              "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A007",
+        "dimension_id": "D03",
+        "dimension_label": "长鑫科技上市对SK海力士的竞争影响分析",
+        "statement": "过去一年间，SK海力士DRAM收入占总营收的比例提升了9.3个百分点。",
+        "source_language_statement": "从产品结构来看，过去一年间SK海力士DRAM的占比从68.2%增长至77.5%，提升了9.3pct，其中HBM的营收贡献从30%提升至36%。",
+        "claim_type": "quantitative",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "115e6831-6d2f-5670-a77c-bf3ba98cd7f0",
+            "source_url": "https://36kr.com/p/3893450300636035",
+            "exact_quote": "从产品结构来看，过去一年间SK海力士DRAM的占比从68.2%增长至77.5%，提升了9.3pct，其中HBM的营收贡献从30%提升至36%。",
+            "relation": "supports",
+            "raw_artifact_id": "77a1d74b-8aee-4496-b6ed-c620612f3760",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "047769821e444934d81ef6be85825cb0b9f39626b707c686280ec37d8716f9c1",
+              "xpath": "/html/body/div/div/div[1]/div/div[2]/div[3]/div/div/div/div[1]/div/div[1]/div[1]/div/div/div[3]/div/p[25]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 71,
+              "exact_quote": "从产品结构来看，过去一年间SK海力士DRAM的占比从68.2%增长至77.5%，提升了9.3pct，其中HBM的营收贡献从30%提升至36%。",
+              "prefix": "",
+              "suffix": ""
+            },
+            "source_assessment": {
+              "source_type": "independent_journalism",
+              "evidence_directness": "secondary",
+              "independence": "independent",
+              "publisher_relationship": "media",
+              "timeliness": "undated",
+              "conflict_risk": "low",
+              "classification_method": "rules",
+              "classification_confidence": 0.95,
+              "reasons": [
+                "publisher_domain_is_known_independent_media"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "3efc4287-ae06-4cda-9fcd-63d0e95bbef0",
+              "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A008",
+        "dimension_id": "D03",
+        "dimension_label": "长鑫科技上市对SK海力士的竞争影响分析",
+        "statement": "过去一年间，SK海力士HBM营收贡献从30%提升至36%。",
+        "source_language_statement": "从产品结构来看，过去一年间SK海力士DRAM的占比从68.2%增长至77.5%，提升了9.3pct，其中HBM的营收贡献从30%提升至36%。",
+        "claim_type": "quantitative",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "qualify",
+        "evidence": [
+          {
+            "block_id": "115e6831-6d2f-5670-a77c-bf3ba98cd7f0",
+            "source_url": "https://36kr.com/p/3893450300636035",
+            "exact_quote": "从产品结构来看，过去一年间SK海力士DRAM的占比从68.2%增长至77.5%，提升了9.3pct，其中HBM的营收贡献从30%提升至36%。",
+            "relation": "supports",
+            "raw_artifact_id": "77a1d74b-8aee-4496-b6ed-c620612f3760",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "047769821e444934d81ef6be85825cb0b9f39626b707c686280ec37d8716f9c1",
+              "xpath": "/html/body/div/div/div[1]/div/div[2]/div[3]/div/div/div/div[1]/div/div[1]/div[1]/div/div/div[3]/div/p[25]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 71,
+              "exact_quote": "从产品结构来看，过去一年间SK海力士DRAM的占比从68.2%增长至77.5%，提升了9.3pct，其中HBM的营收贡献从30%提升至36%。",
+              "prefix": "",
+              "suffix": ""
+            },
+            "source_assessment": {
+              "source_type": "independent_journalism",
+              "evidence_directness": "secondary",
+              "independence": "independent",
+              "publisher_relationship": "media",
+              "timeliness": "undated",
+              "conflict_risk": "low",
+              "classification_method": "rules",
+              "classification_confidence": 0.95,
+              "reasons": [
+                "publisher_domain_is_known_independent_media"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "3efc4287-ae06-4cda-9fcd-63d0e95bbef0",
+              "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A009",
+        "dimension_id": "D04",
+        "dimension_label": "影响SK海力士波动的其他市场与行业因素",
+        "statement": "7月10日，SK海力士赴美上市首日股价收涨12.76%，市值突破1.22万亿美元。",
+        "source_language_statement": "7月10日，SK海力士正式赴美上市，ADR认购倍数超过七倍。全球长线基金、科技行业专项基金、主权财富基金悉数入场。此次IPO实际募资265亿美元，创下外国企业赴美上市募资纪录，上市首日股价收涨 12.76%，市值突破1.22 万亿美元。",
+        "claim_type": "quantitative",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "0071eb13-388b-5e23-acf8-c25a14ae75c7",
+            "source_url": "https://36kr.com/p/3893450300636035",
+            "exact_quote": "7月10日，SK海力士正式赴美上市，ADR认购倍数超过七倍。全球长线基金、科技行业专项基金、主权财富基金悉数入场。此次IPO实际募资265亿美元，创下外国企业赴美上市募资纪录，上市首日股价收涨 12.76%，市值突破1.22 万亿美元。",
+            "relation": "supports",
+            "raw_artifact_id": "77a1d74b-8aee-4496-b6ed-c620612f3760",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "047769821e444934d81ef6be85825cb0b9f39626b707c686280ec37d8716f9c1",
+              "xpath": "/html/body/div/div/div[1]/div/div[2]/div[3]/div/div/div/div[1]/div/div[1]/div[1]/div/div/div[3]/div/p[2]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 118,
+              "exact_quote": "7月10日，SK海力士正式赴美上市，ADR认购倍数超过七倍。全球长线基金、科技行业专项基金、主权财富基金悉数入场。此次IPO实际募资265亿美元，创下外国企业赴美上市募资纪录，上市首日股价收涨 12.76%，市值突破1.22 万亿美元。",
+              "prefix": "7月10日，SK海力士正式赴美上市，ADR认购倍数超过七倍。全球长线基金、科技行业专项基金、主权",
+              "suffix": "美元，创下外国企业赴美上市募资纪录，上市首日股价收涨 12.76%，市值突破1.22 万亿美元。"
+            },
+            "source_assessment": {
+              "source_type": "independent_journalism",
+              "evidence_directness": "secondary",
+              "independence": "independent",
+              "publisher_relationship": "media",
+              "timeliness": "undated",
+              "conflict_risk": "low",
+              "classification_method": "rules",
+              "classification_confidence": 0.95,
+              "reasons": [
+                "publisher_domain_is_known_independent_media"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "3efc4287-ae06-4cda-9fcd-63d0e95bbef0",
+              "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A010",
+        "dimension_id": "D04",
+        "dimension_label": "影响SK海力士波动的其他市场与行业因素",
+        "statement": "SK海力士上市首日ADR收盘价相对韩国正股形成了约17%的溢价。",
+        "source_language_statement": "7月10日，SK海力士正式登陆纳斯达克，发行价定为每份149美元。上市首日开盘报170美元，较发行价高出约14%，盘中一度触及177美元，完成约265亿美元募资。这一融资规模打破了阿里巴巴保持十余年的赴美IPO（首次公开募股）纪录，以收盘价计算，SK海力士ADR相对韩国正股形成了约17%的溢价。",
+        "claim_type": "quantitative",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "4833ce37-2a1d-50ed-a2f3-86c7946dfa93",
+            "source_url": "https://36kr.com/p/3894847545556229",
+            "exact_quote": "7月10日，SK海力士正式登陆纳斯达克，发行价定为每份149美元。上市首日开盘报170美元，较发行价高出约14%，盘中一度触及177美元，完成约265亿美元募资。这一融资规模打破了阿里巴巴保持十余年的赴美IPO（首次公开募股）纪录，以收盘价计算，SK海力士ADR相对韩国正股形成了约17%的溢价。",
+            "relation": "supports",
+            "raw_artifact_id": "856b4eb3-ecfa-45cf-a039-3ff5d626e21d",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "47c03f290750d4dd66a92ea0fd42e49fe8f31fad2ec86faea7e5d998438e90dc",
+              "xpath": "/html/body/div/div/div[1]/div/div[2]/div[3]/div/div/div/div[1]/div/div[1]/div[1]/div/div/div[3]/div/p[5]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 148,
+              "exact_quote": "7月10日，SK海力士正式登陆纳斯达克，发行价定为每份149美元。上市首日开盘报170美元，较发行价高出约14%，盘中一度触及177美元，完成约265亿美元募资。这一融资规模打破了阿里巴巴保持十余年的赴美IPO（首次公开募股）纪录，以收盘价计算，SK海力士ADR相对韩国正股形成了约17%的溢价。",
+              "prefix": "7月10日，SK海力士正式登陆纳斯达克，发行价定为每份149美元。上市首日开盘报170美元，较发",
+              "suffix": "赴美IPO（首次公开募股）纪录，以收盘价计算，SK海力士ADR相对韩国正股形成了约17%的溢价。"
+            },
+            "source_assessment": {
+              "source_type": "independent_journalism",
+              "evidence_directness": "secondary",
+              "independence": "independent",
+              "publisher_relationship": "media",
+              "timeliness": "undated",
+              "conflict_risk": "low",
+              "classification_method": "rules",
+              "classification_confidence": 0.95,
+              "reasons": [
+                "publisher_domain_is_known_independent_media"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "f3b74f10-ecef-4cca-ae05-b3b63b3c3d7b",
+              "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A012",
+        "dimension_id": "D05",
+        "dimension_label": "官方陈述与投资者沟通记录",
+        "statement": "SK海力士强调，在客户需求超过供给能力的环境下，确保稳定的供给能力以满足AI时代的结构性需求增长已成为关键竞争优势。",
+        "source_language_statement": "SK hynix emphasized that within the environment where customer demand exceeds supply capacity, securing stable supply capability to meet the structural demand growth of the AI era has emerged as a key competitive advantage.",
+        "claim_type": "capability",
+        "qualifiers": [
+          "within the environment where customer demand exceeds supply capacity"
+        ],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "62eec5d6-abc0-5f58-96bf-080c4179f73c",
+            "source_url": "https://news.skhynix.com/en/q1-2026-business-results/",
+            "exact_quote": "Meanwhile, SK hynix emphasized that within the environment where customer demand exceeds supply capacity, securing stable supply capability to meet the structural demand growth of the AI era has emerged as a key competitive advantage.",
+            "relation": "supports",
+            "raw_artifact_id": "4a903a46-0fc8-484f-9b48-cf0b437a79da",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "be107b7ac211c898f9c5b614a395c71de0eeda6b52de836544eb5cfdde953def",
+              "xpath": "/html/body/main/div[1]/article/div[2]/div/div/p[11]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 234,
+              "exact_quote": "Meanwhile, SK hynix emphasized that within the environment where customer demand exceeds supply capacity, securing stable supply capability to meet the structural demand growth of the AI era has emerged as a key competitive advantage.",
+              "prefix": "Meanwhile, SK hynix emphasized that within the e",
+              "suffix": " era has emerged as a key competitive advantage."
+            },
+            "source_assessment": {
+              "source_type": "official_product",
+              "evidence_directness": "primary",
+              "independence": "first_party",
+              "publisher_relationship": "subject",
+              "timeliness": "undated",
+              "conflict_risk": "high",
+              "classification_method": "rules",
+              "classification_confidence": 0.99,
+              "reasons": [
+                "publisher_domain_matches_research_subject",
+                "official_product_material"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "9b7d8744-2126-4b58-a073-939ef7665335",
+              "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A013",
+        "dimension_id": "D05",
+        "dimension_label": "官方陈述与投资者沟通记录",
+        "statement": "7月10日，SK海力士首席执行官郭鲁正在纳斯达克开市敲钟仪式上表示：“SK海力士作为AI技术的领导者，正在全球市场开启新的征程。”",
+        "source_language_statement": "On July 10, at the Nasdaq Opening Bell ceremony, SK hynix CEO Kwak Noh-Jung stated: 'SK hynix is beginning a new journey in the global market as a leader in AI technology.'",
+        "claim_type": "policy",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "ddf665da-e77a-5d6d-826a-09381d811694",
+            "source_url": "https://news.skhynix.com/en/fact-09/",
+            "exact_quote": "At the Opening Bell ceremony commemoratingÂ the ADR listing, held on the morning of July 10 (U.S. Eastern Time) at the Nasdaq MarketSite in New York, SK hynix CEO Kwak Noh-JungÂ stated in his commemorative remarks,Â âSK hynix is beginning a new journey in the global market as a leader in AI technology.â",
+            "relation": "supports",
+            "raw_artifact_id": "b8bd5849-d192-4351-ae67-8a9eb4152d38",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "fafdf4cad75386b45db12fc6fe267dd870c042ec06c870cbb2703ff7e25e678f",
+              "xpath": "/html/body/main/div[1]/article/div[2]/div/div/p[1]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 308,
+              "exact_quote": "At the Opening Bell ceremony commemoratingÂ the ADR listing, held on the morning of July 10 (U.S. Eastern Time) at the Nasdaq MarketSite in New York, SK hynix CEO Kwak Noh-JungÂ stated in his commemorative remarks,Â âSK hynix is beginning a new journey in the global market as a leader in AI technology.â",
+              "prefix": "At the Opening Bell ceremony commemoratingÂ the ",
+              "suffix": "e global market as a leader in AI technology.â"
+            },
+            "source_assessment": {
+              "source_type": "official_product",
+              "evidence_directness": "primary",
+              "independence": "first_party",
+              "publisher_relationship": "subject",
+              "timeliness": "undated",
+              "conflict_risk": "high",
+              "classification_method": "rules",
+              "classification_confidence": 0.99,
+              "reasons": [
+                "publisher_domain_matches_research_subject",
+                "official_product_material"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "966099ef-37ed-4d7f-866a-948c6b22adaa",
+              "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+            }
+          }
+        ]
+      },
+      {
+        "claim_id": "F4-A014",
+        "dimension_id": "D05",
+        "dimension_label": "官方陈述与投资者沟通记录",
+        "statement": "SK海力士首席执行官郭鲁正强调，“HBM如今是AI革命的核心”，并表示“哪里有AI，哪里就有SK海力士”，以重申加强全球AI生态系统领导力的承诺。",
+        "source_language_statement": "SK hynix CEO Kwak Noh-Jung stressed that 'HBM now stands at the heart of the AI revolution' and stated 'SK hynix will be wherever AI is' to reaffirm his commitment to strengthening SK hynix's leadership within the global AI ecosystem.",
+        "claim_type": "policy",
+        "qualifiers": [],
+        "confidence": "moderate",
+        "counter_review_decision": "uphold",
+        "evidence": [
+          {
+            "block_id": "41e65498-acab-58c6-a54a-10e699eb73e3",
+            "source_url": "https://news.skhynix.com/en/fact-09/",
+            "exact_quote": "Reflecting on 25 years of overcoming crises and the HBM innovation achieved since joining SK Group, the CEO stressed thatÂ âHBM now standsÂ at the heart ofÂ the AI revolution.âÂ He went on toÂ reaffirm his commitment to strengtheningÂ SK hynixâs leadership within the global AI ecosystem, stating,Â âSK hynix will be wherever AI is.â",
+            "relation": "supports",
+            "raw_artifact_id": "b8bd5849-d192-4351-ae67-8a9eb4152d38",
+            "locator": {
+              "kind": "html_dom",
+              "artifact_sha256": "fafdf4cad75386b45db12fc6fe267dd870c042ec06c870cbb2703ff7e25e678f",
+              "xpath": "/html/body/main/div[1]/article/div[2]/div/div/p[2]",
+              "tag": "p",
+              "text_start": 0,
+              "text_end": 343,
+              "exact_quote": "Reflecting on 25 years of overcoming crises and the HBM innovation achieved since joining SK Group, the CEO stressed thatÂ âHBM now standsÂ at the heart ofÂ the AI revolution.âÂ He went on toÂ reaffirm his commitment to strengtheningÂ SK hynixâs leadership within the global AI ecosystem, stating,Â âSK hynix will be wherever AI is.â",
+              "prefix": "Reflecting on 25 years of overcoming crises and ",
+              "suffix": "stating,Â âSK hynix will be wherever AI is.â"
+            },
+            "source_assessment": {
+              "source_type": "official_product",
+              "evidence_directness": "primary",
+              "independence": "first_party",
+              "publisher_relationship": "subject",
+              "timeliness": "undated",
+              "conflict_risk": "high",
+              "classification_method": "rules",
+              "classification_confidence": 0.99,
+              "reasons": [
+                "publisher_domain_matches_research_subject",
+                "official_product_material"
+              ],
+              "review_status": "confirmed",
+              "needs_review": false,
+              "source_id": "966099ef-37ed-4d7f-866a-948c6b22adaa",
+              "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+            }
+          }
+        ]
+      }
+    ],
+    "contradictions_and_boundaries": [
+      {
+        "claim_id": "F4-A001",
+        "decision": "qualify",
+        "rationale_summary": "支持性来源（0071eb13）明确报道收涨12.76%；但另一来源（f71ae6e3）提及此前交易日收涨12.8%，存在轻微数值差异（可能为四舍五入）。为确保准确性，修正声明以标注差异。",
+        "unresolved_questions": [
+          "12.76%与12.8%哪个是最精确的官方收盘数据？",
+          "其他可靠来源（如交易所公告）是否一致？",
+          "此类百分比报道是否存在四舍五入惯例？"
+        ]
+      },
+      {
+        "claim_id": "F4-A008",
+        "decision": "qualify",
+        "rationale_summary": "声明仅基于一篇媒体文章，虽无直接反证，但原始提法未标明来源，可能被误解为既定事实。因此修改为明确引述来源的限定性声明。",
+        "unresolved_questions": [
+          "过去一年间的具体起止时间未明确",
+          "数据系官方财报还是估算？",
+          "该数字仅来自一篇媒体文章，未经其他来源验证"
+        ]
+      }
+    ],
+    "unresolved_gaps": [
+      {
+        "dimension_id": "D01",
+        "kind": "counter_review_failed",
+        "reason": "invalid_revised_claim:1 validation error for GeneratedClaim\nevidence.1.relation\n  Input should be 'supports', 'refutes', 'qualifies' or 'context' [type=literal_error, input_value='contradicts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/literal_error",
+        "blocking": false,
+        "claim_id": "F4-A001"
+      },
+      {
+        "dimension_id": "D01",
+        "kind": "repair_exhausted",
+        "reason": "subject_present",
+        "blocking": false,
+        "claim_id": "F4-A003"
+      },
+      {
+        "dimension_id": "D02",
+        "kind": "rejected",
+        "reason": "numeric_values_grounded, qualifiers_grounded, policy_retention_has_primary_source",
+        "blocking": false,
+        "claim_id": "F4-A005"
+      },
+      {
+        "dimension_id": "D04",
+        "kind": "rejected",
+        "reason": "all_quotes_exact, lexical_entailment_floor, numeric_values_grounded",
+        "blocking": false,
+        "claim_id": "F4-A011"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "f7ecb414-49be-4ef0-a793-598301de581c",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?auditApplyDateBegin=&auditApplyDateEnd=&csrcCode=&currStatus=&isPagination=true&issueMarketType=1%2C2&keyword=SK%E6%B5%B7%E5%8A%9B%E5%A3%AB&order=updateDate%7Cdesc%2CstockAuditNum%7Cdesc&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25&province=&sqlId=SH_XM_LB",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "2a661d21-d911-4ea1-b3b9-4b1f85101c46",
+        "parsed_blocks_artifact_id": "e3544941-83db-4a98-8615-b6eadebb551c",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "2ca56203-8435-439b-a0a6-9f2ad7208b7d",
+        "url": "https://ajudaily.com/view/20260722154070510",
+        "registrable_domain": "ajudaily.com",
+        "dimension_ids": [
+          "D01",
+          "D05"
+        ],
+        "intents": [
+          "change_history"
+        ],
+        "raw_artifact_id": "55272cab-0cac-4e2f-a5d7-905050cd2fb1",
+        "parsed_blocks_artifact_id": "82b53df5-9407-4722-8f98-3e764f13b93b",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:c86c57939a7adc46e78095fd"
+      },
+      {
+        "source_id": "0a30abfc-8209-432d-9101-b2715817124b",
+        "url": "https://opinion.caixin.com/2026-07-14/102464028.html",
+        "registrable_domain": "caixin.com",
+        "dimension_ids": [
+          "D02"
+        ],
+        "intents": [
+          "counterevidence"
+        ],
+        "raw_artifact_id": "4b079215-02b2-42b8-8473-e3d2ef81ee3f",
+        "parsed_blocks_artifact_id": "84c800fc-a946-45ec-81df-34aee16a1946",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5af721499a9b2b06e3b4d3c2"
+      },
+      {
+        "source_id": "0918040f-fcee-45fb-88eb-299cc79cbd55",
+        "url": "https://www.futunn.com/stock/SKHY-US",
+        "registrable_domain": "futunn.com",
+        "dimension_ids": [
+          "D01",
+          "D05"
+        ],
+        "intents": [
+          "limitation"
+        ],
+        "raw_artifact_id": "95e92ef0-2667-4987-a64e-700558cb8058",
+        "parsed_blocks_artifact_id": "cacd8925-cdd2-43e3-943b-c1ac4c2a71c6",
+        "assessment": {
+          "source_type": "independent_analysis",
+          "evidence_directness": "secondary",
+          "independence": "unknown",
+          "publisher_relationship": "unknown",
+          "timeliness": "undated",
+          "conflict_risk": "unknown",
+          "classification_method": "rules",
+          "classification_confidence": 0.55,
+          "reasons": [
+            "unrecognized_publisher_with_analysis_style_page",
+            "publisher_ownership_and_incentives_not_verified"
+          ],
+          "review_status": "pending",
+          "needs_review": true
+        },
+        "independence_cluster": "independence:ef88ab5f1371eef9577cc1d1"
+      },
+      {
+        "source_id": "3dd3755c-ebf4-4a52-91d3-085efd2bf420",
+        "url": "http://static.sse.com.cn/stock/disclosure/announcement/c/202605/002170_20260527_NS3W.pdf",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02"
+        ],
+        "intents": [
+          "limitation"
+        ],
+        "raw_artifact_id": "e19c8e80-7625-47d4-a9dc-b8581f10ac98",
+        "parsed_blocks_artifact_id": "77244c43-24a7-4b01-aa4c-69fbf96baa67",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "25d86a23-befd-407c-883b-c0d72272daad",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342338/000114420418017279/tv488580_20f.htm",
+        "registrable_domain": "sec.gov",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "counterevidence"
+        ],
+        "raw_artifact_id": "98bcc16a-f16c-4151-8105-eacc5887d417",
+        "parsed_blocks_artifact_id": "db423f2b-482d-4c4f-a3c8-ac4ae370163f",
+        "assessment": {
+          "source_type": "regulatory_filing",
+          "evidence_directness": "primary",
+          "independence": "independent",
+          "publisher_relationship": "government",
+          "timeliness": "undated",
+          "conflict_risk": "none",
+          "classification_method": "rules",
+          "classification_confidence": 0.98,
+          "reasons": [
+            "government_or_regulatory_domain"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:15114196024c3c266598839f"
+      },
+      {
+        "source_id": "f1606d3e-891d-4ec3-be73-62dcca172a90",
+        "url": "https://finance.caixin.com/2026-06-12/102453737.html",
+        "registrable_domain": "caixin.com",
+        "dimension_ids": [
+          "D02"
+        ],
+        "intents": [
+          "counterevidence"
+        ],
+        "raw_artifact_id": "d1ab9c7c-527c-4c3a-8be0-1ed34814c1c8",
+        "parsed_blocks_artifact_id": "d6f128e2-5530-4c88-a7d9-622818b89238",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5af721499a9b2b06e3b4d3c2"
+      },
+      {
+        "source_id": "0f595560-57c8-4553-a1bb-e9b278a52d32",
+        "url": "https://finance.caixin.com/2026-05-21/102446049.html",
+        "registrable_domain": "caixin.com",
+        "dimension_ids": [
+          "D02"
+        ],
+        "intents": [
+          "counterevidence"
+        ],
+        "raw_artifact_id": "f5401151-6a95-4ec9-84be-c94f9e0cb5f5",
+        "parsed_blocks_artifact_id": "a434bdbd-c1f4-4b42-ad48-05ca249f4ce6",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5af721499a9b2b06e3b4d3c2"
+      },
+      {
+        "source_id": "18eb53b3-d0b4-4271-8302-8c520bcb5b94",
+        "url": "https://www.sk.com.cn/1-1about.html",
+        "registrable_domain": "sk.com.cn",
+        "dimension_ids": [
+          "D01",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "counterevidence",
+          "limitation"
+        ],
+        "raw_artifact_id": "c9ed9873-d641-4655-8ff6-c8c268465a7a",
+        "parsed_blocks_artifact_id": "293cdf58-fa45-4305-86f4-74c4d04a0fec",
+        "assessment": {
+          "source_type": "independent_analysis",
+          "evidence_directness": "secondary",
+          "independence": "unknown",
+          "publisher_relationship": "unknown",
+          "timeliness": "undated",
+          "conflict_risk": "unknown",
+          "classification_method": "rules",
+          "classification_confidence": 0.55,
+          "reasons": [
+            "unrecognized_publisher_with_analysis_style_page",
+            "publisher_ownership_and_incentives_not_verified"
+          ],
+          "review_status": "pending",
+          "needs_review": true
+        },
+        "independence_cluster": "independence:414bf376ae8b8214701e18d3"
+      },
+      {
+        "source_id": "9b7d8744-2126-4b58-a073-939ef7665335",
+        "url": "https://news.skhynix.com/en/q1-2026-business-results/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "4a903a46-0fc8-484f-9b48-cf0b437a79da",
+        "parsed_blocks_artifact_id": "cabdd61e-04a4-4590-bdf1-88f378e78e2d",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "452a5a49-57cd-4c44-8b13-5e2116d7feda",
+        "url": "https://finance.caixin.com/2026-05-18/102445094.html",
+        "registrable_domain": "caixin.com",
+        "dimension_ids": [
+          "D02"
+        ],
+        "intents": [
+          "counterevidence"
+        ],
+        "raw_artifact_id": "8df97a97-1de2-4b48-adf5-a0a87a1b35a2",
+        "parsed_blocks_artifact_id": "dbfd993b-e7e7-4d09-b754-52e3ad2439df",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5af721499a9b2b06e3b4d3c2"
+      },
+      {
+        "source_id": "f3b74f10-ecef-4cca-ae05-b3b63b3c3d7b",
+        "url": "https://36kr.com/p/3894847545556229",
+        "registrable_domain": "36kr.com",
+        "dimension_ids": [
+          "D01",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "counterevidence",
+          "support"
+        ],
+        "raw_artifact_id": "856b4eb3-ecfa-45cf-a039-3ff5d626e21d",
+        "parsed_blocks_artifact_id": "c05eacf7-95cc-404b-bd10-ef9d93551652",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+      },
+      {
+        "source_id": "1822c960-a2f0-46e8-b8e7-ec59ae133102",
+        "url": "https://news.skhynix.com/en/author/skhynixsys/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "b2c80fc7-c0dd-4d10-8076-d424b30821c1",
+        "parsed_blocks_artifact_id": "6e83528f-b678-4643-a6c1-596307bdc351",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "17b584a0-1b61-4563-a287-dd8041e4a930",
+        "url": "https://finance.caixin.com/2026-07-21/102466753.html",
+        "registrable_domain": "caixin.com",
+        "dimension_ids": [
+          "D02"
+        ],
+        "intents": [
+          "counterevidence"
+        ],
+        "raw_artifact_id": "362699aa-195a-4b3e-8f91-41c611cfb999",
+        "parsed_blocks_artifact_id": "cef059a5-4ec9-43e9-b6cf-c8ff26a50de6",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5af721499a9b2b06e3b4d3c2"
+      },
+      {
+        "source_id": "49b7cbba-ba82-4882-bcc0-3989d71a7dbd",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?auditApplyDateBegin=&auditApplyDateEnd=&csrcCode=&currStatus=&isPagination=true&issueMarketType=1%2C2&keyword=%E9%95%BF%E9%91%AB%E7%A7%91%E6%8A%80&order=updateDate%7Cdesc%2CstockAuditNum%7Cdesc&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25&province=&sqlId=SH_XM_LB",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "16c83700-2468-4545-bf3b-f2405b4d253c",
+        "parsed_blocks_artifact_id": "67f04b88-0330-43cf-ae97-15cc63e79698",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "04bc6de6-f328-4749-84e4-652c8c588c6f",
+        "url": "https://news.skhynix.com/en/research-inside-ep1/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "f3e3d8a7-f7ae-4a4c-a149-44d89a373aee",
+        "parsed_blocks_artifact_id": "184377a1-75fb-435e-8ffa-ae6fd4ac8884",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "81081254-2560-49d1-8e9b-0067532a86ce",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?auditId=2170&isPagination=false&marketType=1%2C2&sqlId=GP_COMMON_FILE_SEARCH",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "b7b0569a-e9e8-4b78-a1f0-7aabb5f0d4c3",
+        "parsed_blocks_artifact_id": "df4b7030-891c-485e-9ff5-2f93426d7cbe",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "966099ef-37ed-4d7f-866a-948c6b22adaa",
+        "url": "https://news.skhynix.com/en/fact-09/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "b8bd5849-d192-4351-ae67-8a9eb4152d38",
+        "parsed_blocks_artifact_id": "59b8a695-4ba2-403e-933e-fea0eff6ef2c",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "37745f4a-9c08-4c0d-9b65-eaea8762d3cb",
+        "url": "https://kind.krx.co.kr/common/stockprices.do?isurCd=00349&method=searchStockPricesMain",
+        "registrable_domain": "krx.co.kr",
+        "dimension_ids": [
+          "D01"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "870d3bb5-8415-4da3-8b3e-1472abc89634",
+        "parsed_blocks_artifact_id": "08cb9667-155e-4f59-ae29-9da783bc9f0e",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:68c866cf82739d5966b1ab9d"
+      },
+      {
+        "source_id": "3512ac26-e718-4db8-b73d-0d7e3e335d3a",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202605/002170_20260520_C5DZ.pdf",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "cd82e11a-53c6-4afe-9f7c-8183e7bc18cc",
+        "parsed_blocks_artifact_id": "0c2e39d7-453f-4217-9d80-a5fe65c8582c",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "24675942-ff9f-4164-939a-d1a691d3969f",
+        "url": "https://news.skhynix.com/en/celebrating-adr-trading/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "b1750916-a0ef-4902-a76d-9c7bb7c28f50",
+        "parsed_blocks_artifact_id": "54d1cf0e-f60f-40ef-b04b-89968b23afe3",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "0a6af346-4aec-41d5-aa58-7b710e5ff7ac",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202605/002170_20260517_MGLN.pdf",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "ceff660a-7050-49c4-9b8a-af975e0ed3a0",
+        "parsed_blocks_artifact_id": "288f4205-c7a9-4a7c-9742-d9930ac97451",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "9a24a249-c465-41bc-9e1d-05cb0ced4456",
+        "url": "https://news.skhynix.com/en/celebrating-adr-trading-4/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "535abd19-33f0-4381-a665-829d07efe3f5",
+        "parsed_blocks_artifact_id": "9f7409e8-9a8c-4134-a7c2-1f3e890a4888",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "c7ad46bd-5677-4aa0-a02e-5af0dc818db9",
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?acptno=20260605000547&method=search",
+        "registrable_domain": "krx.co.kr",
+        "dimension_ids": [
+          "D01"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "06b70673-9229-410b-8354-2e2d3ddcb619",
+        "parsed_blocks_artifact_id": "fd88b537-e50e-4551-b286-4a0c31c48a1c",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:68c866cf82739d5966b1ab9d"
+      },
+      {
+        "source_id": "0623a6be-559b-4848-bdf9-40b94f286c81",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202512/002170_20251230_0SDR.pdf",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "d5714182-c34e-4018-8799-f58050df3a0f",
+        "parsed_blocks_artifact_id": "e384d69b-9528-493e-90e2-b60d0e40a3a1",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "4ab2e54e-024c-4a25-964b-a499cc39a1e2",
+        "url": "https://news.skhynix.com/en/celebrating-adr-trading-2/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "5c9a3a05-2ba3-49c3-b865-5719d18cc46a",
+        "parsed_blocks_artifact_id": "e586ea0f-9425-4593-9b99-66898c6ce88d",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "bdc3e4d4-ad87-4286-9143-76c74918c34c",
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?acptno=20260706000777&docno=&method=search&viewerhost=",
+        "registrable_domain": "krx.co.kr",
+        "dimension_ids": [
+          "D01"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "0e3cf4bf-554d-46c0-b217-fc8ace850f7c",
+        "parsed_blocks_artifact_id": "217c4d55-e95a-40d9-9f2f-d7742ade0e7f",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:68c866cf82739d5966b1ab9d"
+      },
+      {
+        "source_id": "37c9d121-cf99-41dc-860f-acf2045272b8",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?auditApplyDateBegin=&auditApplyDateEnd=&csrcCode=&currStatus=&isPagination=true&issueMarketType=1%2C2&keyword=%E9%95%BF%E9%91%AB%E5%AD%98%E5%82%A8%E6%8A%80%E6%9C%AF%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&order=updateDate%7Cdesc%2CstockAuditNum%7Cdesc&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25&province=&sqlId=SH_XM_LB",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "2a661d21-d911-4ea1-b3b9-4b1f85101c46",
+        "parsed_blocks_artifact_id": "9378b20e-b267-45b9-94d2-f628fa291947",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "42a87073-6fe0-4428-ad56-acea87b38f40",
+        "url": "https://news.skhynix.com/en/celebrating-adr-trading-1/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "50489782-7488-46a2-a514-a5cceb92486b",
+        "parsed_blocks_artifact_id": "a0273096-6ede-43da-86ff-1098e1327871",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "8f972433-d5c6-4b46-9804-1eaf263c4c15",
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?acptno=20260407000748&docno=&method=search&viewerhost=",
+        "registrable_domain": "krx.co.kr",
+        "dimension_ids": [
+          "D01"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "dbc334d4-a8b1-4ff2-afaf-ec13a80665df",
+        "parsed_blocks_artifact_id": "7dfd4546-f7d7-4a70-80f5-18bcb15e3788",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:68c866cf82739d5966b1ab9d"
+      },
+      {
+        "source_id": "64bae2e6-9a20-45c9-8759-ae6eb5823ef0",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202512/002170_20251230_B8QS.pdf",
+        "registrable_domain": "sse.com.cn",
+        "dimension_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "change_history",
+          "support"
+        ],
+        "raw_artifact_id": "7eb1365a-33f6-4d1c-89ca-fd5ad85f3894",
+        "parsed_blocks_artifact_id": "8c1d4e87-8bae-4ffd-a1ef-ad2b48cb0d12",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:49aa90c1faa75db7d8a76912"
+      },
+      {
+        "source_id": "29d2410f-60df-4e63-a560-52b02f7b7e63",
+        "url": "https://news.skhynix.com/en/2026-chungbuk-sr-forum-4/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "786cad29-a575-4de6-8b31-7b638a467cca",
+        "parsed_blocks_artifact_id": "00f9a10b-5f3a-468c-a0a0-9b361ac79111",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "a9c3347f-76b0-4c61-9f64-36cedb12f4fa",
+        "url": "https://pitchhub.36kr.com/project/2180869557702023",
+        "registrable_domain": "36kr.com",
+        "dimension_ids": [
+          "D01",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "counterevidence",
+          "support"
+        ],
+        "raw_artifact_id": "6b28aedf-b95c-4f7a-9489-5ad76fce2f2d",
+        "parsed_blocks_artifact_id": "4289a5d6-1473-4a41-83e1-e88e467d0d36",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+      },
+      {
+        "source_id": "d45a0bda-2f45-4e5e-8f06-b7107a89e3fd",
+        "url": "https://news.skhynix.com/en/2026-chungbuk-sr-forum-3/",
+        "registrable_domain": "skhynix.com",
+        "dimension_ids": [
+          "D05"
+        ],
+        "intents": [
+          "support"
+        ],
+        "raw_artifact_id": "04e0e84e-8fad-4581-8d85-07f0c5bda91f",
+        "parsed_blocks_artifact_id": "a0423f8f-6df6-45f4-8bc2-2391bf06cb5a",
+        "assessment": {
+          "source_type": "official_product",
+          "evidence_directness": "primary",
+          "independence": "first_party",
+          "publisher_relationship": "subject",
+          "timeliness": "undated",
+          "conflict_risk": "high",
+          "classification_method": "rules",
+          "classification_confidence": 0.99,
+          "reasons": [
+            "publisher_domain_matches_research_subject",
+            "official_product_material"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:5d46a8b62b06a2d548ffd863"
+      },
+      {
+        "source_id": "3efc4287-ae06-4cda-9fcd-63d0e95bbef0",
+        "url": "https://36kr.com/p/3893450300636035",
+        "registrable_domain": "36kr.com",
+        "dimension_ids": [
+          "D01",
+          "D03",
+          "D04"
+        ],
+        "intents": [
+          "counterevidence",
+          "support"
+        ],
+        "raw_artifact_id": "77a1d74b-8aee-4496-b6ed-c620612f3760",
+        "parsed_blocks_artifact_id": "410199f5-2ae6-492c-be7a-21500accfaba",
+        "assessment": {
+          "source_type": "independent_journalism",
+          "evidence_directness": "secondary",
+          "independence": "independent",
+          "publisher_relationship": "media",
+          "timeliness": "undated",
+          "conflict_risk": "low",
+          "classification_method": "rules",
+          "classification_confidence": 0.95,
+          "reasons": [
+            "publisher_domain_is_known_independent_media"
+          ],
+          "review_status": "confirmed",
+          "needs_review": false
+        },
+        "independence_cluster": "independence:b96d9e985bb2c28d90a36823"
+      }
+    ],
+    "methodology": [
+      "Discovery snippets are leads only; every cited Claim uses acquired full-text blocks.",
+      "Every cited block is checked with claim-gates-v0.2.0 for exact quotation and locator replay.",
+      "Source type, directness, independence, conflict risk, and duplicate/upstream clusters are recorded separately.",
+      "Every accepted Claim is adversarially reviewed against acquired counterevidence, limitation, and change-history blocks.",
+      "Translated Claims receive a separate semantic-fidelity review for terms, acronyms, negation, scope, quantities, and exceptions.",
+      "Original model output, gate failures, repair proposals, and revalidation results remain task-scoped audit artifacts.",
+      "Rejected candidates remain in the audit; they block publication only when their dimension has no accepted Claim.",
+      "The report is assembled deterministically from accepted Claims; unsupported prose is not added by a summary model."
+    ],
+    "publication_gate": {
+      "passed": true,
+      "accepted_claim_count": 10,
+      "rejected_claim_count": 4,
+      "blocking_gap_count": 0,
+      "nonblocking_issue_count": 4,
+      "acquisition_outcome": "acquisition_sufficient",
+      "requirements": {
+        "all_published_claims_replay": true,
+        "all_published_quotes_exact": true,
+        "all_published_claims_source_admissible": true,
+        "all_published_claims_counter_reviewed": true,
+        "all_published_claims_translation_reviewed": true
+      }
+    }
+  }
+}

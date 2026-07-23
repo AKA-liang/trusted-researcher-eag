@@ -12,6 +12,25 @@ _ANNUAL_QUESTION = re.compile(
     re.IGNORECASE,
 )
 _ANNUAL_DOCUMENT = _ANNUAL_QUESTION
+_PROSPECTUS_QUESTION = re.compile(
+    r"prospectus|registration\s+statement|ipo\s+filing|招股(?:说明书|意向书|文件)?|"
+    r"首次公开发行(?:股票)?(?:并.*上市)?(?:申请)?文件",
+    re.IGNORECASE,
+)
+_PROSPECTUS_DOCUMENT = re.compile(
+    r"prospectus|registration\s+statement|招股(?:说明书|意向书)|首次公开发行股票",
+    re.IGNORECASE,
+)
+_REGULATORY_QUESTION = re.compile(
+    r"regulatory\s+filing|exchange\s+filing|regulatory\s+document|监管文件|监管披露|"
+    r"交易所(?:公告|文件)|注册批复|审核问询",
+    re.IGNORECASE,
+)
+_REGULATORY_DOCUMENT = re.compile(
+    r"regulatory\s+filing|exchange\s+filing|监管|交易所|证监会|注册批复|审核问询|"
+    r"发行结果公告|上市公告",
+    re.IGNORECASE,
+)
 _INTERIM_DOCUMENT = re.compile(
     r"interim|six\s+months|\u4e2d\u671f|\u516d\u4e2a\u6708|\u516d\u500b\u6708|\u4e2d\u671f\u4e1a\u7ee9|\u4e2d\u671f\u696d\u7e3e",
     re.IGNORECASE,
@@ -65,14 +84,62 @@ def build_document_identity_audit(
     block_texts_by_url: dict[str, list[str]],
     navigation_leads: list[NavigationLead],
 ) -> DocumentIdentityAudit:
-    if not _ANNUAL_QUESTION.search(spec.question):
+    if _ANNUAL_QUESTION.search(spec.question):
+        required_document_type = "annual_report"
+        document_pattern = _ANNUAL_DOCUMENT
+        require_document_file = True
+    elif _PROSPECTUS_QUESTION.search(spec.question):
+        required_document_type = "prospectus_or_regulatory_filing"
+        document_pattern = re.compile(
+            rf"(?:{_PROSPECTUS_DOCUMENT.pattern})|(?:{_REGULATORY_DOCUMENT.pattern})",
+            re.IGNORECASE,
+        )
+        require_document_file = False
+    elif _REGULATORY_QUESTION.search(spec.question):
+        required_document_type = "regulatory_filing"
+        document_pattern = _REGULATORY_DOCUMENT
+        require_document_file = False
+    else:
         return DocumentIdentityAudit()
 
-    explicit_year = _explicit_annual_year(spec.question)
-    official_required = "\u5b98\u65b9" in spec.question or "official" in spec.question.casefold()
-    identity_terms = tuple(
+    explicit_year = (
+        _explicit_annual_year(spec.question) if required_document_type == "annual_report" else None
+    )
+    official_required = (
+        "\u5b98\u65b9" in spec.question
+        or "official" in spec.question.casefold()
+        or required_document_type != "annual_report"
+    )
+    configured_identity_terms = tuple(
         term.casefold() for term in spec.required_document_identity_terms if term.strip()
     )
+    identity_terms = configured_identity_terms
+    if required_document_type != "annual_report":
+        obligation_match = (
+            _PROSPECTUS_QUESTION.search(spec.question)
+            or _REGULATORY_QUESTION.search(spec.question)
+        )
+        if obligation_match is not None:
+            before = spec.question[
+                max(0, obligation_match.start() - 180) : obligation_match.start()
+            ].casefold()
+            after = spec.question[
+                obligation_match.end() : obligation_match.end() + 180
+            ].casefold()
+            preceding = [
+                (len(before) - before.rfind(term) - len(term), term)
+                for term in configured_identity_terms
+                if term in before
+            ]
+            following = [
+                (after.find(term), term)
+                for term in configured_identity_terms
+                if term in after
+            ]
+            nearest = sorted(preceding or following)
+            local_terms = (nearest[0][1],) if nearest else ()
+            if local_terms:
+                identity_terms = local_terms
     offered_years = sorted(
         {
             lead.document_year
@@ -102,7 +169,7 @@ def build_document_identity_audit(
                 (".pdf", ".docx", ".xlsx", ".pptx", ".docm", ".xlsm", ".pptm")
             )
         )
-        if not is_document_file:
+        if require_document_file and not is_document_file:
             continue
         head = "\n".join(block_texts_by_url.get(url, [])[:60])
         identity_text = f"{source.document_identity_label or ''}\n{head}".casefold()
@@ -116,9 +183,15 @@ def build_document_identity_audit(
         if identity_terms and not any(term in identity_text for term in identity_terms):
             rejected_urls.append(url)
             continue
-        annual_match = _ANNUAL_DOCUMENT.search(head)
+        document_match = document_pattern.search(head)
         interim_match = _INTERIM_DOCUMENT.search(head)
-        if annual_match and (interim_match is None or annual_match.start() < interim_match.start()):
+        valid_document = bool(document_match)
+        if required_document_type == "annual_report":
+            valid_document = bool(
+                document_match
+                and (interim_match is None or document_match.start() < interim_match.start())
+            )
+        if valid_document:
             matching_urls.append(url)
             linked_year = source.document_year or year_by_url.get(url)
             if linked_year is not None:
@@ -149,7 +222,7 @@ def build_document_identity_audit(
             if _FORWARD_LOOKING.search(block):
                 forward_looking.update(future_years)
     return DocumentIdentityAudit(
-        required_document_type="annual_report",
+        required_document_type=required_document_type,
         explicitly_required_year=explicit_year,
         latest_offered_year=latest_offered,
         acquired_matching_urls=sorted(matching_urls),
