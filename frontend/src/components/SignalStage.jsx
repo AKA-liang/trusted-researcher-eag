@@ -5,6 +5,7 @@ import {
   ChatCircleDots,
   CheckCircle,
   ClockCounterClockwise,
+  Diamond,
   FileText,
   MagnifyingGlass,
   NewspaperClipping,
@@ -13,6 +14,7 @@ import {
   Warning,
 } from "@phosphor-icons/react";
 import evidencePrism from "../assets/evidence-prism.png";
+import { ResilientImage } from "./ResilientImage.jsx";
 import { SignalCanvas } from "./SignalCanvas.jsx";
 
 const outcomeIcons = {
@@ -114,7 +116,18 @@ export function SignalStage({ paused, question, sources = [], outcomes = [], onS
 
       <div className="prism-core" ref={prismRef}>
         <span className="prism-aura" aria-hidden="true" />
-        <img src={evidencePrism} alt="证据折射棱镜" />
+        <ResilientImage
+          src={evidencePrism}
+          alt=""
+          className="prism-image"
+          fallback={(
+            <span className="prism-image-fallback">
+              <Diamond size={136} weight="thin" />
+              <small className="fallback-retrying">棱镜视觉正在恢复</small>
+              <small className="fallback-unavailable">棱镜视觉暂不可用</small>
+            </span>
+          )}
+        />
         <div className="prism-copy">
           <span>研究问题</span>
           <strong>{question}</strong>

@@ -101,6 +101,16 @@ def _draft_value() -> dict[str, Any]:
     }
 
 
+def test_normalize_intake_keeps_a_differently_worded_default_selectable() -> None:
+    value = _draft_value()
+    value["ambiguities"][0]["selected_default"] = "CXMT"
+
+    normalized, repairs = normalize_intake_payload(value)
+
+    assert normalized["ambiguities"][0]["options"][-1] == "CXMT"
+    assert "ambiguities.0.selected_default:added_to_options" in repairs
+
+
 def test_materialize_scope_keeps_defaults_visible_and_does_not_seed_domains_as_fact() -> None:
     draft = IntakeDraft.model_validate(_draft_value())
     card, spec = materialize_scope(

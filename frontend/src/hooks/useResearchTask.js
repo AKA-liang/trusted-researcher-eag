@@ -25,28 +25,40 @@ function applyEvent(previous, event) {
   };
 }
 
-export function useResearchTask() {
-  const isLive = researchApiConfig.enabled;
-  const taskId = researchApiConfig.taskId;
+export function useResearchTask(taskIdOverride = researchApiConfig.taskId) {
+  const taskId = taskIdOverride || "";
+  const hasApi = researchApiConfig.available;
+  const isLive = Boolean(hasApi && taskId);
   const [snapshot, setSnapshot] = useState(() =>
-    isLive ? createEmptyResearchSnapshot(taskId) : demoResearchSnapshot,
+    isLive || hasApi ? createEmptyResearchSnapshot(taskId) : demoResearchSnapshot,
   );
-  const [connectionState, setConnectionState] = useState(isLive ? "connecting" : "demo");
+  const [connectionState, setConnectionState] = useState(
+    isLive ? "connecting" : hasApi ? "idle" : "demo",
+  );
   const [error, setError] = useState(null);
   const [commandPending, setCommandPending] = useState(false);
 
   useEffect(() => {
-    if (!isLive) return undefined;
+    if (!isLive) {
+      setSnapshot(hasApi ? createEmptyResearchSnapshot(taskId) : demoResearchSnapshot);
+      setConnectionState(hasApi ? "idle" : "demo");
+      setError(null);
+      return undefined;
+    }
 
     const controller = new AbortController();
     let disposed = false;
     let receivedLiveProjection = false;
+    setSnapshot(createEmptyResearchSnapshot(taskId));
     setConnectionState("connecting");
     setError(null);
 
     const closeStream = subscribeResearchEvents(taskId, {
       onOpen: () => {
-        if (!disposed) setConnectionState("live");
+        if (!disposed) {
+          setConnectionState("live");
+          setError(null);
+        }
       },
       onEvent: (event) => {
         if (!disposed) {
@@ -78,7 +90,7 @@ export function useResearchTask() {
       controller.abort();
       closeStream();
     };
-  }, [isLive, taskId]);
+  }, [hasApi, isLive, taskId]);
 
   const togglePaused = useCallback(async () => {
     const nextPaused = snapshot.runState !== "paused";

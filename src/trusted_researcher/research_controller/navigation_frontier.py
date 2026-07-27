@@ -44,6 +44,27 @@ _WEAK_DIRECT_TOPIC_TERMS = {
     "pdf", "official", "report", "document", "download",
     "\u5b98\u65b9", "\u62a5\u544a", "\u5831\u544a", "\u6587\u6863", "\u6587\u4ef6", "\u4e0b\u8f7d", "\u4e0b\u8f09",
 }
+_OFFICIAL_DISCLOSURE_DOMAINS = {
+    "sse.com.cn",
+    "szse.cn",
+    "bse.cn",
+    "hkexnews.hk",
+    "sec.gov",
+    "krx.co.kr",
+    "fss.or.kr",
+}
+_OFFICIAL_CONTINUATION_RELATIONS = {
+    "official-search-results",
+    "official-filing",
+    "official-company-profile",
+    "pagination",
+    "report-section",
+    "report-body",
+    "attachment",
+    "pdf-download-page",
+    "official-pdf",
+    "script-discovered",
+}
 
 
 def _tokens(value: str) -> set[str]:
@@ -178,6 +199,22 @@ def rank_navigation_links(
         is_structured = link["resource_type"] == "structured" or path.casefold().endswith(
             (".xml", ".rss", ".atom")
         )
+        link_relations = set(link.get("rel", []))
+        official_disclosure_domain = (
+            source_domain in _OFFICIAL_DISCLOSURE_DOMAINS
+            and target_domain in _OFFICIAL_DISCLOSURE_DOMAINS
+        )
+        is_exchange_disclosure = bool(
+            (
+                target_domain == "krx.co.kr"
+                and "/common/disclsviewer.do" in path.casefold()
+                and "method=searchinitinfo" in url.casefold()
+            )
+            or (
+                official_disclosure_domain
+                and link_relations & _OFFICIAL_CONTINUATION_RELATIONS
+            )
+        )
         is_document = is_pdf or is_office or _contains_term(combined, _DOCUMENT_TERMS)
         is_structure = is_structured or _contains_term(combined, _STRUCTURE_TERMS)
         topic_overlap = bool(tokens & keyword_tokens) or any(
@@ -200,27 +237,37 @@ def rank_navigation_links(
             _phrase_match(term, combined) for term in document_identity_terms
         )
 
-        if (is_pdf or is_office) and not (target_match or direct_topic_match):
+        if (is_pdf or is_office) and not (
+            target_match or direct_topic_match or is_exchange_disclosure
+        ):
             continue
         if (
             (is_pdf or is_office)
             and document_identity_terms
-            and not (target_match or document_identity_match)
+            and not (
+                target_match or document_identity_match or is_exchange_disclosure
+            )
         ):
             # Generic filing words occur on exchange pages for hundreds of
             # unrelated issuers. Sharing the exchange domain is not identity.
             continue
 
         if configured_subjects:
-            if not (official or source_official or target_match):
+            if not (
+                official or source_official or target_match or is_exchange_disclosure
+            ):
                 continue
-        elif (is_document or is_structure) and not (specific_match or target_match):
+        elif (is_document or is_structure) and not (
+            specific_match or target_match or is_exchange_disclosure
+        ):
             continue
 
         if is_canonical:
             relation, score = "canonical", 96.0
         elif target_match:
             relation, score = "target_event", 94.0
+        elif is_exchange_disclosure:
+            relation, score = "official_exchange_disclosure", 96.0
         elif is_document and _contains_term(combined, {"annual", "年报", "年度报告"}):
             relation, score = "annual_report", 92.0
         elif is_pdf or is_office:
@@ -279,6 +326,13 @@ def rank_navigation_links(
         if _contains_term(combined, _LATEST_TERMS):
             score += 1.0
             reasons.append("freshness_signal")
+        krx_acceptance = re.search(r"[?&]acptNo=(20\d{6})\d+", url, re.IGNORECASE)
+        if krx_acceptance:
+            # KIND acceptance numbers start with the filing date.  A small,
+            # bounded tie-breaker keeps the newest official disclosure ahead
+            # without overpowering relevance and source-role scoring.
+            score += (int(krx_acceptance.group(1)) - 20_000_000) / 100_000_000
+            reasons.append("krx_acceptance_date_recency")
         score = min(round(score, 3), 100.0)
         if score < minimum_priority:
             continue
@@ -301,7 +355,12 @@ def rank_navigation_links(
                 document_year=_document_year(url, link["anchor_text"]),
             )
         )
-    rows.sort(key=lambda item: (-item.priority, item.url))
+    def navigation_sort_key(item: NavigationLead) -> tuple[float, int, str]:
+        acceptance = re.search(r"[?&]acptNo=(20\d{8,18})", item.url, re.IGNORECASE)
+        acceptance_order = int(acceptance.group(1)) if acceptance else 0
+        return (-item.priority, -acceptance_order, item.url)
+
+    rows.sort(key=navigation_sort_key)
     return extracted["canonical_url"], rows[:limit]
 
 

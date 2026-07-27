@@ -29,7 +29,7 @@ export function ActivityPanel({ paused, activities = [], connectionState, isLive
       </header>
       <div className="activity-list">
         {activities.map((activity, index) => {
-          const Icon = icons[activity.id] || Pulse;
+          const Icon = icons[activity.kind || activity.id] || Pulse;
           return (
             <article
               className={`activity-item activity-${activity.tone}`}

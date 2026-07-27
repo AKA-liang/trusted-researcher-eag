@@ -48,7 +48,12 @@ def _parse_and_replay(
         blocks = parse_html_blocks(body, source_id=source_url, artifact_id=artifact_id)
         replayed = sum(replay_html_locator(body, block.locator).matched for block in blocks)
     elif content_type.startswith("text/"):
-        blocks = parse_text_blocks(body, source_id=source_url, artifact_id=artifact_id)
+        blocks = parse_text_blocks(
+            body,
+            source_id=source_url,
+            artifact_id=artifact_id,
+            content_type=content_type,
+        )
         replayed = sum(replay_text_locator(body, block.locator).matched for block in blocks)
     else:
         return 0, 0, 0

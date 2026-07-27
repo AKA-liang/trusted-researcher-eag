@@ -150,6 +150,8 @@ class TextLocator(BaseModel):
 
     kind: Literal["text_offset"] = "text_offset"
     artifact_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    encoding: str = "utf-8"
+    decoding_lossless: bool = True
     text_start: int = Field(ge=0)
     text_end: int = Field(ge=0)
     exact_quote: str

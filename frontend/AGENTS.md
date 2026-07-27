@@ -12,6 +12,8 @@ When implementing from a selected generated mock, treat that image as the source
 - Preserve the deep ink-blue palette, left-to-right evidence refraction, right-side live activity rail, and bottom research-stage timeline.
 - The page must be meaningfully dynamic: source particles flow into the prism, evidence streams refract outward, conflicts pulse in amber, and the active research stage visibly advances.
 - Motion must remain readable, support pause/resume, and respect `prefers-reduced-motion`.
-- Backend integration is now approved, but must remain contract-first while the Python backend is changing.
-- Do not modify the Python backend or run requests against a real backend until the user explicitly approves live testing.
+- Backend integration and live local testing were approved on 2026-07-23.
+- Keep the HTTP layer thin: project existing `TaskStore` records and audit events without coupling visual components to backend domain models.
+- Never report pause/resume as successful until the research engine exposes a cooperative control point.
+- Product information architecture must follow persisted backend artifacts: task overview, Claim-to-Evidence library, append-only audit timeline, and verified JSON/Markdown report. Do not ship decorative navigation items.
 - Keep the approved demo as the zero-network default; only enable live snapshot/SSE mode when an API base URL and task ID are explicitly configured.

@@ -60,6 +60,80 @@ async def test_cached_robots_body_is_re_evaluated_for_each_path() -> None:
 
 
 @pytest.mark.asyncio
+async def test_robots_403_is_unavailable_not_an_implicit_disallow() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(403, text="not published", request=request)
+        return httpx.Response(200, text="public filing", request=request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        fetcher = SafeHTTPFetcher(client, allowed_domains={"1.1.1.1"})
+        page = await fetcher.fetch("https://1.1.1.1/filing")
+
+    assert page.body == b"public filing"
+    assert page.robots.decision == "allow_missing"
+
+
+@pytest.mark.asyncio
+async def test_bounded_read_only_json_post_uses_the_same_guarded_fetch_path() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        assert request.method == "POST"
+        assert request.headers["content-type"] == "application/json"
+        assert request.content == b'{"stock":["000001"]}'
+        return httpx.Response(
+            200,
+            json={"data": [{"attachPath": "/notice.pdf"}]},
+            request=request,
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        fetcher = SafeHTTPFetcher(client, allowed_domains={"1.1.1.1"})
+        page = await fetcher.fetch_request(
+            "https://1.1.1.1/api/disclosures",
+            method="POST",
+            request_headers={"Content-Type": "application/json"},
+            request_body=b'{"stock":["000001"]}',
+        )
+
+    assert page.content_type == "application/json"
+    assert seen[-1].method == "POST"
+    assert fetcher.request_trace[-1]["method"] == "POST"
+
+
+@pytest.mark.asyncio
+async def test_sensitive_query_parameter_reaches_server_but_not_audit_metadata() -> None:
+    secret = "a" * 40
+    progress: list[tuple[str, dict[str, object]]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        assert request.url.params["crtfc_key"] == secret
+        return httpx.Response(200, json={"status": "000", "list": []}, request=request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        fetcher = SafeHTTPFetcher(
+            client,
+            allowed_domains={"1.1.1.1"},
+            sensitive_query_parameters={"crtfc_key"},
+            progress_callback=lambda phase, detail: progress.append((phase, detail)),
+        )
+        page = await fetcher.fetch(
+            f"https://1.1.1.1/api/list.json?crtfc_key={secret}&corp_code=00164779"
+        )
+
+    audit_payload = repr((page, fetcher.request_trace, progress))
+    assert secret not in audit_payload
+    assert "%3Credacted%3E" in page.final_url
+    assert "corp_code=00164779" in page.final_url
+
+
+@pytest.mark.asyncio
 async def test_robots_and_document_retry_transient_5xx() -> None:
     calls: list[str] = []
     responses = iter(

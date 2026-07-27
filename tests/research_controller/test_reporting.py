@@ -8,13 +8,17 @@ from datetime import date
 from typing import Any
 from uuid import UUID, uuid4
 
+import pytest
+
 from trusted_researcher.acquisition.html_blocks import parse_html_blocks
 from trusted_researcher.claim_automation.contracts import GeneratedClaim
 from trusted_researcher.llm.base import ModelProviderError, StructuredModelResponse
 from trusted_researcher.research_controller.contracts import (
     DimensionCoverage,
     EvidenceSource,
+    GapKind,
     QueryIntent,
+    ResearchGap,
     ResearchRunSpec,
     StopDecision,
     StopOutcome,
@@ -26,6 +30,7 @@ from trusted_researcher.research_controller.planner import (
 from trusted_researcher.research_controller.reporting import (
     ClaimAuditRecord,
     _anchor_missing_evidence_block_ids,
+    _apply_deterministic_publication_guards,
     _claim_gap_records,
     _finalize_generation_gaps,
     _conflict_gap_records,
@@ -86,6 +91,7 @@ class MemoryStore:
         }
         self.kinds: dict[str, list[UUID]] = {}
         self.model_run_count = 0
+        self.finished_model_run_count = 0
 
     def save_json(self, *, artifact_kind: str, value: Any, **_: Any) -> tuple[UUID, str, str]:
         artifact_id = uuid4()
@@ -107,6 +113,7 @@ class MemoryStore:
         return uuid4()
 
     def finish_model_run(self, **_: Any) -> None:
+        self.finished_model_run_count += 1
         return None
 
     def append_event(self, *_: Any, **__: Any) -> None:
@@ -320,6 +327,46 @@ def test_model_call_emits_heartbeats_while_provider_is_still_working() -> None:
     assert phases[0] == "model_call_started"
     assert "model_call_heartbeat" in phases
     assert phases[-1] == "model_call_completed"
+
+
+def test_unexpected_provider_exception_closes_model_run_and_emits_failure() -> None:
+    store = MemoryStore([])
+    progress_events: list[dict[str, Any]] = []
+
+    class BrokenProvider:
+        name = "deepseek"
+        model = "deepseek-v4-pro"
+        thinking_enabled = True
+        reasoning_effort = "high"
+
+        def generate_json(self, **_: Any) -> StructuredModelResponse:
+            raise RuntimeError("provider worker crashed")
+
+    spec = ResearchRunSpec(question="Does an unexpected provider failure close cleanly?")
+    with pytest.raises(RuntimeError, match="provider worker crashed"):
+        _model_call(
+            task_id=uuid4(),
+            spec=spec,
+            store=store,
+            provider=BrokenProvider(),
+            purpose="test_unexpected_failure",
+            system_prompt="Return JSON.",
+            user_prompt="Test.",
+            input_value={"test": True},
+            input_kind="test_input",
+            output_kind="test_output",
+            filename_stem="test-unexpected-failure",
+            policy_decision={"allowed": True},
+            max_tokens=100,
+            progress_callback=lambda phase, payload: progress_events.append(
+                {"phase": phase, **payload}
+            ),
+        )
+
+    assert store.model_run_count == 1
+    assert store.finished_model_run_count == 1
+    assert "test_output_failure" in store.kinds
+    assert progress_events[-1]["phase"] == "model_call_failed"
 
 
 def test_missing_block_id_is_reanchored_only_by_unique_complete_quote() -> None:
@@ -680,6 +727,240 @@ def test_open_follow_up_question_is_not_misclassified_as_key_conflict() -> None:
     assert _conflict_gap_records([audit]) == []
 
 
+def _publication_guard_claim(
+    *,
+    external_id: str,
+    statement: str,
+    source_statement: str | None = None,
+    exact_quote: str | None = None,
+) -> GeneratedClaim:
+    return GeneratedClaim.model_validate(
+        {
+            "external_id": external_id,
+            "statement": statement,
+            "source_language_statement": source_statement or statement,
+            "claim_type": "capability",
+            "subject": "Example issuer",
+            "qualifiers": [],
+            "materiality": "material",
+            "model_confidence": 0.8,
+            "status": "proposed",
+            "evidence": [
+                {
+                    "block_id": "00000000-0000-0000-0000-000000000099",
+                    "exact_quote": exact_quote or source_statement or statement,
+                    "relation": "supports",
+                }
+            ],
+        }
+    )
+
+
+def _publication_guard_audit(
+    dimension_id: str,
+    claim: GeneratedClaim,
+) -> ClaimAuditRecord:
+    value = claim.model_dump(mode="json")
+    return ClaimAuditRecord(
+        dimension_id=dimension_id,
+        original_candidate=value,
+        final_candidate=value,
+        grounding_validation={"gate_status": "passed", "failure_reasons": []},
+        counter_review={"decision": "uphold"},
+        translation_review={"status": "passed"},
+        outcome="accepted",
+        confidence="moderate",
+    )
+
+
+def _publication_guard_plan(
+    first: dict[str, Any],
+    second: dict[str, Any],
+) -> Any:
+    return materialize_plan(
+        PlannerDraft(dimensions=[first, second]),
+        spec=ResearchRunSpec(
+            question="Investigate the issuer.",
+            minimum_dimensions=2,
+            maximum_dimensions=2,
+        ),
+        planner_provider="test",
+        planner_model="test-model",
+    )
+
+
+def test_publication_guard_rejects_claim_that_does_not_express_dimension_concept() -> None:
+    drivers = {
+        **_dimension("Growth Drivers", "demand"),
+        "research_goal": "Identify demand, adoption, and other drivers of growth.",
+        "keywords": ["demand driver", "adoption"],
+    }
+    constraints = {
+        **_dimension("Growth Constraints", "constraint"),
+        "research_goal": "Identify supply constraints, bottlenecks, and limitations on growth.",
+        "keywords": ["supply constraint", "capacity bottleneck"],
+    }
+    plan = _publication_guard_plan(drivers, constraints)
+    claim = _publication_guard_claim(
+        external_id="F4-A002",
+        statement="Example issuer reported that revenue increased during the fiscal year.",
+    )
+    audit = _publication_guard_audit("D02", claim)
+
+    _apply_deterministic_publication_guards(
+        audits=[audit],
+        plan=plan,
+        coverage=[],
+    )
+
+    assert audit.outcome == "dimension_mismatch"
+    assert audit.final_candidate == claim.model_dump(mode="json")
+    assert "claim_dimension_semantic_mismatch" in audit.grounding_validation[
+        "failure_reasons"
+    ]
+    guard = audit.grounding_validation["publication_guard"]
+    assert guard["assigned_dimension_id"] == "D02"
+    assert guard["missing_required_concept_families"]
+
+
+def test_publication_guard_keeps_one_primary_home_for_cross_dimension_duplicate() -> None:
+    performance = {
+        **_dimension("Revenue Performance", "revenue"),
+        "research_goal": "Establish reported revenue performance and growth.",
+        "keywords": ["revenue", "reported growth"],
+    }
+    results = {
+        **_dimension("Financial Results", "financial"),
+        "research_goal": "Establish reported financial results and revenue.",
+        "keywords": ["financial results", "revenue"],
+    }
+    plan = _publication_guard_plan(performance, results)
+    statement = "Example issuer reported that annual revenue increased by 25 percent."
+    first = _publication_guard_audit(
+        "D01",
+        _publication_guard_claim(external_id="F4-A002", statement=statement),
+    )
+    second = _publication_guard_audit(
+        "D02",
+        _publication_guard_claim(external_id="F4-A010", statement=statement),
+    )
+
+    _apply_deterministic_publication_guards(
+        audits=[first, second],
+        plan=plan,
+        coverage=[],
+    )
+
+    assert sum(audit.outcome == "accepted" for audit in (first, second)) == 1
+    duplicate = next(
+        audit for audit in (first, second) if audit.outcome == "cross_dimension_duplicate"
+    )
+    kept = next(audit for audit in (first, second) if audit.outcome == "accepted")
+    guard = duplicate.grounding_validation["publication_guard"]
+    assert guard["duplicate_of_claim_id"] == kept.final_candidate["external_id"]
+    assert guard["similarity"] == 1.0
+    assert duplicate.final_candidate is not None
+
+
+def test_publication_guard_catches_near_duplicate_from_same_immutable_block() -> None:
+    performance = {
+        **_dimension("Revenue Performance", "revenue"),
+        "research_goal": "Establish reported revenue performance and growth.",
+        "keywords": ["revenue", "reported growth"],
+    }
+    results = {
+        **_dimension("Financial Results", "financial"),
+        "research_goal": "Establish reported financial results and revenue.",
+        "keywords": ["financial results", "revenue"],
+    }
+    plan = _publication_guard_plan(performance, results)
+    full_quote = (
+        "Example issuer reported that annual revenue increased by 25 percent "
+        "during the year after stronger product demand."
+    )
+    first = _publication_guard_audit(
+        "D01",
+        _publication_guard_claim(
+            external_id="F4-A002",
+            statement="Example issuer reported annual revenue increased by 25 percent.",
+            exact_quote=full_quote,
+        ),
+    )
+    second = _publication_guard_audit(
+        "D02",
+        _publication_guard_claim(
+            external_id="F4-A010",
+            statement=(
+                "Example issuer reported that annual revenue increased by 25 percent "
+                "during the year."
+            ),
+            exact_quote=full_quote,
+        ),
+    )
+
+    _apply_deterministic_publication_guards(
+        audits=[first, second],
+        plan=plan,
+        coverage=[],
+    )
+
+    assert sum(
+        audit.outcome == "cross_dimension_duplicate" for audit in (first, second)
+    ) == 1
+
+
+def test_latest_dimension_cannot_publish_old_fact_when_latest_check_failed() -> None:
+    latest = {
+        **_dimension("Latest Developments", "latest"),
+        "research_goal": "Establish the current status and latest verified developments.",
+        "keywords": ["latest update", "current status"],
+    }
+    history = {
+        **_dimension("Historical Context", "history"),
+        "research_goal": "Establish material historical context for the issuer.",
+        "keywords": ["historical context", "prior period"],
+    }
+    plan = _publication_guard_plan(latest, history)
+    claim = _publication_guard_claim(
+        external_id="F4-A001",
+        statement="Example issuer reported a product launch during fiscal 2022.",
+    )
+    audit = _publication_guard_audit("D01", claim)
+    coverage = [
+        DimensionCoverage(
+            dimension_id="D01",
+            attempted_intents=list(QueryIntent),
+            successful_query_intents=list(QueryIntent),
+            discovered_candidate_count=1,
+            replayable_source_count=1,
+            replayable_block_count=1,
+            distinct_domains=["example.com"],
+            keyword_hits=["launch"],
+            gaps=[
+                ResearchGap(
+                    dimension_id="D01",
+                    kind=GapKind.LATEST_UPDATE_NOT_CHECKED,
+                    reason="latest full text was not acquired",
+                )
+            ],
+        )
+    ]
+
+    _apply_deterministic_publication_guards(
+        audits=[audit],
+        plan=plan,
+        coverage=coverage,
+    )
+
+    assert audit.outcome == "latest_update_unverified"
+    assert "latest_update_not_verified_for_dimension" in audit.grounding_validation[
+        "failure_reasons"
+    ]
+    assert audit.grounding_validation["publication_guard"]["coverage_gaps"][0][
+        "kind"
+    ] == "latest_update_not_checked"
+
+
 def test_deterministic_verbatim_fallback_uses_replayable_text_without_paraphrase() -> None:
     block_id = UUID("00000000-0000-0000-0000-000000000099")
     quote = "SK hynix reported that HBM demand remained strong during the quarter."
@@ -862,7 +1143,7 @@ def test_report_closure_requires_replay_quality_and_counter_review() -> None:
         maximum_queries=8,
         maximum_fetches=2,
         subject_domains=["example.com"],
-    )
+    ).model_copy(update={"report_progress_heartbeat_seconds": 0.01})
     draft = PlannerDraft.model_validate(
         {"dimensions": [_dimension("Data use", "data use"), _dimension("Scope", "scope")]}
     )
@@ -919,13 +1200,12 @@ def test_report_closure_requires_replay_quality_and_counter_review() -> None:
         progress_callback=lambda _phase, event: progress_events.append(event),
     )
 
-    assert result.status == "verified"
-    assert result.accepted_claim_count == 2
-    assert result.rejected_claim_count == 0
+    assert result.status == "draft_with_gaps"
+    assert result.accepted_claim_count == 1
+    assert result.rejected_claim_count == 1
     assert provider.max_active_calls >= 2
     assert [claim["claim_id"] for claim in result.final_report.answer] == [
         "F4-A001",
-        "F4-A004",
     ]
     progress_phases = {event["phase"] for event in progress_events}
     assert {
@@ -934,8 +1214,13 @@ def test_report_closure_requires_replay_quality_and_counter_review() -> None:
         "dimension_generation_completed",
         "claim_audit_completed",
         "report_completed",
+        "report_heartbeat",
     } <= progress_phases
-    assert result.final_report.publication_gate["passed"] is True
+    assert result.final_report.publication_gate["passed"] is False
+    assert any(
+        gap["kind"] == "cross_dimension_duplicate"
+        for gap in result.final_report.unresolved_gaps
+    )
     assert result.final_report.publication_gate["requirements"]["all_published_quotes_exact"]
     assert result.final_report.publication_gate["requirements"][
         "all_published_claims_translation_reviewed"

@@ -13,28 +13,84 @@ import re
 import threading
 import time
 from dataclasses import asdict, dataclass, field
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Awaitable, Callable
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from uuid import UUID
 
 import httpx
 
+from ..acquisition.archive_extractor import (
+    ArchiveExtractionError,
+    detect_archive_kind,
+    extract_archive,
+)
 from ..acquisition.browser_fetcher import SafeBrowserFetcher
+from ..acquisition.bse_browser_transport import BSETrustedBrowserTransport
 from ..acquisition.contracts import RenderMode, SearchQuery
+from ..acquisition.content_processing import process_content_blocks
+from ..acquisition.email_documents import (
+    EmailExtractionError,
+    detect_email_kind,
+    normalize_email_document,
+)
 from ..acquisition.html_blocks import parse_html_blocks, replay_html_locator
 from ..acquisition.hacker_news import fetch_hacker_news_thread, hacker_news_item_id
+from ..acquisition.hkex_connector import (
+    HKEXConnectorError,
+    search_hkex_announcements,
+)
 from ..acquisition.github_connector import github_followup_routes, github_primary_route
 from ..acquisition.market_data_routes import derive_market_data_routes
+from ..acquisition.mainland_exchange_connectors import (
+    ExchangeDocument,
+    ExchangeRequest,
+    MainlandExchangeConnectorError,
+    build_bse_announcement_request,
+    build_bse_audit_disclosure_request,
+    build_bse_project_detail_request,
+    build_bse_project_search_request,
+    build_szse_announcement_request,
+    build_szse_project_detail_request,
+    build_szse_project_search_request,
+    parse_bse_disclosures,
+    parse_bse_project_detail,
+    parse_bse_project_search,
+    parse_szse_announcements,
+    parse_szse_project_detail,
+    parse_szse_project_search,
+)
 from ..acquisition.official_filing_routes import derive_official_filing_routes
 from ..acquisition.http_fetcher import FetchFailure, SafeHTTPFetcher
+from ..acquisition.opendart import (
+    OpenDartClient,
+    OpenDartError,
+    api_key_from_environment,
+    build_corp_code_request,
+    build_disclosure_list_request,
+    build_financial_statement_request,
+    build_original_document_request,
+    build_xbrl_request,
+    match_companies,
+    parse_company_directory,
+)
 from ..acquisition.image_extractor import (
     GoogleCloudVisionClient,
     ImageExtractionError,
     extract_image_blocks,
     image_fingerprint,
     replay_image_locators,
+)
+from ..acquisition.legacy_office import (
+    LegacyOfficeError,
+    convert_legacy_office,
+    detect_legacy_office_kind,
+)
+from ..acquisition.media_documents import (
+    MediaExtractionError,
+    detect_media_kind,
+    normalize_media_document,
 )
 from ..acquisition.network import create_pinned_async_client
 from ..acquisition.office_documents import (
@@ -44,6 +100,7 @@ from ..acquisition.office_documents import (
     normalize_office_document,
     replay_office_locator,
 )
+from ..acquisition.ocr_languages import select_ocr_language
 from ..acquisition.pdf_extractor import (
     PDFExtractionError,
     extract_pdf_blocks,
@@ -64,9 +121,17 @@ from ..acquisition.social_discovery import configured_social_providers, coverage
 from ..acquisition.structured_documents import normalize_structured_document
 from ..acquisition.text_blocks import parse_text_blocks, replay_text_locator
 from ..acquisition.urls import normalize_url
+from ..acquisition.web_document import extract_web_document_metadata
 from ..environment import load_env_file
 from ..llm import DeepSeekProvider
+from ..knowledge_wiki import compile_report_wiki, render_wiki_markdown
 from ..source_quality.classification import registrable_domain
+from ..task_analysis import (
+    execute_analysis_plan,
+    materialize_report_datasets,
+    materialize_task_workspace,
+    refine_adaptive_analysis_plan,
+)
 from ..task_store import TaskStore
 from .assessment import assess_coverage, build_dynamic_stop_audit, decide_stop
 from .contracts import (
@@ -76,6 +141,7 @@ from .contracts import (
     DocumentIdentityAudit,
     DynamicStopAudit,
     EvidenceSource,
+    InteractiveBrowserRule,
     NavigationLead,
     ProviderRuntimeHealth,
     QueryAttempt,
@@ -113,6 +179,14 @@ _INTERIM_REPORT_RESULT = re.compile(
     re.IGNORECASE,
 )
 _RESULT_YEAR = re.compile(r"(?<!\d)(20\d{2})(?!\d)")
+_DART_ANNUAL_REPORT_RESULT = re.compile(
+    r"\uc0ac\uc5c5\ubcf4\uace0\uc11c|annual\s+report",
+    re.IGNORECASE,
+)
+_FINANCIAL_DOCUMENT_INTENT = re.compile(
+    r"financial|finance|财务|財務|\uc7ac\ubb34",
+    re.IGNORECASE,
+)
 
 
 def _annual_report_year(value: str) -> int | None:
@@ -137,6 +211,7 @@ class _PooledCandidate:
     best_rank: int
     providers: set[str] = field(default_factory=set)
     query_ids: set[str] = field(default_factory=set)
+    query_languages: set[str] = field(default_factory=set)
     dimension_ids: set[str] = field(default_factory=set)
     intents: set[QueryIntent] = field(default_factory=set)
     discovery_text: str = ""
@@ -330,6 +405,61 @@ async def _await_with_progress_deadlines(
     raise _CandidateDeadlineExceeded(code, message, progress)
 
 
+def _append_stage_heartbeat(
+    task_id: UUID,
+    *,
+    stage: str,
+    sequence: int,
+    elapsed_seconds: float,
+) -> None:
+    """Persist a lightweight heartbeat on a separate store connection."""
+
+    with TaskStore() as heartbeat_store:
+        heartbeat_store.append_event(
+            task_id,
+            f"research.{stage}.heartbeat",
+            "research-controller",
+            {
+                "stage": stage,
+                "sequence": sequence,
+                "elapsed_seconds": round(elapsed_seconds, 1),
+                "status": "working",
+            },
+        )
+
+
+async def _to_thread_with_stage_heartbeat(
+    function: Callable[..., Any],
+    /,
+    *args: Any,
+    heartbeat_task_id: UUID,
+    stage: str,
+    heartbeat_seconds: float = 15.0,
+    **kwargs: Any,
+) -> Any:
+    """Run blocking work while emitting evidence-backed liveness events."""
+
+    started_at = time.monotonic()
+    work = asyncio.create_task(asyncio.to_thread(function, *args, **kwargs))
+    sequence = 0
+    try:
+        while True:
+            done, _ = await asyncio.wait({work}, timeout=heartbeat_seconds)
+            if work in done:
+                return await work
+            sequence += 1
+            await asyncio.to_thread(
+                _append_stage_heartbeat,
+                heartbeat_task_id,
+                stage=stage,
+                sequence=sequence,
+                elapsed_seconds=time.monotonic() - started_at,
+            )
+    except asyncio.CancelledError:
+        work.cancel()
+        raise
+
+
 def _new_action(
     actions: list[ResearchAction],
     action_type: ActionType,
@@ -376,7 +506,7 @@ def _build_query(plan_query: Any, spec: ResearchRunSpec) -> SearchQuery:
     return SearchQuery(
         id=plan_query.id,
         text=plan_query.text,
-        language=spec.language,
+        language=plan_query.language or spec.language,
         source_intent=plan_query.source_intent,
         vertical=plan_query.search_vertical,
         count=spec.results_per_provider,
@@ -499,6 +629,7 @@ async def _discover(
                 detail={
                     "status_code": status_code,
                     "error_type": type(error).__name__,
+                    "error_message": str(error)[:800],
                     "provider_attempt_count": provider_attempt_count,
                 },
             )
@@ -569,6 +700,7 @@ async def _discover(
                 item for item in (pooled.discovery_text, candidate.title, candidate.snippet) if item
             )[:4000]
             pooled.query_ids.add(query.id)
+            pooled.query_languages.add(query.language or spec.language)
             pooled.dimension_ids.add(query.dimension_id)
             pooled.intents.add(query.intent)
             pooled.topic_keywords.update(dimension_lookup[query.dimension_id].keywords)
@@ -921,6 +1053,1459 @@ def _inject_official_filing_seeds(
             candidate.query_ids.update(query.id for query in relevant_queries)
             candidate.intents.update(query.intent for query in relevant_queries)
             candidate_urls_by_dimension.setdefault(dimension.id, set()).add(normalized)
+    return added
+
+
+class _PersistingConnectorFetcher:
+    """Persist every raw response produced by a multi-request official connector."""
+
+    def __init__(
+        self,
+        fetcher: SafeHTTPFetcher,
+        *,
+        store: TaskStore,
+        task_id: UUID,
+        sensitivity: str,
+        connector: str,
+        identifier: str,
+    ) -> None:
+        self.fetcher = fetcher
+        self.store = store
+        self.task_id = task_id
+        self.sensitivity = sensitivity
+        self.connector = connector
+        self.identifier = re.sub(r"[^a-zA-Z0-9._-]+", "-", identifier).strip("-")[:50] or "issuer"
+        self.artifact_ids: list[UUID] = []
+        self._robots_origins: set[str] = set()
+        self._bootstrapped_urls: set[str] = set()
+
+    def _persist_page(self, page: Any) -> Any:
+        """Save robots and raw response bytes, then return the unchanged page."""
+
+        robots_origin = page.robots.robots_url
+        if robots_origin not in self._robots_origins:
+            robots_id, _, _ = self.store.save_artifact(
+                task_id=self.task_id,
+                artifact_kind="robots_txt",
+                filename=f"{self.connector}-{self.identifier}-robots.txt",
+                data=page.robots.body,
+                content_type="text/plain",
+                sensitivity=self.sensitivity,
+                source_url=robots_origin,
+            )
+            self.artifact_ids.append(robots_id)
+            self._robots_origins.add(robots_origin)
+        sequence = len(self.artifact_ids) + 1
+        if page.body.startswith(b"PK\x03\x04"):
+            content_suffix = "zip"
+        elif "json" in page.content_type or "javascript" in page.content_type:
+            content_suffix = "json"
+        elif "xml" in page.content_type:
+            content_suffix = "xml"
+        else:
+            content_suffix = "html"
+        artifact_id, _, _ = self.store.save_artifact(
+            task_id=self.task_id,
+            artifact_kind="official_connector_response",
+            filename=(
+                f"{self.connector}-{self.identifier}-response-{sequence:03d}."
+                f"{content_suffix}"
+            ),
+            data=page.body,
+            content_type=page.content_type,
+            sensitivity=self.sensitivity,
+            source_url=page.final_url,
+            parent_artifact_id=self.artifact_ids[-1] if self.artifact_ids else None,
+            access_policy={"audience": "task_members", "raw_visible": True},
+        )
+        self.artifact_ids.append(artifact_id)
+        return page
+
+    async def fetch(
+        self,
+        url: str,
+        *,
+        request_headers: dict[str, str] | None = None,
+    ) -> Any:
+        page = await self.fetcher.fetch(url, request_headers=request_headers)
+        return self._persist_page(page)
+
+    async def execute(self, request: ExchangeRequest) -> Any:
+        """Execute and persist one serialized official-exchange request."""
+
+        if (
+            request.bootstrap_url
+            and request.bootstrap_url not in self._bootstrapped_urls
+        ):
+            await self.fetch(request.bootstrap_url)
+            self._bootstrapped_urls.add(request.bootstrap_url)
+        headers = dict(request.headers)
+        request_body: bytes | None = None
+        if request.json_body is not None:
+            request_body = json.dumps(
+                request.json_body,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        elif request.form:
+            request_body = urlencode(request.form).encode("utf-8")
+        page = await self.fetcher.fetch_request(
+            request.url,
+            method=request.method,
+            request_headers=headers,
+            request_body=request_body,
+        )
+        return self._persist_page(page)
+
+
+def _opendart_entry_content_type(filename: str) -> str:
+    suffix = Path(filename).suffix.casefold()
+    return {
+        ".xml": "application/xml",
+        ".xhtml": "application/xhtml+xml",
+        ".html": "text/html",
+        ".htm": "text/html",
+        ".json": "application/json",
+        ".xsd": "application/xml",
+        ".txt": "text/plain",
+    }.get(suffix, "application/octet-stream")
+
+
+def _select_opendart_filing_rows(
+    filings: list[dict[str, Any]],
+    *,
+    limit: int,
+    question: str,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Keep the candidate bound while preserving a requested annual filing."""
+
+    selected = list(filings[:limit])
+    annual_rows = [
+        row
+        for row in filings
+        if _DART_ANNUAL_REPORT_RESULT.search(
+            str(row.get("report_nm") or "")
+        )
+    ]
+    annual_or_financial_required = bool(
+        _ANNUAL_REPORT_RESULT.search(question)
+        or _FINANCIAL_DOCUMENT_INTENT.search(question)
+    )
+    promoted: set[str] = set()
+    if not annual_or_financial_required or not annual_rows:
+        return selected, promoted
+    annual_row = annual_rows[0]
+    annual_receipt = str(annual_row.get("rcept_no") or "")
+    selected_receipts = {
+        str(row.get("rcept_no") or "") for row in selected
+    }
+    if annual_receipt in selected_receipts:
+        return selected, promoted
+    if selected:
+        selected[-1] = annual_row
+    else:
+        selected.append(annual_row)
+    if annual_receipt:
+        promoted.add(annual_receipt)
+    return selected, promoted
+
+
+async def _expand_opendart_connector_seeds(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    task_id: UUID,
+    store: TaskStore,
+    client: httpx.AsyncClient,
+    resolver: ResilientHostResolver,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+    actions: list[ResearchAction],
+) -> int:
+    """Use OpenDART when authorized and retain the public viewer fallback."""
+
+    routes = derive_official_filing_routes(
+        question=spec.question,
+        subject_entities=spec.subject_entities,
+        as_of=spec.as_of,
+    )
+    terms = list(
+        dict.fromkeys(
+            route.identifier
+            for route in routes
+            if route.kind == "dart_company_disclosure_search"
+        )
+    )
+    if not terms:
+        return 0
+    action = _new_action(
+        actions,
+        ActionType.SEARCH,
+        round_number=0,
+        target_url="https://opendart.fss.or.kr/api/list.json",
+        detail={
+            "connector": "opendart",
+            "mode": "authenticated_official_api_with_public_viewer_fallback",
+            "credential_source": "OPENDART_API_KEY",
+        },
+    )
+    try:
+        api_key = api_key_from_environment(os.environ)
+    except OpenDartError as error:
+        api_key = None
+        configuration_error: OpenDartError | None = error
+    else:
+        configuration_error = None
+    if api_key is None:
+        error_code = (
+            configuration_error.code
+            if configuration_error is not None
+            else "credential_required"
+        )
+        capability_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="official_connector_capability",
+            filename="opendart-capability.json",
+            value={
+                "connector": "opendart",
+                "status": "invalid_configuration"
+                if configuration_error is not None
+                else "credential_required",
+                "required_environment_variable": "OPENDART_API_KEY",
+                "supported_when_authorized": [
+                    "company_directory",
+                    "disclosure_list_json",
+                    "original_document_zip",
+                    "xbrl_zip",
+                    "full_financial_statements_json",
+                ],
+                "active_fallback": (
+                    "robots-allowed DART search plus official English viewer, "
+                    "sections, and attachments"
+                ),
+                "robots_prohibited_pdf_bypass_attempted": False,
+            },
+            sensitivity=spec.sensitivity,
+        )
+        _finish_action(
+            action,
+            ActionStatus.FAILED,
+            output_artifact_ids=[capability_id],
+            error_code=error_code,
+            detail={
+                "fallback_active": True,
+                "required_environment_variable": "OPENDART_API_KEY",
+            },
+        )
+        store.append_event(
+            task_id,
+            "research.official_connector.degraded",
+            "research-controller",
+            {
+                "connector": "opendart",
+                "error_code": error_code,
+                "fallback_active": True,
+                "artifact_id": str(capability_id),
+            },
+        )
+        return 0
+
+    static = SafeHTTPFetcher(
+        client,
+        allowed_domains={"opendart.fss.or.kr"},
+        max_bytes=250_000_000,
+        max_transient_retries=5,
+        max_request_seconds=spec.maximum_acquisition_seconds,
+        resolver=resolver,
+        sensitive_query_parameters={"crtfc_key"},
+    )
+    persisting = _PersistingConnectorFetcher(
+        static,
+        store=store,
+        task_id=task_id,
+        sensitivity=spec.sensitivity,
+        connector="opendart",
+        identifier="official-api",
+    )
+    opendart = OpenDartClient(static)
+
+    async def fetch(request):
+        page, payload = await opendart.fetch(request)
+        persisting._persist_page(page)
+        return page, payload
+
+    extracted_artifact_ids: list[UUID] = []
+
+    def persist_entries(
+        entries: list[Any],
+        *,
+        kind: str,
+        parent_artifact_id: UUID,
+        prefix: str,
+    ) -> None:
+        for index, entry in enumerate(entries):
+            safe_name = re.sub(
+                r"[^A-Za-z0-9._-]+",
+                "-",
+                Path(entry.filename).name,
+            ).strip("-") or f"entry-{index:03d}.bin"
+            artifact_id, _, _ = store.save_artifact(
+                task_id=task_id,
+                artifact_kind=kind,
+                filename=f"{prefix}-{index:03d}-{safe_name}"[:240],
+                data=entry.body,
+                content_type=_opendart_entry_content_type(entry.filename),
+                sensitivity=spec.sensitivity,
+                source_url=None,
+                parent_artifact_id=parent_artifact_id,
+                access_policy={"audience": "task_members", "raw_visible": True},
+            )
+            extracted_artifact_ids.append(artifact_id)
+
+    matched_companies: list[Any] = []
+    filings: list[dict[str, Any]] = []
+    added = 0
+    dimensions = _official_connector_dimensions(plan)
+    archive_receipts: set[str] = set()
+    xbrl_receipts: set[str] = set()
+    financial_company_years: set[tuple[str, int]] = set()
+    promoted_document_receipts: set[str] = set()
+    pagination_audits: list[dict[str, Any]] = []
+    try:
+        directory_page, directory_entries = await fetch(
+            build_corp_code_request(api_key)
+        )
+        assert persisting.artifact_ids
+        directory_archive_id = persisting.artifact_ids[-1]
+        persist_entries(
+            directory_entries,
+            kind="opendart_company_directory_entry",
+            parent_artifact_id=directory_archive_id,
+            prefix="opendart-company-directory",
+        )
+        companies = parse_company_directory(directory_page.body)
+        by_code: dict[str, Any] = {}
+        for term in terms:
+            for company in match_companies(companies, term):
+                by_code.setdefault(company.corp_code, company)
+        matched_companies = list(by_code.values())[:8]
+
+        for company in matched_companies:
+            company_filings: list[dict[str, Any]] = []
+            page_number = 1
+            reported_total = 0
+            reported_total_pages = 0
+            fetched_pages = 0
+            result_set_truncated = False
+            while True:
+                try:
+                    _, payload = await fetch(
+                        build_disclosure_list_request(
+                            api_key,
+                            corp_code=company.corp_code,
+                            start_date=spec.as_of - timedelta(days=1095),
+                            end_date=spec.as_of,
+                            page=page_number,
+                            page_size=100,
+                        )
+                    )
+                except OpenDartError as error:
+                    if error.code == "no_data":
+                        break
+                    raise
+                rows = payload.get("list") or []
+                if not isinstance(rows, list):
+                    raise OpenDartError(
+                        "invalid_disclosure_list",
+                        "OpenDART disclosure list is not an array",
+                    )
+                company_filings.extend(
+                    row for row in rows if isinstance(row, dict)
+                )
+                total_pages = int(payload.get("total_page") or 1)
+                reported_total = int(payload.get("total_count") or len(rows))
+                reported_total_pages = total_pages
+                fetched_pages += 1
+                if page_number >= total_pages:
+                    break
+                if len(company_filings) >= spec.maximum_navigation_candidates:
+                    result_set_truncated = True
+                    break
+                page_number += 1
+            pagination_audits.append(
+                {
+                    "corp_code": company.corp_code,
+                    "reported_total": reported_total,
+                    "reported_total_pages": reported_total_pages,
+                    "fetched_pages": fetched_pages,
+                    "fetched_filing_count": len(company_filings),
+                    "complete_result_set": not result_set_truncated,
+                    "truncation_reason": (
+                        "candidate_injection_budget_satisfied"
+                        if result_set_truncated
+                        else None
+                    ),
+                }
+            )
+            filings.extend(company_filings)
+
+            selected_rows, promoted = _select_opendart_filing_rows(
+                company_filings,
+                limit=spec.maximum_navigation_candidates,
+                question=spec.question,
+            )
+            promoted_document_receipts.update(promoted)
+
+            company_xbrl_done = False
+            for row in selected_rows:
+                receipt = str(row.get("rcept_no") or "")
+                if not re.fullmatch(r"[0-9]{14}", receipt):
+                    continue
+                report_name = str(row.get("report_nm") or "DART official filing")
+                filing_url = (
+                    "https://englishdart.fss.or.kr/dsbh001/main.do?"
+                    + urlencode({"rcpNo": receipt})
+                )
+                normalized = normalize_url(filing_url)
+                if normalized not in pool:
+                    added += 1
+                candidate = pool.setdefault(
+                    normalized,
+                    _PooledCandidate(
+                        url=normalized,
+                        title=report_name,
+                        best_rank=0,
+                        navigation_hop=1,
+                        navigation_priority=100.0,
+                        discovery_text=" ".join(
+                            [
+                                company.corp_name,
+                                company.corp_eng_name,
+                                company.stock_code,
+                                str(row.get("rcept_dt") or ""),
+                                report_name,
+                            ]
+                        ),
+                        discovery_methods=set(),
+                    ),
+                )
+                candidate.providers.add("official_opendart_connector")
+                candidate.discovery_methods.add("opendart_list_json")
+                candidate.navigation_relations.add("official_regulator_filing")
+                for dimension in dimensions:
+                    candidate.dimension_ids.add(dimension.id)
+                    candidate.topic_keywords.update(dimension.keywords)
+                    relevant_queries = [
+                        query
+                        for query in dimension.queries
+                        if query.intent
+                        in {QueryIntent.SUPPORT, QueryIntent.CHANGE_HISTORY}
+                    ]
+                    candidate.query_ids.update(
+                        query.id for query in relevant_queries
+                    )
+                    candidate.intents.update(
+                        query.intent for query in relevant_queries
+                    )
+                    candidate_urls_by_dimension.setdefault(
+                        dimension.id, set()
+                    ).add(normalized)
+
+                annual = bool(_DART_ANNUAL_REPORT_RESULT.search(report_name))
+                if (
+                    (len(archive_receipts) < 3 or annual)
+                    and receipt not in archive_receipts
+                ):
+                    archive_page, entries = await fetch(
+                        build_original_document_request(
+                            api_key,
+                            rcept_no=receipt,
+                        )
+                    )
+                    archive_receipts.add(receipt)
+                    parent_id = persisting.artifact_ids[-1]
+                    persist_entries(
+                        entries,
+                        kind="opendart_original_document_entry",
+                        parent_artifact_id=parent_id,
+                        prefix=f"opendart-document-{receipt}",
+                    )
+
+                annual = bool(
+                    re.search(r"사업보고서|annual\s+report", report_name, re.I)
+                )
+                if (
+                    _DART_ANNUAL_REPORT_RESULT.search(report_name)
+                    and not company_xbrl_done
+                ):
+                    company_xbrl_done = True
+                    try:
+                        _, entries = await fetch(
+                            build_xbrl_request(
+                                api_key,
+                                rcept_no=receipt,
+                                report_code="11011",
+                            )
+                        )
+                    except OpenDartError as error:
+                        if error.code not in {"no_data", "file_not_found"}:
+                            raise
+                    else:
+                        xbrl_receipts.add(receipt)
+                        persist_entries(
+                            entries,
+                            kind="opendart_xbrl_entry",
+                            parent_artifact_id=persisting.artifact_ids[-1],
+                            prefix=f"opendart-xbrl-{receipt}",
+                        )
+
+                    year_match = re.search(r"(20[0-9]{2})", report_name)
+                    business_year = (
+                        int(year_match.group(1))
+                        if year_match
+                        else max(1990, spec.as_of.year - 1)
+                    )
+                    company_year = (company.corp_code, business_year)
+                    if company_year not in financial_company_years:
+                        try:
+                            await fetch(
+                                build_financial_statement_request(
+                                    api_key,
+                                    corp_code=company.corp_code,
+                                    business_year=business_year,
+                                    report_code="11011",
+                                    fs_division="CFS",
+                                )
+                            )
+                        except OpenDartError as error:
+                            if error.code not in {"no_data", "file_not_found"}:
+                                raise
+                        financial_company_years.add(company_year)
+    except (OpenDartError, FetchFailure, httpx.HTTPError, ValueError) as error:
+        output_ids = [*persisting.artifact_ids, *extracted_artifact_ids]
+        _finish_action(
+            action,
+            ActionStatus.FAILED,
+            output_artifact_ids=output_ids,
+            error_code=getattr(error, "code", type(error).__name__),
+            detail={
+                "error": str(error)[:1000],
+                "public_viewer_fallback_active": True,
+            },
+        )
+        store.append_event(
+            task_id,
+            "research.official_connector.failed",
+            "research-controller",
+            {
+                "connector": "opendart",
+                "error_code": getattr(error, "code", type(error).__name__),
+                "public_viewer_fallback_active": True,
+                "artifact_ids": [str(item) for item in output_ids],
+            },
+        )
+        return added
+
+    summary_id, _, _ = store.save_json(
+        task_id=task_id,
+        artifact_kind="official_connector_result",
+        filename="opendart-result.json",
+        value={
+            "connector": "opendart",
+            "status": "available",
+            "matched_companies": [
+                asdict(company) for company in matched_companies
+            ],
+            "filing_count": len(filings),
+            "pagination_audits": pagination_audits,
+            "complete_result_set": all(
+                item["complete_result_set"] for item in pagination_audits
+            ),
+            "original_document_archive_count": len(archive_receipts),
+            "xbrl_archive_count": len(xbrl_receipts),
+            "financial_statement_dataset_count": len(financial_company_years),
+            "promoted_document_receipts": sorted(
+                promoted_document_receipts
+            ),
+            "extracted_entry_count": len(extracted_artifact_ids),
+            "api_key_persisted": False,
+            "robots_prohibited_pdf_bypass_attempted": False,
+        },
+        sensitivity=spec.sensitivity,
+        parent_artifact_id=(
+            persisting.artifact_ids[-1]
+            if persisting.artifact_ids
+            else None
+        ),
+    )
+    output_ids = [
+        *persisting.artifact_ids,
+        *extracted_artifact_ids,
+        summary_id,
+    ]
+    _finish_action(
+        action,
+        ActionStatus.SUCCEEDED,
+        output_artifact_ids=output_ids,
+        detail={
+            "matched_company_count": len(matched_companies),
+            "filing_count": len(filings),
+            "original_document_archive_count": len(archive_receipts),
+            "xbrl_archive_count": len(xbrl_receipts),
+        },
+    )
+    store.append_event(
+        task_id,
+        "research.official_connector.completed",
+        "research-controller",
+        {
+            "connector": "opendart",
+            "matched_company_count": len(matched_companies),
+            "filing_count": len(filings),
+            "artifact_ids": [str(item) for item in output_ids],
+        },
+    )
+    return added
+
+
+async def _expand_hkex_connector_seeds(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    task_id: UUID,
+    store: TaskStore,
+    client: httpx.AsyncClient,
+    resolver: ResilientHostResolver,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+    actions: list[ResearchAction],
+) -> int:
+    """Resolve HKEX issuer searches to complete, fetchable official documents."""
+
+    routes = derive_official_filing_routes(
+        question=spec.question,
+        subject_entities=spec.subject_entities,
+        as_of=spec.as_of,
+    )
+    identifiers = list(
+        dict.fromkeys(
+            route.identifier
+            for route in routes
+            if route.kind == "hkex_title_search"
+        )
+    )
+    exact_codes = [identifier for identifier in identifiers if identifier.isdigit()]
+    if exact_codes:
+        identifiers = exact_codes
+    if not identifiers:
+        return 0
+    markers = {
+        "上市", "发行", "招股", "披露", "公告", "年报", "财务",
+        "listing", "filing", "disclosure", "annual report", "financial",
+        "latest update", "最新进展",
+    }
+    dimensions = [
+        dimension
+        for dimension in plan.dimensions
+        if any(
+            marker in " ".join(
+                [dimension.label, dimension.research_goal, *dimension.keywords]
+            ).casefold()
+            for marker in markers
+        )
+    ] or plan.dimensions[:1]
+    added = 0
+    for identifier in identifiers[:8]:
+        action = _new_action(
+            actions,
+            ActionType.SEARCH,
+            round_number=0,
+            target_url="https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en",
+            detail={
+                "connector": "hkex",
+                "identifier": identifier,
+                "mode": "official_json_chain",
+            },
+        )
+        static = SafeHTTPFetcher(
+            client,
+            allowed_domains={"hkexnews.hk"},
+            max_bytes=50_000_000,
+            max_transient_retries=5,
+            max_request_seconds=spec.maximum_acquisition_seconds,
+            resolver=resolver,
+        )
+        persisting = _PersistingConnectorFetcher(
+            static,
+            store=store,
+            task_id=task_id,
+            sensitivity=spec.sensitivity,
+            connector="hkex",
+            identifier=identifier,
+        )
+        try:
+            result = await search_hkex_announcements(
+                persisting,
+                identifier,
+                start_date=spec.as_of - timedelta(days=1095),
+                end_date=spec.as_of,
+            )
+        except (FetchFailure, httpx.HTTPError, HKEXConnectorError, ValueError) as error:
+            _finish_action(
+                action,
+                ActionStatus.FAILED,
+                output_artifact_ids=persisting.artifact_ids,
+                error_code=getattr(error, "code", type(error).__name__),
+                detail={"error": str(error)[:1000]},
+            )
+            store.append_event(
+                task_id,
+                "research.official_connector.failed",
+                "research-controller",
+                {
+                    "connector": "hkex",
+                    "identifier": identifier,
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error": str(error)[:1000],
+                    "response_artifact_ids": [
+                        str(item) for item in persisting.artifact_ids
+                    ],
+                },
+            )
+            continue
+        summary_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="official_connector_result",
+            filename=f"hkex-{persisting.identifier}-result.json",
+            value={
+                "connector": "hkex",
+                "identifier": identifier,
+                "security": asdict(result.security),
+                "date_windows": [
+                    [start.isoformat(), end.isoformat()]
+                    for start, end in result.date_windows
+                ],
+                "endpoint_requests": list(result.endpoint_requests),
+                "announcements": [
+                    asdict(announcement) for announcement in result.announcements
+                ],
+                "complete_result_count": len(result.announcements),
+                "candidate_injection_limit": spec.maximum_navigation_candidates,
+            },
+            sensitivity=spec.sensitivity,
+            parent_artifact_id=(
+                persisting.artifact_ids[-1]
+                if persisting.artifact_ids
+                else None
+            ),
+        )
+        output_ids = [*persisting.artifact_ids, summary_id]
+        _finish_action(
+            action,
+            ActionStatus.SUCCEEDED,
+            output_artifact_ids=output_ids,
+            detail={
+                "security": result.security.code,
+                "result_count": len(result.announcements),
+                "request_count": len(result.endpoint_requests),
+            },
+        )
+        store.append_event(
+            task_id,
+            "research.official_connector.completed",
+            "research-controller",
+            {
+                "connector": "hkex",
+                "identifier": identifier,
+                "security_code": result.security.code,
+                "result_count": len(result.announcements),
+                "request_count": len(result.endpoint_requests),
+                "artifact_ids": [str(item) for item in output_ids],
+            },
+        )
+        for announcement in result.announcements[
+            : spec.maximum_navigation_candidates
+        ]:
+            try:
+                normalized = normalize_url(announcement.document_url)
+            except ValueError:
+                continue
+            if normalized not in pool:
+                added += 1
+            candidate = pool.setdefault(
+                normalized,
+                _PooledCandidate(
+                    url=normalized,
+                    title=announcement.title,
+                    best_rank=0,
+                    navigation_hop=1,
+                    navigation_priority=100.0,
+                    discovery_text=" ".join(
+                        [
+                            result.security.code,
+                            result.security.name,
+                            announcement.released_at,
+                            announcement.title,
+                            announcement.category,
+                            announcement.file_type,
+                        ]
+                    ),
+                    discovery_methods=set(),
+                ),
+            )
+            candidate.providers.add("official_hkex_connector")
+            candidate.discovery_methods.add("hkex_title_search_json")
+            candidate.navigation_relations.add("official_exchange_disclosure")
+            candidate.navigation_priority = max(
+                candidate.navigation_priority, 100.0
+            )
+            year_match = _RESULT_YEAR.search(announcement.released_at)
+            if year_match:
+                candidate.document_year = int(year_match.group(1))
+            for dimension in dimensions:
+                candidate.dimension_ids.add(dimension.id)
+                candidate.topic_keywords.update(dimension.keywords)
+                relevant_queries = [
+                    query
+                    for query in dimension.queries
+                    if query.intent
+                    in {QueryIntent.SUPPORT, QueryIntent.CHANGE_HISTORY}
+                ]
+                candidate.query_ids.update(query.id for query in relevant_queries)
+                candidate.intents.update(query.intent for query in relevant_queries)
+                candidate_urls_by_dimension.setdefault(dimension.id, set()).add(
+                    normalized
+                )
+    return added
+
+
+def _official_connector_dimensions(plan: ResearchPlan) -> list[Any]:
+    markers = {
+        "上市", "发行", "招股", "披露", "公告", "年报", "财务",
+        "listing", "filing", "disclosure", "annual report", "financial",
+        "latest update", "最新进展",
+    }
+    return [
+        dimension
+        for dimension in plan.dimensions
+        if any(
+            marker in " ".join(
+                [dimension.label, dimension.research_goal, *dimension.keywords]
+            ).casefold()
+            for marker in markers
+        )
+    ] or plan.dimensions[:1]
+
+
+def _inject_exchange_documents(
+    *,
+    documents: list[ExchangeDocument],
+    exchange: str,
+    discovery_method: str,
+    dimensions: list[Any],
+    limit: int,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+) -> int:
+    added = 0
+    unique: dict[str, ExchangeDocument] = {}
+    for document in documents:
+        try:
+            normalized = normalize_url(document.document_url)
+        except ValueError:
+            continue
+        unique.setdefault(normalized, document)
+    ordered = sorted(
+        unique.items(),
+        key=lambda item: (
+            item[1].published_at,
+            item[1].document_id,
+            item[0],
+        ),
+        reverse=True,
+    )
+    for normalized, document in ordered[:limit]:
+        if normalized not in pool:
+            added += 1
+        candidate = pool.setdefault(
+            normalized,
+            _PooledCandidate(
+                url=normalized,
+                title=document.title,
+                best_rank=0,
+                navigation_hop=1,
+                navigation_priority=100.0,
+                discovery_text=" ".join(
+                    [
+                        document.company_code,
+                        document.company_name,
+                        document.published_at,
+                        document.title,
+                        document.source_section,
+                        document.file_format,
+                    ]
+                ),
+                discovery_methods=set(),
+            ),
+        )
+        candidate.providers.add(f"official_{exchange}_connector")
+        candidate.discovery_methods.add(discovery_method)
+        candidate.navigation_relations.add("official_exchange_disclosure")
+        candidate.navigation_priority = max(candidate.navigation_priority, 100.0)
+        year_match = _RESULT_YEAR.search(document.published_at)
+        if year_match:
+            candidate.document_year = int(year_match.group(1))
+        for dimension in dimensions:
+            candidate.dimension_ids.add(dimension.id)
+            candidate.topic_keywords.update(dimension.keywords)
+            relevant_queries = [
+                query
+                for query in dimension.queries
+                if query.intent
+                in {QueryIntent.SUPPORT, QueryIntent.CHANGE_HISTORY}
+            ]
+            candidate.query_ids.update(query.id for query in relevant_queries)
+            candidate.intents.update(query.intent for query in relevant_queries)
+            candidate_urls_by_dimension.setdefault(dimension.id, set()).add(
+                normalized
+            )
+    return added
+
+
+async def _expand_szse_connector_seeds(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    task_id: UUID,
+    store: TaskStore,
+    client: httpx.AsyncClient,
+    resolver: ResilientHostResolver,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+    actions: list[ResearchAction],
+) -> int:
+    """Resolve SZSE project/company searches to final official documents."""
+
+    routes = derive_official_filing_routes(
+        question=spec.question,
+        subject_entities=spec.subject_entities,
+        as_of=spec.as_of,
+    )
+    project_terms = list(
+        dict.fromkeys(
+            route.identifier
+            for route in routes
+            if route.kind == "szse_ipo_project_search"
+        )
+    )
+    security_codes = list(
+        dict.fromkeys(
+            route.identifier
+            for route in routes
+            if route.kind == "szse_company_announcements"
+        )
+    )
+    if not project_terms and not security_codes:
+        return 0
+    dimensions = _official_connector_dimensions(plan)
+    added = 0
+    operations = [
+        ("project", identifier) for identifier in project_terms[:8]
+    ] + [
+        ("announcement", identifier) for identifier in security_codes[:12]
+    ]
+    for operation, identifier in operations:
+        action = _new_action(
+            actions,
+            ActionType.SEARCH,
+            round_number=0,
+            target_url="https://www.szse.cn/",
+            detail={
+                "connector": "szse",
+                "identifier": identifier,
+                "operation": operation,
+                "mode": "official_api_chain",
+            },
+        )
+        static = SafeHTTPFetcher(
+            client,
+            allowed_domains={"szse.cn"},
+            max_bytes=50_000_000,
+            max_transient_retries=5,
+            max_request_seconds=spec.maximum_acquisition_seconds,
+            resolver=resolver,
+        )
+        persisting = _PersistingConnectorFetcher(
+            static,
+            store=store,
+            task_id=task_id,
+            sensitivity=spec.sensitivity,
+            connector=f"szse-{operation}",
+            identifier=identifier,
+        )
+        documents: list[ExchangeDocument] = []
+        reported_total = 0
+        fetched_pages = 0
+        total_pages = 0
+        all_pages_complete = True
+        try:
+            if operation == "project":
+                page_index = 0
+                project_rows: list[dict[str, Any]] = []
+                while True:
+                    request = build_szse_project_search_request(
+                        identifier,
+                        page_index=page_index,
+                        page_size=100,
+                    )
+                    page = parse_szse_project_search(
+                        (await persisting.execute(request)).body
+                    )
+                    project_rows.extend(page.rows)
+                    fetched_pages += 1
+                    reported_total = page.total_elements
+                    total_pages = page.total_pages
+                    if not page.has_next:
+                        break
+                    page_index += 1
+                for row in project_rows:
+                    project_id = row.get("prjid")
+                    try:
+                        detail_request = build_szse_project_detail_request(
+                            int(project_id)
+                        )
+                    except (TypeError, ValueError):
+                        continue
+                    detail = parse_szse_project_detail(
+                        (await persisting.execute(detail_request)).body
+                    )
+                    documents.extend(detail.documents)
+            else:
+                page_number = 1
+                while True:
+                    request = build_szse_announcement_request(
+                        identifier,
+                        page_number=page_number,
+                        page_size=50,
+                    )
+                    page = parse_szse_announcements(
+                        (await persisting.execute(request)).body,
+                        page_number=page_number,
+                        page_size=50,
+                    )
+                    documents.extend(page.documents)
+                    fetched_pages += 1
+                    reported_total = page.total_elements
+                    total_pages = page.total_pages
+                    if (
+                        not page.has_next
+                        or len(documents) >= spec.maximum_navigation_candidates
+                    ):
+                        if (
+                            page.has_next
+                            and len(documents)
+                            >= spec.maximum_navigation_candidates
+                        ):
+                            all_pages_complete = False
+                        break
+                    page_number += 1
+        except (
+            FetchFailure,
+            httpx.HTTPError,
+            MainlandExchangeConnectorError,
+            ValueError,
+        ) as error:
+            _finish_action(
+                action,
+                ActionStatus.FAILED,
+                output_artifact_ids=persisting.artifact_ids,
+                error_code=getattr(error, "code", type(error).__name__),
+                detail={"error": str(error)[:1000]},
+            )
+            store.append_event(
+                task_id,
+                "research.official_connector.failed",
+                "research-controller",
+                {
+                    "connector": "szse",
+                    "identifier": identifier,
+                    "operation": operation,
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error": str(error)[:1000],
+                    "response_artifact_ids": [
+                        str(item) for item in persisting.artifact_ids
+                    ],
+                },
+            )
+            continue
+        complete_result_set = all_pages_complete and (
+            total_pages == 0 or fetched_pages >= total_pages
+        )
+        summary_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="official_connector_result",
+            filename=f"szse-{operation}-{persisting.identifier}-result.json",
+            value={
+                "connector": "szse",
+                "identifier": identifier,
+                "operation": operation,
+                "reported_total": reported_total,
+                "total_pages": total_pages,
+                "fetched_pages": fetched_pages,
+                "complete_result_set": complete_result_set,
+                "documents": [asdict(document) for document in documents],
+                "candidate_injection_limit": spec.maximum_navigation_candidates,
+            },
+            sensitivity=spec.sensitivity,
+            parent_artifact_id=(
+                persisting.artifact_ids[-1]
+                if persisting.artifact_ids
+                else None
+            ),
+        )
+        output_ids = [*persisting.artifact_ids, summary_id]
+        _finish_action(
+            action,
+            ActionStatus.SUCCEEDED,
+            output_artifact_ids=output_ids,
+            detail={
+                "reported_total": reported_total,
+                "document_count": len(documents),
+                "complete_result_set": complete_result_set,
+            },
+        )
+        store.append_event(
+            task_id,
+            "research.official_connector.completed",
+            "research-controller",
+            {
+                "connector": "szse",
+                "identifier": identifier,
+                "operation": operation,
+                "reported_total": reported_total,
+                "document_count": len(documents),
+                "complete_result_set": complete_result_set,
+                "artifact_ids": [str(item) for item in output_ids],
+            },
+        )
+        added += _inject_exchange_documents(
+            documents=documents,
+            exchange="szse",
+            discovery_method=f"szse_{operation}_official_api",
+            dimensions=dimensions,
+            limit=spec.maximum_navigation_candidates,
+            pool=pool,
+            candidate_urls_by_dimension=candidate_urls_by_dimension,
+        )
+    return added
+
+
+async def _expand_bse_connector_seeds(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    task_id: UUID,
+    store: TaskStore,
+    client: httpx.AsyncClient,
+    resolver: ResilientHostResolver,
+    browser_channel: str | None,
+    pool: dict[str, _PooledCandidate],
+    candidate_urls_by_dimension: dict[str, set[str]],
+    actions: list[ResearchAction],
+) -> int:
+    """Resolve BSE searches through pinned HTTP or the restricted VPN browser."""
+
+    routes = derive_official_filing_routes(
+        question=spec.question,
+        subject_entities=spec.subject_entities,
+        as_of=spec.as_of,
+    )
+    project_terms = list(
+        dict.fromkeys(
+            route.identifier
+            for route in routes
+            if route.kind == "bse_ipo_project_search"
+        )
+    )
+    security_codes = list(
+        dict.fromkeys(
+            route.identifier
+            for route in routes
+            if route.kind == "bse_company_announcements"
+        )
+    )
+    if not project_terms and not security_codes:
+        return 0
+    dimensions = _official_connector_dimensions(plan)
+    added = 0
+    operations = [
+        ("project", identifier) for identifier in project_terms[:8]
+    ] + [
+        ("project_code", identifier) for identifier in security_codes[:12]
+    ] + [
+        ("announcement", identifier) for identifier in security_codes[:12]
+    ]
+    for operation, identifier in operations:
+        action = _new_action(
+            actions,
+            ActionType.SEARCH,
+            round_number=0,
+            target_url="https://www.bse.cn/",
+            detail={
+                "connector": "bse",
+                "identifier": identifier,
+                "operation": operation,
+                "mode": (
+                    "pinned_http_then_restricted_system_vpn_browser"
+                ),
+            },
+        )
+        static = SafeHTTPFetcher(
+            client,
+            allowed_domains={"bse.cn"},
+            max_bytes=50_000_000,
+            max_transient_retries=2,
+            max_request_seconds=spec.maximum_acquisition_seconds,
+            resolver=resolver,
+        )
+        persisting = _PersistingConnectorFetcher(
+            static,
+            store=store,
+            task_id=task_id,
+            sensitivity=spec.sensitivity,
+            connector=f"bse-{operation}",
+            identifier=identifier,
+        )
+        browser_transport = BSETrustedBrowserTransport(
+            robots_fetcher=static,
+            resolver=resolver,
+            browser_channel=browser_channel,
+            timeout_ms=min(
+                int(spec.maximum_seconds_per_candidate * 1000),
+                60_000,
+            ),
+        )
+        transport_modes: set[str] = set()
+
+        async def execute(request: ExchangeRequest) -> Any:
+            try:
+                page = await persisting.execute(request)
+            except FetchFailure as error:
+                if error.code != "http_error" or error.status_code not in {
+                    403,
+                    429,
+                    503,
+                }:
+                    raise
+                page = await browser_transport.execute(request)
+                transport_modes.add("restricted_system_vpn_browser")
+                return persisting._persist_page(page)
+            transport_modes.add("pinned_http")
+            return page
+
+        documents: list[ExchangeDocument] = []
+        reported_total = 0
+        fetched_pages = 0
+        total_pages = 0
+        all_pages_complete = True
+        try:
+            if operation in {"project", "project_code"}:
+                page_index = 0
+                project_rows: list[dict[str, Any]] = []
+                while True:
+                    project_request = (
+                        build_bse_project_search_request(
+                            "",
+                            company_code=identifier,
+                            page_index=page_index,
+                        )
+                        if operation == "project_code"
+                        else build_bse_project_search_request(
+                            identifier,
+                            page_index=page_index,
+                        )
+                    )
+                    project_page = parse_bse_project_search(
+                        (await execute(project_request)).body
+                    )
+                    project_rows.extend(project_page.rows)
+                    fetched_pages += 1
+                    reported_total = max(
+                        reported_total,
+                        project_page.total_elements,
+                    )
+                    total_pages = max(total_pages, project_page.total_pages)
+                    if not project_page.has_next:
+                        break
+                    page_index += 1
+                for row in project_rows:
+                    try:
+                        detail_request = build_bse_project_detail_request(
+                            int(row.get("id"))
+                        )
+                    except (TypeError, ValueError):
+                        continue
+                    detail = parse_bse_project_detail(
+                        (await execute(detail_request)).body
+                    )
+                    documents.extend(detail.documents)
+
+                audit_page_index = 0
+                while True:
+                    audit_page = parse_bse_disclosures(
+                        (
+                            await execute(
+                                build_bse_audit_disclosure_request(
+                                    identifier,
+                                    start_date=spec.as_of
+                                    - timedelta(days=1095),
+                                    end_date=spec.as_of,
+                                    page_index=audit_page_index,
+                                )
+                            )
+                        ).body,
+                        source_section="audit_disclosures",
+                    )
+                    documents.extend(audit_page.documents)
+                    if (
+                        not audit_page.has_next
+                        or len(documents)
+                        >= spec.maximum_navigation_candidates
+                    ):
+                        if (
+                            audit_page.has_next
+                            and len(documents)
+                            >= spec.maximum_navigation_candidates
+                        ):
+                            all_pages_complete = False
+                        break
+                    audit_page_index += 1
+            else:
+                page_index = 0
+                while True:
+                    announcement_page = parse_bse_disclosures(
+                        (
+                            await execute(
+                                build_bse_announcement_request(
+                                    identifier,
+                                    page_index=page_index,
+                                )
+                            )
+                        ).body,
+                        source_section="company_announcements",
+                    )
+                    documents.extend(announcement_page.documents)
+                    fetched_pages += 1
+                    reported_total = announcement_page.total_elements
+                    total_pages = announcement_page.total_pages
+                    if (
+                        not announcement_page.has_next
+                        or len(documents)
+                        >= spec.maximum_navigation_candidates
+                    ):
+                        if (
+                            announcement_page.has_next
+                            and len(documents)
+                            >= spec.maximum_navigation_candidates
+                        ):
+                            all_pages_complete = False
+                        break
+                    page_index += 1
+        except (
+            FetchFailure,
+            httpx.HTTPError,
+            MainlandExchangeConnectorError,
+            ValueError,
+        ) as error:
+            _finish_action(
+                action,
+                ActionStatus.FAILED,
+                output_artifact_ids=persisting.artifact_ids,
+                error_code=getattr(error, "code", type(error).__name__),
+                detail={
+                    "error": str(error)[:1000],
+                    "transport_modes": sorted(transport_modes),
+                },
+            )
+            store.append_event(
+                task_id,
+                "research.official_connector.failed",
+                "research-controller",
+                {
+                    "connector": "bse",
+                    "identifier": identifier,
+                    "operation": operation,
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error": str(error)[:1000],
+                    "transport_modes": sorted(transport_modes),
+                    "response_artifact_ids": [
+                        str(item) for item in persisting.artifact_ids
+                    ],
+                },
+            )
+            continue
+        complete_result_set = all_pages_complete and (
+            total_pages == 0 or fetched_pages >= total_pages
+        )
+        summary_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="official_connector_result",
+            filename=f"bse-{operation}-{persisting.identifier}-result.json",
+            value={
+                "connector": "bse",
+                "identifier": identifier,
+                "operation": operation,
+                "reported_total": reported_total,
+                "total_pages": total_pages,
+                "fetched_pages": fetched_pages,
+                "complete_result_set": complete_result_set,
+                "transport_modes": sorted(transport_modes),
+                "documents": [asdict(document) for document in documents],
+                "candidate_injection_limit": spec.maximum_navigation_candidates,
+            },
+            sensitivity=spec.sensitivity,
+            parent_artifact_id=(
+                persisting.artifact_ids[-1]
+                if persisting.artifact_ids
+                else None
+            ),
+        )
+        output_ids = [*persisting.artifact_ids, summary_id]
+        _finish_action(
+            action,
+            ActionStatus.SUCCEEDED,
+            output_artifact_ids=output_ids,
+            detail={
+                "reported_total": reported_total,
+                "document_count": len(documents),
+                "complete_result_set": complete_result_set,
+                "transport_modes": sorted(transport_modes),
+            },
+        )
+        store.append_event(
+            task_id,
+            "research.official_connector.completed",
+            "research-controller",
+            {
+                "connector": "bse",
+                "identifier": identifier,
+                "operation": operation,
+                "reported_total": reported_total,
+                "document_count": len(documents),
+                "complete_result_set": complete_result_set,
+                "transport_modes": sorted(transport_modes),
+                "artifact_ids": [str(item) for item in output_ids],
+            },
+        )
+        added += _inject_exchange_documents(
+            documents=documents,
+            exchange="bse",
+            discovery_method=f"bse_{operation}_official_api",
+            dimensions=dimensions,
+            limit=spec.maximum_navigation_candidates,
+            pool=pool,
+            candidate_urls_by_dimension=candidate_urls_by_dimension,
+        )
     return added
 
 
@@ -1410,6 +2995,20 @@ def _apply_document_navigation_policy(question: str, leads: list[NavigationLead]
 def _extension(content_type: str, body: bytes) -> str:
     if body.startswith(b"%PDF-") or content_type == "application/pdf":
         return "pdf"
+    office_kind = detect_office_kind(body, content_type)
+    if office_kind:
+        return office_kind
+    archive_kind = detect_archive_kind(body, content_type)
+    if archive_kind is not None:
+        return {
+            "bzip2": "bz2",
+            "gzip": "gz",
+            "xz": "xz",
+            "tar": "tar",
+            "zip": "zip",
+            "7z": "7z",
+            "rar": "rar",
+        }[archive_kind]
     if "html" in content_type:
         return "html"
     if content_type in {"text/markdown", "text/x-markdown"}:
@@ -1419,9 +3018,6 @@ def _extension(content_type: str, body: bytes) -> str:
     if content_type.startswith("image/"):
         subtype = content_type.split("/", 1)[1].split("+", 1)[0]
         return "jpg" if subtype == "jpeg" else subtype
-    office_kind = detect_office_kind(body, content_type)
-    if office_kind:
-        return office_kind
     return "bin"
 
 
@@ -1703,16 +3299,61 @@ async def _fetch_candidate(
             )
             static_page = await static.fetch(target_url, request_headers=request_headers)
         except (FetchFailure, httpx.HTTPError) as static_error:
+            bse_recovered = False
+            if (
+                target_domain == "bse.cn"
+                and getattr(static_error, "code", None) != "robots_denied"
+            ):
+                try:
+                    bse_transport = BSETrustedBrowserTransport(
+                        robots_fetcher=static,
+                        resolver=resolver,
+                        browser_channel=browser_channel,
+                        timeout_ms=min(
+                            int(spec.maximum_seconds_per_candidate * 1000),
+                            60_000,
+                        ),
+                        max_bytes=50_000_000,
+                    )
+                    bse_page = await bse_transport.execute(
+                        ExchangeRequest(method="GET", url=target_url)
+                    )
+                except (FetchFailure, httpx.HTTPError):
+                    pass
+                else:
+                    assessment = assess_evidence_usability(
+                        bse_page.body,
+                        content_type=bse_page.content_type,
+                        source_url=bse_page.final_url,
+                    )
+                    attempts.append(
+                        AcquisitionAttempt(
+                            render_mode=RenderMode.BROWSER,
+                            fetcher="safe_bse_validated_system_network",
+                            fetcher_version=bse_transport.fetcher_version,
+                            page=bse_page,
+                            assessment=assessment,
+                        )
+                    )
+                    selected_page = bse_page
+                    selected_mode = "browser"
+                    fallback_reason = (
+                        "pinned_transport_blocked;"
+                        "validated_system_proxy_or_vpn_browser"
+                    )
+                    bse_recovered = True
             if browser is None:
-                raise
-            fallback_reason = f"static_failed:{getattr(static_error, 'code', type(static_error).__name__)}"
-            routed = await ContentFetcherRouter(static, browser).fetch(
-                target_url,
-                force_browser=getattr(static_error, "code", None) != "robots_denied",
-            )
-            attempts.extend(routed.attempts)
-            selected_page = routed.selected.page
-            selected_mode = routed.selected.render_mode.value
+                if not bse_recovered:
+                    raise
+            elif not bse_recovered:
+                fallback_reason = f"static_failed:{getattr(static_error, 'code', type(static_error).__name__)}"
+                routed = await ContentFetcherRouter(static, browser).fetch(
+                    target_url,
+                    force_browser=getattr(static_error, "code", None) != "robots_denied",
+                )
+                attempts.extend(routed.attempts)
+                selected_page = routed.selected.page
+                selected_mode = routed.selected.render_mode.value
         else:
             if (
                 static_page.body.startswith(b"%PDF-")
@@ -1857,22 +3498,458 @@ async def _fetch_candidate(
         extraction_summary: dict[str, Any] | None = None
         structured_summary: dict[str, Any] | None = None
         office_summary: dict[str, Any] | None = None
+        archive_summary: dict[str, Any] | None = None
         media_summary: dict[str, Any] = {}
         discovery_only = False
         parse_body = selected_page.body
         parse_content_type = selected_page.content_type
         parse_artifact_id = selected_artifact_id
-        if _is_structured_content(selected_page.content_type, selected_page.body):
+        source_filename = (
+            Path(urlsplit(selected_page.final_url).path).name
+            or f"research-{index:03d}.bin"
+        )
+        legacy_summary: dict[str, Any] | None = None
+        email_summary: dict[str, Any] | None = None
+        audio_video_summary: dict[str, Any] | None = None
+        email_attachment_blocks: list[Any] = []
+        email_attachment_replay = 0
+        effective_body = selected_page.body
+        effective_content_type = selected_page.content_type
+        effective_artifact_id = selected_artifact_id
+        legacy_kind = detect_legacy_office_kind(
+            selected_page.body,
+            selected_page.content_type,
+            filename=source_filename,
+        )
+        if legacy_kind is not None:
+            converted = await asyncio.to_thread(
+                convert_legacy_office,
+                selected_page.body,
+                selected_page.content_type,
+                filename=source_filename,
+            )
+            converted_id, _, converted_digest = store.save_artifact(
+                task_id=task_id,
+                artifact_kind="converted_legacy_office",
+                filename=(
+                    f"research-{index:03d}-{legacy_kind}-converted."
+                    f"{converted.target_kind}"
+                ),
+                data=converted.body,
+                content_type=converted.content_type,
+                sensitivity=spec.sensitivity,
+                source_url=selected_page.final_url,
+                parent_artifact_id=selected_artifact_id,
+                access_policy={"audience": "task_members", "raw_visible": True},
+            )
+            saved_ids.append(converted_id)
+            effective_body = converted.body
+            effective_content_type = converted.content_type
+            effective_artifact_id = converted_id
+            parse_body = converted.body
+            parse_content_type = converted.content_type
+            parse_artifact_id = converted_id
+            legacy_summary = {
+                "source_kind": converted.source_kind,
+                "target_kind": converted.target_kind,
+                "converter": converted.converter,
+                "converter_version": converted.converter_version,
+                "converted_artifact_id": str(converted_id),
+                "converted_sha256": converted_digest,
+                "raw_parent_artifact_id": str(selected_artifact_id),
+            }
+            progress_callback(
+                "legacy_office_conversion_completed",
+                legacy_summary,
+            )
+        ocr_selection = await asyncio.to_thread(
+            select_ocr_language,
+            candidate.query_languages or {spec.language},
+        )
+        archive_handled = False
+        archive_kind = detect_archive_kind(
+            effective_body, effective_content_type
+        )
+        if (
+            archive_kind is not None
+            and detect_office_kind(
+                effective_body, effective_content_type
+            ) is None
+        ):
+            archive = await asyncio.to_thread(
+                extract_archive,
+                effective_body,
+                filename=source_filename,
+                content_type=effective_content_type,
+            )
+            archive_handled = True
+            blocks = []
+            replay_passed = 0
+            member_results: list[dict[str, Any]] = []
+            progress_callback(
+                "archive_expansion_completed",
+                {
+                    "archive_kind": archive.archive_kind,
+                    "member_count": len(archive.members),
+                    "expanded_bytes": archive.expanded_bytes,
+                },
+            )
+            for member_index, member in enumerate(archive.members, start=1):
+                member_name = Path(
+                    member.path.replace("!/", "/")
+                ).name or f"member-{member_index:04d}.bin"
+                member_id, _, member_digest = store.save_artifact(
+                    task_id=task_id,
+                    artifact_kind="extracted_archive_member",
+                    filename=f"research-{index:03d}-member-{member_index:04d}-{member_name}",
+                    data=member.body,
+                    content_type=member.content_type,
+                    sensitivity=spec.sensitivity,
+                    source_url=selected_page.final_url,
+                    parent_artifact_id=selected_artifact_id,
+                    access_policy={"audience": "task_members", "raw_visible": True},
+                )
+                saved_ids.append(member_id)
+                member_source = (
+                    f"{selected_page.final_url}#archive-member={member.path}"
+                )
+                member_blocks: list[Any] = []
+                member_replay = 0
+                member_status = "unsupported"
+                member_warning: str | None = None
+                try:
+                    if member.body.startswith(b"%PDF-") or member.content_type == "application/pdf":
+                        member_pdf = await asyncio.to_thread(
+                            extract_pdf_blocks,
+                            member.body,
+                            source_id=member_source,
+                            artifact_id=member_id,
+                            enable_ocr=spec.enable_pdf_ocr,
+                            ocr_language=ocr_selection.selected,
+                            progress_callback=progress_callback,
+                            should_cancel=should_cancel,
+                        )
+                        member_blocks = list(member_pdf.blocks)
+                        member_pdf_replay = await asyncio.to_thread(
+                            replay_pdf_locators,
+                            member.body,
+                            [block.locator for block in member_blocks],
+                            progress_callback=progress_callback,
+                            should_cancel=should_cancel,
+                        )
+                        member_replay = sum(item.matched for item in member_pdf_replay)
+                        member_status = "parsed_pdf"
+                    elif detect_legacy_office_kind(
+                        member.body,
+                        member.content_type,
+                        filename=member_name,
+                    ):
+                        member_conversion = await asyncio.to_thread(
+                            convert_legacy_office,
+                            member.body,
+                            member.content_type,
+                            filename=member_name,
+                        )
+                        converted_member_id, _, _ = store.save_artifact(
+                            task_id=task_id,
+                            artifact_kind="converted_archive_legacy_office",
+                            filename=(
+                                f"research-{index:03d}-member-{member_index:04d}-"
+                                f"converted.{member_conversion.target_kind}"
+                            ),
+                            data=member_conversion.body,
+                            content_type=member_conversion.content_type,
+                            sensitivity=spec.sensitivity,
+                            source_url=selected_page.final_url,
+                            parent_artifact_id=member_id,
+                            access_policy={
+                                "audience": "task_members",
+                                "raw_visible": True,
+                            },
+                        )
+                        saved_ids.append(converted_member_id)
+                        member_office = await asyncio.to_thread(
+                            extract_office_blocks,
+                            member_conversion.body,
+                            member_conversion.content_type,
+                            source_id=member_source,
+                            artifact_id=converted_member_id,
+                        )
+                        member_blocks = list(member_office.blocks)
+                        member_replay = sum(
+                            replay_office_locator(
+                                member_conversion.body, block.locator
+                            ).matched
+                            for block in member_blocks
+                        )
+                        member_status = (
+                            f"parsed_{member_conversion.source_kind}_as_"
+                            f"{member_conversion.target_kind}"
+                        )
+                    elif detect_office_kind(member.body, member.content_type):
+                        member_office = await asyncio.to_thread(
+                            extract_office_blocks,
+                            member.body,
+                            member.content_type,
+                            source_id=member_source,
+                            artifact_id=member_id,
+                        )
+                        member_blocks = list(member_office.blocks)
+                        member_replay = sum(
+                            replay_office_locator(member.body, block.locator).matched
+                            for block in member_blocks
+                        )
+                        member_status = f"parsed_{member_office.kind}"
+                    elif detect_email_kind(
+                        member.body,
+                        member.content_type,
+                        filename=member_name,
+                    ):
+                        member_email = await asyncio.to_thread(
+                            normalize_email_document,
+                            member.body,
+                            member.content_type,
+                            filename=member_name,
+                        )
+                        normalized_member_id, _, _ = store.save_artifact(
+                            task_id=task_id,
+                            artifact_kind="normalized_archive_email",
+                            filename=(
+                                f"research-{index:03d}-member-"
+                                f"{member_index:04d}-{member_email.kind}.md"
+                            ),
+                            data=member_email.markdown,
+                            content_type="text/markdown",
+                            sensitivity=spec.sensitivity,
+                            source_url=selected_page.final_url,
+                            parent_artifact_id=member_id,
+                            access_policy={
+                                "audience": "task_members",
+                                "raw_visible": True,
+                            },
+                        )
+                        saved_ids.append(normalized_member_id)
+                        for attachment_index, attachment in enumerate(
+                            member_email.attachments, start=1
+                        ):
+                            attachment_id, _, _ = store.save_artifact(
+                                task_id=task_id,
+                                artifact_kind="archive_email_attachment",
+                                filename=(
+                                    f"research-{index:03d}-member-"
+                                    f"{member_index:04d}-attachment-"
+                                    f"{attachment_index:04d}-"
+                                    f"{Path(attachment.filename).name}"
+                                ),
+                                data=attachment.body,
+                                content_type=attachment.content_type,
+                                sensitivity=spec.sensitivity,
+                                source_url=selected_page.final_url,
+                                parent_artifact_id=member_id,
+                                access_policy={
+                                    "audience": "task_members",
+                                    "raw_visible": True,
+                                },
+                            )
+                            saved_ids.append(attachment_id)
+                        member_blocks = parse_text_blocks(
+                            member_email.markdown,
+                            source_id=member_source,
+                            artifact_id=normalized_member_id,
+                            content_type="text/markdown; charset=utf-8",
+                        )
+                        member_replay = sum(
+                            replay_text_locator(
+                                member_email.markdown, block.locator
+                            ).matched
+                            for block in member_blocks
+                        )
+                        member_status = f"parsed_email_{member_email.kind}"
+                    elif detect_media_kind(
+                        member.body,
+                        member.content_type,
+                        filename=member_name,
+                    ):
+                        member_media = await asyncio.to_thread(
+                            normalize_media_document,
+                            member.body,
+                            member.content_type,
+                            filename=member_name,
+                        )
+                        normalized_member_id, _, _ = store.save_artifact(
+                            task_id=task_id,
+                            artifact_kind="normalized_archive_media",
+                            filename=(
+                                f"research-{index:03d}-member-"
+                                f"{member_index:04d}-{member_media.kind}.md"
+                            ),
+                            data=member_media.markdown,
+                            content_type="text/markdown",
+                            sensitivity=spec.sensitivity,
+                            source_url=selected_page.final_url,
+                            parent_artifact_id=member_id,
+                            access_policy={
+                                "audience": "task_members",
+                                "raw_visible": True,
+                            },
+                        )
+                        saved_ids.append(normalized_member_id)
+                        member_blocks = parse_text_blocks(
+                            member_media.markdown,
+                            source_id=member_source,
+                            artifact_id=normalized_member_id,
+                            content_type="text/markdown; charset=utf-8",
+                        )
+                        member_replay = sum(
+                            replay_text_locator(
+                                member_media.markdown, block.locator
+                            ).matched
+                            for block in member_blocks
+                        )
+                        member_status = f"parsed_media_{member_media.kind}"
+                    elif _is_structured_content(member.content_type, member.body):
+                        member_structured = normalize_structured_document(
+                            member.body,
+                            member.content_type,
+                            source_url=selected_page.final_url,
+                        )
+                        normalized_member_id, _, _ = store.save_artifact(
+                            task_id=task_id,
+                            artifact_kind="normalized_archive_member",
+                            filename=(
+                                f"research-{index:03d}-member-{member_index:04d}-"
+                                f"{member_structured.kind}.md"
+                            ),
+                            data=member_structured.markdown,
+                            content_type="text/markdown",
+                            sensitivity=spec.sensitivity,
+                            source_url=selected_page.final_url,
+                            parent_artifact_id=member_id,
+                            access_policy={
+                                "audience": "task_members",
+                                "raw_visible": True,
+                            },
+                        )
+                        saved_ids.append(normalized_member_id)
+                        member_blocks = parse_text_blocks(
+                            member_structured.markdown,
+                            source_id=member_source,
+                            artifact_id=normalized_member_id,
+                            content_type="text/markdown; charset=utf-8",
+                        )
+                        member_replay = sum(
+                            replay_text_locator(
+                                member_structured.markdown, block.locator
+                            ).matched
+                            for block in member_blocks
+                        )
+                        member_status = (
+                            f"parsed_structured_{member_structured.kind}"
+                        )
+                    elif "html" in member.content_type:
+                        member_blocks = parse_html_blocks(
+                            member.body,
+                            source_id=member_source,
+                            artifact_id=member_id,
+                            ocr_language=ocr_selection.selected,
+                        )
+                        member_replay = sum(
+                            replay_html_locator(member.body, block.locator).matched
+                            for block in member_blocks
+                        )
+                        member_status = "parsed_html"
+                    elif member.content_type.startswith("text/"):
+                        member_blocks = parse_text_blocks(
+                            member.body,
+                            source_id=member_source,
+                            artifact_id=member_id,
+                            content_type=member.content_type,
+                        )
+                        member_replay = sum(
+                            replay_text_locator(member.body, block.locator).matched
+                            for block in member_blocks
+                        )
+                        member_status = "parsed_text"
+                    elif member.content_type.startswith("image/"):
+                        member_image = await asyncio.to_thread(
+                            extract_image_blocks,
+                            member.body,
+                            source_id=member_source,
+                            artifact_id=member_id,
+                            ocr_language=ocr_selection.selected,
+                        )
+                        member_blocks = list(member_image.blocks)
+                        member_image_replay = await asyncio.to_thread(
+                            replay_image_locators,
+                            member.body,
+                            [block.locator for block in member_blocks],
+                        )
+                        member_replay = sum(
+                            item.matched for item in member_image_replay
+                        )
+                        member_status = "parsed_image_ocr"
+                except (
+                    ImageExtractionError,
+                    EmailExtractionError,
+                    LegacyOfficeError,
+                    MediaExtractionError,
+                    OfficeExtractionError,
+                    PDFExtractionError,
+                    UnicodeError,
+                    ValueError,
+                    json.JSONDecodeError,
+                ) as error:
+                    member_status = "failed"
+                    member_warning = (
+                        f"{getattr(error, 'code', type(error).__name__)}:"
+                        f"{str(error)[:300]}"
+                    )
+                blocks.extend(member_blocks)
+                replay_passed += member_replay
+                member_results.append(
+                    {
+                        "path": member.path,
+                        "content_type": member.content_type,
+                        "byte_count": len(member.body),
+                        "sha256": member_digest,
+                        "artifact_id": str(member_id),
+                        "status": member_status,
+                        "block_count": len(member_blocks),
+                        "locator_replay_passed": member_replay,
+                        "warning": member_warning,
+                    }
+                )
+            discovery_only = not blocks
+            archive_summary = {
+                "kind": archive.archive_kind,
+                "member_count": len(archive.members),
+                "expanded_bytes": archive.expanded_bytes,
+                "records": [
+                    record.model_dump(mode="json") for record in archive.records
+                ],
+                "members": member_results,
+                "fully_processed": bool(member_results)
+                and all(
+                    item["status"].startswith("parsed_")
+                    and item["block_count"] == item["locator_replay_passed"]
+                    for item in member_results
+                )
+                and all(
+                    record.status in {"expanded", "extracted"}
+                    for record in archive.records
+                ),
+            }
+        if not archive_handled and _is_structured_content(effective_content_type, effective_body):
             try:
                 structured = normalize_structured_document(
-                    selected_page.body,
-                    selected_page.content_type,
+                    effective_body,
+                    effective_content_type,
                     source_url=selected_page.final_url,
                 )
             except (UnicodeError, ValueError, json.JSONDecodeError) as error:
                 raise FetchFailure(
                     "structured_parse_failed",
-                    f"could not normalize {selected_page.content_type}: {error}",
+                    f"could not normalize {effective_content_type}: {error}",
                 ) from error
             normalized_id, _, normalized_digest = store.save_artifact(
                 task_id=task_id,
@@ -1899,12 +3976,12 @@ async def _fetch_candidate(
                 "normalized_sha256": normalized_digest,
             }
         else:
-            office_kind = detect_office_kind(selected_page.body, selected_page.content_type)
+            office_kind = detect_office_kind(effective_body, effective_content_type)
             if office_kind:
                 office = await asyncio.to_thread(
                     normalize_office_document,
-                    selected_page.body,
-                    selected_page.content_type,
+                    effective_body,
+                    effective_content_type,
                     progress_callback=progress_callback,
                     should_cancel=should_cancel,
                 )
@@ -1916,7 +3993,7 @@ async def _fetch_candidate(
                     content_type="text/markdown",
                     sensitivity=spec.sensitivity,
                     source_url=selected_page.final_url,
-                    parent_artifact_id=selected_artifact_id,
+                    parent_artifact_id=effective_artifact_id,
                     access_policy={"audience": "task_members", "raw_visible": True},
                 )
                 saved_ids.append(normalized_id)
@@ -1939,15 +4016,338 @@ async def _fetch_candidate(
                     "truncated": office.truncated,
                     "normalized_artifact_id": str(normalized_id),
                     "normalized_sha256": normalized_digest,
-                    "raw_parent_artifact_id": str(selected_artifact_id),
+                    "raw_parent_artifact_id": str(effective_artifact_id),
                 }
-        if selected_page.body.startswith(b"%PDF-") or selected_page.content_type == "application/pdf":
+            elif detect_email_kind(
+                effective_body,
+                effective_content_type,
+                filename=source_filename,
+            ):
+                email_document = await asyncio.to_thread(
+                    normalize_email_document,
+                    effective_body,
+                    effective_content_type,
+                    filename=source_filename,
+                )
+                normalized_id, _, normalized_digest = store.save_artifact(
+                    task_id=task_id,
+                    artifact_kind="normalized_email_document",
+                    filename=f"research-{index:03d}-{email_document.kind}.md",
+                    data=email_document.markdown,
+                    content_type="text/markdown",
+                    sensitivity=spec.sensitivity,
+                    source_url=selected_page.final_url,
+                    parent_artifact_id=effective_artifact_id,
+                    access_policy={"audience": "task_members", "raw_visible": True},
+                )
+                saved_ids.append(normalized_id)
+                attachment_ids: list[str] = []
+                attachment_records: list[dict[str, Any]] = []
+                for attachment_index, attachment in enumerate(
+                    email_document.attachments, start=1
+                ):
+                    attachment_id, _, _ = store.save_artifact(
+                        task_id=task_id,
+                        artifact_kind="email_attachment",
+                        filename=(
+                            f"research-{index:03d}-attachment-"
+                            f"{attachment_index:04d}-{Path(attachment.filename).name}"
+                        ),
+                        data=attachment.body,
+                        content_type=attachment.content_type,
+                        sensitivity=spec.sensitivity,
+                        source_url=selected_page.final_url,
+                        parent_artifact_id=effective_artifact_id,
+                        access_policy={
+                            "audience": "task_members",
+                            "raw_visible": True,
+                        },
+                    )
+                    saved_ids.append(attachment_id)
+                    attachment_ids.append(str(attachment_id))
+                    attachment_source = (
+                        f"{selected_page.final_url}#email-attachment="
+                        f"{attachment_index}:{Path(attachment.filename).name}"
+                    )
+                    attachment_blocks: list[Any] = []
+                    attachment_replay = 0
+                    attachment_status = "stored_unsupported"
+                    attachment_error: str | None = None
+                    try:
+                        if (
+                            attachment.body.startswith(b"%PDF-")
+                            or attachment.content_type == "application/pdf"
+                        ):
+                            attachment_pdf = await asyncio.to_thread(
+                                extract_pdf_blocks,
+                                attachment.body,
+                                source_id=attachment_source,
+                                artifact_id=attachment_id,
+                                enable_ocr=spec.enable_pdf_ocr,
+                                ocr_language=ocr_selection.selected,
+                                progress_callback=progress_callback,
+                                should_cancel=should_cancel,
+                            )
+                            attachment_blocks = list(attachment_pdf.blocks)
+                            replay = await asyncio.to_thread(
+                                replay_pdf_locators,
+                                attachment.body,
+                                [block.locator for block in attachment_blocks],
+                                progress_callback=progress_callback,
+                                should_cancel=should_cancel,
+                            )
+                            attachment_replay = sum(item.matched for item in replay)
+                            attachment_status = "parsed_pdf"
+                        elif detect_legacy_office_kind(
+                            attachment.body,
+                            attachment.content_type,
+                            filename=attachment.filename,
+                        ):
+                            attachment_conversion = await asyncio.to_thread(
+                                convert_legacy_office,
+                                attachment.body,
+                                attachment.content_type,
+                                filename=attachment.filename,
+                            )
+                            converted_attachment_id, _, _ = store.save_artifact(
+                                task_id=task_id,
+                                artifact_kind="converted_email_attachment",
+                                filename=(
+                                    f"research-{index:03d}-attachment-"
+                                    f"{attachment_index:04d}-converted."
+                                    f"{attachment_conversion.target_kind}"
+                                ),
+                                data=attachment_conversion.body,
+                                content_type=attachment_conversion.content_type,
+                                sensitivity=spec.sensitivity,
+                                source_url=selected_page.final_url,
+                                parent_artifact_id=attachment_id,
+                                access_policy={
+                                    "audience": "task_members",
+                                    "raw_visible": True,
+                                },
+                            )
+                            saved_ids.append(converted_attachment_id)
+                            attachment_office = await asyncio.to_thread(
+                                extract_office_blocks,
+                                attachment_conversion.body,
+                                attachment_conversion.content_type,
+                                source_id=attachment_source,
+                                artifact_id=converted_attachment_id,
+                            )
+                            attachment_blocks = list(attachment_office.blocks)
+                            attachment_replay = sum(
+                                replay_office_locator(
+                                    attachment_conversion.body, block.locator
+                                ).matched
+                                for block in attachment_blocks
+                            )
+                            attachment_status = (
+                                f"parsed_{attachment_conversion.source_kind}_as_"
+                                f"{attachment_conversion.target_kind}"
+                            )
+                        elif detect_office_kind(
+                            attachment.body, attachment.content_type
+                        ):
+                            attachment_office = await asyncio.to_thread(
+                                extract_office_blocks,
+                                attachment.body,
+                                attachment.content_type,
+                                source_id=attachment_source,
+                                artifact_id=attachment_id,
+                            )
+                            attachment_blocks = list(attachment_office.blocks)
+                            attachment_replay = sum(
+                                replay_office_locator(
+                                    attachment.body, block.locator
+                                ).matched
+                                for block in attachment_blocks
+                            )
+                            attachment_status = (
+                                f"parsed_{attachment_office.kind}"
+                            )
+                        elif _is_structured_content(
+                            attachment.content_type, attachment.body
+                        ):
+                            attachment_structured = normalize_structured_document(
+                                attachment.body,
+                                attachment.content_type,
+                                source_url=selected_page.final_url,
+                            )
+                            normalized_attachment_id, _, _ = store.save_artifact(
+                                task_id=task_id,
+                                artifact_kind="normalized_email_attachment",
+                                filename=(
+                                    f"research-{index:03d}-attachment-"
+                                    f"{attachment_index:04d}-"
+                                    f"{attachment_structured.kind}.md"
+                                ),
+                                data=attachment_structured.markdown,
+                                content_type="text/markdown",
+                                sensitivity=spec.sensitivity,
+                                source_url=selected_page.final_url,
+                                parent_artifact_id=attachment_id,
+                                access_policy={
+                                    "audience": "task_members",
+                                    "raw_visible": True,
+                                },
+                            )
+                            saved_ids.append(normalized_attachment_id)
+                            attachment_blocks = parse_text_blocks(
+                                attachment_structured.markdown,
+                                source_id=attachment_source,
+                                artifact_id=normalized_attachment_id,
+                                content_type="text/markdown; charset=utf-8",
+                            )
+                            attachment_replay = sum(
+                                replay_text_locator(
+                                    attachment_structured.markdown, block.locator
+                                ).matched
+                                for block in attachment_blocks
+                            )
+                            attachment_status = (
+                                f"parsed_structured_"
+                                f"{attachment_structured.kind}"
+                            )
+                        elif "html" in attachment.content_type:
+                            attachment_blocks = parse_html_blocks(
+                                attachment.body,
+                                source_id=attachment_source,
+                                artifact_id=attachment_id,
+                                ocr_language=ocr_selection.selected,
+                            )
+                            attachment_replay = sum(
+                                replay_html_locator(
+                                    attachment.body, block.locator
+                                ).matched
+                                for block in attachment_blocks
+                            )
+                            attachment_status = "parsed_html"
+                        elif attachment.content_type.startswith("text/"):
+                            attachment_blocks = parse_text_blocks(
+                                attachment.body,
+                                source_id=attachment_source,
+                                artifact_id=attachment_id,
+                                content_type=attachment.content_type,
+                            )
+                            attachment_replay = sum(
+                                replay_text_locator(
+                                    attachment.body, block.locator
+                                ).matched
+                                for block in attachment_blocks
+                            )
+                            attachment_status = "parsed_text"
+                        elif attachment.content_type.startswith("image/"):
+                            attachment_image = await asyncio.to_thread(
+                                extract_image_blocks,
+                                attachment.body,
+                                source_id=attachment_source,
+                                artifact_id=attachment_id,
+                                ocr_language=ocr_selection.selected,
+                            )
+                            attachment_blocks = list(attachment_image.blocks)
+                            replay = await asyncio.to_thread(
+                                replay_image_locators,
+                                attachment.body,
+                                [block.locator for block in attachment_blocks],
+                            )
+                            attachment_replay = sum(
+                                item.matched for item in replay
+                            )
+                            attachment_status = "parsed_image_ocr"
+                    except (
+                        ImageExtractionError,
+                        LegacyOfficeError,
+                        OfficeExtractionError,
+                        PDFExtractionError,
+                        UnicodeError,
+                        ValueError,
+                        json.JSONDecodeError,
+                    ) as error:
+                        attachment_status = "failed"
+                        attachment_error = (
+                            f"{getattr(error, 'code', type(error).__name__)}:"
+                            f"{str(error)[:300]}"
+                        )
+                    email_attachment_blocks.extend(attachment_blocks)
+                    email_attachment_replay += attachment_replay
+                    attachment_records.append(
+                        {
+                            "artifact_id": str(attachment_id),
+                            "filename": attachment.filename,
+                            "content_type": attachment.content_type,
+                            "status": attachment_status,
+                            "block_count": len(attachment_blocks),
+                            "locator_replay_passed": attachment_replay,
+                            "error": attachment_error,
+                        }
+                    )
+                parse_body = email_document.markdown
+                parse_content_type = "text/markdown"
+                parse_artifact_id = normalized_id
+                email_summary = {
+                    "kind": email_document.kind,
+                    "message_count": email_document.message_count,
+                    "attachment_count": len(email_document.attachments),
+                    "attachment_artifact_ids": attachment_ids,
+                    "attachments": attachment_records,
+                    "warnings": list(email_document.warnings),
+                    "normalized_artifact_id": str(normalized_id),
+                    "normalized_sha256": normalized_digest,
+                }
+                progress_callback("email_normalization_completed", email_summary)
+            elif detect_media_kind(
+                effective_body,
+                effective_content_type,
+                filename=source_filename,
+            ):
+                media_document = await asyncio.to_thread(
+                    normalize_media_document,
+                    effective_body,
+                    effective_content_type,
+                    filename=source_filename,
+                )
+                normalized_id, _, normalized_digest = store.save_artifact(
+                    task_id=task_id,
+                    artifact_kind="normalized_media_transcript",
+                    filename=f"research-{index:03d}-{media_document.kind}.md",
+                    data=media_document.markdown,
+                    content_type="text/markdown",
+                    sensitivity=spec.sensitivity,
+                    source_url=selected_page.final_url,
+                    parent_artifact_id=effective_artifact_id,
+                    access_policy={"audience": "task_members", "raw_visible": True},
+                )
+                saved_ids.append(normalized_id)
+                parse_body = media_document.markdown
+                parse_content_type = "text/markdown"
+                parse_artifact_id = normalized_id
+                audio_video_summary = {
+                    "kind": media_document.kind,
+                    "duration_seconds": media_document.duration_seconds,
+                    "detected_language": media_document.detected_language,
+                    "language_probability": media_document.language_probability,
+                    "segment_count": media_document.segment_count,
+                    "subtitle_stream_count": media_document.subtitle_stream_count,
+                    "transcriber": media_document.transcriber,
+                    "model": media_document.model,
+                    "warnings": list(media_document.warnings),
+                    "normalized_artifact_id": str(normalized_id),
+                    "normalized_sha256": normalized_digest,
+                }
+                progress_callback(
+                    "media_transcription_completed", audio_video_summary
+                )
+        if archive_handled:
+            pass
+        elif effective_body.startswith(b"%PDF-") or effective_content_type == "application/pdf":
             extraction = await asyncio.to_thread(
                 extract_pdf_blocks,
-                selected_page.body,
+                effective_body,
                 source_id=selected_page.final_url,
-                artifact_id=selected_artifact_id,
+                artifact_id=effective_artifact_id,
                 enable_ocr=spec.enable_pdf_ocr,
+                ocr_language=ocr_selection.selected,
                 progress_callback=progress_callback,
                 should_cancel=should_cancel,
             )
@@ -1966,7 +4366,7 @@ async def _fetch_candidate(
             )
             replay = await asyncio.to_thread(
                 replay_pdf_locators,
-                selected_page.body,
+                effective_body,
                 [block.locator for block in replay_sample],
                 progress_callback=progress_callback,
                 should_cancel=should_cancel,
@@ -1997,17 +4397,17 @@ async def _fetch_candidate(
                 ),
                 "cited_locator_policy": "every_report_citation_is_replayed_against_raw_artifact",
             }
-        elif detect_office_kind(selected_page.body, selected_page.content_type) is not None:
+        elif detect_office_kind(effective_body, effective_content_type) is not None:
             office_extraction = await asyncio.to_thread(
                 extract_office_blocks,
-                selected_page.body,
-                selected_page.content_type,
+                effective_body,
+                effective_content_type,
                 source_id=selected_page.final_url,
-                artifact_id=selected_artifact_id,
+                artifact_id=effective_artifact_id,
             )
             blocks = list(office_extraction.blocks)
             replay_passed = sum(
-                replay_office_locator(selected_page.body, block.locator).matched
+                replay_office_locator(effective_body, block.locator).matched
                 for block in blocks
             )
             office_summary = {
@@ -2016,22 +4416,23 @@ async def _fetch_candidate(
                 "part_count": office_extraction.part_count,
                 "raw_item_count": office_extraction.item_count,
                 "raw_locator_replay_passed": replay_passed,
-                "raw_parent_artifact_id": str(selected_artifact_id),
+                "raw_parent_artifact_id": str(effective_artifact_id),
             }
-            parse_artifact_id = selected_artifact_id
-        elif selected_page.content_type.startswith("image/"):
-            media_summary = _image_metadata(selected_page.body, selected_page.content_type)
+            parse_artifact_id = effective_artifact_id
+        elif effective_content_type.startswith("image/"):
+            media_summary = _image_metadata(effective_body, effective_content_type)
             try:
                 image_extraction = await asyncio.to_thread(
                     extract_image_blocks,
-                    selected_page.body,
+                    effective_body,
                     source_id=selected_page.final_url,
-                    artifact_id=selected_artifact_id,
+                    artifact_id=effective_artifact_id,
+                    ocr_language=ocr_selection.selected,
                 )
             except ImageExtractionError as error:
                 if error.code != "image_ocr_dependency_unavailable":
                     raise
-                fingerprint = await asyncio.to_thread(image_fingerprint, selected_page.body)
+                fingerprint = await asyncio.to_thread(image_fingerprint, effective_body)
                 blocks = []
                 replay_passed = 0
                 discovery_only = True
@@ -2048,7 +4449,7 @@ async def _fetch_candidate(
                 blocks = list(image_extraction.blocks)
                 replay = await asyncio.to_thread(
                     replay_image_locators,
-                    selected_page.body,
+                    effective_body,
                     [block.locator for block in blocks],
                 )
                 replay_passed = sum(item.matched for item in replay)
@@ -2069,7 +4470,7 @@ async def _fetch_candidate(
             vision_key = os.environ.get("GOOGLE_CLOUD_VISION_API_KEY")
             if vision_key:
                 try:
-                    vision = await GoogleCloudVisionClient(client, vision_key).analyze(selected_page.body)
+                    vision = await GoogleCloudVisionClient(client, vision_key).analyze(effective_body)
                 except (ImageExtractionError, httpx.HTTPError) as error:
                     media_summary["vision"] = {
                         "status": "failed",
@@ -2103,6 +4504,7 @@ async def _fetch_candidate(
                 parse_body,
                 source_id=selected_page.final_url,
                 artifact_id=parse_artifact_id,
+                content_type=parse_content_type,
             )
             replay_passed = sum(
                 replay_text_locator(parse_body, block.locator).matched for block in blocks
@@ -2112,6 +4514,9 @@ async def _fetch_candidate(
                 "connector_unavailable",
                 f"no full-text connector for {selected_page.content_type}",
             )
+        if email_attachment_blocks:
+            blocks.extend(email_attachment_blocks)
+            replay_passed += email_attachment_replay
         block_values = [block.model_dump(mode="json") for block in blocks]
         block_texts = [] if discovery_only else [block.normalized_text for block in blocks]
         temporal = derive_temporal_requirement(spec.question, spec.temporal_target_terms)
@@ -2124,7 +4529,31 @@ async def _fetch_candidate(
         publication = extract_publication_metadata(
             selected_page.body, selected_page.content_type
         )
+        web_document: dict[str, Any] | None = None
+        declared_languages: list[str] = []
         canonical_url: str | None = None
+        if "html" in parse_content_type:
+            try:
+                extracted_web_document = extract_web_document_metadata(
+                    parse_body,
+                    base_url=selected_page.final_url,
+                    visible_text="\n".join(block_texts),
+                    target_language=spec.language,
+                )
+            except (TypeError, ValueError):
+                extracted_web_document = None
+            if extracted_web_document is not None:
+                web_document = extracted_web_document.model_dump(mode="json")
+                declared_languages = extracted_web_document.declared_languages
+                canonical_url = extracted_web_document.canonical_url
+                publication["published_at"] = (
+                    publication.get("published_at")
+                    or extracted_web_document.published_at
+                )
+                publication["updated_at"] = (
+                    publication.get("updated_at")
+                    or extracted_web_document.modified_at
+                )
         navigation_leads: list[NavigationLead] = []
         if (
             candidate.navigation_hop < spec.maximum_navigation_hops
@@ -2133,7 +4562,7 @@ async def _fetch_candidate(
                 or parse_content_type.startswith("text/")
             )
         ):
-            canonical_url, navigation_leads = rank_navigation_links(
+            ranked_canonical_url, navigation_leads = rank_navigation_links(
                 body=parse_body,
                 content_type=parse_content_type,
                 base_url=selected_page.final_url,
@@ -2148,6 +4577,7 @@ async def _fetch_candidate(
                 minimum_priority=spec.minimum_navigation_priority,
                 limit=spec.maximum_navigation_leads_per_page,
             )
+            canonical_url = ranked_canonical_url or canonical_url
             _apply_document_navigation_policy(spec.question, navigation_leads)
         if candidate.navigation_hop < spec.maximum_navigation_hops:
             known_lead_urls = {lead.url for lead in navigation_leads}
@@ -2242,6 +4672,33 @@ async def _fetch_candidate(
         replay_accepted = replay_passed > 0 and (
             extraction_summary is None or replay_passed == replay_total
         )
+        processing = process_content_blocks(
+            blocks,
+            target_language=spec.language,
+            declared_languages=declared_languages,
+            raw_original_preserved=True,
+            locator_replay_accepted=replay_accepted,
+            discovery_only=discovery_only,
+            unpacking_status=(
+                "succeeded"
+                if archive_summary is not None
+                and archive_summary["fully_processed"]
+                else "degraded"
+                if archive_summary is not None
+                else "not_applicable"
+            ),
+        )
+        processing_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="content_processing_manifest",
+            filename=f"research-{index:03d}-processing.json",
+            value=processing.model_dump(mode="json"),
+            sensitivity=spec.sensitivity,
+            source_url=selected_page.final_url,
+            parent_artifact_id=parsed_artifact_id,
+            access_policy={"audience": "task_members", "raw_visible": True},
+        )
+        saved_ids.append(processing_id)
         metadata_id, _, _ = store.save_json(
             task_id=task_id,
             artifact_kind="research_fetch_metadata",
@@ -2281,7 +4738,27 @@ async def _fetch_candidate(
                 "pdf_extraction": extraction_summary,
                 "structured_extraction": structured_summary,
                 "office_extraction": office_summary,
+                "archive_extraction": archive_summary,
+                "legacy_office_conversion": legacy_summary,
+                "email_extraction": email_summary,
+                "audio_video_extraction": audio_video_summary,
                 "media_extraction": media_summary or None,
+                "ocr_language_selection": ocr_selection.model_dump(mode="json"),
+                "web_document": web_document,
+                "content_processing_artifact_id": str(processing_id),
+                "content_processing": {
+                    "evidence_ready": processing.evidence_ready,
+                    "evidence_blockers": processing.evidence_blockers,
+                    "primary_language": processing.language.primary_language,
+                    "language_decision_source": processing.language.decision_source,
+                    "multilingual": processing.language.multilingual,
+                    "selective_translation_required": (
+                        processing.selective_translation_required
+                    ),
+                    "chunk_count": len(processing.chunks),
+                    "deduplication_state": processing.corpus_deduplication_state,
+                    "indexing_state": processing.indexing_state,
+                },
                 "canonical_url": canonical_url,
                 "publication_metadata": publication,
                 "navigation_hop": candidate.navigation_hop,
@@ -2322,12 +4799,17 @@ async def _fetch_candidate(
             published_at=publication["published_at"],
             updated_at=publication["updated_at"],
             temporal_target_hits=temporal_hits,
-            media_metadata=media_summary,
+            media_metadata=media_summary or audio_video_summary or {},
+            language_metadata=processing.language.model_dump(mode="json"),
         )
         return source, block_texts, saved_ids, navigation_leads
     except (
         FetchFailure,
         AcquisitionFailure,
+        ArchiveExtractionError,
+        EmailExtractionError,
+        LegacyOfficeError,
+        MediaExtractionError,
         PDFExtractionError,
         ImageExtractionError,
         OfficeExtractionError,
@@ -2377,10 +4859,12 @@ async def _run_with_resources(
         model=spec.model,
     )
     try:
-        plan, plan_artifact_id = await asyncio.to_thread(
+        plan, plan_artifact_id = await _to_thread_with_stage_heartbeat(
             plan_research,
             spec,
             task_id=task_id,
+            heartbeat_task_id=task_id,
+            stage="plan",
             store=store,
             provider=provider,
         )
@@ -2451,6 +4935,114 @@ async def _run_with_resources(
         pool=pool,
         candidate_urls_by_dimension=candidates_by_dimension,
     )
+    loop = asyncio.get_running_loop()
+    acquisition_deadline = loop.time() + spec.maximum_acquisition_seconds
+    try:
+        async with asyncio.timeout(
+            max(0.001, acquisition_deadline - loop.time())
+        ):
+            await _expand_opendart_connector_seeds(
+                spec=spec,
+                plan=plan,
+                task_id=task_id,
+                store=store,
+                client=acquisition_client,
+                resolver=resolver,
+                pool=pool,
+                candidate_urls_by_dimension=candidates_by_dimension,
+                actions=actions,
+            )
+    except TimeoutError:
+        store.append_event(
+            task_id,
+            "research.official_connector.failed",
+            "research-controller",
+            {
+                "connector": "opendart",
+                "error_code": "connector_deadline_exceeded",
+                "error": "OpenDART expansion exhausted the shared acquisition deadline",
+                "public_viewer_fallback_active": True,
+            },
+        )
+    try:
+        async with asyncio.timeout(
+            max(0.001, acquisition_deadline - loop.time())
+        ):
+            await _expand_hkex_connector_seeds(
+                spec=spec,
+                plan=plan,
+                task_id=task_id,
+                store=store,
+                client=acquisition_client,
+                resolver=resolver,
+                pool=pool,
+                candidate_urls_by_dimension=candidates_by_dimension,
+                actions=actions,
+            )
+    except TimeoutError:
+        store.append_event(
+            task_id,
+            "research.official_connector.failed",
+            "research-controller",
+            {
+                "connector": "hkex",
+                "error_code": "connector_deadline_exceeded",
+                "error": "HKEX expansion exhausted the shared acquisition deadline",
+            },
+        )
+    try:
+        async with asyncio.timeout(
+            max(0.001, acquisition_deadline - loop.time())
+        ):
+            await _expand_szse_connector_seeds(
+                spec=spec,
+                plan=plan,
+                task_id=task_id,
+                store=store,
+                client=acquisition_client,
+                resolver=resolver,
+                pool=pool,
+                candidate_urls_by_dimension=candidates_by_dimension,
+                actions=actions,
+            )
+    except TimeoutError:
+        store.append_event(
+            task_id,
+            "research.official_connector.failed",
+            "research-controller",
+            {
+                "connector": "szse",
+                "error_code": "connector_deadline_exceeded",
+                "error": "SZSE expansion exhausted the shared acquisition deadline",
+            },
+        )
+    try:
+        async with asyncio.timeout(
+            max(0.001, acquisition_deadline - loop.time())
+        ):
+            await _expand_bse_connector_seeds(
+                spec=spec,
+                plan=plan,
+                task_id=task_id,
+                store=store,
+                client=acquisition_client,
+                resolver=resolver,
+                browser_channel=browser_channel,
+                pool=pool,
+                candidate_urls_by_dimension=candidates_by_dimension,
+                actions=actions,
+            )
+    except TimeoutError:
+        store.append_event(
+            task_id,
+            "research.official_connector.failed",
+            "research-controller",
+            {
+                "connector": "bse",
+                "error_code": "connector_deadline_exceeded",
+                "error": "BSE expansion exhausted the shared acquisition deadline",
+            },
+        )
     evidence_sources: list[EvidenceSource] = []
     block_texts_by_url: dict[str, list[str]] = {}
     visited: set[str] = set()
@@ -2471,9 +5063,7 @@ async def _run_with_resources(
     round_progress: list[ResearchRoundProgress] = []
     per_round = max(1, math.ceil(spec.maximum_fetches / spec.maximum_rounds))
     fetch_index = 0
-    loop = asyncio.get_running_loop()
-    acquisition_deadline = loop.time() + spec.maximum_acquisition_seconds
-    acquisition_time_exhausted = False
+    acquisition_time_exhausted = loop.time() >= acquisition_deadline
     run_temporal_requirement = derive_temporal_requirement(
         spec.question, spec.temporal_target_terms
     )
@@ -2909,13 +5499,129 @@ async def _run_with_resources(
         sensitivity=spec.sensitivity,
         parent_artifact_id=plan_artifact_id,
     )
+    workspace_action = _new_action(
+        actions,
+        ActionType.MATERIALIZE_TASK_DATABASE,
+        round_number=stop_decision.round_number,
+        input_artifact_ids=[
+            source.parsed_blocks_artifact_id
+            for source in evidence_sources
+            if source.parsed_blocks_artifact_id is not None
+        ],
+        detail={"stage": "collection_to_task_logical_database"},
+    )
+    try:
+        task_workspace = await asyncio.to_thread(
+            materialize_task_workspace,
+            task_id=task_id,
+            spec=spec,
+            plan=plan,
+            evidence_sources=evidence_sources,
+            store=store,
+        )
+        _finish_action(
+            workspace_action,
+            ActionStatus.SUCCEEDED,
+            output_artifact_ids=[
+                task_workspace.catalog_artifact_id,
+                *[dataset.data_artifact_id for dataset in task_workspace.datasets],
+            ],
+            detail={
+                "dataset_count": len(task_workspace.datasets),
+                "evidence_block_count": task_workspace.profile.evidence_block_count,
+                "storage_model": "task_id isolated logical database",
+            },
+        )
+    except Exception as error:
+        _finish_action(
+            workspace_action,
+            ActionStatus.FAILED,
+            error_code=getattr(error, "code", type(error).__name__),
+            detail={"error": str(error)[:1000]},
+        )
+        store.append_event(
+            task_id,
+            "research.workspace.failed",
+            "research-controller",
+            {
+                "error_code": getattr(error, "code", type(error).__name__),
+                "error": str(error)[:1000],
+            },
+        )
+        raise
+
+    analysis_action = _new_action(
+        actions,
+        ActionType.ANALYZE_TASK_DATA,
+        round_number=stop_decision.round_number,
+        input_artifact_ids=[task_workspace.catalog_artifact_id],
+        detail={"stage": "data_profile_to_adaptive_analysis"},
+    )
+    try:
+        task_analysis_plan = await asyncio.to_thread(
+            refine_adaptive_analysis_plan,
+            task_id=task_id,
+            workspace=task_workspace,
+            spec=spec,
+            provider=provider,
+            store=store,
+        )
+        task_analysis = await asyncio.to_thread(
+            execute_analysis_plan,
+            task_id=task_id,
+            spec=spec,
+            workspace=task_workspace,
+            plan=task_analysis_plan,
+            store=store,
+        )
+        _finish_action(
+            analysis_action,
+            ActionStatus.SUCCEEDED,
+            output_artifact_ids=[
+                task_analysis.plan_artifact_id,
+                *task_analysis.result_artifact_ids,
+            ],
+            detail={
+                "status": task_analysis.status,
+                "planner_kind": task_analysis_plan.planner_kind,
+                "problem_families": task_analysis_plan.problem_families,
+                "completed_step_count": task_analysis.completed_step_count,
+                "skipped_step_count": task_analysis.skipped_step_count,
+                "failed_step_count": task_analysis.failed_step_count,
+            },
+        )
+    except Exception as error:
+        _finish_action(
+            analysis_action,
+            ActionStatus.FAILED,
+            error_code=getattr(error, "code", type(error).__name__),
+            detail={"error": str(error)[:1000]},
+        )
+        store.append_event(
+            task_id,
+            "research.analysis.failed",
+            "research-controller",
+            {
+                "error_code": getattr(error, "code", type(error).__name__),
+                "error": str(error)[:1000],
+            },
+        )
+        raise
+
     report_closure = None
+    knowledge_wiki_id: UUID | None = None
+    knowledge_wiki_markdown_id: UUID | None = None
+    knowledge_wiki_index_id: UUID | None = None
     if spec.enable_report_closure:
         closure_action = _new_action(
             actions,
             ActionType.BUILD_EVIDENCE_PACKET,
             round_number=stop_decision.round_number,
-            input_artifact_ids=[plan_artifact_id],
+            input_artifact_ids=[
+                plan_artifact_id,
+                task_workspace.catalog_artifact_id,
+                task_analysis.plan_artifact_id,
+            ],
             detail={"stage": "source_quality_to_final_report_closure"},
         )
         try:
@@ -2929,7 +5635,42 @@ async def _run_with_resources(
                 store=store,
                 task_id=task_id,
                 provider=provider,
-                parent_artifact_id=plan_artifact_id,
+                parent_artifact_id=task_analysis.plan_artifact_id,
+                analysis_context={
+                    "plan_artifact_id": str(task_analysis.plan_artifact_id),
+                    "selected_methods": [
+                        {
+                            "method": step.method,
+                            "objective": step.objective,
+                            "validation_rules": step.validation_rules,
+                            "rationale": step.rationale,
+                        }
+                        for step in task_analysis_plan.steps
+                    ],
+                    "rejected_methods": task_analysis_plan.rejected_methods,
+                    "results": [
+                        {
+                            "method": item["step"]["method"],
+                            "status": item["status"],
+                            "output_summary": {
+                                key: value
+                                for key, value in item.get("output", {}).items()
+                                if key
+                                in {
+                                    "aggregation_performed",
+                                    "causal_effect_estimated",
+                                    "future_plan_count",
+                                    "interpretation_guard",
+                                    "point_forecast_produced",
+                                    "required_for_causal_estimate",
+                                }
+                            },
+                            "row_count": len(item.get("output", {}).get("rows", [])),
+                            "sample_rows": item.get("output", {}).get("rows", [])[:20],
+                        }
+                        for item in task_analysis.results
+                    ],
+                },
             )
         except Exception as error:
             _finish_action(
@@ -2948,6 +5689,89 @@ async def _run_with_resources(
                 },
             )
             raise
+        wiki_snapshot = compile_report_wiki(
+            task_id=task_id,
+            source_report_artifact_id=report_closure.final_report_json_artifact_id,
+            report=report_closure.final_report.model_dump(mode="json"),
+        )
+        knowledge_wiki_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="task_knowledge_wiki",
+            filename="task-knowledge-wiki.json",
+            value=wiki_snapshot.model_dump(mode="json"),
+            sensitivity=spec.sensitivity,
+            parent_artifact_id=report_closure.final_report_json_artifact_id,
+        )
+        knowledge_wiki_markdown_id, _, _ = store.save_artifact(
+            task_id=task_id,
+            artifact_kind="task_knowledge_wiki_markdown",
+            filename="task-knowledge-wiki.md",
+            data=render_wiki_markdown(wiki_snapshot),
+            content_type="text/markdown; charset=utf-8",
+            sensitivity=spec.sensitivity,
+            parent_artifact_id=knowledge_wiki_id,
+            access_policy={"audience": "task_members", "raw_visible": True},
+        )
+        knowledge_wiki_index_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="task_knowledge_wiki_index",
+            filename="task-knowledge-wiki-index.json",
+            value={
+                "schema_version": wiki_snapshot.schema_version,
+                "task_id": str(task_id),
+                "compiler_version": wiki_snapshot.compiler_version,
+                "index": [
+                    entry.model_dump(mode="json")
+                    for entry in wiki_snapshot.inverted_index
+                ],
+                "retrieval_policy": wiki_snapshot.retrieval_policy,
+                "derived_cache": True,
+                "rebuild_source_artifact_id": str(knowledge_wiki_id),
+            },
+            sensitivity=spec.sensitivity,
+            parent_artifact_id=knowledge_wiki_id,
+        )
+        store.append_event(
+            task_id,
+            "research.wiki.compiled",
+            "research-controller",
+            {
+                "wiki_artifact_id": str(knowledge_wiki_id),
+                "page_count": len(wiki_snapshot.pages),
+                "fact_count": wiki_snapshot.lint["fact_count"],
+                "vector_index": "disabled",
+                "lint_passed": wiki_snapshot.lint["passed"],
+            },
+        )
+        try:
+            task_workspace.catalog_artifact_id = await asyncio.to_thread(
+                materialize_report_datasets,
+                task_id=task_id,
+                spec=spec,
+                report=report_closure.final_report,
+                wiki_snapshot=wiki_snapshot,
+                store=store,
+            )
+        except Exception as error:
+            _finish_action(
+                closure_action,
+                ActionStatus.FAILED,
+                error_code=getattr(error, "code", type(error).__name__),
+                detail={
+                    "stage": "report_outputs_to_task_database",
+                    "error": str(error)[:1000],
+                },
+            )
+            store.append_event(
+                task_id,
+                "research.workspace.report_datasets_failed",
+                "research-controller",
+                {
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error": str(error)[:1000],
+                },
+            )
+            raise
         _finish_action(
             closure_action,
             ActionStatus.SUCCEEDED,
@@ -2958,6 +5782,9 @@ async def _run_with_resources(
                 report_closure.final_report_json_artifact_id,
                 report_closure.final_report_markdown_artifact_id,
                 report_closure.closure_artifact_id,
+                knowledge_wiki_id,
+                knowledge_wiki_markdown_id,
+                knowledge_wiki_index_id,
             ],
             detail={
                 "status": report_closure.status,
@@ -2987,6 +5814,13 @@ async def _run_with_resources(
         final_report_markdown_artifact_id=(
             report_closure.final_report_markdown_artifact_id if report_closure else None
         ),
+        knowledge_wiki_artifact_id=knowledge_wiki_id,
+        knowledge_wiki_markdown_artifact_id=knowledge_wiki_markdown_id,
+        knowledge_wiki_index_artifact_id=knowledge_wiki_index_id,
+        task_data_catalog_artifact_id=task_workspace.catalog_artifact_id,
+        task_analysis_plan_artifact_id=task_analysis.plan_artifact_id,
+        task_analysis_result_artifact_ids=task_analysis.result_artifact_ids,
+        task_analysis_status=task_analysis.status,
         accepted_claim_count=(report_closure.accepted_claim_count if report_closure else 0),
         rejected_claim_count=(report_closure.rejected_claim_count if report_closure else 0),
         navigation_leads=navigation_leads,
@@ -2999,7 +5833,9 @@ async def _run_with_resources(
             "Search-result pages can now expand a bounded multi-hop navigation frontier; links remain leads until guarded fetch, parsing, and replay succeed.",
             "Implemented retrieval routes include GitHub public objects, Reddit and Hacker News public threads, JSON/XML APIs, RSS/Atom, sitemaps, modern DOCX/XLSX/PPTX files, Brave news/image verticals, and owner-authorized bounded browser interactions.",
             "Candidate work uses progress-aware idle deadlines plus a separate hard ceiling; timeout checkpoints retain progress metadata, completed artifacts, and any partial HTTP body available at cancellation.",
-            "Remaining retrieval gaps include legacy binary DOC/XLS/PPT extraction, OCR/vision-based semantic admission of image assets, broad authenticated social-platform coverage (including X), and automatic discovery of arbitrary signed-in interaction flows; these remain explicit gaps rather than assumed successes.",
+            "Legacy DOC/XLS/PPT, EML/MBOX/MSG, audio/video transcripts, multilingual OCR, and recursive archives now have executable processing routes; runtime dependency failures remain explicit source errors.",
+            "The task knowledge wiki is a rebuildable projection over accepted Claims with one primary home, explicit links, an error book, and raw-locator fallback; its default index is Unicode lexical rather than vector-based.",
+            "Remaining retrieval gaps include OCR/vision semantic admission without an installed vision backend, broad authenticated social-platform coverage (including X), and automatic discovery of arbitrary signed-in interaction flows; these remain explicit gaps rather than assumed successes.",
             f"Network resolver trace artifact: {network_id}",
         ],
     )
@@ -3110,6 +5946,190 @@ async def run_research(
                 {
                     "error_code": getattr(error, "code", type(error).__name__),
                     "error_type": type(error).__name__,
+                    "error_message": str(error)[:800],
+                },
+            )
+            raise
+
+
+async def prepare_question_intake(
+    question: str,
+    *,
+    as_of: date,
+    language: str = "zh-CN",
+    sensitivity: str = "public",
+    created_by: str = "local-dev",
+    owner_authorized: bool = False,
+    model: str = "deepseek-v4-pro",
+    enabled_search_providers: list[str] | None = None,
+    task_id: UUID,
+) -> ResearchScopeCard:
+    """Create the audited scope card for an existing task without starting research."""
+
+    load_env_file(Path(".env"))
+    with TaskStore() as store:
+        context = store.get_task_context(task_id)
+        if context["task_type"] != "question_driven_research":
+            raise ValueError("existing task is not a question-driven research task")
+        if context["status"] not in {"created", "intake", "failed"}:
+            raise ValueError(f"existing task cannot prepare intake from status {context['status']}")
+        store.set_task_status(task_id, "intake")
+        store.append_event(
+            task_id,
+            "research.intake.started",
+            "research-intake-controller",
+            {"phase": "scope_preparation", "research_started": False},
+        )
+        provider = DeepSeekProvider(
+            api_key=os.environ["DEEPSEEK_API_KEY"],
+            base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+            model=model,
+        )
+        try:
+            scope_card, _, _, _ = await asyncio.to_thread(
+                intake_question,
+                question,
+                as_of=as_of,
+                language=language,
+                sensitivity=sensitivity,
+                created_by=created_by,
+                owner_authorized=owner_authorized,
+                task_id=task_id,
+                store=store,
+                provider=provider,
+                enabled_search_providers=enabled_search_providers,
+            )
+        except Exception as error:
+            store.set_task_status(task_id, "failed")
+            store.append_event(
+                task_id,
+                "research.intake.controller_failed",
+                "research-intake-controller",
+                {
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error_type": type(error).__name__,
+                    "error_message": str(error)[:800],
+                    "research_started": False,
+                },
+            )
+            raise
+        store.set_task_status(task_id, "review")
+        store.append_event(
+            task_id,
+            "research.intake.awaiting_confirmation",
+            "research-intake-controller",
+            {
+                "status": scope_card.status,
+                "safe_to_proceed": scope_card.safe_to_proceed,
+                "confirmation_reasons": scope_card.confirmation_reasons,
+                "research_started": False,
+            },
+        )
+        return scope_card
+
+
+async def run_confirmed_question(
+    scope_card: ResearchScopeCard,
+    *,
+    task_id: UUID,
+    sensitivity: str = "public",
+    created_by: str = "local-dev",
+    owner_authorized: bool = False,
+    interactive_browser_rules: list[InteractiveBrowserRule] | None = None,
+    model: str = "deepseek-v4-pro",
+    enabled_search_providers: list[str] | None = None,
+    browser_channel: str | None = None,
+) -> ResearchRunReport:
+    """Continue one existing task from a user-confirmed scope card."""
+
+    if interactive_browser_rules and not owner_authorized:
+        raise ValueError("interactive browser rules require owner_authorized=true")
+    load_env_file(Path(".env"))
+    timeout = httpx.Timeout(20, connect=10, read=20)
+    resolver = ResilientHostResolver()
+    connection_trace: list[dict[str, Any]] = []
+    with TaskStore() as store:
+        context = store.get_task_context(task_id)
+        if context["task_type"] != "question_driven_research":
+            raise ValueError("existing task is not a question-driven research task")
+        if context["status"] not in {"review", "failed"}:
+            raise ValueError(f"existing task cannot start research from status {context['status']}")
+        confirmed_card, spec = confirm_scope_card(
+            scope_card,
+            sensitivity=sensitivity,
+            created_by=created_by,
+            owner_authorized=owner_authorized,
+            model=model,
+            enabled_search_providers=enabled_search_providers,
+        )
+        confirmed_card_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="research_scope_card",
+            filename="research-scope-card-confirmed.json",
+            value=confirmed_card.model_dump(mode="json"),
+            sensitivity=sensitivity,
+        )
+        spec_id, _, _ = store.save_json(
+            task_id=task_id,
+            artifact_kind="research_run_spec",
+            filename="research-run-spec-confirmed.json",
+            value=spec.model_dump(mode="json"),
+            sensitivity=sensitivity,
+            parent_artifact_id=confirmed_card_id,
+        )
+        if interactive_browser_rules:
+            spec = spec.model_copy(
+                update={
+                    "owner_authorized": True,
+                    "interactive_browser_rules": interactive_browser_rules,
+                }
+            )
+            store.save_json(
+                task_id=task_id,
+                artifact_kind="research_run_spec_authorized_sessions",
+                filename="research-run-spec-authorized-sessions.json",
+                value=spec.model_dump(mode="json"),
+                sensitivity=sensitivity,
+                parent_artifact_id=spec_id,
+            )
+        store.set_task_status(task_id, "running")
+        store.append_event(
+            task_id,
+            "research.scope.confirmed",
+            created_by,
+            {
+                "scope_card_artifact_id": str(confirmed_card_id),
+                "research_run_spec_artifact_id": str(spec_id),
+                "research_started": True,
+            },
+        )
+        try:
+            async with httpx.AsyncClient(timeout=timeout, trust_env=True) as discovery_client:
+                async with create_pinned_async_client(
+                    timeout=timeout,
+                    resolver=resolver,
+                    connection_trace=connection_trace,
+                ) as acquisition_client:
+                    return await _run_with_resources(
+                        spec,
+                        store=store,
+                        task_id=task_id,
+                        discovery_client=discovery_client,
+                        acquisition_client=acquisition_client,
+                        resolver=resolver,
+                        connection_trace=connection_trace,
+                        browser_channel=browser_channel,
+                    )
+        except Exception as error:
+            store.set_task_status(task_id, "failed")
+            store.append_event(
+                task_id,
+                "research.controller.failed",
+                "research-controller",
+                {
+                    "error_code": getattr(error, "code", type(error).__name__),
+                    "error_type": type(error).__name__,
+                    "error_message": str(error)[:800],
                 },
             )
             raise
@@ -3132,29 +6152,42 @@ async def run_question(
     sensitivity: str = "public",
     created_by: str = "local-dev",
     owner_authorized: bool = False,
+    interactive_browser_rules: list[InteractiveBrowserRule] | None = None,
     model: str = "deepseek-v4-pro",
     enabled_search_providers: list[str] | None = None,
     browser_channel: str | None = None,
+    task_id: UUID | None = None,
 ) -> ResearchRunReport:
     """Resolve a raw question inside the task, then run the existing research loop."""
 
+    if interactive_browser_rules and not owner_authorized:
+        raise ValueError(
+            "interactive browser rules require owner_authorized=true"
+        )
     load_env_file(Path(".env"))
     timeout = httpx.Timeout(20, connect=10, read=20)
     resolver = ResilientHostResolver()
     connection_trace: list[dict[str, Any]] = []
     with TaskStore() as store:
-        task_id = store.create_task(
-            title=question[:200],
-            task_type="question_driven_research",
-            sensitivity=sensitivity,
-            created_by=created_by,
-            policy={
-                "as_of": as_of.isoformat(),
-                "public_sources_only": sensitivity == "public",
-                "snippet_is_evidence": False,
-                "research_intake": "automatic_audited_scope_card",
-            },
-        )
+        if task_id is None:
+            task_id = store.create_task(
+                title=question[:200],
+                task_type="question_driven_research",
+                sensitivity=sensitivity,
+                created_by=created_by,
+                policy={
+                    "as_of": as_of.isoformat(),
+                    "public_sources_only": sensitivity == "public",
+                    "snippet_is_evidence": False,
+                    "research_intake": "automatic_audited_scope_card",
+                },
+            )
+        else:
+            context = store.get_task_context(task_id)
+            if context["task_type"] != "question_driven_research":
+                raise ValueError("existing task is not a question-driven research task")
+            if context["status"] not in {"created", "failed"}:
+                raise ValueError(f"existing task cannot be started from status {context['status']}")
         store.set_task_status(task_id, "running")
         provider = DeepSeekProvider(
             api_key=os.environ["DEEPSEEK_API_KEY"],
@@ -3162,7 +6195,7 @@ async def run_question(
             model=model,
         )
         try:
-            scope_card, spec, _, _ = await asyncio.to_thread(
+            scope_card, spec, _, spec_id = await asyncio.to_thread(
                 intake_question,
                 question,
                 as_of=as_of,
@@ -3175,6 +6208,34 @@ async def run_question(
                 provider=provider,
                 enabled_search_providers=enabled_search_providers,
             )
+            if interactive_browser_rules:
+                spec = spec.model_copy(
+                    update={
+                        "owner_authorized": True,
+                        "interactive_browser_rules": interactive_browser_rules,
+                    }
+                )
+                authorized_spec_id, _, _ = store.save_json(
+                    task_id=task_id,
+                    artifact_kind="research_run_spec_authorized_sessions",
+                    filename="research-run-spec-authorized-sessions.json",
+                    value=spec.model_dump(mode="json"),
+                    sensitivity=sensitivity,
+                    parent_artifact_id=spec_id,
+                )
+                store.append_event(
+                    task_id,
+                    "research.browser_sessions.authorized",
+                    "research-controller",
+                    {
+                        "artifact_id": str(authorized_spec_id),
+                        "domains": sorted(
+                            {rule.domain for rule in interactive_browser_rules}
+                        ),
+                        "session_count": len(interactive_browser_rules),
+                        "credential_values_persisted": False,
+                    },
+                )
         except Exception as error:
             store.set_task_status(task_id, "failed")
             store.append_event(
@@ -3184,6 +6245,7 @@ async def run_question(
                 {
                     "error_code": getattr(error, "code", type(error).__name__),
                     "error_type": type(error).__name__,
+                    "error_message": str(error)[:800],
                 },
             )
             raise
@@ -3222,6 +6284,7 @@ async def run_question(
                 {
                     "error_code": getattr(error, "code", type(error).__name__),
                     "error_type": type(error).__name__,
+                    "error_message": str(error)[:800],
                 },
             )
             raise

@@ -10,14 +10,16 @@ import re
 import sys
 import threading
 import time
+import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Callable, Literal
 from urllib.parse import urlsplit
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -42,6 +44,13 @@ from ..source_quality.contracts import (
 )
 from ..source_quality.fingerprints import build_content_fingerprint
 from ..source_quality.graph import build_source_graph
+from ..source_quality.cross_language_dedup import (
+    CrossLanguageDecisionBatch,
+    CrossLanguageDocument,
+    build_cross_language_candidates,
+    decision_input,
+    validated_relation_plans,
+)
 from .contracts import (
     DimensionCoverage,
     EvidenceSource,
@@ -137,6 +146,9 @@ class ClaimAuditRecord(BaseModel):
         "repair_exhausted",
         "counter_review_failed",
         "translation_review_failed",
+        "dimension_mismatch",
+        "cross_dimension_duplicate",
+        "latest_update_unverified",
     ]
     confidence: Literal["high", "moderate", "low"] | None = None
 
@@ -287,10 +299,14 @@ def _assess_sources(
     blocks_by_url: dict[str, list[dict[str, Any]]],
     store: Any,
     task_id: UUID,
+    provider: LLMProvider,
+    policy_decision: dict[str, Any],
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> tuple[list[ReportSourceRecord], dict[str, dict[str, Any]], dict[str, Any]]:
     policy = _domain_policy(spec, plan)
     documents: list[SourceDocument] = []
     source_by_document_id: dict[UUID, EvidenceSource] = {}
+    body_text_by_document_id: dict[UUID, str] = {}
     for source in evidence_sources:
         if (
             source.status != "fetched"
@@ -338,11 +354,110 @@ def _assess_sources(
                 "dimension_ids": source.dimension_ids,
                 "intents": [item.value for item in source.intents],
                 "parsed_blocks_artifact_id": str(source.parsed_blocks_artifact_id),
+                "language": source.language_metadata.get("primary_language"),
             },
         )
         documents.append(document)
         source_by_document_id[document.id] = source
-    graph = build_source_graph(documents)
+        body_text_by_document_id[document.id] = body_text
+    cross_language_documents = [
+        CrossLanguageDocument(
+            source_id=document.id,
+            language=str(
+                source_by_document_id[document.id].language_metadata.get(
+                    "primary_language"
+                )
+                or "und"
+            ),
+            title=document.title,
+            url=document.normalized_url,
+            text=body_text_by_document_id[document.id],
+        )
+        for document in documents
+    ]
+    cross_language_candidates = build_cross_language_candidates(
+        cross_language_documents
+    )
+    cross_language_relations = []
+    cross_language_decisions: list[dict[str, Any]] = []
+    cross_language_status = "not_applicable"
+    cross_language_error: str | None = None
+    unadjudicated_pairs: list[tuple[str, str]] = []
+    if cross_language_candidates:
+        cross_language_status = "failed"
+        input_value = decision_input(cross_language_candidates)
+        try:
+            response, _, _ = _model_call(
+                task_id=task_id,
+                spec=spec,
+                store=store,
+                provider=provider,
+                purpose="cross_language_translation_duplicate_adjudication",
+                system_prompt=(
+                    "You adjudicate whether public-source documents in different languages "
+                    "are translations or semantic duplicates. Use only supplied excerpts. "
+                    "Topical overlap is not duplication. Compare every material fact, number, "
+                    "date/time scope, negation, exception, attribution, and qualification. "
+                    "Return one JSON object with decisions for every candidate. Each decision "
+                    "must contain left_source_id, right_source_id, relation "
+                    "(translation_duplicate|partial_overlap|distinct|uncertain), confidence, "
+                    "facts_match, numbers_match, temporal_scope_match, negation_match, "
+                    "qualifications_match, shared_facts, and a concise rationale. Do not "
+                    "provide hidden reasoning."
+                ),
+                user_prompt=json.dumps(input_value, ensure_ascii=False),
+                input_value=input_value,
+                input_kind="cross_language_dedup_input",
+                output_kind="cross_language_dedup_output",
+                filename_stem="cross-language-dedup",
+                policy_decision=policy_decision,
+                max_tokens=6000,
+                progress_callback=progress_callback,
+                progress_context={
+                    "candidate_count": len(cross_language_candidates)
+                },
+            )
+            batch = CrossLanguageDecisionBatch.model_validate(response.content)
+            candidate_pairs = {
+                (candidate.left_source_id, candidate.right_source_id)
+                for candidate in cross_language_candidates
+            }
+            returned_pairs = {
+                (decision.left_source_id, decision.right_source_id)
+                for decision in batch.decisions
+            } | {
+                (decision.right_source_id, decision.left_source_id)
+                for decision in batch.decisions
+            }
+            unadjudicated_pairs = [
+                (str(left), str(right))
+                for left, right in sorted(
+                    (
+                        pair
+                        for pair in candidate_pairs
+                        if pair not in returned_pairs
+                    ),
+                    key=lambda pair: (str(pair[0]), str(pair[1])),
+                )
+            ]
+            cross_language_relations = validated_relation_plans(
+                batch,
+                candidate_pairs=candidate_pairs,
+            )
+            cross_language_decisions = [
+                decision.model_dump(mode="json") for decision in batch.decisions
+            ]
+            cross_language_status = (
+                "completed" if not unadjudicated_pairs else "completed_with_gaps"
+            )
+        except (ModelProviderError, ValidationError, ValueError) as error:
+            cross_language_error = (
+                f"{getattr(error, 'code', type(error).__name__)}:{str(error)[:1000]}"
+            )
+    graph = build_source_graph(
+        documents,
+        additional_relations=cross_language_relations,
+    )
     independence_by_source: dict[UUID, str] = {}
     for cluster in graph.clusters:
         if cluster.kind != "independence":
@@ -379,6 +494,33 @@ def _assess_sources(
         "domain_policy": policy.model_dump(mode="json"),
         "sources": [record.model_dump(mode="json") for record in records],
         "graph": graph.model_dump(mode="json"),
+        "cross_language_deduplication": {
+            "status": cross_language_status,
+            "candidate_count": len(cross_language_candidates),
+            "candidates": [
+                {
+                    "left_source_id": str(candidate.left_source_id),
+                    "right_source_id": str(candidate.right_source_id),
+                    "shared_anchors": candidate.shared_anchors,
+                    "left_language": candidate.left_language,
+                    "right_language": candidate.right_language,
+                }
+                for candidate in cross_language_candidates
+            ],
+            "decisions": cross_language_decisions,
+            "confirmed_translation_duplicate_count": sum(
+                relation.relation_type == "translation_duplicate"
+                and relation.review_status == "confirmed"
+                for relation in cross_language_relations
+            ),
+            "unadjudicated_candidate_count": len(unadjudicated_pairs),
+            "unadjudicated_pairs": unadjudicated_pairs,
+            "error": cross_language_error,
+            "policy": (
+                "only strict >=0.90 decisions matching facts, numbers, time, "
+                "negation, and qualifications merge independence clusters"
+            ),
+        },
     }
     return records, assessments_by_url, artifact_value
 
@@ -556,13 +698,19 @@ def _model_call(
     prompt_hash = hashlib.sha256(system_prompt.encode("utf-8")).hexdigest()
     recoverable_codes = {"invalid_structured_response", "invalid_response_shape", "transport_error"}
     context = dict(progress_context or {})
+
+    def notify(phase: str, payload: dict[str, Any]) -> None:
+        if progress_callback is None:
+            return
+        try:
+            progress_callback(phase, payload)
+        except Exception:
+            # Observability must not change the research result or kill its
+            # heartbeat thread.
+            pass
+
     for attempt in range(1, 3):
         call_started = time.monotonic()
-        if progress_callback is not None:
-            progress_callback(
-                "model_call_started",
-                {**context, "purpose": purpose, "attempt": attempt},
-            )
         model_run_id = store.start_model_run(
             task_id=task_id,
             provider=provider.name,
@@ -581,18 +729,30 @@ def _model_call(
                 "reasoning_effort": getattr(provider, "reasoning_effort", None),
             },
         )
+        notify(
+            "model_call_started",
+            {
+                **context,
+                "purpose": purpose,
+                "attempt": attempt,
+                "model_run_id": str(model_run_id),
+            },
+        )
         heartbeat_stop = threading.Event()
         heartbeat_thread: threading.Thread | None = None
         if progress_callback is not None:
             def heartbeat() -> None:
                 while not heartbeat_stop.wait(spec.report_progress_heartbeat_seconds):
-                    progress_callback(
+                    notify(
                         "model_call_heartbeat",
                         {
                             **context,
                             "purpose": purpose,
                             "attempt": attempt,
-                            "elapsed_seconds": round(time.monotonic() - call_started, 3),
+                            "model_run_id": str(model_run_id),
+                            "model_call_elapsed_seconds": round(
+                                time.monotonic() - call_started, 3
+                            ),
                         },
                     )
 
@@ -630,49 +790,101 @@ def _model_call(
             heartbeat_stop.set()
             if heartbeat_thread is not None:
                 heartbeat_thread.join(timeout=1)
-            if progress_callback is not None:
-                progress_callback(
-                    "model_call_failed",
-                    {
-                        **context,
-                        "purpose": purpose,
-                        "attempt": attempt,
-                        "error_code": error.code,
-                        "elapsed_seconds": round(time.monotonic() - call_started, 3),
-                    },
-                )
-            diagnostics = error.diagnostics or {}
-            failure_id, _, _ = store.save_json(
-                task_id=task_id,
-                artifact_kind=f"{output_kind}_failure",
-                filename=f"{filename_stem}-attempt-{attempt:02d}-failure.json",
-                value={
+            notify(
+                "model_call_failed",
+                {
+                    **context,
+                    "purpose": purpose,
+                    "attempt": attempt,
+                    "model_run_id": str(model_run_id),
                     "error_code": error.code,
-                    "status_code": error.status_code,
-                    "raw_final_content": error.raw_content,
-                    "diagnostics": diagnostics,
-                    "will_retry": attempt < 2 and error.code in recoverable_codes,
+                    "model_call_elapsed_seconds": round(
+                        time.monotonic() - call_started, 3
+                    ),
                 },
-                sensitivity=spec.sensitivity,
-                parent_artifact_id=input_id,
             )
-            store.finish_model_run(
-                task_id=task_id,
-                model_run_id=model_run_id,
-                output_artifact_id=failure_id,
-                latency_ms=diagnostics.get("latency_ms"),
-                input_tokens=diagnostics.get("input_tokens"),
-                prompt_cache_hit_tokens=diagnostics.get("prompt_cache_hit_tokens"),
-                prompt_cache_miss_tokens=diagnostics.get("prompt_cache_miss_tokens"),
-                output_tokens=diagnostics.get("output_tokens"),
-                total_tokens=diagnostics.get("total_tokens"),
-                estimated_cost=None,
-                cost_currency=None,
-                cost_basis=None,
-                error_code=error.code,
-            )
+            diagnostics = error.diagnostics or {}
+            failure_id: UUID | None = None
+            try:
+                failure_id, _, _ = store.save_json(
+                    task_id=task_id,
+                    artifact_kind=f"{output_kind}_failure",
+                    filename=f"{filename_stem}-attempt-{attempt:02d}-failure.json",
+                    value={
+                        "error_code": error.code,
+                        "status_code": error.status_code,
+                        "raw_final_content": error.raw_content,
+                        "diagnostics": diagnostics,
+                        "will_retry": attempt < 2 and error.code in recoverable_codes,
+                    },
+                    sensitivity=spec.sensitivity,
+                    parent_artifact_id=input_id,
+                )
+            finally:
+                store.finish_model_run(
+                    task_id=task_id,
+                    model_run_id=model_run_id,
+                    output_artifact_id=failure_id,
+                    latency_ms=diagnostics.get("latency_ms"),
+                    input_tokens=diagnostics.get("input_tokens"),
+                    prompt_cache_hit_tokens=diagnostics.get("prompt_cache_hit_tokens"),
+                    prompt_cache_miss_tokens=diagnostics.get("prompt_cache_miss_tokens"),
+                    output_tokens=diagnostics.get("output_tokens"),
+                    total_tokens=diagnostics.get("total_tokens"),
+                    estimated_cost=None,
+                    cost_currency=None,
+                    cost_basis=None,
+                    error_code=error.code,
+                )
             if attempt < 2 and error.code in recoverable_codes:
                 continue
+            raise
+        except Exception as error:
+            error_code = f"unexpected_{type(error).__name__}"
+            notify(
+                "model_call_failed",
+                {
+                    **context,
+                    "purpose": purpose,
+                    "attempt": attempt,
+                    "model_run_id": str(model_run_id),
+                    "error_code": error_code,
+                    "model_call_elapsed_seconds": round(
+                        time.monotonic() - call_started, 3
+                    ),
+                },
+            )
+            failure_id: UUID | None = None
+            try:
+                failure_id, _, _ = store.save_json(
+                    task_id=task_id,
+                    artifact_kind=f"{output_kind}_failure",
+                    filename=f"{filename_stem}-attempt-{attempt:02d}-failure.json",
+                    value={
+                        "error_code": error_code,
+                        "exception_type": type(error).__name__,
+                        "message": str(error)[:1000],
+                        "will_retry": False,
+                    },
+                    sensitivity=spec.sensitivity,
+                    parent_artifact_id=input_id,
+                )
+            finally:
+                store.finish_model_run(
+                    task_id=task_id,
+                    model_run_id=model_run_id,
+                    output_artifact_id=failure_id,
+                    latency_ms=(time.monotonic() - call_started) * 1000,
+                    input_tokens=None,
+                    prompt_cache_hit_tokens=None,
+                    prompt_cache_miss_tokens=None,
+                    output_tokens=None,
+                    total_tokens=None,
+                    estimated_cost=None,
+                    cost_currency=None,
+                    cost_basis=None,
+                    error_code=error_code,
+                )
             raise
         finally:
             heartbeat_stop.set()
@@ -693,18 +905,20 @@ def _model_call(
             cost_basis=None,
             error_code=None,
         )
-        if progress_callback is not None:
-            progress_callback(
-                "model_call_completed",
-                {
-                    **context,
-                    "purpose": purpose,
-                    "attempt": attempt,
-                    "elapsed_seconds": round(time.monotonic() - call_started, 3),
-                    "input_tokens": response.input_tokens,
-                    "output_tokens": response.output_tokens,
-                },
-            )
+        notify(
+            "model_call_completed",
+            {
+                **context,
+                "purpose": purpose,
+                "attempt": attempt,
+                "model_run_id": str(model_run_id),
+                "model_call_elapsed_seconds": round(
+                    time.monotonic() - call_started, 3
+                ),
+                "input_tokens": response.input_tokens,
+                "output_tokens": response.output_tokens,
+            },
+        )
         return response, input_id, output_id
     raise AssertionError("model retry loop exited without a response")
 
@@ -715,6 +929,7 @@ def _claim_prompt(
     dimension: Any,
     blocks: list[dict[str, Any]],
     external_id_start: int,
+    analysis_context: dict[str, Any] | None = None,
     validation_feedback: str | None = None,
 ) -> tuple[str, dict[str, Any]]:
     block_values = [
@@ -736,6 +951,7 @@ def _claim_prompt(
         "external_id_start": external_id_start,
         "maximum_claims": spec.report_max_claims_per_dimension,
         "blocks": block_values,
+        "analysis_context": analysis_context or {},
         "validation_feedback": validation_feedback,
     }
     feedback = f"\nPrevious output validation error: {validation_feedback}\n" if validation_feedback else ""
@@ -758,6 +974,11 @@ materiality must be exactly material|non_material. model_confidence must be a
 number from 0 to 1, never a label such as high, moderate, or low.
 claim_type is quantitative|capability|policy|retention|audit|limitation|conflict.
 Evidence relation is supports|refutes|qualifies|context. Copy complete block text.
+The supplied analysis context may identify useful methods, boundaries, conflicts, or rows to
+inspect. It is not evidence. Never cite it or turn it into a Claim unless the Claim is independently
+supported by the supplied immutable evidence blocks.
+Analysis context:
+{json.dumps(analysis_context or {}, ensure_ascii=False, separators=(',', ':'))}
 {feedback}Evidence blocks:
 {json.dumps(block_values, ensure_ascii=False, separators=(',', ':'))}
 """
@@ -1401,6 +1622,553 @@ def _conflict_gap_records(audits: list[ClaimAuditRecord]) -> list[dict[str, Any]
     ]
 
 
+_ALIGNMENT_STOP_WORDS = {
+    "a",
+    "an",
+    "and",
+    "as",
+    "at",
+    "be",
+    "by",
+    "for",
+    "from",
+    "in",
+    "is",
+    "of",
+    "on",
+    "or",
+    "research",
+    "the",
+    "to",
+    "with",
+    "analysis",
+    "evidence",
+    "information",
+    "investigate",
+    "identify",
+    "assess",
+    "evaluate",
+    "company",
+    "business",
+    "情况",
+    "研究",
+    "分析",
+    "信息",
+    "证据",
+    "调查",
+    "评估",
+    "公司",
+}
+
+_DIMENSION_CONCEPT_FAMILIES: tuple[frozenset[str], ...] = (
+    frozenset(
+        {
+            "constraint",
+            "constraints",
+            "constrained",
+            "limitation",
+            "limitations",
+            "limited",
+            "bottleneck",
+            "bottlenecks",
+            "shortage",
+            "shortages",
+            "headwind",
+            "headwinds",
+            "obstacle",
+            "obstacles",
+            "challenge",
+            "challenges",
+            "restriction",
+            "restrictions",
+            "约束",
+            "限制",
+            "瓶颈",
+            "短缺",
+            "阻碍",
+            "挑战",
+        }
+    ),
+    frozenset(
+        {
+            "risk",
+            "risks",
+            "uncertainty",
+            "uncertainties",
+            "threat",
+            "threats",
+            "exposure",
+            "downside",
+            "风险",
+            "不确定性",
+            "威胁",
+            "下行",
+        }
+    ),
+    frozenset(
+        {
+            "driver",
+            "drivers",
+            "driven",
+            "catalyst",
+            "catalysts",
+            "cause",
+            "causes",
+            "demand",
+            "adoption",
+            "momentum",
+            "驱动",
+            "推动",
+            "原因",
+            "需求",
+            "采用",
+            "动因",
+        }
+    ),
+    frozenset(
+        {
+            "competition",
+            "competitive",
+            "competitor",
+            "competitors",
+            "rival",
+            "rivals",
+            "market share",
+            "竞争",
+            "竞争者",
+            "竞品",
+            "市场份额",
+        }
+    ),
+)
+
+
+def _normalized_semantic_text(value: str) -> str:
+    normalized = unicodedata.normalize("NFKC", value).casefold()
+    return " ".join(
+        re.findall(r"[^\W_]+", normalized, flags=re.UNICODE)
+    )
+
+
+def _semantic_terms(value: str) -> set[str]:
+    normalized = _normalized_semantic_text(value)
+    words = {
+        word
+        for word in normalized.split()
+        if word not in _ALIGNMENT_STOP_WORDS and (len(word) > 2 or not word.isascii())
+    }
+    cjk_runs = re.findall(r"[\u3400-\u9fff]+", normalized)
+    for run in cjk_runs:
+        for size in (2, 3, 4):
+            words.update(
+                run[index : index + size]
+                for index in range(max(0, len(run) - size + 1))
+            )
+    return words
+
+
+def _candidate_semantic_text(candidate: GeneratedClaim) -> str:
+    qualifier_text = " ".join(str(item) for item in candidate.qualifiers)
+    return " ".join(
+        [
+            candidate.statement,
+            candidate.source_language_statement,
+            qualifier_text,
+        ]
+    )
+
+
+def _dimension_semantic_text(dimension: Any) -> str:
+    return " ".join(
+        [
+            str(dimension.label),
+            str(dimension.research_goal),
+            *[str(item) for item in dimension.keywords],
+        ]
+    )
+
+
+def _dimension_alignment_scores(
+    candidate: GeneratedClaim,
+    plan: ResearchPlan,
+) -> dict[str, float]:
+    """Return deterministic lexical/concept scores without using model judgment."""
+
+    claim_text = _candidate_semantic_text(candidate)
+    normalized_claim = _normalized_semantic_text(claim_text)
+    claim_terms = _semantic_terms(claim_text)
+    dimension_terms = {
+        dimension.id: _semantic_terms(_dimension_semantic_text(dimension))
+        for dimension in plan.dimensions
+    }
+    term_frequency: dict[str, int] = defaultdict(int)
+    for terms in dimension_terms.values():
+        for term in terms:
+            term_frequency[term] += 1
+    scores: dict[str, float] = {}
+    for dimension in plan.dimensions:
+        phrases = [
+            _normalized_semantic_text(str(dimension.label)),
+            *[
+                _normalized_semantic_text(str(keyword))
+                for keyword in dimension.keywords
+            ],
+        ]
+        phrase_score = sum(
+            4.0
+            for phrase in set(phrases)
+            if phrase and len(phrase) >= 3 and phrase in normalized_claim
+        )
+        terms = dimension_terms[dimension.id]
+        distinctive_overlap = {
+            term
+            for term in claim_terms & terms
+            if term_frequency[term] == 1
+        }
+        shared_overlap = (claim_terms & terms) - distinctive_overlap
+        scores[dimension.id] = (
+            phrase_score
+            + (2.0 * len(distinctive_overlap))
+            + (0.25 * len(shared_overlap))
+        )
+    return scores
+
+
+def _required_dimension_concepts(dimension: Any) -> list[frozenset[str]]:
+    text = _normalized_semantic_text(_dimension_semantic_text(dimension))
+    terms = _semantic_terms(text)
+    return [
+        family
+        for family in _DIMENSION_CONCEPT_FAMILIES
+        if any(term in terms or term in text for term in family)
+    ]
+
+
+def _dimension_alignment_failure(
+    *,
+    candidate: GeneratedClaim,
+    dimension: Any,
+    plan: ResearchPlan,
+) -> dict[str, Any] | None:
+    scores = _dimension_alignment_scores(candidate, plan)
+    assigned_score = scores.get(dimension.id, 0.0)
+    alternatives = {
+        dimension_id: score
+        for dimension_id, score in scores.items()
+        if dimension_id != dimension.id
+    }
+    best_other_id, best_other_score = max(
+        alternatives.items(),
+        key=lambda item: (item[1], item[0]),
+        default=("", 0.0),
+    )
+    claim_text = _normalized_semantic_text(_candidate_semantic_text(candidate))
+    claim_terms = _semantic_terms(claim_text)
+    required_concepts = _required_dimension_concepts(dimension)
+    has_required_concept = any(
+        term in claim_terms or term in claim_text
+        for family in required_concepts
+        for term in family
+    )
+    missing_concepts = (
+        [sorted(family) for family in required_concepts]
+        if required_concepts and not has_required_concept
+        else []
+    )
+    materially_outscored = (
+        best_other_score >= 4.0
+        and best_other_score >= assigned_score + 2.0
+        and assigned_score < (best_other_score * 0.6)
+    )
+    no_assigned_cue = assigned_score == 0.0 and best_other_score > 0.0
+    if not missing_concepts and not materially_outscored and not no_assigned_cue:
+        return None
+    return {
+        "check": "claim_matches_assigned_research_dimension",
+        "assigned_dimension_id": dimension.id,
+        "assigned_score": round(assigned_score, 3),
+        "best_alternative_dimension_id": best_other_id or None,
+        "best_alternative_score": round(best_other_score, 3),
+        "missing_required_concept_families": missing_concepts,
+        "reason": (
+            "the Claim does not express the assigned dimension's material concept"
+            if missing_concepts
+            else "the Claim is materially better aligned to another research dimension"
+        ),
+    }
+
+
+def _claim_duplicate_similarity(
+    left: GeneratedClaim,
+    right: GeneratedClaim,
+) -> float:
+    if left.claim_type != right.claim_type:
+        return 0.0
+    left_subject = _normalized_semantic_text(left.subject)
+    right_subject = _normalized_semantic_text(right.subject)
+    if left_subject and right_subject and left_subject != right_subject:
+        return 0.0
+
+    def comparison_text(candidate: GeneratedClaim, *, translated: bool) -> str:
+        statement = (
+            candidate.statement
+            if translated
+            else candidate.source_language_statement
+        )
+        return _normalized_semantic_text(
+            " ".join(
+                [
+                    statement,
+                    candidate.temporal_scope or "",
+                    *candidate.qualifiers,
+                ]
+            )
+        )
+
+    def polarity_signature(value: str) -> set[str]:
+        families = {
+            "negative": {
+                "not",
+                "no",
+                "never",
+                "without",
+                "failed",
+                "failure",
+                "未",
+                "不",
+                "无",
+                "没有",
+            },
+            "increase": {
+                "increase",
+                "increased",
+                "growth",
+                "grew",
+                "rise",
+                "rose",
+                "gain",
+                "gained",
+                "增长",
+                "增加",
+                "上升",
+            },
+            "decrease": {
+                "decrease",
+                "decreased",
+                "decline",
+                "declined",
+                "fall",
+                "fell",
+                "loss",
+                "dropped",
+                "下降",
+                "减少",
+                "下滑",
+            },
+        }
+        terms = _semantic_terms(value)
+        return {
+            label
+            for label, markers in families.items()
+            if any(marker in terms or marker in value for marker in markers)
+        }
+
+    def text_similarity(left_text: str, right_text: str) -> float:
+        if not left_text or not right_text:
+            return 0.0
+        if polarity_signature(left_text) != polarity_signature(right_text):
+            return 0.0
+        left_numbers = re.findall(r"[-+]?\d+(?:[.,]\d+)*%?", left_text)
+        right_numbers = re.findall(r"[-+]?\d+(?:[.,]\d+)*%?", right_text)
+        if left_numbers != right_numbers:
+            return 0.0
+        if left_text == right_text:
+            return 1.0
+        left_terms = set(left_text.split())
+        right_terms = set(right_text.split())
+        union = left_terms | right_terms
+        jaccard = len(left_terms & right_terms) / len(union) if union else 0.0
+        sequence = SequenceMatcher(
+            None, left_text, right_text, autojunk=False
+        ).ratio()
+        if min(len(left_text), len(right_text)) < 20:
+            return 0.0
+        return max(jaccard, sequence)
+
+    source_similarity = text_similarity(
+        comparison_text(left, translated=False),
+        comparison_text(right, translated=False),
+    )
+    translated_similarity = text_similarity(
+        comparison_text(left, translated=True),
+        comparison_text(right, translated=True),
+    )
+    similarity = max(source_similarity, translated_similarity)
+    left_blocks = {str(reference.block_id) for reference in left.evidence}
+    right_blocks = {str(reference.block_id) for reference in right.evidence}
+    if left_blocks and left_blocks == right_blocks and similarity >= 0.82:
+        # The same immutable full block plus highly similar wording is strong
+        # deterministic evidence of one fact expressed twice.  Polarity,
+        # quantities, subject, type, temporal scope, and qualifiers were
+        # already checked above.
+        return max(0.92, similarity)
+    return similarity
+
+
+def _audit_claim_id(audit: ClaimAuditRecord) -> str:
+    return str(
+        (audit.final_candidate or audit.original_candidate).get("external_id", "")
+    )
+
+
+def _reject_audit_at_publication(
+    audit: ClaimAuditRecord,
+    *,
+    outcome: Literal[
+        "dimension_mismatch",
+        "cross_dimension_duplicate",
+        "latest_update_unverified",
+    ],
+    reason: str,
+    detail: dict[str, Any],
+) -> None:
+    validation = dict(audit.grounding_validation)
+    failure_reasons = list(validation.get("failure_reasons", []))
+    failure_reasons.append(reason)
+    validation["failure_reasons"] = list(dict.fromkeys(failure_reasons))
+    validation["publication_guard"] = {
+        "passed": False,
+        "reason": reason,
+        **detail,
+    }
+    audit.grounding_validation = validation
+    audit.outcome = outcome
+
+
+def _apply_deterministic_publication_guards(
+    *,
+    audits: list[ClaimAuditRecord],
+    plan: ResearchPlan,
+    coverage: list[DimensionCoverage],
+) -> None:
+    """Demote mismatched, temporally unsafe, and duplicate Claims without deleting audit data."""
+
+    dimension_by_id = {dimension.id: dimension for dimension in plan.dimensions}
+    latest_unverified = {
+        item.dimension_id
+        for item in coverage
+        if any(
+            gap.kind.value in {"latest_update_not_checked", "latest_update_stale"}
+            for gap in item.gaps
+        )
+    }
+    for audit in audits:
+        if audit.outcome != "accepted" or audit.final_candidate is None:
+            continue
+        candidate = GeneratedClaim.model_validate(audit.final_candidate)
+        dimension = dimension_by_id[audit.dimension_id]
+        latest_packaging_text = _normalized_semantic_text(
+            " ".join(
+                [
+                    str(dimension.label),
+                    str(dimension.research_goal),
+                    candidate.statement,
+                    candidate.source_language_statement,
+                ]
+            )
+        )
+        presents_as_latest = any(
+            marker in latest_packaging_text
+            for marker in (
+                "latest",
+                "current development",
+                "current status",
+                "currently",
+                "most recent",
+                "up to date",
+                "as of",
+                "最新",
+                "最新进展",
+                "当前进展",
+                "当前状态",
+                "截至",
+                "近况",
+            )
+        )
+        if audit.dimension_id in latest_unverified and presents_as_latest:
+            matching_gaps = [
+                gap.model_dump(mode="json")
+                for item in coverage
+                if item.dimension_id == audit.dimension_id
+                for gap in item.gaps
+                if gap.kind.value in {"latest_update_not_checked", "latest_update_stale"}
+            ]
+            _reject_audit_at_publication(
+                audit,
+                outcome="latest_update_unverified",
+                reason="latest_update_not_verified_for_dimension",
+                detail={"coverage_gaps": matching_gaps},
+            )
+            continue
+        failure = _dimension_alignment_failure(
+            candidate=candidate,
+            dimension=dimension,
+            plan=plan,
+        )
+        if failure is not None:
+            _reject_audit_at_publication(
+                audit,
+                outcome="dimension_mismatch",
+                reason="claim_dimension_semantic_mismatch",
+                detail=failure,
+            )
+
+    published: list[tuple[ClaimAuditRecord, GeneratedClaim]] = []
+    accepted = [
+        audit
+        for audit in audits
+        if audit.outcome == "accepted" and audit.final_candidate is not None
+    ]
+    accepted.sort(
+        key=lambda audit: (
+            -_dimension_alignment_scores(
+                GeneratedClaim.model_validate(audit.final_candidate),
+                plan,
+            ).get(audit.dimension_id, 0.0),
+            _audit_claim_id(audit),
+        )
+    )
+    for audit in accepted:
+        candidate = GeneratedClaim.model_validate(audit.final_candidate)
+        duplicate: tuple[ClaimAuditRecord, float] | None = None
+        for kept_audit, kept_candidate in published:
+            if kept_audit.dimension_id == audit.dimension_id:
+                continue
+            similarity = _claim_duplicate_similarity(candidate, kept_candidate)
+            if similarity >= 0.92:
+                duplicate = (kept_audit, similarity)
+                break
+        if duplicate is None:
+            published.append((audit, candidate))
+            audit.grounding_validation = {
+                **audit.grounding_validation,
+                "publication_guard": {"passed": True},
+            }
+            continue
+        kept_audit, similarity = duplicate
+        _reject_audit_at_publication(
+            audit,
+            outcome="cross_dimension_duplicate",
+            reason="cross_dimension_duplicate_claim",
+            detail={
+                "duplicate_of_claim_id": _audit_claim_id(kept_audit),
+                "duplicate_of_dimension_id": kept_audit.dimension_id,
+                "similarity": round(similarity, 4),
+                "policy": "one primary published home per fact",
+            },
+        )
+
+
 def _deterministic_verbatim_claim(
     *,
     dimension_blocks: list[dict[str, Any]],
@@ -1520,6 +2288,7 @@ def _generate_report_dimension(
     provider: LLMProvider,
     policy_decision: dict[str, Any],
     evidence_packet_id: UUID,
+    analysis_context: dict[str, Any] | None,
     progress_callback: Callable[[str, dict[str, Any]], None] | None,
 ) -> _DimensionGenerationResult:
     gaps: list[dict[str, Any]] = []
@@ -1541,6 +2310,16 @@ def _generate_report_dimension(
                 "blocking": True,
             }
         )
+        if progress_callback is not None:
+            progress_callback(
+                "dimension_generation_completed",
+                {
+                    "dimension_id": dimension.id,
+                    "claim_count": 0,
+                    "gap_count": len(gaps),
+                    "outcome": "no_evidence",
+                },
+            )
         return _DimensionGenerationResult(dimension=dimension, batch=None, gaps=gaps)
 
     batch: GeneratedClaimBatch | None = None
@@ -1553,6 +2332,7 @@ def _generate_report_dimension(
             dimension=dimension,
             blocks=dimension_blocks,
             external_id_start=external_id_start,
+            analysis_context=analysis_context,
             validation_feedback=validation_feedback,
         )
         response, _, _ = _model_call(
@@ -1606,7 +2386,11 @@ def _generate_report_dimension(
         valid_claims: list[GeneratedClaim] = []
         invalid_claims: list[dict[str, Any]] = []
         if last_normalized is not None:
-            for claim_index, raw_claim in enumerate(last_normalized.get("claims", [])):
+            for claim_index, raw_claim in enumerate(
+                last_normalized.get("claims", [])[
+                    : spec.report_max_claims_per_dimension
+                ]
+            ):
                 if not isinstance(raw_claim, dict):
                     invalid_claims.append(
                         {"claim_index": claim_index, "error": "claim is not an object"}
@@ -1884,6 +2668,7 @@ def _run_parallel_report_dimensions(
     provider: LLMProvider,
     policy_decision: dict[str, Any],
     evidence_packet_id: UUID,
+    analysis_context: dict[str, Any] | None,
     progress_callback: Callable[[str, dict[str, Any]], None],
 ) -> tuple[list[ClaimAuditRecord], list[dict[str, Any]]]:
     worker_count = min(spec.report_max_parallel_dimensions, len(plan.dimensions))
@@ -1901,12 +2686,36 @@ def _run_parallel_report_dimensions(
                 provider=provider,
                 policy_decision=policy_decision,
                 evidence_packet_id=evidence_packet_id,
+                analysis_context=analysis_context,
                 progress_callback=progress_callback,
-            ): dimension.id
+            ): dimension
             for index, dimension in enumerate(plan.dimensions)
         }
         for future in as_completed(futures):
-            result = future.result()
+            dimension = futures[future]
+            try:
+                result = future.result()
+            except Exception as error:
+                progress_callback(
+                    "dimension_generation_failed",
+                    {
+                        "dimension_id": dimension.id,
+                        "error_code": type(error).__name__,
+                        "message": str(error)[:1000],
+                    },
+                )
+                result = _DimensionGenerationResult(
+                    dimension=dimension,
+                    batch=None,
+                    gaps=[
+                        {
+                            "dimension_id": dimension.id,
+                            "kind": "claim_generation_runtime_failure",
+                            "reason": f"{type(error).__name__}: {str(error)[:1000]}",
+                            "blocking": True,
+                        }
+                    ],
+                )
             generation_by_dimension[result.dimension.id] = result
 
     ordered_generations = [generation_by_dimension[item.id] for item in plan.dimensions]
@@ -1917,7 +2726,14 @@ def _run_parallel_report_dimensions(
         if item.batch is not None
         for candidate in item.batch.claims
     ]
-    audits_by_id: dict[str, ClaimAuditRecord] = {}
+    job_keys = [
+        (dimension.id, candidate.external_id) for dimension, candidate in claim_jobs
+    ]
+    if len(job_keys) != len(set(job_keys)) or len(
+        [candidate.external_id for _, candidate in claim_jobs]
+    ) != len({candidate.external_id for _, candidate in claim_jobs}):
+        raise RuntimeError("parallel report Claim identifiers are not unique")
+    audits_by_key: dict[tuple[str, str], ClaimAuditRecord] = {}
     if claim_jobs:
         with ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="report-audit") as pool:
             futures = {
@@ -1933,16 +2749,42 @@ def _run_parallel_report_dimensions(
                     provider=provider,
                     policy_decision=policy_decision,
                     progress_callback=progress_callback,
-                ): candidate.external_id
+                ): (dimension, candidate)
                 for dimension, candidate in claim_jobs
             }
             for future in as_completed(futures):
-                audit = future.result()
-                external_id = (
+                dimension, candidate = futures[future]
+                try:
+                    audit = future.result()
+                except Exception as error:
+                    progress_callback(
+                        "claim_audit_failed",
+                        {
+                            "dimension_id": dimension.id,
+                            "claim_id": candidate.external_id,
+                            "error_code": type(error).__name__,
+                            "message": str(error)[:1000],
+                        },
+                    )
+                    audit = ClaimAuditRecord(
+                        dimension_id=dimension.id,
+                        original_candidate=candidate.model_dump(mode="json"),
+                        grounding_validation={
+                            "gate_status": "repair",
+                            "failure_reasons": [
+                                f"claim_audit_runtime_failure:{type(error).__name__}"
+                            ],
+                        },
+                        outcome="repair_exhausted",
+                    )
+                external_id = str((
                     audit.final_candidate or audit.original_candidate
-                ).get("external_id", futures[future])
-                audits_by_id[str(external_id)] = audit
-    audits = [audits_by_id[candidate.external_id] for _, candidate in claim_jobs]
+                ).get("external_id", candidate.external_id))
+                audits_by_key[(audit.dimension_id, external_id)] = audit
+    audits = [
+        audits_by_key[(dimension.id, candidate.external_id)]
+        for dimension, candidate in claim_jobs
+    ]
     for dimension in plan.dimensions:
         dimension_audits = [item for item in audits if item.dimension_id == dimension.id]
         progress_callback(
@@ -1956,7 +2798,7 @@ def _run_parallel_report_dimensions(
     return audits, gaps
 
 
-def run_report_closure(
+def _run_report_closure_impl(
     *,
     spec: ResearchRunSpec,
     plan: ResearchPlan,
@@ -1967,6 +2809,7 @@ def run_report_closure(
     task_id: UUID,
     provider: LLMProvider,
     parent_artifact_id: UUID,
+    analysis_context: dict[str, Any] | None = None,
     progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> ReportClosureResult:
     """Run the bounded report loop without silently promoting or dropping failed Claims."""
@@ -2030,6 +2873,9 @@ def run_report_closure(
         blocks_by_url=blocks_by_url,
         store=store,
         task_id=task_id,
+        provider=provider,
+        policy_decision=policy_decision,
+        progress_callback=progress_callback,
     )
     source_quality_id, _, _ = store.save_json(
         task_id=task_id,
@@ -2064,6 +2910,7 @@ def run_report_closure(
             ]
             for dimension_id, blocks in packets.items()
         },
+        "analysis_context": analysis_context or {},
     }
     evidence_packet_id, _, _ = store.save_json(
         task_id=task_id,
@@ -2098,6 +2945,7 @@ def run_report_closure(
             provider=provider,
             policy_decision=policy_decision,
             evidence_packet_id=evidence_packet_id,
+            analysis_context=analysis_context,
             progress_callback=emit_progress,
         )
         dimensions_to_process = []
@@ -2132,6 +2980,7 @@ def run_report_closure(
                 dimension=dimension,
                 blocks=dimension_blocks,
                 external_id_start=next_external_id,
+                analysis_context=analysis_context,
                 validation_feedback=validation_feedback,
             )
             response, _, _ = _model_call(
@@ -2449,6 +3298,11 @@ def run_report_closure(
                 ),
             },
         )
+    _apply_deterministic_publication_guards(
+        audits=audits,
+        plan=plan,
+        coverage=coverage,
+    )
     claim_audit_id, _, _ = store.save_json(
         task_id=task_id,
         artifact_kind="research_claim_audit",
@@ -2627,6 +3481,118 @@ def run_report_closure(
         closure_artifact_id=closure_id,
         final_report=report,
     )
+
+
+def run_report_closure(
+    *,
+    spec: ResearchRunSpec,
+    plan: ResearchPlan,
+    evidence_sources: list[EvidenceSource],
+    coverage: list[DimensionCoverage],
+    stop_decision: StopDecision,
+    store: Any,
+    task_id: UUID,
+    provider: LLMProvider,
+    parent_artifact_id: UUID,
+    analysis_context: dict[str, Any] | None = None,
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
+) -> ReportClosureResult:
+    """Run report closure with a lifecycle heartbeat and terminal failure event.
+
+    Progress events make a disconnected UI resumable from TaskStore.  They do
+    not claim process-level checkpoint recovery; a process crash still requires
+    an explicit retry of report closure.
+    """
+
+    synchronized_store = (
+        store
+        if isinstance(store, _SynchronizedStore)
+        else _SynchronizedStore(store)
+    )
+    report_run_id = uuid4()
+    lifecycle_started = time.monotonic()
+    heartbeat_stop = threading.Event()
+    state_lock = threading.Lock()
+    state = {"last_phase": "report_initializing", "last_sequence": 0}
+
+    def safe_external_callback(phase: str, payload: dict[str, Any]) -> None:
+        with state_lock:
+            state["last_phase"] = phase
+            if isinstance(payload.get("sequence"), int):
+                state["last_sequence"] = payload["sequence"]
+        if progress_callback is not None:
+            try:
+                progress_callback(phase, payload)
+            except Exception:
+                pass
+
+    def lifecycle_heartbeat() -> None:
+        while not heartbeat_stop.wait(spec.report_progress_heartbeat_seconds):
+            with state_lock:
+                last_phase = str(state["last_phase"])
+                last_sequence = int(state["last_sequence"])
+            payload = {
+                "phase": "report_heartbeat",
+                "report_run_id": str(report_run_id),
+                "report_elapsed_seconds": round(
+                    time.monotonic() - lifecycle_started, 3
+                ),
+                "last_phase": last_phase,
+                "last_sequence": last_sequence,
+            }
+            try:
+                synchronized_store.append_event(
+                    task_id,
+                    "research.report.progress",
+                    "research-controller",
+                    payload,
+                )
+            except Exception:
+                pass
+            safe_external_callback("report_heartbeat", payload)
+
+    heartbeat_thread = threading.Thread(
+        target=lifecycle_heartbeat,
+        name=f"report-lifecycle-heartbeat-{str(task_id)[:8]}",
+        daemon=True,
+    )
+    heartbeat_thread.start()
+    try:
+        return _run_report_closure_impl(
+            spec=spec,
+            plan=plan,
+            evidence_sources=evidence_sources,
+            coverage=coverage,
+            stop_decision=stop_decision,
+            store=synchronized_store,
+            task_id=task_id,
+            provider=provider,
+            parent_artifact_id=parent_artifact_id,
+            analysis_context=analysis_context,
+            progress_callback=safe_external_callback,
+        )
+    except Exception as error:
+        payload = {
+            "phase": "report_failed",
+            "report_run_id": str(report_run_id),
+            "report_elapsed_seconds": round(time.monotonic() - lifecycle_started, 3),
+            "error_code": type(error).__name__,
+            "message": str(error)[:1000],
+        }
+        try:
+            synchronized_store.append_event(
+                task_id,
+                "research.report.progress",
+                "research-controller",
+                payload,
+            )
+        except Exception:
+            pass
+        safe_external_callback("report_failed", payload)
+        raise
+    finally:
+        heartbeat_stop.set()
+        heartbeat_thread.join(timeout=1)
 
 
 def _retry_parser() -> argparse.ArgumentParser:

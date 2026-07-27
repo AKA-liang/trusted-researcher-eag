@@ -5,7 +5,10 @@ CREATE TABLE research_task (
     title text NOT NULL,
     task_type text NOT NULL,
     status text NOT NULL DEFAULT 'created'
-        CHECK (status IN ('created', 'running', 'review', 'completed', 'failed', 'archived')),
+        CHECK (status IN (
+            'created', 'queued', 'intake', 'running', 'paused',
+            'review', 'completed', 'failed', 'archived'
+        )),
     sensitivity text NOT NULL DEFAULT 'public'
         CHECK (sensitivity IN ('public', 'internal', 'confidential', 'restricted')),
     created_by text NOT NULL,

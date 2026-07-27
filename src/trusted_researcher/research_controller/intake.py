@@ -266,6 +266,20 @@ def normalize_intake_payload(value: dict[str, Any]) -> tuple[dict[str, Any], lis
                 if converted is not options:
                     item["options"] = converted
                     repairs.append(f"ambiguities.{index}.options:string_to_list")
+                effective_options = item.get("options")
+                selected_default = item.get("selected_default")
+                if (
+                    isinstance(effective_options, list)
+                    and isinstance(selected_default, str)
+                    and selected_default.strip()
+                    and selected_default not in effective_options
+                ):
+                    # Keep the provider's disclosed default visible instead of
+                    # guessing which differently-worded option it meant.
+                    effective_options.append(selected_default)
+                    repairs.append(
+                        f"ambiguities.{index}.selected_default:added_to_options"
+                    )
             elif collection_name == "assumptions":
                 confirmation = item.get("requires_confirmation")
                 if isinstance(confirmation, str):

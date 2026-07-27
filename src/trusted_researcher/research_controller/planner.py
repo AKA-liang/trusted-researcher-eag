@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from copy import deepcopy
 from typing import Any, Protocol
 from uuid import UUID
@@ -13,7 +12,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from ..acquisition.contracts import SearchVertical, SourceIntent
 from ..governance import ModelAccessRequest, ModelDeployment, Sensitivity, decide_model_access
 from ..llm import LLMProvider, ModelProviderError
-from ..task_store import TaskStore
 from .contracts import PlannedQuery, QueryIntent, ResearchDimension, ResearchPlan, ResearchRunSpec
 from .temporal import (
     derive_temporal_requirement,
@@ -34,6 +32,11 @@ facts, boundaries, counterexamples, and time/version changes relevant to the que
 Preserve every named event, exact quantity, ordinal milestone, and date from the question. A newer
 event must not replace the requested event: plan both an exact-target search and a latest-update
 search so the final evidence can show their chronological relationship.
+Research is global. Use the source jurisdiction's native language for primary-source searches and
+English or the user's target language for independent coverage when useful. Preserve native entity,
+product, regulator, exchange, and document names instead of inventing transliterations. Set an IETF
+language tag on every query. A dimension may contain more than one query with the same intent when
+that is necessary for distinct source languages or source roles.
 """
 
 
@@ -86,6 +89,12 @@ class DraftQuery(BaseModel):
 
     intent: QueryIntent
     text: str = Field(min_length=3, max_length=400)
+    language: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=35,
+        pattern=r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+    )
     source_intent: str = Field(default="general")
     include_domains: list[str] = Field(default_factory=list)
     exclude_domains: list[str] = Field(default_factory=list)
@@ -156,9 +165,13 @@ def build_user_prompt(spec: ResearchRunSpec, validation_feedback: str | None = N
 Return exactly one object with a dimensions array containing {spec.minimum_dimensions} to
 {spec.maximum_dimensions} dimensions. Each dimension must contain exactly these fields: label,
 research_goal, keywords, required_source_roles, importance, queries. importance must be critical,
-high, or medium. Each query must contain exactly: intent, text, source_intent, include_domains,
+high, or medium. Each query must contain exactly: intent, text, language, source_intent, include_domains,
 exclude_domains. intent must be support, counterevidence, limitation, or change_history.
 source_intent must be official, filing, paper, news, community, counterevidence, or general.
+language must be an IETF language tag for the actual query text. For subjects outside the target
+language's jurisdiction, include native-language primary-source queries and English or target-
+language independent queries where they add coverage. Repeating an intent is allowed only when the
+source language or source role is materially different.
 Configured official/subject domains: {configured_domains}. Put a configured domain in
 include_domains only for the dimension and entity it can actually evidence. Regulatory and exchange
 domains belong on filing/status/market-data queries, issuer domains belong on that issuer's own
@@ -199,11 +212,7 @@ def materialize_plan(
             )
         dimension_id = f"D{dimension_index:02d}"
         queries: list[PlannedQuery] = []
-        seen_intents: set[QueryIntent] = set()
         for draft_query in draft_dimension.queries:
-            if draft_query.intent in seen_intents:
-                continue
-            seen_intents.add(draft_query.intent)
             query_text = draft_query.text
             temporal_role = "none"
             if dimension_index == 1 and temporal.active and draft_query.intent == QueryIntent.SUPPORT:
@@ -240,6 +249,7 @@ def materialize_plan(
                     dimension_id=dimension_id,
                     intent=draft_query.intent,
                     text=query_text[:400],
+                    language=draft_query.language or spec.language,
                     source_intent=draft_query.source_intent,
                     search_vertical=(
                         SearchVertical.IMAGES

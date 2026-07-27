@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from datetime import date
+import json
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -25,13 +26,18 @@ from trusted_researcher.research_controller.controller import (
     _await_with_progress_deadlines,
     _apply_document_navigation_policy,
     _build_temporal_audit,
+    _expand_hkex_connector_seeds,
+    _expand_bse_connector_seeds,
+    _expand_szse_connector_seeds,
     _inject_subject_seeds,
     _inject_market_data_seeds,
     _merge_navigation_leads,
     _navigation_lead_is_obligation,
     _provider_runtime_health,
     _runtime_unavailable_providers,
+    _select_opendart_filing_rows,
     _select_candidates,
+    _to_thread_with_stage_heartbeat,
 )
 from trusted_researcher.research_controller.contracts import (
     EvidenceSource,
@@ -488,6 +494,10 @@ class _FakeStore:
         self.saved.append(kwargs)
         return uuid4(), "object-key", "0" * 64
 
+    def save_artifact(self, **kwargs: Any) -> tuple[UUID, str, str]:
+        self.saved.append(kwargs)
+        return uuid4(), "object-key", "0" * 64
+
     def start_model_run(self, **_: Any) -> UUID:
         return uuid4()
 
@@ -496,6 +506,320 @@ class _FakeStore:
 
     def append_event(self, *_: Any, **__: Any) -> None:
         return None
+
+
+@pytest.mark.asyncio
+async def test_hkex_connector_expansion_persists_every_hop_and_injects_final_document() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        if request.url.path.endswith("/partial.do"):
+            return httpx.Response(
+                200,
+                text=(
+                    'callback({"more":"0","stockInfo":['
+                    '{"stockId":7609,"code":"00700","name":"TENCENT"}]});'
+                ),
+                headers={"content-type": "application/javascript"},
+                request=request,
+            )
+        assert request.url.path.endswith("/titleSearchServlet.do")
+        row = {
+            "NEWS_ID": "N1",
+            "DATE_TIME": "23/07/2026 09:00",
+            "STOCK_CODE": "00700",
+            "STOCK_NAME": "TENCENT",
+            "TITLE": "Annual Report 2025",
+            "LONG_TEXT": "Financial Statements",
+            "FILE_TYPE": "PDF",
+            "FILE_INFO": "10MB",
+            "FILE_LINK": "/listedco/listconews/sehk/2026/0723/report.pdf",
+            "DOD_WEB_PATH": "",
+        }
+        return httpx.Response(
+            200,
+            json={
+                "result": json.dumps([row]),
+                "hasNextRow": False,
+                "loadedRecord": 1,
+                "recordCnt": 1,
+            },
+            request=request,
+        )
+
+    spec = ResearchRunSpec(
+        question="核验港交所 HKEX 0700 的年报与最新公告",
+        subject_entities=["Tencent"],
+        as_of=date(2026, 7, 23),
+        minimum_dimensions=2,
+        maximum_dimensions=2,
+        maximum_queries=8,
+        enabled_search_providers=["exa"],
+    )
+    store = _FakeStore()
+    pool: dict[str, _PooledCandidate] = {}
+    candidates = {dimension.id: set() for dimension in _plan().dimensions}
+
+    async def resolver(_host: str, _port: int, _policy: Any) -> tuple[str, ...]:
+        return ("1.1.1.1",)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        added = await _expand_hkex_connector_seeds(
+            spec=spec,
+            plan=_plan(),
+            task_id=uuid4(),
+            store=store,  # type: ignore[arg-type]
+            client=client,
+            resolver=resolver,  # type: ignore[arg-type]
+            pool=pool,
+            candidate_urls_by_dimension=candidates,
+            actions=[],
+        )
+
+    assert added == 1
+    candidate = pool[
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0723/report.pdf"
+    ]
+    assert candidate.providers == {"official_hkex_connector"}
+    assert candidate.navigation_relations == {"official_exchange_disclosure"}
+    kinds = [item["artifact_kind"] for item in store.saved]
+    # One issuer lookup plus four bounded date windows; every response is
+    # persisted even though only the final filing URL enters the fetch pool.
+    assert kinds.count("official_connector_response") == 5
+    assert "official_connector_result" in kinds
+
+
+@pytest.mark.asyncio
+async def test_szse_connector_executes_get_post_detail_and_injects_both_pdf_chains() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        if request.url.path == "/api/ras/projectrends/query":
+            return httpx.Response(
+                200,
+                json={
+                    "pageIndex": 0,
+                    "pageSize": 100,
+                    "totalSize": 1,
+                    "totalPage": 1,
+                    "data": [{"prjid": 1003549, "cmpnm": "华润新能源"}],
+                },
+                request=request,
+            )
+        if request.url.path == "/api/ras/projectrends/details":
+            return httpx.Response(
+                200,
+                json={
+                    "data": {
+                        "prjid": 1003549,
+                        "cmpnm": "华润新能源",
+                        "cmpcode": "",
+                        "prjst": "注册生效",
+                        "updtdt": "2026-05-18",
+                        "disclosureMaterials": [
+                            {
+                                "dfid": 1,
+                                "dfnm": "招股说明书",
+                                "dfext": "pdf",
+                                "dfpth": "/UpFiles/prospectus.pdf",
+                                "ddtime": "2026-05-05",
+                            }
+                        ],
+                    }
+                },
+                request=request,
+            )
+        assert request.url.path == "/api/disc/announcement/annList"
+        assert request.method == "POST"
+        assert json.loads(request.content) == {
+            "pageSize": 50,
+            "pageNum": 1,
+            "stock": ["000001"],
+            "channelCode": ["listedNotice_disc"],
+        }
+        return httpx.Response(
+            200,
+            json={
+                "announceCount": 1,
+                "data": [
+                    {
+                        "annId": 2,
+                        "title": "平安银行年度报告",
+                        "publishTime": "2026-03-20",
+                        "attachPath": "/disc/annual.pdf",
+                        "attachFormat": "PDF",
+                        "secCode": ["000001"],
+                        "secName": ["平安银行"],
+                    }
+                ],
+            },
+            request=request,
+        )
+
+    spec = ResearchRunSpec(
+        question="核验深交所 IPO 项目和上市公告，证券代码 000001",
+        subject_entities=["华润"],
+        as_of=date(2026, 7, 23),
+        minimum_dimensions=2,
+        maximum_dimensions=2,
+        maximum_queries=8,
+        enabled_search_providers=["exa"],
+    )
+    store = _FakeStore()
+    pool: dict[str, _PooledCandidate] = {}
+    candidates = {dimension.id: set() for dimension in _plan().dimensions}
+
+    async def resolver(_host: str, _port: int, _policy: Any) -> tuple[str, ...]:
+        return ("1.1.1.1",)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        added = await _expand_szse_connector_seeds(
+            spec=spec,
+            plan=_plan(),
+            task_id=uuid4(),
+            store=store,  # type: ignore[arg-type]
+            client=client,
+            resolver=resolver,  # type: ignore[arg-type]
+            pool=pool,
+            candidate_urls_by_dimension=candidates,
+            actions=[],
+        )
+
+    assert added == 2
+    assert any(url.endswith("/UpFiles/prospectus.pdf") for url in pool)
+    assert any(url.endswith("/download/disc/annual.pdf") for url in pool)
+    assert all(
+        candidate.providers == {"official_szse_connector"}
+        for candidate in pool.values()
+    )
+    summaries = [
+        item
+        for item in store.saved
+        if item["artifact_kind"] == "official_connector_result"
+    ]
+    assert len(summaries) == 2
+    assert all(item["value"]["complete_result_set"] for item in summaries)
+
+
+@pytest.mark.asyncio
+async def test_bse_connector_executes_bootstrap_post_detail_and_injects_pdf() -> None:
+    def jsonp(value: Any) -> str:
+        return f"callback({json.dumps(value, ensure_ascii=False)});"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        if request.method == "GET":
+            return httpx.Response(
+                200,
+                text="<html><body>BSE public search</body></html>",
+                request=request,
+            )
+        assert request.method == "POST"
+        if request.url.path.endswith("/infoResult.do"):
+            return httpx.Response(
+                200,
+                text=jsonp(
+                    [
+                        {
+                            "listInfo": {
+                                "content": [{"id": 732}],
+                                "number": 0,
+                                "size": 20,
+                                "totalElements": 1,
+                                "totalPages": 1,
+                            }
+                        }
+                    ]
+                ),
+                request=request,
+            )
+        if request.url.path.endswith("/infoDetailResult.do"):
+            return httpx.Response(
+                200,
+                text=jsonp(
+                    [
+                        {
+                            "projectNews": {
+                                "id": 732,
+                                "companyName": "环能涡轮",
+                                "stockCode": "874798",
+                                "status": "P03",
+                            },
+                            "files": [
+                                {
+                                    "companyCd": "874798",
+                                    "companyName": "环能涡轮",
+                                    "disclosureCode": "prospectus",
+                                    "disclosureTitle": "招股说明书",
+                                    "publishDate": "2026-07-10",
+                                    "fileExt": "pdf",
+                                    "destFilePath": "/disclosure/prospectus.pdf",
+                                }
+                            ],
+                        }
+                    ]
+                ),
+                request=request,
+            )
+        assert request.url.path.endswith("/zoneInfoResult.do")
+        return httpx.Response(
+            200,
+            text=jsonp(
+                [
+                    {
+                        "listInfo": {
+                            "content": [],
+                            "number": 0,
+                            "size": 20,
+                            "totalElements": 0,
+                            "totalPages": 0,
+                        }
+                    }
+                ]
+            ),
+            request=request,
+        )
+
+    spec = ResearchRunSpec(
+        question="核验北交所 BSE IPO 项目状态和招股书",
+        subject_entities=["环能涡轮"],
+        as_of=date(2026, 7, 23),
+        minimum_dimensions=2,
+        maximum_dimensions=2,
+        maximum_queries=8,
+        enabled_search_providers=["exa"],
+    )
+    store = _FakeStore()
+    pool: dict[str, _PooledCandidate] = {}
+    candidates = {dimension.id: set() for dimension in _plan().dimensions}
+
+    async def resolver(_host: str, _port: int, _policy: Any) -> tuple[str, ...]:
+        return ("1.1.1.1",)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        added = await _expand_bse_connector_seeds(
+            spec=spec,
+            plan=_plan(),
+            task_id=uuid4(),
+            store=store,  # type: ignore[arg-type]
+            client=client,
+            resolver=resolver,  # type: ignore[arg-type]
+            browser_channel=None,
+            pool=pool,
+            candidate_urls_by_dimension=candidates,
+            actions=[],
+        )
+
+    assert added == 1
+    candidate = pool["https://www.bse.cn/disclosure/prospectus.pdf"]
+    assert candidate.providers == {"official_bse_connector"}
+    summary = next(
+        item
+        for item in store.saved
+        if item["artifact_kind"] == "official_connector_result"
+    )
+    assert summary["value"]["transport_modes"] == ["pinned_http"]
 
 
 def test_planner_persists_input_output_plan_and_model_completion() -> None:
@@ -1040,6 +1364,74 @@ def test_annual_report_document_year_uses_report_year_not_release_date() -> None
     assert leads[0].document_equivalence_key == "annual-report:ubtrobot.com:2025"
 
 
+def test_krx_disclosure_navigation_prioritizes_newest_acceptance_date() -> None:
+    body = """<html><head><meta charset="utf-8"></head><body><table>
+      <tr><td>2026-07-22</td><td>SK하이닉스</td><td>
+        <a href="#disc" onclick="openDisclsViewer('20260722000829','')">最新公告</a>
+      </td></tr>
+      <tr><td>2026-03-05</td><td>SK하이닉스</td><td>
+        <a href="#disc" onclick="openDisclsViewer('20260305001429','')">历史公告</a>
+      </td></tr>
+    </table></body></html>""".encode("utf-8")
+    _, leads = rank_navigation_links(
+        body=body,
+        content_type="text/html",
+        base_url=(
+            "https://kind.krx.co.kr/disclosureSimpleSearch.do?"
+            "method=mainDisclosureSearchResult&repIsuSrtCd=A000660"
+        ),
+        hop=1,
+        query_ids=["Q001"],
+        dimension_ids=["D01"],
+        intents=[QueryIntent.CHANGE_HISTORY],
+        topic_keywords=["000660"],
+        subject_domains=[],
+        temporal_requirement=derive_temporal_requirement("核验 KRX 最新公告"),
+        minimum_priority=60,
+        limit=10,
+    )
+    assert "acptNo=20260722000829" in leads[0].url
+    assert "2026-07-22" in leads[0].anchor_text
+    assert "krx_acceptance_date_recency" in leads[0].reasons
+
+
+def test_dart_official_report_sections_remain_followable_after_issuer_match() -> None:
+    body = """<html><body><script>
+      var node1 = {};
+      node1['text'] = "III. Financial statements";
+      node1['rcpNo'] = "20250319000665";
+      node1['dcmNo'] = "10428620";
+      node1['eleId'] = "17";
+      node1['offset'] = "258553";
+      node1['length'] = "3725726";
+      node1['dtd'] = "dart4.xsd";
+    </script></body></html>""".encode()
+    _, leads = rank_navigation_links(
+        body=body,
+        content_type="text/html; charset=utf-8",
+        base_url=(
+            "https://dart.fss.or.kr/dsaf001/main.do?"
+            "rcpNo=20250319000665"
+        ),
+        hop=2,
+        query_ids=["Q001"],
+        dimension_ids=["D01"],
+        intents=[QueryIntent.SUPPORT],
+        topic_keywords=["SK hynix", "annual report"],
+        subject_domains=["skhynix.com"],
+        document_identity_terms=["SK hynix annual report"],
+        temporal_requirement=derive_temporal_requirement(
+            "核验 SK hynix 年报原文"
+        ),
+        minimum_priority=60,
+        limit=10,
+    )
+    assert len(leads) == 1
+    assert leads[0].relation == "official_exchange_disclosure"
+    assert leads[0].recommended_route == "safe_http_then_browser"
+    assert "/report/viewer.do" in leads[0].url
+
+
 def test_official_financial_page_is_a_high_priority_document_hub() -> None:
     body = b"<html><body><a href='/en/financial'>Financial Reports</a></body></html>"
     _, leads = rank_navigation_links(
@@ -1443,6 +1835,46 @@ def test_interactive_browser_rules_require_explicit_owner_authorization() -> Non
                 ],
             }
         )
+
+
+def test_interactive_browser_rule_can_load_authorized_session_without_steps() -> None:
+    spec = ResearchRunSpec.model_validate(
+        {
+            **_spec().model_dump(mode="json"),
+            "owner_authorized": True,
+            "interactive_browser_rules": [
+                {
+                    "domain": "x.com",
+                    "storage_state_path": "browser-sessions/x.json",
+                }
+            ],
+        }
+    )
+    assert spec.interactive_browser_rules[0].steps == []
+
+
+def test_opendart_annual_report_obligation_replaces_a_lower_value_bounded_row() -> None:
+    rows = [
+        {
+            "rcept_no": f"2026072300000{index}",
+            "report_nm": f"Current disclosure {index}",
+        }
+        for index in range(1, 4)
+    ]
+    rows.append(
+        {
+            "rcept_no": "20260317000635",
+            "report_nm": "\uc0ac\uc5c5\ubcf4\uace0\uc11c (2025.12)",
+        }
+    )
+    selected, promoted = _select_opendart_filing_rows(
+        rows,
+        limit=3,
+        question="Investigate the latest SK hynix annual report and financials",
+    )
+    assert len(selected) == 3
+    assert selected[-1]["rcept_no"] == "20260317000635"
+    assert promoted == {"20260317000635"}
 
 
 def test_acquisition_wall_clock_budget_prevents_another_round() -> None:
@@ -1932,3 +2364,28 @@ def test_only_identified_conflicts_become_resolution_obligations() -> None:
     )
     conflict_gate = next(item for item in resolved.gates if item.id == "key_conflicts")
     assert conflict_gate.status.value == "passed"
+@pytest.mark.asyncio
+async def test_blocking_stage_emits_periodic_heartbeats(monkeypatch) -> None:
+    heartbeats: list[dict[str, Any]] = []
+
+    def record_heartbeat(_task_id: UUID, **payload: Any) -> None:
+        heartbeats.append(payload)
+
+    def slow_value(*, value: str) -> str:
+        import time
+
+        time.sleep(0.04)
+        return value
+
+    monkeypatch.setattr(controller_module, "_append_stage_heartbeat", record_heartbeat)
+    result = await _to_thread_with_stage_heartbeat(
+        slow_value,
+        heartbeat_task_id=uuid4(),
+        stage="plan",
+        heartbeat_seconds=0.01,
+        value="done",
+    )
+
+    assert result == "done"
+    assert heartbeats
+    assert heartbeats[0]["stage"] == "plan"

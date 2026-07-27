@@ -324,7 +324,12 @@ async def _run_pilot_with_resources(
                         parsed = (
                             parse_html_blocks(page.body, source_id=page.final_url, artifact_id=raw_id)
                             if "html" in page.content_type
-                            else parse_text_blocks(page.body, source_id=page.final_url, artifact_id=raw_id)
+                            else parse_text_blocks(
+                                page.body,
+                                source_id=page.final_url,
+                                artifact_id=raw_id,
+                                content_type=page.content_type,
+                            )
                         )
                         blocks = [
                             {**block.model_dump(mode="json"), "source_url": page.final_url}

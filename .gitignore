@@ -1,5 +1,6 @@
 # Local secrets. Never commit these files.
 .env
+browser-sessions/
 .env.*
 !.env.example
 

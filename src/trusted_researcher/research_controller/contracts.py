@@ -33,6 +33,8 @@ class ActionType(StrEnum):
     VALIDATE_CLAIMS = "validate_claims"
     REPAIR_CLAIMS = "repair_claims"
     REVIEW_COUNTEREVIDENCE = "review_counterevidence"
+    MATERIALIZE_TASK_DATABASE = "materialize_task_database"
+    ANALYZE_TASK_DATA = "analyze_task_data"
     PUBLISH_REPORT = "publish_report"
     STOP = "stop"
 
@@ -105,7 +107,7 @@ class InteractiveBrowserRule(BaseModel):
     domain: str = Field(min_length=1, max_length=253)
     url_pattern: str = Field(default=".*", min_length=1, max_length=500)
     storage_state_path: str | None = Field(default=None, max_length=1000)
-    steps: list[BrowserInteractionStep] = Field(min_length=1, max_length=10)
+    steps: list[BrowserInteractionStep] = Field(default_factory=list, max_length=10)
 
     @field_validator("domain")
     @classmethod
@@ -117,6 +119,14 @@ class InteractiveBrowserRule(BaseModel):
     def valid_url_pattern(cls, value: str) -> str:
         re.compile(value)
         return value
+
+    @model_validator(mode="after")
+    def require_session_or_steps(self) -> "InteractiveBrowserRule":
+        if not self.storage_state_path and not self.steps:
+            raise ValueError(
+                "interactive browser rule requires storage_state_path or at least one step"
+            )
+        return self
 
 
 class ResearchRunSpec(BaseModel):
@@ -253,6 +263,12 @@ class PlannedQuery(BaseModel):
     dimension_id: str = Field(pattern=r"^D\d{2}$")
     intent: QueryIntent
     text: str = Field(min_length=3, max_length=400)
+    language: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=35,
+        pattern=r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+    )
     source_intent: SourceIntent = SourceIntent.GENERAL
     search_vertical: SearchVertical = SearchVertical.WEB
     include_domains: list[str] = Field(default_factory=list)
@@ -407,6 +423,7 @@ class EvidenceSource(BaseModel):
     document_year: int | None = Field(default=None, ge=1900, le=2200)
     document_identity_label: str | None = None
     media_metadata: dict[str, Any] = Field(default_factory=dict)
+    language_metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class NavigationLead(BaseModel):
@@ -629,6 +646,15 @@ class ResearchRunReport(BaseModel):
     report_closure_artifact_id: UUID | None = None
     final_report_json_artifact_id: UUID | None = None
     final_report_markdown_artifact_id: UUID | None = None
+    knowledge_wiki_artifact_id: UUID | None = None
+    knowledge_wiki_markdown_artifact_id: UUID | None = None
+    knowledge_wiki_index_artifact_id: UUID | None = None
+    task_data_catalog_artifact_id: UUID | None = None
+    task_analysis_plan_artifact_id: UUID | None = None
+    task_analysis_result_artifact_ids: list[UUID] = Field(default_factory=list)
+    task_analysis_status: Literal[
+        "not_run", "completed", "completed_with_gaps", "failed"
+    ] = "not_run"
     accepted_claim_count: int = Field(default=0, ge=0)
     rejected_claim_count: int = Field(default=0, ge=0)
     navigation_leads: list[NavigationLead] = Field(default_factory=list)

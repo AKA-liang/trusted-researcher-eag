@@ -112,18 +112,40 @@ def _fingerprint(document: SourceDocument) -> ContentFingerprint | None:
     )
 
 
-def build_source_graph(documents: list[SourceDocument]) -> SourceGraph:
+def build_source_graph(
+    documents: list[SourceDocument],
+    *,
+    additional_relations: list[SourceRelationPlan] | None = None,
+) -> SourceGraph:
     by_id = {document.id: document for document in documents}
     independence = _UnionFind(list(by_id))
     content = _UnionFind(list(by_id))
     relations: list[SourceRelationPlan] = []
     relation_keys: set[tuple[UUID, UUID, str]] = set()
+    translated_source_ids: set[UUID] = set()
 
     def add_relation(relation: SourceRelationPlan) -> None:
         key = (relation.from_source_id, relation.to_source_id, relation.relation_type)
         if key not in relation_keys:
             relations.append(relation)
             relation_keys.add(key)
+
+    for relation in additional_relations or []:
+        if (
+            relation.from_source_id not in by_id
+            or relation.to_source_id not in by_id
+        ):
+            continue
+        add_relation(relation)
+        if (
+            relation.relation_type == "translation_duplicate"
+            and relation.review_status == "confirmed"
+        ):
+            content.union(relation.from_source_id, relation.to_source_id)
+            independence.union(relation.from_source_id, relation.to_source_id)
+            translated_source_ids.update(
+                {relation.from_source_id, relation.to_source_id}
+            )
 
     by_domain: dict[str, list[SourceDocument]] = defaultdict(list)
     for document in documents:
@@ -248,11 +270,23 @@ def build_source_graph(documents: list[SourceDocument]) -> SourceGraph:
         exact = len({member.normalized_text_sha256 for member in members}) == 1
         clusters.append(
             SourceClusterPlan(
-                kind="exact_content" if exact else "near_duplicate",
+                kind=(
+                    "translated_duplicate"
+                    if any(member.id in translated_source_ids for member in members)
+                    else "exact_content"
+                    if exact
+                    else "near_duplicate"
+                ),
                 key=_stable_key("content", members),
                 representative_source_id=representative.id,
                 member_source_ids=sorted((member.id for member in members), key=str),
-                reasons=["normalized_content_hash_equal" if exact else "near_duplicate_graph_component"],
+                reasons=[
+                    "cross_language_semantic_identity_confirmed"
+                    if any(member.id in translated_source_ids for member in members)
+                    else "normalized_content_hash_equal"
+                    if exact
+                    else "near_duplicate_graph_component"
+                ],
             )
         )
 

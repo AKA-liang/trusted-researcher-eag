@@ -6,8 +6,8 @@ import asyncio
 import hashlib
 import re
 from dataclasses import dataclass
-from typing import Callable
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from typing import Callable, Literal
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import httpx
 
@@ -143,6 +143,7 @@ class SafeHTTPFetcher:
         max_request_seconds: float = 30.0,
         resolver: HostResolver = resolve_and_validate_host,
         progress_callback: Callable[[str, dict[str, object]], None] | None = None,
+        sensitive_query_parameters: set[str] | None = None,
     ) -> None:
         self.client = client
         self.allowed_domains = {domain.lower().rstrip(".") for domain in allowed_domains}
@@ -154,11 +155,41 @@ class SafeHTTPFetcher:
         self.max_request_seconds = max_request_seconds
         self.resolver = resolver
         self.progress_callback = progress_callback
+        self.sensitive_query_parameters = {
+            item.casefold() for item in (sensitive_query_parameters or set())
+        }
         self._robots: dict[str, RobotsCheck] = {}
         self.request_trace: list[dict[str, object]] = []
 
+    def _display_url(self, url: str) -> str:
+        """Return an audit-safe URL while the transport retains the real query.
+
+        Some read-only official APIs accept credentials only as query
+        parameters.  Those values must reach the remote endpoint, but they
+        must never enter progress events, request traces, or persisted page
+        metadata.
+        """
+
+        if not self.sensitive_query_parameters:
+            return url
+        parts = urlsplit(url)
+        query = urlencode(
+            [
+                (
+                    key,
+                    "<redacted>"
+                    if key.casefold() in self.sensitive_query_parameters
+                    else value,
+                )
+                for key, value in parse_qsl(parts.query, keep_blank_values=True)
+            ]
+        )
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
+
     def _progress(self, phase: str, **detail: object) -> None:
         if self.progress_callback is not None:
+            if isinstance(detail.get("url"), str):
+                detail["url"] = self._display_url(str(detail["url"]))
             self.progress_callback(phase, detail)
 
     async def _validate(self, url: str) -> None:
@@ -178,13 +209,22 @@ class SafeHTTPFetcher:
         limit: int,
         *,
         user_agent: str,
+        method: Literal["GET", "POST"] = "GET",
         request_headers: dict[str, str] | None = None,
+        request_body: bytes | None = None,
     ) -> tuple[httpx.Response, bytes]:
         await self._validate(url)
+        if method == "GET" and request_body is not None:
+            raise ValueError("GET requests cannot include a request body")
+        if request_body is not None and len(request_body) > 1_000_000:
+            raise FetchFailure(
+                "request_body_too_large",
+                "bounded read-only connector request exceeds 1000000 bytes",
+            )
         chunks: list[bytes] = []
         total = 0
         response: httpx.Response | None = None
-        self._progress("http_request_started", url=url, byte_count=0)
+        self._progress("http_request_started", url=url, method=method, byte_count=0)
         try:
             async with asyncio.timeout(self.max_request_seconds):
                 headers = {
@@ -192,12 +232,25 @@ class SafeHTTPFetcher:
                     "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
                 }
                 for key, value in (request_headers or {}).items():
-                    if key.casefold() in {"cookie", "referer", "accept"} and value:
+                    if key.casefold() in {
+                        "cookie",
+                        "referer",
+                        "accept",
+                        "content-type",
+                        "x-request-type",
+                        "x-requested-with",
+                    } and value:
                         headers[key] = value
+                    elif (
+                        key.casefold() == "connection"
+                        and value.casefold() == "close"
+                    ):
+                        headers[key] = "close"
                 async with self.client.stream(
-                    "GET",
+                    method,
                     url,
                     headers=headers,
+                    content=request_body,
                     follow_redirects=False,
                 ) as response:
                     self._progress(
@@ -248,13 +301,24 @@ class SafeHTTPFetcher:
             raise httpx.ReadTimeout(
                 f"request exceeded bounded total time of {self.max_request_seconds:g} seconds"
             ) from error
+        except httpx.TransportError as error:
+            setattr(error, "_trusted_researcher_partial_bytes", total)
+            self._progress(
+                "http_request_transport_error",
+                url=url,
+                byte_count=total,
+                error_type=type(error).__name__,
+            )
+            raise
 
     async def _request_bytes_with_retries(
         self,
         url: str,
         limit: int,
         *,
+        method: Literal["GET", "POST"] = "GET",
         request_headers: dict[str, str] | None = None,
+        request_body: bytes | None = None,
     ) -> tuple[httpx.Response, bytes]:
         last_error: httpx.TransportError | None = None
         for attempt in range(self.max_transient_retries + 1):
@@ -265,16 +329,26 @@ class SafeHTTPFetcher:
                     url,
                     limit,
                     user_agent=user_agent,
+                    method=method,
                     request_headers=request_headers,
+                    request_body=request_body,
                 )
             except httpx.TransportError as error:
                 self.request_trace.append(
                     {
-                        "url": url,
+                        "url": self._display_url(url),
+                        "method": method,
                         "attempt": attempt + 1,
                         "user_agent_profile": profile,
                         "result": "transport_error",
                         "error_type": type(error).__name__,
+                        "partial_byte_count": int(
+                            getattr(
+                                error,
+                                "_trusted_researcher_partial_bytes",
+                                0,
+                            )
+                        ),
                     }
                 )
                 last_error = error
@@ -283,7 +357,8 @@ class SafeHTTPFetcher:
             else:
                 self.request_trace.append(
                     {
-                        "url": url,
+                        "url": self._display_url(url),
+                        "method": method,
                         "attempt": attempt + 1,
                         "user_agent_profile": profile,
                         "result": "response",
@@ -315,11 +390,15 @@ class SafeHTTPFetcher:
             record = RobotsCheck(origin, "deny_unavailable", None, diagnostic.encode("utf-8"))
             self._robots[cache_key] = record
             return record
-        if response.status_code in {401, 403} or response.status_code >= 500:
-            decision = "deny_http_status"
+        if response.status_code == 429 or response.status_code >= 500:
+            decision = "deny_unreachable"
         elif 200 <= response.status_code < 300:
             decision = "allow" if robots_can_fetch(body, USER_AGENT, url) else "deny"
         else:
+            # RFC 9309 section 2.3.1.3 defines HTTP 4xx responses as an
+            # unavailable robots.txt resource. Crawlers MAY access the server
+            # in this case. A 429 remains a temporary reachability/rate-limit
+            # failure above and is not converted into permission.
             decision = "allow_missing"
         record = RobotsCheck(origin, decision, response.status_code, body)
         self._robots[cache_key] = record
@@ -328,6 +407,29 @@ class SafeHTTPFetcher:
     async def fetch(
         self, url: str, *, request_headers: dict[str, str] | None = None
     ) -> FetchedPage:
+        return await self.fetch_request(
+            url,
+            method="GET",
+            request_headers=request_headers,
+        )
+
+    async def fetch_request(
+        self,
+        url: str,
+        *,
+        method: Literal["GET", "POST"],
+        request_headers: dict[str, str] | None = None,
+        request_body: bytes | None = None,
+    ) -> FetchedPage:
+        """Fetch a guarded GET or an explicitly bounded, read-only POST.
+
+        Exchange disclosure sites commonly implement searches as POST even
+        though they do not mutate server state.  This method keeps the same
+        allowlist, DNS/IP validation, robots, redirect, byte, retry, and time
+        boundaries as ``fetch`` while allowing connector-owned form/JSON
+        payloads. Request bodies are never added to ``request_trace``.
+        """
+
         requested = normalize_url(url)
         robots = await self.check_robots(requested)
         if not robots.decision.startswith("allow"):
@@ -336,6 +438,8 @@ class SafeHTTPFetcher:
             raise FetchFailure("robots_denied", f"robots decision: {robots.decision}{suffix}")
 
         current = requested
+        current_method = method
+        current_body = request_body
         redirects: list[str] = []
         for _ in range(self.max_redirects + 1):
             current_headers = (
@@ -345,7 +449,11 @@ class SafeHTTPFetcher:
                 else None
             )
             response, body = await self._request_bytes_with_retries(
-                current, self.max_bytes, request_headers=current_headers
+                current,
+                self.max_bytes,
+                method=current_method,
+                request_headers=current_headers,
+                request_body=current_body,
             )
             if response.status_code in {301, 302, 303, 307, 308}:
                 location = response.headers.get("location")
@@ -359,14 +467,17 @@ class SafeHTTPFetcher:
                 robots = target_robots
                 redirects.append(target)
                 current = target
+                if response.status_code in {301, 302, 303}:
+                    current_method = "GET"
+                    current_body = None
                 continue
             if response.status_code >= 400:
                 raise FetchFailure("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
             content_type = response.headers.get("content-type", "application/octet-stream").split(";", 1)[0].lower()
             return FetchedPage(
-                requested_url=requested,
-                final_url=normalize_url(str(response.url)),
-                redirect_chain=tuple(redirects),
+                requested_url=self._display_url(requested),
+                final_url=self._display_url(normalize_url(str(response.url))),
+                redirect_chain=tuple(self._display_url(item) for item in redirects),
                 status_code=response.status_code,
                 content_type=content_type,
                 body=body,

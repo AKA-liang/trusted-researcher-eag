@@ -31,6 +31,70 @@ def artifact_object_key(task_id: UUID, artifact_id: UUID, filename: str) -> str:
     return f"tasks/{task_id}/artifacts/{artifact_id}/{safe_name}"
 
 
+def _prepare_dataset_records(
+    records: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int]:
+    """Return collision-safe records without dropping or overwriting input rows.
+
+    Upstream block identifiers are only unique within their source document, so
+    a task-wide dataset can legitimately contain the same ``record_key`` more
+    than once.  PostgreSQL requires keys to be unique within one dataset.  Keep
+    the first occurrence unchanged and deterministically disambiguate later
+    occurrences, while recording the original key in provenance for replay.
+    """
+
+    base_keys = [
+        str(item.get("record_key") or f"row-{index + 1:08d}")
+        for index, item in enumerate(records)
+    ]
+    reserved_keys = set(base_keys)
+    assigned_keys: set[str] = set()
+    occurrences: dict[str, int] = {}
+    prepared: list[dict[str, Any]] = []
+    collision_count = 0
+
+    for index, (item, base_key) in enumerate(zip(records, base_keys, strict=True)):
+        ordinal = occurrences.get(base_key, 0) + 1
+        occurrences[base_key] = ordinal
+        record_key = base_key
+        if record_key in assigned_keys:
+            collision_count += 1
+            suffix = 0
+            while True:
+                suffix += 1
+                discriminator = (
+                    f"#duplicate-{ordinal:08d}"
+                    if suffix == 1
+                    else f"#duplicate-{ordinal:08d}-{suffix}"
+                )
+                candidate = f"{base_key}{discriminator}"
+                if candidate not in reserved_keys and candidate not in assigned_keys:
+                    record_key = candidate
+                    break
+
+        assigned_keys.add(record_key)
+        prepared_item = dict(item)
+        # Normalize bare records into the same envelope without changing their
+        # queryable JSON value when storage metadata is added below.
+        prepared_item["record"] = item.get("record", item)
+        prepared_item["record_key"] = record_key
+        if record_key != base_key:
+            provenance = dict(item.get("provenance") or {})
+            provenance["record_key_collision"] = {
+                "original_record_key": base_key,
+                "occurrence": ordinal,
+                "input_position": index,
+                "strategy": "deterministic_suffix",
+            }
+            prepared_item["provenance"] = provenance
+            quality = dict(item.get("quality") or {})
+            quality["record_key_disambiguated"] = True
+            prepared_item["quality"] = quality
+        prepared.append(prepared_item)
+
+    return prepared, collision_count
+
+
 class TaskStore:
     def __init__(self) -> None:
         self.bucket = os.environ.get("MINIO_BUCKET", "research-artifacts")
@@ -148,6 +212,119 @@ class TaskStore:
             "created_by": row[4],
             "policy": row[5],
             "created_at": row[6],
+        }
+
+    def list_task_contexts(self, *, limit: int = 20) -> list[dict[str, Any]]:
+        """Return recent task metadata without exposing artifacts or raw evidence."""
+
+        with self.database.cursor() as cursor:
+            rows = cursor.execute(
+                """
+                SELECT
+                    task.id,
+                    task.title,
+                    task.task_type,
+                    task.status,
+                    task.sensitivity,
+                    task.created_by,
+                    task.policy,
+                    task.created_at,
+                    task.completed_at,
+                    EXISTS (
+                        SELECT 1
+                        FROM artifact
+                        WHERE artifact.task_id = task.id
+                          AND artifact.artifact_kind = 'research_scope_card'
+                    ) AS has_scope_card,
+                    EXISTS (
+                        SELECT 1
+                        FROM artifact
+                        WHERE artifact.task_id = task.id
+                          AND artifact.artifact_kind = 'research_controller_report'
+                    ) AS has_report
+                FROM research_task AS task
+                ORDER BY created_at DESC
+                LIMIT %s
+                """,
+                (max(1, min(limit, 100)),),
+            ).fetchall()
+        return [
+            {
+                "task_id": row[0],
+                "title": row[1],
+                "task_type": row[2],
+                "status": row[3],
+                "sensitivity": row[4],
+                "created_by": row[5],
+                "policy": row[6] or {},
+                "created_at": row[7],
+                "completed_at": row[8],
+                "has_scope_card": bool(row[9]),
+                "has_report": bool(row[10]),
+            }
+            for row in rows
+        ]
+
+    def list_recoverable_intakes(self, *, limit: int = 100) -> list[dict[str, Any]]:
+        """Return persisted intake jobs that have no scope card yet."""
+
+        with self.database.cursor() as cursor:
+            rows = cursor.execute(
+                """
+                SELECT task.id, task.title, task.status, task.sensitivity,
+                       task.created_by, task.policy
+                FROM research_task AS task
+                WHERE task.task_type = 'question_driven_research'
+                  AND task.status IN ('created', 'intake')
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM artifact
+                      WHERE artifact.task_id = task.id
+                        AND artifact.artifact_kind = 'research_scope_card'
+                  )
+                ORDER BY task.created_at
+                LIMIT %s
+                """,
+                (max(1, min(limit, 1000)),),
+            ).fetchall()
+        return [
+            {
+                "task_id": row[0],
+                "title": row[1],
+                "status": row[2],
+                "sensitivity": row[3],
+                "created_by": row[4],
+                "policy": row[5] or {},
+            }
+            for row in rows
+        ]
+
+    def latest_task_failure(self, task_id: UUID) -> dict[str, Any] | None:
+        """Return the latest structured failure without exposing source content."""
+
+        with self.database.cursor() as cursor:
+            row = cursor.execute(
+                """
+                SELECT event_type, payload, created_at
+                FROM task_event
+                WHERE task_id = %s
+                  AND (
+                      event_type LIKE '%%.failed'
+                      OR event_type LIKE '%%_failed'
+                  )
+                ORDER BY id DESC
+                LIMIT 1
+                """,
+                (task_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        payload = row[1] or {}
+        return {
+            "event_type": row[0],
+            "error_code": payload.get("error_code"),
+            "error_message": payload.get("error_message"),
+            "created_at": row[2].isoformat(),
         }
 
     def add_task_member(
@@ -592,6 +769,446 @@ class TaskStore:
             "incomplete_model_trace_count": incomplete_model_trace,
             "incomplete_model_operation_trace_count": incomplete_model_operation_trace,
         }
+
+    def list_artifact_catalog(self, task_id: UUID) -> list[dict[str, Any]]:
+        """Return task-local metadata only; artifact bytes remain in immutable storage."""
+
+        with self.database.cursor() as cursor:
+            rows = cursor.execute(
+                """
+                SELECT id, artifact_kind, object_key, sha256, content_type,
+                       byte_length, source_url, parent_artifact_id, created_at
+                FROM artifact
+                WHERE task_id = %s
+                ORDER BY created_at, id
+                """,
+                (task_id,),
+            ).fetchall()
+        return [
+            {
+                "artifact_id": str(row[0]),
+                "artifact_kind": row[1],
+                "object_key": row[2],
+                "sha256": row[3],
+                "content_type": row[4],
+                "byte_length": row[5],
+                "source_url": row[6],
+                "parent_artifact_id": str(row[7]) if row[7] else None,
+                "created_at": row[8].isoformat(),
+            }
+            for row in rows
+        ]
+
+    def register_task_dataset(
+        self,
+        *,
+        task_id: UUID,
+        logical_name: str,
+        dataset_kind: str,
+        schema_definition: dict[str, Any],
+        records: list[dict[str, Any]],
+        source_artifact_ids: list[UUID],
+        data_artifact_id: UUID,
+        content_sha256: str,
+        quality_summary: dict[str, Any],
+        status: str = "ready",
+        version: int = 1,
+    ) -> tuple[UUID, int]:
+        """Register one immutable dataset version and its queryable JSONB records.
+
+        Identical materializations reuse the latest version.  Changed content
+        always creates a new version and retains the previous records. Repeated
+        upstream record keys are losslessly and deterministically disambiguated.
+        """
+
+        prepared_records, collision_count = _prepare_dataset_records(records)
+        persisted_quality_summary = dict(quality_summary)
+        persisted_quality_summary["record_key_collision_count"] = collision_count
+        persisted_quality_summary["stored_unique_record_key_count"] = len(
+            prepared_records
+        )
+        with self.database.transaction():
+            with self.database.cursor() as cursor:
+                # Serialize first materialization too. ``FOR UPDATE`` on the
+                # latest dataset cannot lock a row that does not exist yet.
+                cursor.execute(
+                    "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                    (f"{task_id}:{logical_name}",),
+                )
+                latest = cursor.execute(
+                    """
+                    SELECT id, version, content_sha256
+                    FROM task_dataset
+                    WHERE task_id = %s AND logical_name = %s
+                    ORDER BY version DESC
+                    LIMIT 1
+                    FOR UPDATE
+                    """,
+                    (task_id, logical_name),
+                ).fetchone()
+                if latest is not None and latest[2] == content_sha256:
+                    return latest[0], latest[1]
+                actual_version = max(
+                    version,
+                    (latest[1] + 1) if latest is not None else 1,
+                )
+                dataset_id = cursor.execute(
+                    """
+                    INSERT INTO task_dataset (
+                        task_id, logical_name, dataset_kind, version,
+                        schema_definition, row_count, source_artifact_ids,
+                        data_artifact_id, content_sha256, status, quality_summary
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    RETURNING id
+                    """,
+                    (
+                        task_id,
+                        logical_name,
+                        dataset_kind,
+                        actual_version,
+                        json.dumps(schema_definition, ensure_ascii=False),
+                        len(records),
+                        source_artifact_ids,
+                        data_artifact_id,
+                        content_sha256,
+                        status,
+                        json.dumps(persisted_quality_summary, ensure_ascii=False),
+                    ),
+                ).fetchone()[0]
+                if latest is not None:
+                    cursor.execute(
+                        """
+                        UPDATE task_dataset
+                        SET status = 'superseded'
+                        WHERE task_id = %s AND id = %s
+                        """,
+                        (task_id, latest[0]),
+                    )
+                for item in prepared_records:
+                    record_key = item["record_key"]
+                    record = item.get("record", item)
+                    provenance = item.get("provenance", {})
+                    quality = item.get("quality", {})
+                    canonical = json.dumps(
+                        record, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                    )
+                    cursor.execute(
+                        """
+                        INSERT INTO task_data_record (
+                            task_id, dataset_id, record_key, record,
+                            provenance, quality, content_sha256
+                        ) VALUES (%s, %s, %s, %s, %s, %s, %s)
+                        """,
+                        (
+                            task_id,
+                            dataset_id,
+                            record_key,
+                            json.dumps(record, ensure_ascii=False),
+                            json.dumps(provenance, ensure_ascii=False),
+                            json.dumps(quality, ensure_ascii=False),
+                            hashlib.sha256(canonical.encode()).hexdigest(),
+                        ),
+                    )
+        return dataset_id, actual_version
+
+    def get_task_data_catalog(self, task_id: UUID) -> list[dict[str, Any]]:
+        with self.database.cursor() as cursor:
+            rows = cursor.execute(
+                """
+                SELECT id, logical_name, dataset_kind, version, schema_definition,
+                       row_count, source_artifact_ids, data_artifact_id,
+                       content_sha256, status, quality_summary, created_at
+                FROM task_dataset
+                WHERE task_id = %s
+                ORDER BY logical_name, version
+                """,
+                (task_id,),
+            ).fetchall()
+        return [
+            {
+                "dataset_id": str(row[0]),
+                "logical_name": row[1],
+                "dataset_kind": row[2],
+                "version": row[3],
+                "schema_definition": row[4],
+                "row_count": row[5],
+                "source_artifact_ids": [str(value) for value in row[6]],
+                "data_artifact_id": str(row[7]) if row[7] else None,
+                "content_sha256": row[8],
+                "status": row[9],
+                "quality_summary": row[10],
+                "created_at": row[11].isoformat(),
+            }
+            for row in rows
+        ]
+
+    def query_task_dataset_records(
+        self,
+        *,
+        task_id: UUID,
+        logical_name: str,
+        version: int | None = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """Read a bounded page from one task-local logical dataset."""
+
+        with self.database.cursor() as cursor:
+            if version is None:
+                dataset = cursor.execute(
+                    """
+                    SELECT id, version, dataset_kind, row_count, status,
+                           schema_definition, quality_summary
+                    FROM task_dataset
+                    WHERE task_id = %s AND logical_name = %s
+                    ORDER BY version DESC
+                    LIMIT 1
+                    """,
+                    (task_id, logical_name),
+                ).fetchone()
+            else:
+                dataset = cursor.execute(
+                    """
+                    SELECT id, version, dataset_kind, row_count, status,
+                           schema_definition, quality_summary
+                    FROM task_dataset
+                    WHERE task_id = %s AND logical_name = %s AND version = %s
+                    """,
+                    (task_id, logical_name, version),
+                ).fetchone()
+            if dataset is None:
+                raise LookupError("task dataset not found")
+            rows = cursor.execute(
+                """
+                SELECT record_key, record, provenance, quality,
+                       content_sha256, created_at
+                FROM task_data_record
+                WHERE task_id = %s AND dataset_id = %s
+                ORDER BY id
+                LIMIT %s OFFSET %s
+                """,
+                (task_id, dataset[0], limit, offset),
+            ).fetchall()
+        return {
+            "dataset_id": str(dataset[0]),
+            "logical_name": logical_name,
+            "version": dataset[1],
+            "dataset_kind": dataset[2],
+            "row_count": dataset[3],
+            "status": dataset[4],
+            "schema_definition": dataset[5],
+            "quality_summary": dataset[6],
+            "limit": limit,
+            "offset": offset,
+            "records": [
+                {
+                    "record_key": row[0],
+                    "record": row[1],
+                    "provenance": row[2],
+                    "quality": row[3],
+                    "content_sha256": row[4],
+                    "created_at": row[5].isoformat(),
+                }
+                for row in rows
+            ],
+        }
+
+    def get_task_analysis(self, task_id: UUID) -> dict[str, Any]:
+        with self.database.cursor() as cursor:
+            plans = cursor.execute(
+                """
+                SELECT id, version, question, data_profile, plan, planner_kind,
+                       planner_provider, planner_model, input_artifact_id,
+                       output_artifact_id, status, created_at, completed_at
+                FROM task_analysis_plan
+                WHERE task_id = %s
+                ORDER BY version
+                """,
+                (task_id,),
+            ).fetchall()
+            runs = cursor.execute(
+                """
+                SELECT id, plan_id, step_id, method, status, input_dataset_ids,
+                       result_artifact_id, result_summary, quality_checks,
+                       error_code, started_at, completed_at
+                FROM task_analysis_run
+                WHERE task_id = %s
+                ORDER BY started_at, step_id
+                """,
+                (task_id,),
+            ).fetchall()
+        return {
+            "plans": [
+                {
+                    "plan_id": str(row[0]),
+                    "version": row[1],
+                    "question": row[2],
+                    "data_profile": row[3],
+                    "plan": row[4],
+                    "planner_kind": row[5],
+                    "planner_provider": row[6],
+                    "planner_model": row[7],
+                    "input_artifact_id": str(row[8]) if row[8] else None,
+                    "output_artifact_id": str(row[9]) if row[9] else None,
+                    "status": row[10],
+                    "created_at": row[11].isoformat(),
+                    "completed_at": row[12].isoformat() if row[12] else None,
+                }
+                for row in plans
+            ],
+            "runs": [
+                {
+                    "run_id": str(row[0]),
+                    "plan_id": str(row[1]),
+                    "step_id": row[2],
+                    "method": row[3],
+                    "status": row[4],
+                    "input_dataset_ids": [str(value) for value in row[5]],
+                    "result_artifact_id": str(row[6]) if row[6] else None,
+                    "result_summary": row[7],
+                    "quality_checks": row[8],
+                    "error_code": row[9],
+                    "started_at": row[10].isoformat(),
+                    "completed_at": row[11].isoformat() if row[11] else None,
+                }
+                for row in runs
+            ],
+        }
+
+    def task_workspace_capabilities(self, task_id: UUID) -> dict[str, bool]:
+        """Return cheap existence flags for the live task projection."""
+
+        with self.database.cursor() as cursor:
+            row = cursor.execute(
+                """
+                SELECT
+                    EXISTS (
+                        SELECT 1 FROM task_dataset WHERE task_id = %s
+                    ),
+                    EXISTS (
+                        SELECT 1 FROM task_analysis_plan WHERE task_id = %s
+                    )
+                """,
+                (task_id, task_id),
+            ).fetchone()
+        return {
+            "has_task_data": bool(row[0]),
+            "has_analysis": bool(row[1]),
+        }
+
+    def save_task_analysis_plan(
+        self,
+        *,
+        task_id: UUID,
+        question: str,
+        data_profile: dict[str, Any],
+        plan: dict[str, Any],
+        planner_kind: str,
+        planner_provider: str | None,
+        planner_model: str | None,
+        input_artifact_id: UUID,
+        output_artifact_id: UUID,
+    ) -> UUID:
+        with self.database.transaction():
+            with self.database.cursor() as cursor:
+                cursor.execute(
+                    "SELECT id FROM research_task WHERE id = %s FOR UPDATE",
+                    (task_id,),
+                ).fetchone()
+                latest = cursor.execute(
+                    """
+                    SELECT COALESCE(max(version), 0)
+                    FROM task_analysis_plan
+                    WHERE task_id = %s
+                    """,
+                    (task_id,),
+                ).fetchone()
+                version = int(latest[0]) + 1
+                return cursor.execute(
+                    """
+                    INSERT INTO task_analysis_plan (
+                        task_id, version, question, data_profile, plan, planner_kind,
+                        planner_provider, planner_model, input_artifact_id,
+                        output_artifact_id, status
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'planned')
+                    RETURNING id
+                    """,
+                    (
+                        task_id,
+                        version,
+                        question,
+                        json.dumps(data_profile, ensure_ascii=False),
+                        json.dumps(plan, ensure_ascii=False),
+                        planner_kind,
+                        planner_provider,
+                        planner_model,
+                        input_artifact_id,
+                        output_artifact_id,
+                    ),
+                ).fetchone()[0]
+
+    def save_task_analysis_run(
+        self,
+        *,
+        task_id: UUID,
+        plan_id: UUID,
+        step_id: str,
+        method: str,
+        status: str,
+        input_dataset_ids: list[UUID],
+        result_artifact_id: UUID | None,
+        result_summary: dict[str, Any],
+        quality_checks: dict[str, Any],
+        error_code: str | None = None,
+    ) -> UUID:
+        with self.database.cursor() as cursor:
+            return cursor.execute(
+                """
+                INSERT INTO task_analysis_run (
+                    task_id, plan_id, step_id, method, status,
+                    input_dataset_ids, result_artifact_id, result_summary,
+                    quality_checks, error_code, completed_at
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                ON CONFLICT (task_id, plan_id, step_id) DO UPDATE SET
+                    method = EXCLUDED.method,
+                    status = EXCLUDED.status,
+                    input_dataset_ids = EXCLUDED.input_dataset_ids,
+                    result_artifact_id = EXCLUDED.result_artifact_id,
+                    result_summary = EXCLUDED.result_summary,
+                    quality_checks = EXCLUDED.quality_checks,
+                    error_code = EXCLUDED.error_code,
+                    completed_at = now()
+                RETURNING id
+                """,
+                (
+                    task_id,
+                    plan_id,
+                    step_id,
+                    method,
+                    status,
+                    input_dataset_ids,
+                    result_artifact_id,
+                    json.dumps(result_summary, ensure_ascii=False),
+                    json.dumps(quality_checks, ensure_ascii=False),
+                    error_code,
+                ),
+            ).fetchone()[0]
+
+    def finish_task_analysis_plan(
+        self, *, task_id: UUID, plan_id: UUID, status: str
+    ) -> None:
+        with self.database.cursor() as cursor:
+            updated = cursor.execute(
+                """
+                UPDATE task_analysis_plan
+                SET status = %s, completed_at = now()
+                WHERE task_id = %s AND id = %s
+                RETURNING id
+                """,
+                (status, task_id, plan_id),
+            ).fetchone()
+        if updated is None:
+            raise KeyError("analysis plan does not belong to task")
 
     def save_artifact(
         self,

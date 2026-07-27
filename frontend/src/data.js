@@ -86,6 +86,16 @@ export const demoResearchSnapshot = {
     { id: "security", label: "企业安全与合规能力", selected: true },
     { id: "competition", label: "竞争优势与关键风险", selected: true },
   ],
+  capabilities: {
+    canPause: true,
+    canResume: true,
+    canEditScope: true,
+    hasReport: false,
+    hasEvidence: false,
+    hasUpdates: false,
+    hasTaskData: false,
+    hasAnalysis: false,
+  },
 };
 
 export function createEmptyResearchSnapshot(taskId = "") {
@@ -103,5 +113,15 @@ export function createEmptyResearchSnapshot(taskId = "") {
       state: index === 0 ? "active" : "pending",
     })),
     scope: [],
+    capabilities: {
+      canPause: false,
+      canResume: false,
+      canEditScope: false,
+      hasReport: false,
+      hasEvidence: false,
+      hasUpdates: false,
+      hasTaskData: false,
+      hasAnalysis: false,
+    },
   };
 }

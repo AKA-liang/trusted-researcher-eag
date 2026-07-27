@@ -109,7 +109,12 @@ def assess_evidence_usability(
         if "html" in content_type:
             blocks = parse_html_blocks(body, source_id=source_url, artifact_id=_ASSESSMENT_ARTIFACT_ID)
         elif content_type.startswith("text/"):
-            blocks = parse_text_blocks(body, source_id=source_url, artifact_id=_ASSESSMENT_ARTIFACT_ID)
+            blocks = parse_text_blocks(
+                body,
+                source_id=source_url,
+                artifact_id=_ASSESSMENT_ARTIFACT_ID,
+                content_type=content_type,
+            )
         else:
             return EvidenceAssessment(False, 0, 0, f"unsupported_content_type:{content_type}")
     except (TypeError, ValueError):

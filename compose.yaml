@@ -55,6 +55,29 @@ services:
         mc mb --ignore-existing "local/$${MINIO_BUCKET}"
         mc version enable "local/$${MINIO_BUCKET}"
 
+  postgres-migrate:
+    image: postgres:17-alpine
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-trusted-local-only}
+    volumes:
+      - ./infra/postgres/init/009_task_data_workspace.sql:/migrations/009_task_data_workspace.sql:ro
+      - ./infra/postgres/init/010_research_task_statuses.sql:/migrations/010_research_task_statuses.sql:ro
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        psql \
+          --host=postgres \
+          --username="${POSTGRES_USER:-trusted_researcher}" \
+          --dbname="${POSTGRES_DB:-trusted_researcher}" \
+          --set=ON_ERROR_STOP=1 \
+          --file=/migrations/009_task_data_workspace.sql \
+          --file=/migrations/010_research_task_statuses.sql
+
   valkey:
     image: valkey/valkey:9-alpine
     restart: unless-stopped
@@ -113,6 +136,7 @@ services:
       MASTODON_BASE_URL: ${MASTODON_BASE_URL:-https://mastodon.social}
       MASTODON_ACCESS_TOKEN: ${MASTODON_ACCESS_TOKEN:-}
       GOOGLE_CLOUD_VISION_API_KEY: ${GOOGLE_CLOUD_VISION_API_KEY:-}
+      OPENDART_API_KEY: ${OPENDART_API_KEY:-}
       THESPORTSDB_API_KEY: ${THESPORTSDB_API_KEY:-123}
       SEC_USER_AGENT: ${SEC_USER_AGENT:-TrustedResearcher local-dev research@example.invalid}
       NOMINATIM_USER_AGENT: ${NOMINATIM_USER_AGENT:-trusted-researcher-local-dev/0.2}
@@ -120,16 +144,23 @@ services:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-pro}
+      TR_WHISPER_MODEL: ${TR_WHISPER_MODEL:-small}
+      TR_WHISPER_DEVICE: ${TR_WHISPER_DEVICE:-cpu}
+      TR_WHISPER_COMPUTE_TYPE: ${TR_WHISPER_COMPUTE_TYPE:-int8}
+      TR_WHISPER_MODEL_DIR: /models/whisper
       PYTHONPATH: /app/src
     volumes:
       - ./src:/app/src:ro
       - ./evals:/app/evals
+      - whisper-models:/models/whisper
     tmpfs:
       - /tmp:size=1g,mode=1777
       - /home/app/.cache:size=128m,uid=10001,gid=10001,mode=0700
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-migrate:
+        condition: service_completed_successfully
       minio-init:
         condition: service_completed_successfully
       searxng:
@@ -161,6 +192,8 @@ services:
       MASTODON_BASE_URL: ${MASTODON_BASE_URL:-https://mastodon.social}
       MASTODON_ACCESS_TOKEN: ${MASTODON_ACCESS_TOKEN:-}
       GOOGLE_CLOUD_VISION_API_KEY: ${GOOGLE_CLOUD_VISION_API_KEY:-}
+      OPENDART_API_KEY: ${OPENDART_API_KEY:-}
+      TR_BROWSER_SESSION_DIR: /browser-sessions
       THESPORTSDB_API_KEY: ${THESPORTSDB_API_KEY:-123}
       SEC_USER_AGENT: ${SEC_USER_AGENT:-TrustedResearcher local-dev research@example.invalid}
       NOMINATIM_USER_AGENT: ${NOMINATIM_USER_AGENT:-trusted-researcher-local-dev/0.2}
@@ -170,6 +203,7 @@ services:
     volumes:
       - ./src:/app/src:ro
       - ./evals:/app/evals
+      - ./browser-sessions:/browser-sessions:ro
     tmpfs:
       - /tmp:size=512m,mode=1777
       - /home/app/.cache:size=128m,uid=10001,gid=10001,mode=0700
@@ -178,6 +212,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-migrate:
+        condition: service_completed_successfully
       minio-init:
         condition: service_completed_successfully
       searxng:
@@ -188,3 +224,4 @@ volumes:
   minio-data:
   valkey-data:
   searxng-cache:
+  whisper-models:

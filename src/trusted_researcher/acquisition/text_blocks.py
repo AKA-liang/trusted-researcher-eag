@@ -8,6 +8,7 @@ from uuid import UUID, uuid5
 
 from .contracts import BlockType, ParsedBlock, TextLocator
 from .html_blocks import normalize_text, sha256_bytes, sha256_text
+from .text_decoding import decode_text_bytes
 
 
 BLOCK_NAMESPACE = UUID("399fbca3-4c3d-4f09-8da0-7dc5ae4f2ef6")
@@ -46,9 +47,11 @@ def parse_text_blocks(
     source_id: str,
     artifact_id: UUID,
     parser_version: str = "0.1.0",
+    content_type: str | None = None,
 ) -> list[ParsedBlock]:
     raw_bytes = raw_text if isinstance(raw_text, bytes) else raw_text.encode("utf-8")
-    source = raw_bytes.decode("utf-8-sig", errors="replace")
+    decoded = decode_text_bytes(raw_bytes, content_type=content_type)
+    source = decoded.text
     artifact_hash = sha256_bytes(raw_bytes)
     lines = source.splitlines(keepends=True)
     blocks: list[ParsedBlock] = []
@@ -88,6 +91,8 @@ def parse_text_blocks(
                     sequence=sequence,
                     locator=TextLocator(
                         artifact_sha256=artifact_hash,
+                        encoding=decoded.encoding,
+                        decoding_lossless=decoded.lossless,
                         text_start=start,
                         text_end=end,
                         exact_quote=exact,
@@ -139,7 +144,9 @@ def replay_text_locator(raw_text: bytes | str, locator: TextLocator) -> TextRepl
     raw_bytes = raw_text if isinstance(raw_text, bytes) else raw_text.encode("utf-8")
     if sha256_bytes(raw_bytes) != locator.artifact_sha256:
         return TextReplayResult(False, "artifact_hash_mismatch")
-    source = raw_bytes.decode("utf-8-sig", errors="replace")
+    source = decode_text_bytes(
+        raw_bytes, forced_encoding=locator.encoding
+    ).text
     if locator.text_end > len(source) or locator.text_start > locator.text_end:
         return TextReplayResult(False, "offset_out_of_bounds")
     actual = source[locator.text_start : locator.text_end]
