@@ -1,6 +1,6 @@
 # Security Policy
 
-Trusted Researcher EAG is a private, closed-source research platform.
+Trusted Researcher EAG is a proprietary research platform with a publicly visible repository.
 
 ## Supported Versions
 
@@ -9,8 +9,8 @@ release-candidate pull requests.
 
 ## Reporting a Vulnerability
 
-Report vulnerabilities through GitHub private vulnerability reporting or a
-private repository issue visible only to maintainers. Do not include live API
+Use GitHub private vulnerability reporting if available. Otherwise, request a
+private contact channel before sharing sensitive details. Issues are public. Do not include live API
 keys, browser session files, private data exports, or third-party credentials
 in issue text, screenshots, logs, commits, or pull request comments.
 

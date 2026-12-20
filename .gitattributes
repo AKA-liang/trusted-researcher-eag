@@ -13,3 +13,7 @@
 *.woff binary
 *.woff2 binary
 *.zip binary
+
+# These two frozen reports were hashed with CRLF before the repository adopted LF.
+evals/pilots/results/cursor-teams-privacy-v0.1.json text eol=crlf
+evals/pilots/results/cursor-teams-privacy-reviewed-claims.json text eol=crlf

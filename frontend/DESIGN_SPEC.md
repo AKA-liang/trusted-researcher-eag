@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-- Desktop mockup: `C:\Users\ADMINI~1\AppData\Local\Temp\codex-clipboard-8e21a525-050e-491f-b352-f92744e0800f.png`
+- Desktop mockup: `local design reference (not distributed)`
 - Native frame: 1440 × 1024
 - Primary state: active research task, evidence construction stage
 

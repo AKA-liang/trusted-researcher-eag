@@ -29,7 +29,7 @@ legacy = ["extract-msg>=0.56,<1"]
 media = ["faster-whisper>=1.2,<2"]
 browser = ["playwright==1.60.0"]
 crawl4ai = ["crawl4ai>=0.9,<1"]
-dev = ["pytest>=9,<10", "reportlab>=4,<5"]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1,<2", "reportlab>=4,<5"]
 
 [project.scripts]
 eag-bakeoff = "trusted_researcher.acquisition.bakeoff:main"

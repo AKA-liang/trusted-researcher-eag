@@ -2,17 +2,17 @@
 
 ## Visual truth and comparison setup
 
-- Accepted visual truth: `C:\Users\ADMINI~1\AppData\Local\Temp\codex-clipboard-8e21a525-050e-491f-b352-f92744e0800f.png`
-- Final desktop implementation capture: `C:\kaifa\opencode\search\frontend\qa-desktop-final.png`
-- Final tablet capture: `C:\kaifa\opencode\search\frontend\qa-tablet-final.png`
-- Final mobile capture: `C:\kaifa\opencode\search\frontend\qa-mobile-final.png`
+- Accepted visual truth: `local design reference (not distributed)`
+- Final desktop implementation capture: `./qa-desktop-final.png`
+- Final tablet capture: `./qa-tablet-final.png`
+- Final mobile capture: `./qa-mobile-final.png`
 - Browser-rendered implementation: `http://localhost:4173/`
 - Primary comparison viewport: 1440 × 1024, default research-running state.
 - Responsive checks: 820 × 1180 and 390 × 844.
 
 The approved source and the final desktop screenshot were inspected together in one full-view comparison. Focused inspection covered the header/task summary, source-to-prism-to-output flow, activity rail, bottom stage rail, and the mobile/tablet adaptations.
 
-The final desktop alignment pass also used the annotated review capture `C:\Users\ADMINI~1\AppData\Local\Temp\codex-clipboard-4c8a044f-5fd1-41ca-933a-7fa61b7e33b0.png` to verify the four requested corrections.
+The final desktop alignment pass also used the annotated review capture `local design reference (not distributed)` to verify the four requested corrections.
 
 ## Mandatory comparison passes
 
