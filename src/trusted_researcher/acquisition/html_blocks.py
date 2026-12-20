@@ -63,10 +63,45 @@ def _block_type(tag: str) -> BlockType:
 
 
 def _content_root(document: etree._Element) -> etree._Element:
-    candidates = document.xpath("//article|//main|//*[@role='main']")
-    candidates = [item for item in candidates if normalize_text(" ".join(item.itertext()))]
-    if candidates:
-        return max(candidates, key=lambda item: len(normalize_text(" ".join(item.itertext()))))
+    candidates = document.xpath(
+        "//article|//main|//*[@role='main']|"
+        "//section[contains(translate(@class,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'article')]|"
+        "//div[contains(translate(@class,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'article')]|"
+        "//div[contains(translate(@class,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'content')]|"
+        "//div[contains(translate(@id,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'article')]|"
+        "//div[contains(translate(@id,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'content')]"
+    )
+
+    def score(item: etree._Element) -> float:
+        text = normalize_text(" ".join(item.itertext()))
+        if len(text) < 80:
+            return -1
+        link_text = normalize_text(
+            " ".join(
+                child_text
+                for link in item.xpath(".//a")
+                for child_text in link.itertext()
+            )
+        )
+        paragraphs = len(item.xpath(".//p"))
+        headings = len(item.xpath(".//*[self::h1 or self::h2 or self::h3]"))
+        label = " ".join(
+            (item.get("id", ""), item.get("class", ""), item.get("role", ""))
+        ).casefold()
+        positive = 500 if any(
+            marker in label
+            for marker in ("article", "content", "main", "post", "story", "entry")
+        ) else 0
+        negative = 900 if any(
+            marker in label
+            for marker in ("nav", "menu", "footer", "sidebar", "comment", "related")
+        ) else 0
+        return len(text) + paragraphs * 90 + headings * 40 + positive - len(link_text) * 1.5 - negative
+
+    scored = [(score(item), item) for item in candidates]
+    viable = [entry for entry in scored if entry[0] > 0]
+    if viable:
+        return max(viable, key=lambda entry: entry[0])[1]
     bodies = document.xpath("//body")
     return bodies[0] if bodies else document
 

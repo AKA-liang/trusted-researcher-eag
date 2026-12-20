@@ -1,0 +1,1166 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g01-v0.1",
+  "manifest_frozen_at": "2026-07-17",
+  "run_at": "2026-07-20T08:08:29.500977+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "bocha",
+      "health": "available",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.16666666666666666,
+      "mean_reciprocal_rank": 0.09999999999999999,
+      "mean_elapsed_ms": 138.40101666695168,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "ok",
+          "elapsed_ms": 252.60960000014165,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "http://www.gdipa.org/artice/10011_8623.html",
+            "https://www.tianshui.gov.cn/gxj/info/1251/55622.htm",
+            "http://tech.china.com.cn/ai/20231107/400033.shtml",
+            "https://www.allbrightlaw.com/CN/10531/1dc8e66791785124.aspx",
+            "https://xueqiu.com/hashtag/5bel5L-h6YOo5pyA5paw5Y-R5paH77yB5Lq65b2i5py65Zmo5Lq66L-O5pS_562W5Yip5aW9",
+            "http://tech.china.com.cn/ai/20231103/399966.shtml",
+            "https://m-robo.datayes.com/feed/detail?id=323671",
+            "https://www.sohu.com/a/844311221_121924584",
+            "https://robot.ofweek.com/tag-%E6%94%BF%E7%AD%96%E5%8F%91%E5%B1%95%E7%9B%AE%E6%A0%87.HTM",
+            "http://sn.mof.gov.cn/zcfg/202312/t20231213_3921677.htm"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "ok",
+          "elapsed_ms": 130.389699999796,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://tech.china.com/article/20260612/202606121891827.html",
+            "https://www.cnstock.com/commonDetail/727210",
+            "https://kjj.taiyuan.gov.cn/kjdt2/20260610/30303113.html",
+            "https://news.qq.com/rain/a/20260609A020P100",
+            "https://www.peoplecen.com/html/2026/chany_0611/27743.html",
+            "https://www.gov.cn/lianbo/202606/content_7071714.htm",
+            "http://lcj.shanxi.gov.cn/zxyw/rdgz/202606/t20260611_10144182.html",
+            "https://politics.gmw.cn/2026-06/10/content_38820256.htm",
+            "http://mzw.hlj.gov.cn/mzw/c104295/202606/c00_31948712.shtml",
+            "https://www.workercn.cn/c/2026-06-10/8821056.shtml"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "ok",
+          "elapsed_ms": 124.05190000208677,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.antpedia.com/standard/1102772314.html",
+            "https://max.book118.com/html/2024/1127/7154025163010002.shtm",
+            "https://m.taodocs.com/p-1114957956-1.html",
+            "https://www.bidcenter.com.cn/newscontent-294261967-4.html",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+            "https://www.toutiao.com/article/7349014357952561716/",
+            "https://quote.eastmoney.com/unify/r/90.BK1184",
+            "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=70C6A1A99FE8B89E15B7895A49AD4184",
+            "https://m.58pic.com/newpic/39563148.html",
+            "https://www.taodocs.com/p-587036817.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.2,
+          "matched_source_ids": [
+            "S004"
+          ],
+          "matched_urls": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"
+          ]
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "ok",
+          "elapsed_ms": 130.4244999992079,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://m.163.com/dy/article/K8F285NO05118O92.html",
+            "https://c.m.163.com/news/a/K8F285NO05118O92.html",
+            "https://bydrug.pharmcube.com/news/detail/5f29dd4dd1bec351771be43ca1e88009",
+            "http://www.szdaily.com/content/2026-04/03/content_32003163.htm",
+            "https://en.ofweek.com/ofweek-news/detail/2-billion-rmb-2778m-revenue-ubtech-first-humanoid-robot-stock-surpasses-unitree.html",
+            "https://bydrug.pharmcube.com/news/summary/source/ShenzhenDaily",
+            "http://www.szdaily.com/content/2026-01/12/content_31900538.htm",
+            "http://www.etnet.com.hk/www/sc/stocks/realtime/quote_ci_brief.php?code=9880",
+            "https://www.sohu.com/a/958344701_121973862?scm=10001.8085_13-8085_13.0.0.0"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "ok",
+          "elapsed_ms": 122.04429999837885,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://biz.zol.com.cn/1105/11054224.html",
+            "https://product.pconline.com.cn/robot/unitree/2769139_price.html",
+            "https://www.eetasia.com/tag/unitree-robotics/",
+            "https://www.sohu.com/a/778902105_121124367",
+            "https://www.sohu.com/a/858406127_121798711",
+            "https://biz.zol.com.cn/1093/10930716.html",
+            "https://m.cnstock.com/commonDetail/171296",
+            "https://www.cet.com.cn/itpd/xpks/10052256.shtml",
+            "https://m.blog.csdn.net/kenneth_h_liu/article/details/145384937",
+            "https://m.sohu.com/a/778807951_120988576/?pvid=000115_3w_a"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "ok",
+          "elapsed_ms": 128.90730000071926,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://news.qq.com/rain/a/20251208A062H500",
+            "https://www.yicai.com/video/102947506.html",
+            "https://news.qq.com/rain/a/20251208A068HN00",
+            "https://www.toutiao.com/article/7456632600690475532/",
+            "https://t.cj.sina.com.cn/articles/view/1642634100/m61e89b7403301k9sw?finpagefr=p_104",
+            "https://www.topnews.cn/news/145CD5ED47BA4D74",
+            "https://www.topnews.cn/news/145CD5ED43BD4478",
+            "https://www.toutiao.com/article/7581426229379727908/",
+            "https://news.pconline.com.cn/2031/20317092.html",
+            "https://tech.ifeng.com/c/8rur3S4XuP9"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "ok",
+          "elapsed_ms": 113.41800000082003,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://www.chinabgao.com/k/rxznjqr.html",
+            "https://arxiv.org/abs/2509.25687",
+            "https://arxiv.org/abs/2512.24653",
+            "https://www.vzkoo.com/document/4647509737284308992.html",
+            "https://www.chinabgao.com/k/fsjqr.html",
+            "https://m.chinabgao.com/k/znjqr/survey/",
+            "https://m.chinabgao.com/tag/marketsize/znjqr.html",
+            "https://www.chinairn.com/rprint/1927463.html",
+            "https://www.baogaobox.com/reports/260322000097590.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "ok",
+          "elapsed_ms": 134.71779999963474,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://finance.sina.com.cn/7x24/2026-01-15/doc-inhhkmpx6432465.shtml",
+            "https://news.qq.com/rain/a/20260115A05N9H00",
+            "https://stock.jrj.com.cn/2026/01/14144155054909.shtml",
+            "https://tech.sina.com.cn/digi/2026-01-14/doc-inhhhaht8429665.shtml",
+            "https://www.ithome.com/0/913/141.htm",
+            "https://ifr.org/ifr-press-releases",
+            "https://cn.wicinternet.org/2026-01/15/content_38539152.htm",
+            "https://digital.gmw.cn/2026-01/15/content_38539136.htm",
+            "https://m.163.com/dy/article/KJB05TQ9051191D6.html",
+            "https://m.chinaagv.com/news/detail/202501/32353.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "ok",
+          "elapsed_ms": 126.87809999988531,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://arxiv.org/abs/2509.14687",
+            "https://link.springer.com/article/10.1007/s00426-012-0417-0",
+            "https://github.com/rohanbagul888/Veri-Vision",
+            "http://mirror.virtueal.cn/",
+            "https://www.biorxiv.org/content/10.1101/2021.12.31.474634v1",
+            "https://pubmed.ncbi.nlm.nih.gov/41771612/",
+            "https://arxiv.org/abs/2405.14093",
+            "https://blog.csdn.net/gitblog_00054/article/details/155087312",
+            "https://github.com/org-redtea/async-mirror",
+            "https://download.csdn.net/download/weixin_42134038/16143289"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S019"
+          ],
+          "matched_urls": [
+            "https://arxiv.org/abs/2509.14687"
+          ]
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "ok",
+          "elapsed_ms": 120.62480000167852,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://blog.csdn.net/yorkhunter/article/details/146262150",
+            "https://arxiv.org/abs/2503.20020",
+            "https://m.163.com/dy/article/JQL073AB0514B52J.html?spss=dy_author",
+            "https://www.163.com/dy/article/JQL073AB0514B52J.html",
+            "http://c.m.163.com/news/a/JQL073AB0514B52J.html",
+            "https://c.m.163.com/news/a/JQI3I49B0514B52J.html",
+            "https://m.163.com/dy/article/JQI3I49B0514B52J.html?spss=dy_author",
+            "https://damodev.csdn.net/690ddb180e4c466a32e5aa1e.html",
+            "https://www.163.com/dy/article/JQI3I49B0514B52J.html",
+            "https://m.sohu.com/a/872925273_122257668"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "ok",
+          "elapsed_ms": 128.63440000000992,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "http://portuguese.people.com.cn/n3/2025/0723/c309812-20343843.html",
+            "http://spanish.people.com.cn/n3/2025/0718/c92121-20342124.html",
+            "https://www.notebookcheck.net/Tesla-Optimus-autonomy-challenged-by-Walker-S2-robot-that-swaps-its-own-battery-in-3-minutes.1066113.0.html",
+            "https://www.notebookcheck-cn.com/Walker-S2-3.1066574.0.html",
+            "https://news.zol.com.cn/1015/10155319.html",
+            "https://www.toutiao.com/article/7537150323002147380/",
+            "https://c.m.163.com/news/a/K6M4A8S905118O92.html?spss=newsapp",
+            "https://suzhou.11467.com/info/42338775.htm",
+            "https://next.ithome.com/archiver/868/869.htm"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "ok",
+          "elapsed_ms": 148.11180000106106,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "http://news.xwh.cn/yule/2026/0420/3848.html",
+            "https://www.chinairn.com/scfx/20260703/160643885.shtml",
+            "https://industry.cfi.cn/p20260710000319.html",
+            "https://www.chinairn.com/news/20260623/150101292.shtml",
+            "https://www.cfi.net.cn/p20260715000462.html",
+            "https://stock.cfi.cn/p20260703000586.html",
+            "http://bgimg.ce.cn/cysc/tech/gd2012/202601/t20260107_2685970.shtml",
+            "http://finance.china.com.cn/industry/20260624/6313280.shtml",
+            "https://dzrb.dzng.com/general/0/NEWS3496813NDTOKGESYDEQL",
+            "https://www.digitalchina.gov.cn/2026/xwzx/szkx/202606/t20260610_5332387.htm"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "brave",
+      "health": "unavailable",
+      "query_count": 12,
+      "successful_query_count": 0,
+      "error_query_count": 1,
+      "skipped_query_count": 11,
+      "mean_recall_at_k": 0.0,
+      "mean_reciprocal_rank": 0.0,
+      "mean_elapsed_ms": null,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "exa",
+      "health": "available",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.4166666666666667,
+      "mean_reciprocal_rank": 0.3020833333333333,
+      "mean_elapsed_ms": 1700.8939083334553,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "ok",
+          "elapsed_ms": 2221.2218000022403,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_48fe01d562644aedb7ea3f4256df8190.html",
+            "https://www.ncsti.gov.cn/zcfg/zcwj/202311/P020231103482413965397.pdf",
+            "https://www.ncsti.gov.cn/zcfg/zcwj/202311/t20231103_140346.html",
+            "https://www.xinhuanet.com/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+            "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2023/art_50316f76a9b1454b898c7bb2a5846b79.html",
+            "https://policy.mofcom.gov.cn/claw/policyInfo.shtml?id=5743",
+            "https://www.cnr.cn/tech/ycbd/20231102/t20231102_526472724.shtml",
+            "https://www.news.cn/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+            "https://tech.chinadaily.com.cn/a/202311/03/WS65449100a310d5acd876d255.html",
+            "http://www.news.cn/2023-11/03/c_1129955246.htm"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "ok",
+          "elapsed_ms": 719.2792999994708,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html",
+            "https://www.ncsti.gov.cn/kjdt/tzgg/202606/P020260609555628410157.pdf",
+            "https://www.ncsti.gov.cn/kjdt/kjrd/202606/t20260610_249331.html",
+            "https://www.gov.cn/lianbo/202606/content_7071714.htm",
+            "http://paper.people.com.cn/rmrb/pc/content/202606/10/content_30162284.html",
+            "https://www.miit-eidc.org.cn/art/2026/6/4/art_1730_12454.html",
+            "https://news.qq.com/rain/a/20260617A02I1N00",
+            "https://sheitc.sh.gov.cn/gg/20260616/92f5e1838e7a4d028e2c1a0e9a65ecea.html",
+            "https://www.ssia.org.cn/page74?article_id=2726",
+            "https://m.thepaper.cn/newsDetail_forward_33372067"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "ok",
+          "elapsed_ms": 1515.5976999994891,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=3A6C801B598CC083E06397BE0A0A3E7A",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=529F38B8F2CDDB2AE06397BE0A0A9174",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=529F2216CC2CD483E06397BE0A0A4F73",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=3BD7197C4E67A3E7E06397BE0A0A94C7",
+            "https://ndls.cnis.ac.cn/standard/detail/acd56fa5a7db45ac4bc6643dba4c49ea",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD6397395E06397BE0A0AE96A",
+            "https://www.ndls.org.cn/standard/detail/cfa85b807738f28e8f7aeaf1a465e351",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+            "https://www.ttbz.org.cn/upload/file/20260311/6390881899311919087423292.pdf",
+            "https://www.itshenji.com/article/340"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.125,
+          "matched_source_ids": [
+            "S004"
+          ],
+          "matched_urls": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"
+          ]
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "ok",
+          "elapsed_ms": 596.6762999996718,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797179114676293.pdf",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+            "https://stockn.xueqiu.com/09880/20260331095340.pdf",
+            "https://newsfile.moomoo.com/public/NN-PersistNoticeAttachment/7781/20260331/12084595-0.PDF",
+            "https://www.moomoo.com/news/post/67705325/ubtech-robotics-09880-2025-annual-report-total-revenue-reached-2",
+            "https://robottoday.com/article/ubtech-robotics-fy-2025-results-humanoid-revenue-surges-2-200-loss-narrows-sharply",
+            "https://www.moomoo.com/news/notice/306926434/ubtech-robotics-annual-report-2025",
+            "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+            "https://www.humanoidsdaily.com/news/ubtech-s-2025-financials-humanoids-leap-to-center-stage-as-losses-narrow",
+            "https://news.futunn.com/en/post/70906041/ubtech-robotics-full-size-humanoid-robot-revenue-surged-2200-in"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "ok",
+          "elapsed_ms": 1929.2230999999447,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.unitree.com/g1",
+            "https://prosmt.ai/wp-content/uploads/2025/10/G1-EN-2025.4.2.pdf",
+            "https://unitree-robot.com/mobile/g1/",
+            "https://www.k-robotic.com/blogs/product-support/unitree-g1-buyer-guide",
+            "https://blog.robozaps.com/b/unitree-g1-review",
+            "https://www.grabarobot.com/blog/unitree-g1-price-guide-2026/",
+            "https://robostore.com/blogs/news/unitree-g1-edu-ultimate-technical-specifications",
+            "https://unitree.ae/product/unitree-g1-basic/",
+            "https://www.robotshop.com/products/unitree-g1-humanoid-robot-us"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "ok",
+          "elapsed_ms": 2212.0438999991165,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://stcn.com/article/detail/3530086.html",
+            "https://www.agibot.com.cn/article/188/detail/101.html",
+            "https://www.robot-china.com/news/202512/09/94658.html",
+            "https://paper.cnstock.com/html/2025-12/09/content_2155626.htm",
+            "https://www.robot-china.com/news/202512/10/94666.html",
+            "https://news.qq.com/rain/a/20251209A06N5X00",
+            "https://www.163.com/dy/article/KGB6ODGK055040N3.html",
+            "https://finance.sina.com.cn/stock/t/2025-12-09/doc-inhaeunf1482317.shtml",
+            "https://www.stcn.com/article/detail/3530746.html",
+            "https://udn.com/news/story/7333/9193007"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "ok",
+          "elapsed_ms": 1375.7063999983075,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+            "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+            "https://www.lpinformationdata.com/reports/1812376/embodied-intelligent-general-robot",
+            "https://www.linkedin.com/posts/agibot_agibot-humanoidno1-humanoidrobots-activity-7415196525217394688-uM7f",
+            "https://www.prnewswire.com/news-releases/omdia-ranks-agibot-no1-worldwide-in-humanoid-robot-shipments-in-2025-302656788.html",
+            "https://www.trendforce.com/research/download/RP260331QB",
+            "https://www.researchandmarkets.com/reports/5896153/humanoid-robot-market-report",
+            "https://www.therobotreport.com/wp-content/uploads/2026/01/TheRobotReport2026_outlook.pdf",
+            "https://omdia.tech.informa.com/om136632/robotics-hardware-market-analysis--2025",
+            "https://www.rockingrobots.com/omdia-agibot-leads-in-worldwide-humanoid-robot-shipments-and-market-share/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "ok",
+          "elapsed_ms": 1461.8933999990986,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace",
+            "https://www.scmp.com/tech/big-tech/article/3340142/china-dominates-global-humanoid-robot-market-over-80-installations",
+            "https://roboticsandautomationnews.com/2026/01/30/global-humanoid-robot-installations-reach-16000-units-as-commercial-deployments-accelerate/98422/",
+            "https://www.electronicsforyou.biz/eb-specials/industry-report/humanoid-robot-installations-surge-to-16000-units-in-2025/",
+            "https://kr-asia.com/pulses/159362",
+            "https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/",
+            "https://counterpointresearch.com/en/reports/Humanoid-Robots-Market-Insights-2025",
+            "https://www.linkedin.com/posts/counterpoint-technology-market-research_robotics-activity-7417426214618820610-dAfa",
+            "https://www.mk.co.kr/en/business/11935823",
+            "https://longbridge.com/en/news/272810368"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S014"
+          ],
+          "matched_urls": [
+            "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace"
+          ]
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "ok",
+          "elapsed_ms": 1402.0582000011927,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://github.com/terminators2025/RealMirror",
+            "https://arxiv.org/abs/2509.14687",
+            "https://huggingface.co/datasets/zte-terminators/realmirror-datasets",
+            "https://arxiv.org/html/2509.14687v1",
+            "https://huggingface.co/zte-terminators/realmirror-model-ckpt",
+            "https://huggingface.co/papers/2509.14687",
+            "https://www.sourcepulse.org/projects/21820490",
+            "https://ui.adsabs.harvard.edu/abs/2025arXiv250914687T/abstract",
+            "https://scirate.com/arxiv/2509.14687",
+            "https://papers.cool/arxiv/2509.14687"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "S019"
+          ],
+          "matched_urls": [
+            "https://arxiv.org/abs/2509.14687"
+          ]
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "ok",
+          "elapsed_ms": 4956.457600001158,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+            "https://arxiv.org/abs/2503.20020",
+            "https://blog.google/products-and-platforms/products/gemini/how-we-built-gemini-robotics/",
+            "https://www.wired.com/story/googles-gemini-robotics-ai-model-that-reaches-into-the-physical-world/",
+            "https://deepmind.google/models/gemini-robotics/",
+            "https://www.youtube.com/watch?v=4MvGnmmP3c0",
+            "https://en.wikipedia.org/wiki/Gemini_Robotics",
+            "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+            "https://arxiv.org/html/2503.20020v1",
+            "https://www.researchgate.net/publication/390213194_Gemini_Robotics_Bringing_AI_into_the_Physical_World"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S020"
+          ],
+          "matched_urls": [
+            "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+          ]
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "ok",
+          "elapsed_ms": 1076.4837000024272,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+            "https://www.youtube.com/watch?v=mHP1WGlw5Wk",
+            "https://www.cnet.com/tech/computing/watch-this-humanoid-robot-swap-its-own-battery-for-247-operation/",
+            "https://interestingengineering.com/innovation/china-ubtech-unveils-nonstop-robot",
+            "https://news.futunn.com/en/post/59266708/ubtech-09880-hk-humanoid-robot-walker-s2-is-the-first",
+            "https://www.asiasatellite.co/mwdownloads/download/link/id/489",
+            "https://www.foxnews.com/tech/humanoid-robot-swaps-its-own-battery-work-24-7",
+            "https://www.humanoidhub.ai/robots/ubtech-walker-s2",
+            "https://futurism.com/the-byte/video-robot-changing-its-own-battery",
+            "https://stellarisrobot.com/product/walker-s2/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S023"
+          ],
+          "matched_urls": [
+            "https://www.ubtrobot.com/en/humanoid/products/walker-s2"
+          ]
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "ok",
+          "elapsed_ms": 944.0854999993462,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.news.cn/tech/20260610/6db66d9c8c034c3c85434a17e3b348a1/c.html",
+            "http://jjckb.xinhuanet.com/20260610/ad295b58ef7b4565b9be7abda8389303/c.html",
+            "https://economy.gmw.cn/2026-06/10/content_38820616.htm",
+            "https://www.news.cn/tech/20260625/0b5bc2eed6f0463db3fb1112b022bcb8/c.html",
+            "https://36kr.com/p/3846712950934022",
+            "https://finance.sina.com.cn/tech/roll/2026-06-10/doc-iniawpmw6048991.shtml",
+            "https://m.cnfin.com/hg-lb//zixun/20260718/4442432_1.html",
+            "https://economy.gmw.cn/2026-07/08/content_38873734.htm",
+            "https://www.szzg.gov.cn/2026/xwzx/szkx/202606/t20260610_5332387.htm",
+            "http://www.caheb.gov.cn/system/2026/06/10/030386246.shtml"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "searxng",
+      "health": "available",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.5,
+      "mean_reciprocal_rank": 0.4375,
+      "mean_elapsed_ms": 2760.037508333577,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "ok",
+          "elapsed_ms": 3050.8244000011473,
+          "returned_count": 46,
+          "returned_urls_at_k": [
+            "https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html",
+            "https://www.ncsti.gov.cn/zcfg/zcwj/202311/P020231103482413965397.pdf",
+            "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2023/art_50316f76a9b1454b898c7bb2a5846b79.html",
+            "https://policy.mofcom.gov.cn/claw/policyInfo.shtml?id=5743",
+            "https://gxt.hebei.gov.cn/main/policy/zxzcdetail?id=ddc63a63-ab29-4555-a4fc-8adf449b7bf9",
+            "https://www.wnd.gov.cn/doc/2023/12/25/4143056.shtml",
+            "https://www.allbrightlaw.com/CN/10531/1dc8e66791785124.aspx",
+            "https://www.xinhuanet.com/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+            "https://www.ithome.com/0/729/607.htm",
+            "https://robot.zwinsoft.com/index.php/%E5%B7%A5%E4%BF%A1%E9%83%A8%E5%8D%B0%E5%8F%91%E3%80%8A%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%88%9B%E6%96%B0%E5%8F%91%E5%B1%95%E6%8C%87%E5%AF%BC%E6%84%8F%E8%A7%81%E3%80%8B/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S001"
+          ],
+          "matched_urls": [
+            "https://www.miit.gov.cn/zwgk/zcjd/art/2023/art_e3f5686c2f0d49f9968b7ae011d558e1.html"
+          ]
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "ok",
+          "elapsed_ms": 1371.6039999999339,
+          "returned_count": 30,
+          "returned_urls_at_k": [
+            "https://www.hkong.hk/2026/0525/63204.shtml",
+            "https://stock.pingan.com.hk/home/upload/report/report_c_2202.pdf",
+            "https://xueqiu.com/S/SZ300188/hots?page=4",
+            "http://robot2.net/index.php?a=index&aid=1919&c=View&m=home",
+            "http://zlyexpo.com/article/lists/category/76.html",
+            "http://ba500.org/col.jsp?id=135",
+            "https://xueqiu.com/S/SZ300024",
+            "https://www.kanjiqiren.com/tags-5_3.html",
+            "https://www.jn-iaie.com/",
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "ok",
+          "elapsed_ms": 1499.7336000014911,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=3A6C801B598CC083E06397BE0A0A3E7A",
+            "https://max.book118.com/html/2026/0427/8015004021010066.shtm",
+            "https://wap.miit.gov.cn/cms_files/filemanager/1226211233/attach/20249/0d29abf345fd45c0b62520ff9052a0f4.doc",
+            "https://www.ndls.org.cn/standard/detail/f8db95fe3b987f2f6ff0b8311125acff",
+            "https://www.sohu.com/a/1003075212_121973852",
+            "https://baike.baidu.com/item/%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E6%A0%87%E5%87%86%E4%BD%93%E7%B3%BB2026%E7%89%88/67584870",
+            "https://cnas.spc.net.cn/cnas/revision/revisiondetail?id=99074",
+            "https://zhuanlan.zhihu.com/p/2013631443897696908",
+            "https://blog.csdn.net/weixin_45572535/article/details/158773439"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S004"
+          ],
+          "matched_urls": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"
+          ]
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "ok",
+          "elapsed_ms": 3166.2417000006826,
+          "returned_count": 29,
+          "returned_urls_at_k": [
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2025/09/16/720367161532485.pdf",
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797179114676293.pdf",
+            "https://www.facebook.com/ubtechroboticscorp/posts/-ubtech-2025-annual-results-a-historic-breakthrough-we-are-proud-to-announce-tha/1362345325923066/",
+            "https://humanoid.guide/ubtech-and-unitree-financials-highlight-chinas-humanoid-shift/",
+            "https://www.ubtrobot.com/en/investor-relations",
+            "https://www.wisdomtree.com/gb/insights/blog/physical-ai-in-china-three-companies-three-paths/pdf",
+            "https://www.roundhillinvestments.com/etf/humn/",
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797175506399301.pdf",
+            "https://humanoid.guide/ubtech-humanoid-revenue-jumps-2200-in-2025/",
+            "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0330/2025033000189.pdf"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "ok",
+          "elapsed_ms": 6905.905100000382,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.unitree.com/g1",
+            "https://humanoid.guide/product/g1/",
+            "https://theresarobotforthat.com/blog/unitree-g1-price/",
+            "https://www.robotshop.com/products/unitree-g1-humanoid-robot-us",
+            "https://www.robotsinternational.com/Unitree-G1-Edu-Ultimate-D-Humanoid-Robot-with-5-Finger-Hands-with-Tactile-Sensor-G1EDU-U6.htm",
+            "https://robostore.com/products/unitree-g1-robotic-humanoid",
+            "https://shop.unitree.com/",
+            "https://botinfo.ai/articles/unitree-g1",
+            "https://blog.robozaps.com/b/unitree-g1-review"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "ok",
+          "elapsed_ms": 3590.51730000283,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://www.cpr.cuhk.edu.hk/sc/press/cuhk-and-agibot-forge-strategic-partnership-to-build-world-class-industry-academia-research-hub-for-embodied-intelligence-that-will-empower-hong-kongs-innovation-and-technology-ecosystem/",
+            "https://xueqiu.com/S/SH603341/news",
+            "https://m.xackyjz.com/news/gongsixinwen/5066.html",
+            "https://www.shfcqczn.com/news/xingyexinwen/6025.html",
+            "https://www.legco.gov.hk/cn/legco-business/council/questions.html?d=2026-06-17",
+            "https://www.tangyungj.com/article/188/detail/98.html",
+            "https://www.qukejiw.com/science/7430.html",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103749_c.pdf",
+            "https://www.piinm.com/uploads/20250520/aa658c198e5638014a79879b0dbd0a36.pdf",
+            "https://www.sdlongyuexing.com/article/188/detail/101.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "ok",
+          "elapsed_ms": 2729.4053999976313,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+            "https://merics.org/sites/default/files/2026-04/MER-RZ-Report-Embodied-AI-260422-Web.pdf",
+            "https://omdia.tech.informa.com/om143576/ai-cloud-for-embodied-intelligence--china--1h25",
+            "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+            "https://www.agibot.com/article/231/detail/33.html",
+            "https://up.partners/wp-content/uploads/2026/04/The-Kinetic-Age-2026.pdf",
+            "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/04/28/5-29-08/Xiaomi%202025%20AR_EN.pdf",
+            "https://www.fortunebusinessinsights.com/humanoid-robots-market-110188",
+            "https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The_Humanoid_100_-_Mapping_the_Humanoid_Robot_Value_Chain.pdf",
+            "https://www.wm-strategy.com/media/WMS_Report_Global_Humanoid_Robotics_Market_June_2025.pdf"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "ok",
+          "elapsed_ms": 1460.1308999990579,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace",
+            "https://roboticsandautomationnews.com/2026/01/30/global-humanoid-robot-installations-reach-16000-units-as-commercial-deployments-accelerate/98422/",
+            "https://www.electronicsforyou.biz/eb-specials/industry-report/humanoid-robot-installations-surge-to-16000-units-in-2025/",
+            "https://www.adammattis.com/p/week-4-whos-building-these-things",
+            "https://www.scmp.com/tech/big-tech/article/3340142/china-dominates-global-humanoid-robot-market-over-80-installations",
+            "https://www.linkedin.com/posts/jeffcooper_chinese-firms-dominate-humanoid-robots-with-activity-7418112198612295680-qX_h",
+            "https://discussion.fool.com/t/the-first-robot-only-car-factory-is-closer-than-you-think/122940",
+            "https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/",
+            "https://theresarobotforthat.com/blog/how-humanoid-robots-work/",
+            "https://www.techinasia.com/news/china-leads-global-humanoid-robot-market-with-80-share"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S014"
+          ],
+          "matched_urls": [
+            "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace"
+          ]
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "ok",
+          "elapsed_ms": 1613.0372999978135,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://arxiv.org/abs/2509.14687",
+            "https://arxiv.org/html/2509.14687v1",
+            "https://www.researchgate.net/figure/The-RealMirror-framework-for-accelerating-VLA-research-in-humanoid-robots-a-Top-left_fig1_395649362",
+            "https://www.semanticscholar.org/paper/OpenVLA%3A-An-Open-Source-Vision-Language-Action-Kim-Pertsch/8f9ceb5ffad8e7a066dfc9d9aaa5153b714740ee",
+            "https://huggingface.co/papers/2510.10637",
+            "https://arxiv.org/html/2510.24795v2",
+            "https://github.com/real-stanford",
+            "https://failurefirst.org/new/",
+            "https://huggingface.co/papers/2510.19430",
+            "https://zterobot.github.io/EmbodiedBrain.github.io/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S019"
+          ],
+          "matched_urls": [
+            "https://arxiv.org/abs/2509.14687"
+          ]
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "ok",
+          "elapsed_ms": 1328.9042000033078,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://arxiv.org/abs/2503.20020",
+            "https://iclr.cc/virtual/2025/10000229",
+            "https://arxiv.org/html/2503.20020v1",
+            "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+            "https://www.youtube.com/watch?v=4MvGnmmP3c0",
+            "https://deepmind.google/models/gemini-robotics/",
+            "https://cvpr.thecvf.com/virtual/2025/invited-talk/35404",
+            "https://ai.google.dev/gemini-api/docs/robotics-overview",
+            "https://www.linkedin.com/posts/carolinaparada_gemini-activity-7377019208666288128-sPUZ",
+            "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.25,
+          "matched_source_ids": [
+            "S020"
+          ],
+          "matched_urls": [
+            "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+          ]
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "ok",
+          "elapsed_ms": 5182.9160999986925,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+            "https://www.youtube.com/watch?v=mHP1WGlw5Wk",
+            "https://www.forbes.com/sites/lesliekatz/2025/07/21/this-humanoid-robot-can-swap-its-own-battery-and-work-round-the-clock/",
+            "https://www.robotsinternational.com/UBTECH-Walker-S2.htm",
+            "https://humanoid.press/database/humanoid-press-walker-s2/",
+            "https://stellarisrobot.com/product/walker-s2/",
+            "https://www.youtube.com/watch?v=abtyqQCRpp8",
+            "https://www.reddit.com/r/robotics/comments/1m2ymvx/walker_s2_a_humanoid_robot_capable_of_swapping/",
+            "https://www.roboticstomorrow.com/story/2025/07/walker-s2-the-worlds-first-humanoid-robot-capable-of-autonomous-battery-swapping/25220/",
+            "https://www.instagram.com/reel/DRlTuOpje1-/?hl=en"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S023"
+          ],
+          "matched_urls": [
+            "https://www.ubtrobot.com/en/humanoid/products/walker-s2"
+          ]
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "ok",
+          "elapsed_ms": 1221.230099999957,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "http://www.flexane.com/Article/detail/id/831.html",
+            "https://xueqiu.com/4318724257/399829298",
+            "https://news.tom.com/202607/4857189837.html",
+            "https://www.mems.me/mems/more_than_moore_202512/13781.html",
+            "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1845947-20260304.htm",
+            "https://www.jn-iaie.com/xingyezixun/2026/0618/630.html",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0714/2026071401160_c.pdf",
+            "https://www.bigai.ai/blog/news/%E7%A7%91%E6%8A%80%E5%88%9B%E6%96%B0%E4%B8%8E%E4%BA%A7%E4%B8%9A%E5%88%9B%E6%96%B0%E6%B7%B1%E5%BA%A6%E8%9E%8D%E5%90%88%EF%BC%8C2026%E9%80%9A%E7%94%A8%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AE%BA/",
+            "https://www.cpahkltd.com/show-106502.html",
+            "http://www.cnfood.com/news/show-424214.html"
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    }
+  ]
+}

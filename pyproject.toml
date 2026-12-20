@@ -4,10 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trusted-researcher-eag"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence Acquisition Gateway for Trusted Researcher"
 requires-python = ">=3.12"
 dependencies = [
+  "charset-normalizer>=3.4,<4",
+  "fastapi>=0.115,<1",
   "httpx>=0.28,<1",
   "httpcore>=1,<2",
   "lxml>=6,<7",
@@ -15,18 +17,25 @@ dependencies = [
   "psycopg[binary]>=3.2,<4",
   "publicsuffix2>=2.20191221,<3",
   "pydantic>=2.11,<3",
+  "uvicorn[standard]>=0.34,<1",
 ]
 
 [project.optional-dependencies]
 html = ["trafilatura>=2.1,<3"]
 documents = ["docling>=2,<3"]
+pdf = ["pdfplumber==0.11.9", "pypdf>=6.1,<7", "Pillow>=11,<13"]
+archives = ["libarchive-c>=5,<6", "py7zr>=1.1,<2"]
+legacy = ["extract-msg>=0.56,<1"]
+media = ["faster-whisper>=1.2,<2"]
 browser = ["playwright==1.60.0"]
 crawl4ai = ["crawl4ai>=0.9,<1"]
-dev = ["pytest>=9,<10"]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1,<2", "reportlab>=4,<5"]
 
 [project.scripts]
 eag-bakeoff = "trusted_researcher.acquisition.bakeoff:main"
 eag-acquisition-eval = "trusted_researcher.acquisition.sample_runner:main"
+eag-document-eval = "trusted_researcher.acquisition.document_runner:main"
+eag-golden-coverage = "trusted_researcher.acquisition.golden_coverage:main"
 eag-source-quality = "trusted_researcher.source_quality.task_runner:main"
 eag-source-quality-eval = "trusted_researcher.source_quality.evaluation:main"
 eag-source-quality-calibrate = "trusted_researcher.source_quality.calibration:main"
@@ -44,6 +53,10 @@ eag-claim-revalidate = "trusted_researcher.claim_automation.revalidator:main"
 eag-claim-evaluate = "trusted_researcher.claim_automation.evaluator:main"
 eag-claim-repair = "trusted_researcher.claim_automation.repairer:main"
 eag-f5-validate = "trusted_researcher.workflow.f5_validation:main"
+eag-research-run = "trusted_researcher.research_controller.controller:main"
+eag-research-intake = "trusted_researcher.research_controller.intake:main"
+eag-report-close = "trusted_researcher.research_controller.reporting:main"
+eag-api = "trusted_researcher.api.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

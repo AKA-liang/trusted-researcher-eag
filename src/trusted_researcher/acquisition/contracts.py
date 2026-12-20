@@ -9,6 +9,8 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from ..governance import OutboundDataClass
+
 
 class SourceIntent(StrEnum):
     OFFICIAL = "official"
@@ -18,6 +20,12 @@ class SourceIntent(StrEnum):
     COMMUNITY = "community"
     COUNTEREVIDENCE = "counterevidence"
     GENERAL = "general"
+
+
+class SearchVertical(StrEnum):
+    WEB = "web"
+    NEWS = "news"
+    IMAGES = "images"
 
 
 class AccessStatus(StrEnum):
@@ -52,11 +60,15 @@ class SearchQuery(BaseModel):
     text: str = Field(min_length=1, max_length=400)
     language: str = Field(default="zh-CN", min_length=2)
     source_intent: SourceIntent = SourceIntent.GENERAL
+    vertical: SearchVertical = SearchVertical.WEB
     count: int = Field(default=10, ge=1, le=50)
     freshness: str | None = None
     country: str | None = None
     include_domains: list[str] = Field(default_factory=list)
     exclude_domains: list[str] = Field(default_factory=list)
+    outbound_data_class: OutboundDataClass = OutboundDataClass.PUBLIC_SOURCE
+    user_authorized_external: bool = False
+    data_minimized: bool = False
 
     @field_validator("include_domains", "exclude_domains")
     @classmethod
@@ -91,6 +103,7 @@ class SearchPage(BaseModel):
     candidates: list[CandidateSource]
     request_id: str | None = None
     elapsed_ms: float = Field(ge=0)
+    diagnostics: dict[str, Any] = Field(default_factory=dict)
 
 
 class FetchArtifact(BaseModel):
@@ -137,6 +150,8 @@ class TextLocator(BaseModel):
 
     kind: Literal["text_offset"] = "text_offset"
     artifact_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    encoding: str = "utf-8"
+    decoding_lossless: bool = True
     text_start: int = Field(ge=0)
     text_end: int = Field(ge=0)
     exact_quote: str
@@ -144,7 +159,73 @@ class TextLocator(BaseModel):
     suffix: str = ""
 
 
-EvidenceLocator = Annotated[HTMLLocator | TextLocator, Field(discriminator="kind")]
+class PDFLocator(BaseModel):
+    """A replayable item inside an immutable PDF artifact.
+
+    ``item_index`` addresses the deterministic output of the named extraction
+    method on one page.  The bounding box is retained both for human review and
+    for future region-based recovery when a parser version changes.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["pdf_page_region"] = "pdf_page_region"
+    artifact_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    page_number: int = Field(ge=1)
+    bbox: tuple[float, float, float, float]
+    coordinate_space: Literal["pdf_points", "render_pixels"]
+    extraction_method: Literal["native_text", "native_table", "ocr"]
+    item_index: int = Field(ge=0)
+    table_index: int | None = Field(default=None, ge=0)
+    row_index: int | None = Field(default=None, ge=0)
+    exact_quote: str
+    prefix: str = ""
+    suffix: str = ""
+    engine: str
+    engine_version: str
+    ocr_language: str | None = None
+
+
+class OfficeLocator(BaseModel):
+    """A deterministic object inside the immutable OOXML ZIP container."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["office_xml_item"] = "office_xml_item"
+    artifact_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    office_kind: Literal["docx", "xlsx", "pptx"]
+    part_name: str = Field(min_length=1)
+    item_kind: Literal["paragraph", "cell", "comment", "alt_text", "chart_text"]
+    item_index: int = Field(ge=0)
+    item_key: str = Field(min_length=1)
+    section_label: str = ""
+    exact_quote: str
+    prefix: str = ""
+    suffix: str = ""
+
+
+class ImageLocator(BaseModel):
+    """OCR text region in an immutable raster image."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["image_region"] = "image_region"
+    artifact_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    bbox: tuple[int, int, int, int]
+    coordinate_space: Literal["image_pixels"] = "image_pixels"
+    item_index: int = Field(ge=0)
+    exact_quote: str
+    prefix: str = ""
+    suffix: str = ""
+    engine: str
+    engine_version: str
+    ocr_language: str | None = None
+
+
+EvidenceLocator = Annotated[
+    HTMLLocator | TextLocator | PDFLocator | OfficeLocator | ImageLocator,
+    Field(discriminator="kind"),
+]
 
 
 class ParsedBlock(BaseModel):

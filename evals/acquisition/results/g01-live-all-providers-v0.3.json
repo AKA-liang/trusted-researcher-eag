@@ -1,0 +1,2729 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "provider-bakeoff-g01-v0.1",
+  "manifest_frozen_at": "2026-07-17",
+  "run_at": "2026-07-20T08:16:02.187738+00:00",
+  "k": 10,
+  "providers": [
+    {
+      "provider": "bocha",
+      "health": "available",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.16666666666666666,
+      "mean_reciprocal_rank": 0.09999999999999999,
+      "mean_elapsed_ms": 132.2393750003054,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "ok",
+          "elapsed_ms": 235.8425000020361,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "http://www.gdipa.org/artice/10011_8623.html",
+            "https://www.tianshui.gov.cn/gxj/info/1251/55622.htm",
+            "http://tech.china.com.cn/ai/20231107/400033.shtml",
+            "https://www.allbrightlaw.com/CN/10531/1dc8e66791785124.aspx",
+            "https://xueqiu.com/hashtag/5bel5L-h6YOo5pyA5paw5Y-R5paH77yB5Lq65b2i5py65Zmo5Lq66L-O5pS_562W5Yip5aW9",
+            "http://tech.china.com.cn/ai/20231103/399966.shtml",
+            "https://m-robo.datayes.com/feed/detail?id=323671",
+            "https://www.sohu.com/a/844311221_121924584",
+            "https://robot.ofweek.com/tag-%E6%94%BF%E7%AD%96%E5%8F%91%E5%B1%95%E7%9B%AE%E6%A0%87.HTM",
+            "http://sn.mof.gov.cn/zcfg/202312/t20231213_3921677.htm"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "http://www.gdipa.org/artice/10011_8623.html",
+              "title": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知_通知公告_广东省工业园区网",
+              "snippet": "工信部科〔2023〕193号 各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化主管部门,有关行业协会、企事业单位: 现将《人形机器人创新发展指导意见》印发给你们,请结合实际,认真贯彻落实",
+              "published_at_hint": "2025-01-20T18:40:58+08:00"
+            },
+            {
+              "url": "https://www.tianshui.gov.cn/gxj/info/1251/55622.htm",
+              "title": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知-天水市人民政府 工信局",
+              "snippet": "工信部科〔2023〕193号各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化主管部门,有关行业协会、企事业单位:\n现将《人形机器人创新发展指导意见》印发给你们,请结合实际,认真贯彻落实。",
+              "published_at_hint": "2025-07-14T15:59:36+08:00"
+            },
+            {
+              "url": "http://tech.china.com.cn/ai/20231107/400033.shtml",
+              "title": "工信部:力争到2025年初步建立人形机器人创新体系_科技_中国网",
+              "snippet": "近日,工信部印发《人形机器人创新发展指导意见》(以下简称《指导意见》),提出到2025年,人形机器人创新体系初步建立,整机产品达到国际先进水平,并实现批量生产;到2027年,技术创新能力显著提升,构建",
+              "published_at_hint": "2025-07-16T03:41:01+08:00"
+            },
+            {
+              "url": "https://www.allbrightlaw.com/CN/10531/1dc8e66791785124.aspx",
+              "title": "工信部印发《人形机器人创新发展指导意见》 - 法律观察 - 上海市锦天城律师事务所",
+              "snippet": "导读 工业和信息化部近日印发《人形机器人创新发展指导意见》,提出到2025年,我国人形机器人创新体系初步建立,“大脑、小脑、肢体”等一批关键技术取得突破,确保核心部组件安全有效供给。整机产品达到国际先",
+              "published_at_hint": "2025-01-01T16:09:08+08:00"
+            },
+            {
+              "url": "https://xueqiu.com/hashtag/5bel5L-h6YOo5pyA5paw5Y-R5paH77yB5Lq65b2i5py65Zmo5Lq66L-O5pS_562W5Yip5aW9",
+              "title": "#工信部最新发文！人形机器人迎政策利好#",
+              "snippet": "工信部印发《人形机器人创新发展指导意见》,到2025年,人形机器人创新体系初步建立,“大脑、小脑、肢体”等一批关键技术取得突破,确保核心部组件安全有效供给;开发基于人工智能大模型的人形机器人“大脑”,",
+              "published_at_hint": "2025-02-14T21:50:13+08:00"
+            },
+            {
+              "url": "http://tech.china.com.cn/ai/20231103/399966.shtml",
+              "title": "《人形机器人创新发展指导意见》发布 支持领军企业上市融资_科技_中国网",
+              "snippet": "11月2日,工业和信息化部(以下简称“工信部”)发布《人形机器人创新发展指导意见》(以下简称《指导意见》),按照谋划三年、展望五年的时间安排了战略部署。\n《指导意见》提出目标,到2025年,人形机器人",
+              "published_at_hint": "2025-07-16T03:41:06+08:00"
+            },
+            {
+              "url": "https://m-robo.datayes.com/feed/detail?id=323671",
+              "title": "人形机器人行业重大事项点评:解读工信部《人形机器人创新发展指导意见》",
+              "snippet": "事项: 2023年11月2日,工业和信息化部印发《人形机器人创新发展指导意见》。 评论: 一个颠覆性。文中指出“人形机器人集成人工智能、高端制造、新材料等先进技术,有望成为继计算机、智能手机、新能源汽",
+              "published_at_hint": "2025-02-04T03:21:57+08:00"
+            },
+            {
+              "url": "https://www.sohu.com/a/844311221_121924584",
+              "title": "人形机器人即将实现商用化,2025年将迎来产业爆发的关键时刻_技术_企业_市场",
+              "snippet": "中国工信部发布的《人形机器人创新发展指导意见》明确了到2025年人形机器人创新体系的目标,这其中包括关键技术的突破以及整机产品达到国际先进水平的承诺。这一政策为国内的机器人企业提供了支持,促使他们在科",
+              "published_at_hint": "2025-01-02T07:02:00+08:00"
+            },
+            {
+              "url": "https://robot.ofweek.com/tag-%E6%94%BF%E7%AD%96%E5%8F%91%E5%B1%95%E7%9B%AE%E6%A0%87.HTM",
+              "title": "政策发展目标 - OFweek机器人网",
+              "snippet": "政策新发布!人型机器人再度迎来高潮时刻\n工业和信息化部近日印发《人形机器人创新发展指导意见》,各大机器人厂商大力发展,再次引爆人型机器人圈!提出到2025年,我国人形机器人创新体系初步建立,“大脑、小",
+              "published_at_hint": "2026-06-16T00:00:00+08:00"
+            },
+            {
+              "url": "http://sn.mof.gov.cn/zcfg/202312/t20231213_3921677.htm",
+              "title": "《人形机器人创新发展指导意见》解读",
+              "snippet": "来源: 工业和信息化部网站 近日,工业和信息化部印发《人形机器人创新发展指导意见》(下文简称《指导意见》),为更好地理解和执行《指导意见》,现就相关内容进行解读: 一、《指导意见》出台的背景是什么",
+              "published_at_hint": "2025-04-13T02:37:59+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "ok",
+          "elapsed_ms": 110.78270000143675,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://tech.china.com/article/20260612/202606121891827.html",
+            "https://www.cnstock.com/commonDetail/727210",
+            "https://kjj.taiyuan.gov.cn/kjdt2/20260610/30303113.html",
+            "https://news.qq.com/rain/a/20260609A020P100",
+            "https://www.peoplecen.com/html/2026/chany_0611/27743.html",
+            "https://www.gov.cn/lianbo/202606/content_7071714.htm",
+            "http://lcj.shanxi.gov.cn/zxyw/rdgz/202606/t20260611_10144182.html",
+            "https://politics.gmw.cn/2026-06/10/content_38820256.htm",
+            "http://mzw.hlj.gov.cn/mzw/c104295/202606/c00_31948712.shtml",
+            "https://www.workercn.cn/c/2026-06-10/8821056.shtml"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://tech.china.com/article/20260612/202606121891827.html",
+              "title": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动_中华网",
+              "snippet": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动\n2026-06-12\n11:26:14\n来源:人民邮电报",
+              "published_at_hint": "2026-06-12T11:26:14+08:00"
+            },
+            {
+              "url": "https://www.cnstock.com/commonDetail/727210",
+              "title": "落地实用化关键一步!2026年度人形机器人与具身智能实景实训专项行动启动-上海证券报·中国证券网",
+              "snippet": "落地实用化关键一步!2026年度人形机器人与具身智能实景实训专项行动启动凡本报注明“来源:上海证券报”、“来源:上海证券报·中国证券网”和“来源:上海证券报微信公众号”的所有原创作品,著作权均属于本报",
+              "published_at_hint": "2026-06-09T21:50:00+08:00"
+            },
+            {
+              "url": "https://kjj.taiyuan.gov.cn/kjdt2/20260610/30303113.html",
+              "title": "2026年度人形机器人与具身智能实景实训专项行动启动-太原市科学技术局网站",
+              "snippet": "2026年度人形机器人与具身智能实景实训专项行动启动\n时间:2026-06-10\n浏览次数:\n来源:\n科技日报\n字号:[\n大\n中\n小\n]\n科技日报北京6月9日电\n(记者崔爽)记者9日从工业和信息化部获",
+              "published_at_hint": "2026-06-10T09:05:00+08:00"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20260609A020P100",
+              "title": "两部门联合开展2026年度人形机器人与具身智能实景实训专项行动_腾讯新闻",
+              "snippet": "【两部门联合开展2026年度人形机器人与具身智能实景实训专项行动】财联社6月9日电,为深入贯彻党中央、国务院决策部署,落实人形机器人、具身智能产业创新发展有关指导意见和行动方案要求,推动人形机器人与具",
+              "published_at_hint": "2026-06-09T09:01:14+08:00"
+            },
+            {
+              "url": "https://www.peoplecen.com/html/2026/chany_0611/27743.html",
+              "title": "人形机器人与具身智能实景实训专项行动启动 - 产业 - 人民财经网",
+              "snippet": "本报北京6月9日电\n(记者刘温馨)工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动,提出到2026年底,人形机器人等重点产品在一批代表性场景中率先完成",
+              "published_at_hint": "2026-06-11T09:38:48+08:00"
+            },
+            {
+              "url": "https://www.gov.cn/lianbo/202606/content_7071714.htm",
+              "title": "人形机器人与具身智能实景实训专项行动启动__中国政府网",
+              "snippet": "工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动,提出到2026年底,人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署,开启“作业模式",
+              "published_at_hint": "2026-06-10T09:10:00+08:00"
+            },
+            {
+              "url": "http://lcj.shanxi.gov.cn/zxyw/rdgz/202606/t20260611_10144182.html",
+              "title": "人形机器人与具身智能实景实训专项行动启动",
+              "snippet": "工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动,提出到2026年底,人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署,开启“作业模式",
+              "published_at_hint": "2026-06-11T09:49:00+08:00"
+            },
+            {
+              "url": "https://politics.gmw.cn/2026-06/10/content_38820256.htm",
+              "title": "人形机器人与具身智能实景实训专项行动启动 _光明网",
+              "snippet": "人民日报北京6月9日电(记者刘温馨)工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动,提出到2026年底,人形机器人等重点产品在一批代表性场景中率先完",
+              "published_at_hint": "2026-06-10T00:00:00+08:00"
+            },
+            {
+              "url": "http://mzw.hlj.gov.cn/mzw/c104295/202606/c00_31948712.shtml",
+              "title": "人形机器人与具身智能实景实训专项行动启动_国务院信息_省民族宗教事务委员会",
+              "snippet": "日期:2026-06-10\n09:48\n来源:人民日报\n访问量:\n工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动,提出到2026年底,人形机器人等重",
+              "published_at_hint": "2026-06-10T09:50:13+08:00"
+            },
+            {
+              "url": "https://www.workercn.cn/c/2026-06-10/8821056.shtml",
+              "title": "人形机器人与具身智能实景实训专项行动启动 - 经济 - 中工网",
+              "snippet": "人民日报北京6月9日电\n(记者刘温馨)工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动,提出到2026年底,人形机器人等重点产品在一批代表性场景中率先",
+              "published_at_hint": "2026-06-10T09:55:42+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "ok",
+          "elapsed_ms": 139.0176999993855,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.antpedia.com/standard/1102772314.html",
+            "https://max.book118.com/html/2024/1127/7154025163010002.shtm",
+            "https://m.taodocs.com/p-1114957956-1.html",
+            "https://www.bidcenter.com.cn/newscontent-294261967-4.html",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+            "https://www.toutiao.com/article/7349014357952561716/",
+            "https://quote.eastmoney.com/unify/r/90.BK1184",
+            "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=70C6A1A99FE8B89E15B7895A49AD4184",
+            "https://m.58pic.com/newpic/39563148.html",
+            "https://www.taodocs.com/p-587036817.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.antpedia.com/standard/1102772314.html",
+              "title": "T/CIET 648-2024",
+              "snippet": "Technical requirements for humanoid robots\n 发布历史T/CIET 648-2024 \n标准号 T/CIET 648-2024  发布 2024年 发布单位 ",
+              "published_at_hint": "2025-02-23T22:58:00+08:00"
+            },
+            {
+              "url": "https://max.book118.com/html/2024/1127/7154025163010002.shtm",
+              "title": "《人形机器人性能检测试验方法》.pdf-原创力文档",
+              "snippet": "ICS17.040.30 N10 团体标准 T/CAMETAXX—2024 人形机器人性能检测试验方法 PerformanceTestingMethodsforHumanoidRobots (征求意见",
+              "published_at_hint": "2024-11-28T20:10:08+08:00"
+            },
+            {
+              "url": "https://m.taodocs.com/p-1114957956-1.html",
+              "title": "人形机器人安全技术.docx",
+              "snippet": "人形机器人技术文献综述  热度:\n人形机器人  热度:\n人形机器人  热度:\n人形机器人  热度:\n二、人形机器人  热度:\n人形机器人  热度:\n人形机器人安全技术  热度:\n全球人形机器人产品数据",
+              "published_at_hint": "2024-11-20T08:00:00+08:00"
+            },
+            {
+              "url": "https://www.bidcenter.com.cn/newscontent-294261967-4.html",
+              "title": "通用人形机器人竞价结果-采招网",
+              "snippet": "来自:采招网(www.bidcenter.com.cn) 2024/6/27 招标业主 计算机学院 (查看该业主所有招标公告) 中标单位 上海熵洛智能科技有限公司 (查看该公司所有中标结果) 即可查看",
+              "published_at_hint": "2024-06-27T14:09:35+08:00"
+            },
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+              "title": "国家标准计划 - 全国标准信息公共服务平台",
+              "snippet": "国家标准计划《人形机器人安全要求\n第1部分:通用安全》由\nTC591(全国机器人标准化技术委员会)归口,TC591SC5(全国机器人标准化技术委员会人形机器人分会)执行\n,主管部门为中国机械工业联合会",
+              "published_at_hint": "2026-03-31T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.toutiao.com/article/7349014357952561716/",
+              "title": "人形机器人通用基础模型来了-今日头条",
+              "snippet": "当地时间3月18日,在美国圣何塞举行的英伟达GTC 2024 大会上,英伟达发布人形机器人通用基础模型Project GR00T(Generalist Robot00 Technology,通用机器人",
+              "published_at_hint": "2024-03-22T10:49:00+08:00"
+            },
+            {
+              "url": "https://quote.eastmoney.com/unify/r/90.BK1184",
+              "title": "人形机器人(BK1184)行情中心_东方财富网",
+              "snippet": "- -\n3 - - - - - - - - - - - - - - -\n4 - - - - - - - - - - - - - - -\n5 - - - - - - - - - - - - - - -\n",
+              "published_at_hint": "2025-03-21T15:27:38+08:00"
+            },
+            {
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=70C6A1A99FE8B89E15B7895A49AD4184",
+              "title": "国家标准GB/T 20867.1-2024",
+              "snippet": "标准号:GB/T 20867.1-2024 中文标准名称: 机器人 安全要求应用规范 第1部分:工业机器人 英文标准名称:Robotics—Application specification for ",
+              "published_at_hint": "2024-08-23T12:13:07+08:00"
+            },
+            {
+              "url": "https://m.58pic.com/newpic/39563148.html",
+              "title": "人形机器人",
+              "snippet": "© 侵权风险:当前帐号未获商用授权\n低至1元/张 企业VIP授权套餐 单张购买\n成品版权: ©INGimage \n可售授权: 全球/全用途商用授权 授权明细\n授权对象: 公司/组织/个人均可\n授权证明",
+              "published_at_hint": "2019-12-15T08:00:00+08:00"
+            },
+            {
+              "url": "https://www.taodocs.com/p-587036817.html",
+              "title": "工业机器人-安全规范.doc_淘豆网",
+              "snippet": "文档列表 文档介绍 辕帆僳峦谴热接耪辱保侥买黄脖佬参氓茂霍洽埠膏纲姜祟匀根囊死呀苹钵冬占材汇盯吱蛾枢产秘擒辉批蛮布陵府末圣苯诺翰浊决睡冠贤靡雅为粤沈票遥褐啊猿泵咯篇钦乎鳖板省夯机砍婆褥瓶色捣特莲电修穆",
+              "published_at_hint": "2022-01-16T16:27:52+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.2,
+          "matched_source_ids": [
+            "S004"
+          ],
+          "exact_matched_source_ids": [
+            "S004"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"
+          ]
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "ok",
+          "elapsed_ms": 136.86190000225906,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://m.163.com/dy/article/K8F285NO05118O92.html",
+            "https://c.m.163.com/news/a/K8F285NO05118O92.html",
+            "https://bydrug.pharmcube.com/news/detail/5f29dd4dd1bec351771be43ca1e88009",
+            "http://www.szdaily.com/content/2026-04/03/content_32003163.htm",
+            "https://en.ofweek.com/ofweek-news/detail/2-billion-rmb-2778m-revenue-ubtech-first-humanoid-robot-stock-surpasses-unitree.html",
+            "https://bydrug.pharmcube.com/news/summary/source/ShenzhenDaily",
+            "http://www.szdaily.com/content/2026-01/12/content_31900538.htm",
+            "http://www.etnet.com.hk/www/sc/stocks/realtime/quote_ci_brief.php?code=9880",
+            "https://www.sohu.com/a/958344701_121973862?scm=10001.8085_13-8085_13.0.0.0"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://m.163.com/dy/article/K8F285NO05118O92.html",
+              "title": "UBTECH Reports 27.5% Revenue Growth in H1 2025, Secures $1 Billion Strategic...|billion|growth|revenue|ubtech|with_手机网易网",
+              "snippet": "打开网易新闻\n查看精彩图片\nAsianFin\n--\nUBTECH,\nwidely\nregarded\nas\nthe\nfirst\npublicly\nlisted\nhumanoid\nrobotics\ncom",
+              "published_at_hint": "2025-09-02T13:19:43+08:00"
+            },
+            {
+              "url": "https://c.m.163.com/news/a/K8F285NO05118O92.html",
+              "title": "UBTECH Reports 27.5% Revenue Growth in H1 2025, Secures $1 Billion Strategic...",
+              "snippet": "AsianFin\n--\nUBTECH,\nwidely\nregarded\nas\nthe\nfirst\npublicly\nlisted\nhumanoid\nrobotics\ncompany,\nposted\ns",
+              "published_at_hint": "2025-09-02T13:19:00+08:00"
+            },
+            {
+              "url": "https://bydrug.pharmcube.com/news/detail/5f29dd4dd1bec351771be43ca1e88009",
+              "title": "UBTECH leads world in full-size humanoid robot revenue, sales 人形机器人收入暴增22倍,优必选登顶全球第一医药新闻-ByDrug-一站式医药资源共享中心-医药魔方",
+              "snippet": "The\nHong\nKong-listed\ncompany\nannounced\nTuesday\nevening\nthat\nits\nfull-size\nembodied\nintelligent\nhuman",
+              "published_at_hint": "2026-04-01T16:45:00+08:00"
+            },
+            {
+              "url": "http://www.szdaily.com/content/2026-04/03/content_32003163.htm",
+              "title": "UBTECH leads world in full-size _英文报",
+              "snippet": "Zhang\nYuJeniZhang13@163.comSHENZHEN-BASED\nrobotics\nfirm\nUBTECH\nreported\na\nsharp\nsurge\nin\nrevenue\nand",
+              "published_at_hint": "2026-04-03T00:00:00+08:00"
+            },
+            {
+              "url": "https://en.ofweek.com/ofweek-news/detail/2-billion-rmb-2778m-revenue-ubtech-first-humanoid-robot-stock-surpasses-unitree.html",
+              "title": "Recently, Unitree Robotics garnered significant industry attention with an annual revenue of 1.708 billion RMB. However, this record was broken in les",
+              "snippet": "Recently,\nUnitree\nRobotics\ngarnered\nsignificant\nindustry\nattention\nwith\nan\nannual\nrevenue\nof\n1.708\nb",
+              "published_at_hint": "2026-04-02T19:42:55+08:00"
+            },
+            {
+              "url": "https://bydrug.pharmcube.com/news/summary/source/ShenzhenDaily",
+              "title": "⌈ShenzhenDaily⌋-新闻来源聚合 -共2条- 第1页-ByDrug-一站式医药资源共享中心-医药魔方",
+              "snippet": "The\nHong\nKong-listed\ncompany\nannounced\nTuesday\nevening\nthat\nits\nfull-size\nembodied\nintelligent\nhuman",
+              "published_at_hint": "2026-04-02T04:53:52+08:00"
+            },
+            {
+              "url": "http://www.szdaily.com/content/2026-01/12/content_31900538.htm",
+              "title": "UBTECH world’s 3rd-largest robot maker in 2025_英文报",
+              "snippet": "Shenzhen-based\nUBTECH\nranked\nas\nthe\nworld’s\nthird-largest\nproducer\nof\nhumanoid\nrobots\nin\n2025,\nwith\n",
+              "published_at_hint": "2026-01-12T00:00:00+08:00"
+            },
+            {
+              "url": "http://www.etnet.com.hk/www/sc/stocks/realtime/quote_ci_brief.php?code=9880",
+              "title": "09880 优必选",
+              "snippet": "按盘价  81.550  -0.950 (-1.152%)\nUBTECH ROBOTICS CORP LTD\n业务类别 软件服务 (Software & Services)\n主要业务 主要从事机器人的",
+              "published_at_hint": "2025-04-20T08:00:00+08:00"
+            },
+            {
+              "url": "https://www.sohu.com/a/958344701_121973862?scm=10001.8085_13-8085_13.0.0.0",
+              "title": "花旗:2025年中国人形机器人行业调研报告_Rongtai_产能_Orbbec",
+              "snippet": "《花旗——中国人形机器人行业——2025年产业调研新发现:2026年产能或呈指数级增长》核心内容解读(一)产业调研背景与整体展望花旗在2025年11月对中国人形机器人行业进行了产业调研,访问了五家相关",
+              "published_at_hint": "2025-11-27T07:18:00+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "ok",
+          "elapsed_ms": 120.57249999998021,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://biz.zol.com.cn/1105/11054224.html",
+            "https://product.pconline.com.cn/robot/unitree/2769139_price.html",
+            "https://www.eetasia.com/tag/unitree-robotics/",
+            "https://www.sohu.com/a/778902105_121124367",
+            "https://www.sohu.com/a/858406127_121798711",
+            "https://biz.zol.com.cn/1093/10930716.html",
+            "https://m.cnstock.com/commonDetail/171296",
+            "https://www.cet.com.cn/itpd/xpks/10052256.shtml",
+            "https://m.blog.csdn.net/kenneth_h_liu/article/details/145384937",
+            "https://m.sohu.com/a/778807951_120988576/?pvid=000115_3w_a"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://biz.zol.com.cn/1105/11054224.html",
+              "title": "Unitree G1机器人限时特惠_ZOL企业站-中关村在线",
+              "snippet": "Unitree宇树推出的Unitree\nG1具身智能机器人震撼登场,作为人形机器人的创新之作,G1融合前沿AI技术与高度拟人化设计,不仅是智能体新纪元的开启者,更是未来生活与工作的得力伙伴。具备出色的",
+              "published_at_hint": "2025-12-24T22:32:11+08:00"
+            },
+            {
+              "url": "https://product.pconline.com.cn/robot/unitree/2769139_price.html",
+              "title": "宇树Unitree G1价格_UNITREE宇树Unitree G1多少钱|最新报价_太平洋产品报价",
+              "snippet": "参考价:\n¥99000\n(行货价格)\n在售电商:\n¥85000\n电商价格走势\n京东\n京东\n30天\n90天\n180天\n电商历史最低价:¥\n(2021-9-29)\n信用卡\n自提\n到付\n网银\n正品\n发票\n联",
+              "published_at_hint": "2021-09-29T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.eetasia.com/tag/unitree-robotics/",
+              "title": "Unitree Robotics related news and technologies - EE Times Asia",
+              "snippet": "Unitree Robotics has released Unitree G1, a 1.27m tall humanoid robot priced capable of combined for",
+              "published_at_hint": "2024-06-24T09:29:53+08:00"
+            },
+            {
+              "url": "https://www.sohu.com/a/778902105_121124367",
+              "title": "“机器人频道热点资讯” 宇树发布G1型人形机器人,售价9.9万元起:配备23至43个关节电机,搭载AI强化学习功能_Unitree_技术",
+              "snippet": "月14日, 宇 树发布了 其最 新人形机器人 产品——Unitree G1人形智能体 ,AI化身,售价仅9.9万元起,堪称价格屠夫! 根据官方数据,这款创新的机器人身高大约达到127厘米,其体重大约为",
+              "published_at_hint": "2024-05-15T10:13:00+08:00"
+            },
+            {
+              "url": "https://www.sohu.com/a/858406127_121798711",
+              "title": "宇树科技人形机器人H1与G1京东开售,价格跨度大至65万至9.9万_pc_Unitree_sohu",
+              "snippet": "Unitree H1作为高端人形机器人,定价高达65万元人民币。自2023年8月首次亮相以来,H1凭借其出色性能吸引了广泛关注。其大腿和小腿长度均为400mm,手臂总长度为338mm×2,行走速度超过",
+              "published_at_hint": "2025-02-12T20:06:00+08:00"
+            },
+            {
+              "url": "https://biz.zol.com.cn/1093/10930716.html",
+              "title": "Unitree宇树G1机器人84970元起_ZOL企业站-中关村在线",
+              "snippet": "Unitree宇树G1具身智能机器人震撼登场,作为人形机器人领域的革新之作,G1集AI智能、灵活运动与深度交互于一体,真正实现从概念到落地的跨越。搭载先进的感知系统与自研运动控制算法,G1具备流畅的行",
+              "published_at_hint": "2025-12-04T14:27:41+08:00"
+            },
+            {
+              "url": "https://m.cnstock.com/commonDetail/171296",
+              "title": "宇树科技发布 Unitree G1人形智能体 售价9.9万元起",
+              "snippet": "来源: 上海证券报·中国证券网\n作者:孙小程\n聚焦\n|\n2024-05-14 21:08\n字号\n上证报中国证券网讯(记者 孙小程)5月13日,宇树科技发布了其最新力作——Unitree G1人形智能体",
+              "published_at_hint": "2024-05-15T05:08:00+08:00"
+            },
+            {
+              "url": "https://www.cet.com.cn/itpd/xpks/10052256.shtml",
+              "title": "宇树科技发布Unitree G1人形智能体",
+              "snippet": "上证报中国证券网讯(记者孙小程)5月13日,宇树科技发布了其最新力作——UnitreeG1人形智能体,售价9.9万元起。同时,宇树科技还发布了机器人世界模型,提供共创平台:UnifoLM(Unitre",
+              "published_at_hint": "2024-05-16T00:28:51+08:00"
+            },
+            {
+              "url": "https://m.blog.csdn.net/kenneth_h_liu/article/details/145384937",
+              "title": "AI 观察：人形机器人降价",
+              "snippet": "中国 机器人制造商  Unitree 和 EngineAI 展示了相对低价的人形机器人,这些机器人可以让先进的机器人技术更接近日常应用。\n最新消息:在拉斯维加斯举行的年度消费电子展 (CES) 上,U",
+              "published_at_hint": "2025-01-28T08:00:00+08:00"
+            },
+            {
+              "url": "https://m.sohu.com/a/778807951_120988576/?pvid=000115_3w_a",
+              "title": "宇树科技发布 Unitree G1人形智能体 售价9.9万元起",
+              "snippet": "5月13日,宇树科技发布了其最新力作——Unitree G1人形智能体,售价9.9万元起。同时,宇树科技还发布了机器人世界模型,提供共创平台:UnifoLM(Unitree机器人统一大模型)。 \n上证",
+              "published_at_hint": "2024-05-15T05:08:00+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "ok",
+          "elapsed_ms": 114.51239999951213,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://news.qq.com/rain/a/20251208A062H500",
+            "https://www.yicai.com/video/102947506.html",
+            "https://news.qq.com/rain/a/20251208A068HN00",
+            "https://www.toutiao.com/article/7456632600690475532/",
+            "https://t.cj.sina.com.cn/articles/view/1642634100/m61e89b7403301k9sw?finpagefr=p_104",
+            "https://www.topnews.cn/news/145CD5ED47BA4D74",
+            "https://www.topnews.cn/news/145CD5ED43BD4478",
+            "https://www.toutiao.com/article/7581426229379727908/",
+            "https://news.pconline.com.cn/2031/20317092.html",
+            "https://tech.ifeng.com/c/8rur3S4XuP9"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://news.qq.com/rain/a/20251208A062H500",
+              "title": "智元第5000台通用具身机器人正式量产下线_腾讯新闻",
+              "snippet": "12月8日,智元机器人宣布第5000台通用具身智能机器人量产下线,并展出了公司位于上海临港工厂的约500台人形机器人产品。智元机器人合伙人、高级副总裁、通用业务部总裁王闯介绍,“第5000台产品下线,",
+              "published_at_hint": "2025-12-08T16:13:09+08:00"
+            },
+            {
+              "url": "https://www.yicai.com/video/102947506.html",
+              "title": "量产按下“加速键” 智元第5000台通用具身机器人下线",
+              "snippet": "随着核心技术突破与产业链成熟,人形机器人正从实验室走向量产车间,国内头部企业纷纷按下量产“加速键”。记者从智元机器人了解到,其第5000台通用具身机器人,已经正式量产下线。",
+              "published_at_hint": "2025-12-09T12:33:02+08:00"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20251208A068HN00",
+              "title": "智元机器人第5000台人形机器人下线 称已具备批量出货能力_腾讯新闻",
+              "snippet": "智元机器人第5000台通用具身智能机器人在上海临港工厂下线,合伙人王闯称公司已具备批量出货能力,现场展出约500台产品。",
+              "published_at_hint": "2025-12-08T16:34:10+08:00"
+            },
+            {
+              "url": "https://www.toutiao.com/article/7456632600690475532/",
+              "title": "智元第1000台通用具身机器人量产下线 - 今日头条",
+              "snippet": "月6日消息,智元机器人量产的第 1000 台通用具身机器人今日(1 月6日)正式下线,其中包括 731 台双足人形机器人(远征 A2 / 灵犀 X1)和269 台轮式通用机器人(远征 A2-D / A",
+              "published_at_hint": "2025-01-06T11:03:00+08:00"
+            },
+            {
+              "url": "https://t.cj.sina.com.cn/articles/view/1642634100/m61e89b7403301k9sw?finpagefr=p_104",
+              "title": "智元第5000台人形机器人量产下线智元机器人已具备批量出货能力__财经头条__新浪财经",
+              "snippet": "【#智元第5000台人形机器人量产下线##智元机器人已具备批量出货能力#】智元机器人今日宣布第5000台通用具身智能机器人量产下线,并对外展出了公司位于上海临港工厂的约500台人形机器人产品。据智元机",
+              "published_at_hint": "2025-12-08T15:55:00+08:00"
+            },
+            {
+              "url": "https://www.topnews.cn/news/145CD5ED47BA4D74",
+              "title": "智元官宣第10000台通用具身机器人下线,迈入规模化部署新阶段-顶端新闻",
+              "snippet": "凤凰网科技讯\n3月30日,智元机器人官方宣布,第10000台通用具身机器人正式下线,标志着全球人形机器人迈入规模化部署新阶段。",
+              "published_at_hint": "2026-03-30T16:15:00+08:00"
+            },
+            {
+              "url": "https://www.topnews.cn/news/145CD5ED43BD4478",
+              "title": "智元机器人宣布,公司第1万台通用具身机器人已经量产下线-顶端新闻",
+              "snippet": "智元机器人宣布,公司第1万台通用具身机器人已经量产下线。从5000台到10000台,智元仅用三个多月完成,量产增速较前期提升超4倍。智元表示,2027年底公司有望达成10万台量产。(新华财经)",
+              "published_at_hint": "2026-03-30T11:35:00+08:00"
+            },
+            {
+              "url": "https://www.toutiao.com/article/7581426229379727908/",
+              "title": "智元第5000台通用具身机器人量产下线交付 - 今日头条",
+              "snippet": "12月8日,界面新闻记者获悉,智元机器人第5000台通用具身机器人正式量产下线交付。其中,第5000台下线的机器人为灵犀X2。此外,灵犀X1/X2系列1846台,远征A1/A2系列达1742台,精灵G",
+              "published_at_hint": "2025-12-08T18:05:00+08:00"
+            },
+            {
+              "url": "https://news.pconline.com.cn/2031/20317092.html",
+              "title": "智元机器人第5000台量产下线 公司宣布已具备批量出货能力_热点播报_太平洋科技资讯中心",
+              "snippet": "智元机器人第5000台量产下线\n公司宣布已具备批量出货能力\n2025-12-08\n15:55\n整合编辑:科仔播报\n12月8日,智元宣布第5000台通用具身智能机器人量产下线,并对外展出了公司位于工厂的",
+              "published_at_hint": "2025-12-08T15:55:00+08:00"
+            },
+            {
+              "url": "https://tech.ifeng.com/c/8rur3S4XuP9",
+              "title": "智元官宣第10000台通用具身机器人下线,迈入规模化部署新阶段_凤凰网",
+              "snippet": "凤凰网科技讯\n3月30日,智元机器人官方宣布,第10000台通用具身机器人正式下线,标志着全球人形机器人迈入规模化部署新阶段。其中远征系列生产2126台,灵犀系列生产5008台,精灵系列生产2909台",
+              "published_at_hint": "2026-03-30T15:10:24+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "ok",
+          "elapsed_ms": 107.03270000158227,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "https://www.chinabgao.com/k/rxznjqr.html",
+            "https://arxiv.org/abs/2509.25687",
+            "https://arxiv.org/abs/2512.24653",
+            "https://www.vzkoo.com/document/4647509737284308992.html",
+            "https://www.chinabgao.com/k/fsjqr.html",
+            "https://m.chinabgao.com/k/znjqr/survey/",
+            "https://m.chinabgao.com/tag/marketsize/znjqr.html",
+            "https://www.chinairn.com/rprint/1927463.html",
+            "https://www.baogaobox.com/reports/260322000097590.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.chinabgao.com/k/rxznjqr.html",
+              "title": "2026年人形智能机器人行业分析报告_通用机械研究报告_报告大厅",
+              "snippet": "人形智能机器人行业分析市场调查报告是运用科学的方法,有目的地、有系统地搜集、记录、整理有关人形智能机器人行业市场信息和资料,分析人形智能机器人行业市场情况,了解人形智能机器人行业市场的现状及其发展趋势",
+              "published_at_hint": "2026-03-18T07:00:19+08:00"
+            },
+            {
+              "url": "https://arxiv.org/abs/2509.25687",
+              "title": "[2509.25687] OmniNav: A Unified Framework for Prospective Exploration and Visual-Language Navigation – arxiv",
+              "snippet": "Computer Science > Robotics\narXiv:2509.25687(cs)\n[Submitted on 30 Sep 2025 (v1), last revised 7 Jan ",
+              "published_at_hint": "2026-01-07T00:00:00+08:00"
+            },
+            {
+              "url": "https://arxiv.org/abs/2512.24653",
+              "title": "[2512.24653] RoboMIND 2.0: A Multimodal, Bimanual Mobile Manipulation Dataset for Generalizable Embodied Intelligence – arxiv",
+              "snippet": "Computer Science > Robotics\narXiv:2512.24653(cs)\n[Submitted on 31 Dec 2025 (v1), last revised 6 Jan ",
+              "published_at_hint": "2026-01-06T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.vzkoo.com/document/4647509737284308992.html",
+              "title": "2025年人形机器人市场研究报告-北京赛迪出版传媒有限公司.pdf - 文档下载 - 未来智库",
+              "snippet": "2025年人形机器人市场研究报告-北京赛迪出版传媒有限公司.pdf\n上传者:y****\n时间:2026/03/16\n热度:30\n0人点赞\n举报\n2025年人形机器人市场研究报告。经历了萌芽探索期、集成",
+              "published_at_hint": "2026-03-16T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.chinabgao.com/k/fsjqr.html",
+              "title": "2026年仿生机器人行业分析报告_通用机械研究报告_报告大厅",
+              "snippet": "仿生机器人行业分析市场调查报告是运用科学的方法,有目的地、有系统地搜集、记录、整理有关仿生机器人行业市场信息和资料,分析仿生机器人行业市场情况,了解仿生机器人行业市场的现状及其发展趋势,为仿生机器人行",
+              "published_at_hint": "2026-02-08T12:22:32+08:00"
+            },
+            {
+              "url": "https://m.chinabgao.com/k/znjqr/survey/",
+              "title": "2026年智能机器人市场调查报告_通用机械研究报告_报告大厅",
+              "snippet": "第一章\n智能机器人相关概述\n第一节\n智能机器人阐述\n一、智能机器人的发展概述\n二、智能机器人的趋势概述\n第...[详细]\n编号:No.17388944\n最新修订:2025年06月",
+              "published_at_hint": "2026-01-05T18:18:17+08:00"
+            },
+            {
+              "url": "https://m.chinabgao.com/tag/marketsize/znjqr.html",
+              "title": "2026年智能机器人市场规模_标签大全_报告大厅",
+              "snippet": "2026年智能机器人行业市场规模是通过大量的一手调研和覆盖主要行业的数据监测(包括目标产品或行业在指定时间内的产量、产值等,具体根据人口数量、人们的需求、年龄分布、地区的贫富度调查)的基础数据信息,并",
+              "published_at_hint": "2026-03-28T09:45:11+08:00"
+            },
+            {
+              "url": "https://www.chinairn.com/rprint/1927463.html",
+              "title": "2026-2030年中国人形机器人行业深度全景调研及投资价值分析报告 _打印版_中国行业研究网_www.chinairn.com",
+              "snippet": "第一章\n绪论\n11.1\n研究背景与意义\n11.1.1\n研究背景\n11.1.2\n研究意义\n11.2\n研究方法与数据来源\n21.2.1\n研究方法\n21.2.2\n数据来源\n21.3\n研究范围与时间跨度\n31",
+              "published_at_hint": "2026-06-22T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.baogaobox.com/reports/260322000097590.html",
+              "title": "2026全球市场准入的机遇与挑战白皮书--手术机器人 - 远瞻慧库",
+              "snippet": "版权声明:报告来自互联网,仅供投资者学习和参考,在发布信息时,我们将尽最大努力标明出处,但因互联网的去中心、海量信息的特殊结构,可能有时会存在未指明作者的失误,我们诚挚的希望您能指出我们的工作失误,如",
+              "published_at_hint": "2026-03-22T00:00:00+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "ok",
+          "elapsed_ms": 138.07920000181184,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://finance.sina.com.cn/7x24/2026-01-15/doc-inhhkmpx6432465.shtml",
+            "https://news.qq.com/rain/a/20260115A05N9H00",
+            "https://stock.jrj.com.cn/2026/01/14144155054909.shtml",
+            "https://tech.sina.com.cn/digi/2026-01-14/doc-inhhhaht8429665.shtml",
+            "https://www.ithome.com/0/913/141.htm",
+            "https://ifr.org/ifr-press-releases",
+            "https://cn.wicinternet.org/2026-01/15/content_38539152.htm",
+            "https://digital.gmw.cn/2026-01/15/content_38539136.htm",
+            "https://m.163.com/dy/article/KJB05TQ9051191D6.html",
+            "https://m.chinaagv.com/news/detail/202501/32353.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://finance.sina.com.cn/7x24/2026-01-15/doc-inhhkmpx6432465.shtml",
+              "title": "机构:2025年全球人形机器人装机量达1.6万台,量产进程明_7x24小时财经新闻_新浪网",
+              "snippet": "1月15日,根据Counterpoint\nResearch的人形机器人研究报告,2025年全球人形机器人年度装机量在该年度新增约1.6万台,主要受数据采集与科研、仓储与物流、制造业以及汽车行业等领域加",
+              "published_at_hint": "2026-01-15T15:57:29+08:00"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20260115A05N9H00",
+              "title": "机构:2025年全球人形机器人装机量达1.6万台,量产进程明显提速_腾讯新闻",
+              "snippet": "1月15日,根据Counterpoint\nResearch的人形机器人研究报告,2025年全球人形机器人年度装机量在该年度新增约1.6万台,主要受数据采集与科研、仓储与物流、制造业以及汽车行业等领域加",
+              "published_at_hint": "2026-01-15T15:59:11+08:00"
+            },
+            {
+              "url": "https://stock.jrj.com.cn/2026/01/14144155054909.shtml",
+              "title": "CounterPoint 报告 2025 全球人形机器人装机量约 1.6 万台,中国占比超 80%-股票-金融界",
+              "snippet": "CounterPoint\n报告\n2025\n全球人形机器人装机量约\n1.6\n万台,中国占比超\n80%\n2026-01-14\n14:41:00\n来源:\nIT之家\n分享到:\n分享到微信\n打开手机微信扫一扫\n",
+              "published_at_hint": "2026-01-14T14:41:00+08:00"
+            },
+            {
+              "url": "https://tech.sina.com.cn/digi/2026-01-14/doc-inhhhaht8429665.shtml",
+              "title": "CounterPoint 报告 2025 全球人形机器人装机量约 1.6 万台,中国占比超 80%|机器人|市场份额_新浪科技_新浪网",
+              "snippet": "IT之家\n1\n月\n14\n日消息,市场调查机构\nCounterPoint\nResearch\n今天(1\n月\n14\n日)发布博文,报告称\n2025\n年全球人形机器人产业迎来商业化爆发,全年装机量约为\n160",
+              "published_at_hint": "2026-01-14T22:02:46+08:00"
+            },
+            {
+              "url": "https://www.ithome.com/0/913/141.htm",
+              "title": "CounterPoint 报告 2025 全球人形机器人装机量约 1.6 万台,中国占比超 80% - IT之家",
+              "snippet": "IT之家\n1\n月\n14\n日消息,市场调查机构\nCounterPoint\nResearch\n今天(1\n月\n14\n日)发布博文,报告称\n2025\n年全球人形机器人产业迎来商业化爆发,全年装机量约为\n160",
+              "published_at_hint": "2026-01-14T14:37:31+08:00"
+            },
+            {
+              "url": "https://ifr.org/ifr-press-releases",
+              "title": "International Federation of Robotics reports",
+              "snippet": "Press Releases\nTOP 5 Global Robotics Trends 2025\nInternational Federation of Robotics reports\nFrankf",
+              "published_at_hint": "2025-01-25T00:45:27+08:00"
+            },
+            {
+              "url": "https://cn.wicinternet.org/2026-01/15/content_38539152.htm",
+              "title": "报告显示:2025年全球人形机器人装机量中国占比超80%_世界互联网大会",
+              "snippet": "据市场调研机构\nCounterPoint\nResearch\n发布的报告显示\n2025年全球人形机器人产业\n迎来商业化加速\n全年装机量约为16000台\n中国市场在其中\n贡献了超过80%的份额\n2025年",
+              "published_at_hint": "2026-01-15T00:00:00+08:00"
+            },
+            {
+              "url": "https://digital.gmw.cn/2026-01/15/content_38539136.htm",
+              "title": "报告显示:2025年全球人形机器人装机量中国占比超80% _光明网",
+              "snippet": "据市场调研机构\nCounterPoint\nResearch\n发布的报告显示\n2025年全球人形机器人产业\n迎来商业化加速\n全年装机量约为16000台\n中国市场在其中\n贡献了超过80%的份额\n2025年",
+              "published_at_hint": "2026-01-15T00:00:00+08:00"
+            },
+            {
+              "url": "https://m.163.com/dy/article/KJB05TQ9051191D6.html",
+              "title": "2025年全球人形机器人装机量达1.6万台 智元机器人第一|世界机器人大会|人形机器人|智元|特斯拉|知名企业|装机量_手机网易网",
+              "snippet": "【CNMO科技消息】1月15日,根据Counterpoint\nResearch发布的人形机器人研究报告,全球人形机器人年度装机量在该年度新增约16000台,2025年人形机器人装机量排名前五的厂商占据",
+              "published_at_hint": "2026-01-15T16:19:15+08:00"
+            },
+            {
+              "url": "https://m.chinaagv.com/news/detail/202501/32353.html",
+              "title": "国际机器人联合会报告2025 年全球机器人五大趋势",
+              "snippet": "2025 年 1 月 22 日 —全球工业机器人安装市场价值已达到 165 亿美元的历史最高水平。未来需求将受到一系列技术创新、市场力量和新业务领域的推动。国际机器人联合会(IFR)发布 2025 年",
+              "published_at_hint": "2025-01-24T17:46:00+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "ok",
+          "elapsed_ms": 118.12199999985751,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://arxiv.org/abs/2509.14687",
+            "https://link.springer.com/article/10.1007/s00426-012-0417-0",
+            "https://github.com/rohanbagul888/Veri-Vision",
+            "http://mirror.virtueal.cn/",
+            "https://www.biorxiv.org/content/10.1101/2021.12.31.474634v1",
+            "https://pubmed.ncbi.nlm.nih.gov/41771612/",
+            "https://arxiv.org/abs/2405.14093",
+            "https://blog.csdn.net/gitblog_00054/article/details/155087312",
+            "https://github.com/org-redtea/async-mirror",
+            "https://download.csdn.net/download/weixin_42134038/16143289"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://arxiv.org/abs/2509.14687",
+              "title": "[2509.14687] RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI – arxiv",
+              "snippet": "Computer Science > Robotics\narXiv:2509.14687(cs)\n[Submitted on 18 Sep 2025]\nTitle: RealMirror: A Com",
+              "published_at_hint": "2025-09-18T00:00:00+08:00"
+            },
+            {
+              "url": "https://link.springer.com/article/10.1007/s00426-012-0417-0",
+              "title": "Vision, action and language unified through embodiment  Psychological Research",
+              "snippet": "This is a preview of subscription content, log in via an institution to check access. Access this ar",
+              "published_at_hint": "2012-02-07T17:34:18+08:00"
+            },
+            {
+              "url": "https://github.com/rohanbagul888/Veri-Vision",
+              "title": "GitHub - rohanbagul888/Veri-Vision: Veri-Vision detects deepfake videos using AI.",
+              "snippet": "Name Name Last commit message Last commit date Latest commit   History 4 Commits .gitattributes .git",
+              "published_at_hint": "2024-12-11T13:07:20+08:00"
+            },
+            {
+              "url": "http://mirror.virtueal.cn/",
+              "title": "Mirror by Virtueal Solutions",
+              "snippet": "MIRROR enables digital content production (DCC) with real time rendering power as SIMPLE as everyone",
+              "published_at_hint": "2025-01-24T11:14:36+08:00"
+            },
+            {
+              "url": "https://www.biorxiv.org/content/10.1101/2021.12.31.474634v1",
+              "title": "AVATAR: AI Vision Analysis for Three-dimensional Action in Real-time  bioRxiv",
+              "snippet": "Artificial intelligence (AI) is an emerging tool for high-resolution behavioural analysis and conduc",
+              "published_at_hint": "2021-12-31T12:57:28+08:00"
+            },
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41771612/",
+              "title": "AVATAR: AI Vision Analysis for Three-dimensional Action in Real-time",
+              "snippet": "Abstract\nArtificial\nintelligence\n(AI)\nprovides\nnew\nopportunities\nfor\nhigh-resolution\nbehavioral\nanal",
+              "published_at_hint": "2026-03-03T00:00:00+08:00"
+            },
+            {
+              "url": "https://arxiv.org/abs/2405.14093",
+              "title": "[2405.14093] A Survey on Vision-Language-Action Models for Embodied AI – arxiv",
+              "snippet": "Computer Science > Robotics\narXiv:2405.14093(cs)\n[Submitted on 23 May 2024 (v1), last revised 19 Jan",
+              "published_at_hint": "2026-01-19T00:00:00+08:00"
+            },
+            {
+              "url": "https://blog.csdn.net/gitblog_00054/article/details/155087312",
+              "title": "SmartMirror手势识别技术深度解析:OpenCV实现精准手势控制-CSDN博客",
+              "snippet": "SmartMirror手势识别技术深度解析:OpenCV实现精准手势控制\n【免费下载链接】SmartMirror\nMotion\ncontrolled\nSmartMirror\n项目地址:\nhttps:/",
+              "published_at_hint": "2026-07-05T08:06:36+08:00"
+            },
+            {
+              "url": "https://github.com/org-redtea/async-mirror",
+              "title": "GitHub - org-redtea/async-mirror: This library helps to represent any state of an asynchronous action as an object",
+              "snippet": "Product Solutions Resources Search or jump to... Cancel Submit feedback Saved searches Use saved sea",
+              "published_at_hint": "2024-07-02T01:24:01+08:00"
+            },
+            {
+              "url": "https://download.csdn.net/download/weixin_42134038/16143289",
+              "title": "Vision-AI资源-CSDN文库",
+              "snippet": "Tactical Shooter AI 1.21 - 射击游戏AI系统Tactical Shooter AI 1.21 - 射击游戏AI系统Tactical Shooter AI 1.21 - 射击游",
+              "published_at_hint": "2021-03-26T14:20:11+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S019"
+          ],
+          "exact_matched_source_ids": [
+            "S019"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://arxiv.org/abs/2509.14687"
+          ]
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "ok",
+          "elapsed_ms": 118.19130000003497,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://blog.csdn.net/yorkhunter/article/details/146262150",
+            "https://arxiv.org/abs/2503.20020",
+            "https://m.163.com/dy/article/JQL073AB0514B52J.html?spss=dy_author",
+            "https://www.163.com/dy/article/JQL073AB0514B52J.html",
+            "http://c.m.163.com/news/a/JQL073AB0514B52J.html",
+            "https://c.m.163.com/news/a/JQI3I49B0514B52J.html",
+            "https://m.163.com/dy/article/JQI3I49B0514B52J.html?spss=dy_author",
+            "https://damodev.csdn.net/690ddb180e4c466a32e5aa1e.html",
+            "https://www.163.com/dy/article/JQI3I49B0514B52J.html",
+            "https://m.sohu.com/a/872925273_122257668"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://blog.csdn.net/yorkhunter/article/details/146262150",
+              "title": "Gemini Robotics:将人工智能带入物理世界-CSDN博客",
+              "snippet": "25年3月来自谷歌的技术报告“Gemini Robotics: Bringing AI into the Physical World”。 大型多模态模型的最新进展,已使数字领域出现卓越的通才能力,但",
+              "published_at_hint": "2025-03-17T00:00:00+08:00"
+            },
+            {
+              "url": "https://arxiv.org/abs/2503.20020",
+              "title": "[2503.20020] Gemini Robotics: Bringing AI into the Physical World – arxiv",
+              "snippet": "Computer Science > Robotics\narXiv:2503.20020(cs)\n[Submitted on 25 Mar 2025]\nTitle: Gemini Robotics: ",
+              "published_at_hint": "2025-03-25T00:00:00+08:00"
+            },
+            {
+              "url": "https://m.163.com/dy/article/JQL073AB0514B52J.html?spss=dy_author",
+              "title": "Google进军物理机器人领域　Gemini Robotics将AI融入现实世界",
+              "snippet": "Google DeepMind发布两款基于Gemini 2.0的人工智能(AI)模型,分别为Gemini Robotics和Gemini Robotics-ER,标志着AI在现实世界的应用迈进新阶段。",
+              "published_at_hint": "2025-03-16T00:51:07+08:00"
+            },
+            {
+              "url": "https://www.163.com/dy/article/JQL073AB0514B52J.html",
+              "title": "Google进军物理机器人领域 Gemini Robotics将AI融入现实世界|谷歌|人工智能|知名企业|gemini|deepmind|robotics_网易订阅",
+              "snippet": "Google DeepMind发布两款基于Gemini 2.0的人工智能(AI)模型,分别为Gemini Robotics和Gemini Robotics-ER,标志着AI在现实世界的应用迈进新阶段。",
+              "published_at_hint": "2025-03-14T20:59:00+08:00"
+            },
+            {
+              "url": "http://c.m.163.com/news/a/JQL073AB0514B52J.html",
+              "title": "Google进军物理机器人领域　Gemini Robotics将AI融入现实世界",
+              "snippet": "Google DeepMind发布两款基于Gemini 2.0的人工智能(AI)模型,分别为Gemini Robotics和Gemini Robotics-ER,标志着AI在现实世界的应用迈进新阶段。",
+              "published_at_hint": "2025-03-16T00:44:14+08:00"
+            },
+            {
+              "url": "https://c.m.163.com/news/a/JQI3I49B0514B52J.html",
+              "title": "Gemini Robotics新模型发布，机器人更聪明、动作更精细",
+              "snippet": "为使AI在实体世界对人类有所帮助,Google DeepMind推出2款以Gemini 2.0为基础的全新模型──Gemini Robotics、Gemini Robotics-ER,为新一代机器人创",
+              "published_at_hint": "2025-03-14T02:00:00+08:00"
+            },
+            {
+              "url": "https://m.163.com/dy/article/JQI3I49B0514B52J.html?spss=dy_author",
+              "title": "Gemini Robotics新模型发布，机器人更聪明、动作更精细",
+              "snippet": "为使AI在实体世界对人类有所帮助,Google DeepMind推出2款以Gemini 2.0为基础的全新模型──Gemini Robotics、Gemini Robotics-ER,为新一代机器人创",
+              "published_at_hint": "2025-03-14T02:00:36+08:00"
+            },
+            {
+              "url": "https://damodev.csdn.net/690ddb180e4c466a32e5aa1e.html",
+              "title": "Gemini Robotics: Bringing AI into the PhysicalWorld_人工智能_XIAOXIAOWU99--DAMO开发者矩阵",
+              "snippet": "序号\n属性\n值\n1\n论文名称\nGemini\n2\n发表时间/位置\n2025\n3\nCode\nERQA:\nhttps://github.com/embodiedreasoning/ERQA.google-d",
+              "published_at_hint": "2025-11-07T19:42:10+08:00"
+            },
+            {
+              "url": "https://www.163.com/dy/article/JQI3I49B0514B52J.html",
+              "title": "Gemini Robotics新模型发布,机器人更聪明、动作更精细谷歌知名企业人形机器人geminideepmindrobotics_网易订阅",
+              "snippet": "为使AI在实体世界对人类有所帮助,Google DeepMind推出2款以Gemini 2.0为基础的全新模型Gemini Robotics、Gemini Robotics-ER,为新一代机器人创建基",
+              "published_at_hint": "2025-03-13T18:00:36+08:00"
+            },
+            {
+              "url": "https://m.sohu.com/a/872925273_122257668",
+              "title": "DeepMind推出两个具身机器人大模型：将AI多模态能力带入现实",
+              "snippet": "Google 旗下的人工智能公司 DeepMind 一直在推动 Gemini 模型通过文本、图像、音频和视频的多模态推理解决复杂问题,虽然取得了一些进展,但这些能力大多局限于数字领域。为了让 AI 在",
+              "published_at_hint": "2025-03-19T17:10:00+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "ok",
+          "elapsed_ms": 117.30659999739146,
+          "returned_count": 9,
+          "returned_urls_at_k": [
+            "http://portuguese.people.com.cn/n3/2025/0723/c309812-20343843.html",
+            "http://spanish.people.com.cn/n3/2025/0718/c92121-20342124.html",
+            "https://www.notebookcheck.net/Tesla-Optimus-autonomy-challenged-by-Walker-S2-robot-that-swaps-its-own-battery-in-3-minutes.1066113.0.html",
+            "https://www.notebookcheck-cn.com/Walker-S2-3.1066574.0.html",
+            "https://news.zol.com.cn/1015/10155319.html",
+            "https://www.toutiao.com/article/7537150323002147380/",
+            "https://c.m.163.com/news/a/K6M4A8S905118O92.html?spss=newsapp",
+            "https://suzhou.11467.com/info/42338775.htm",
+            "https://next.ithome.com/archiver/868/869.htm"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "http://portuguese.people.com.cn/n3/2025/0723/c309812-20343843.html",
+              "title": "Robô humanoide de Shenzhen é o primeiro do mundo a trocar bateria sozinho",
+              "snippet": "Robô\nhumanoide\nde\nShenzhen\né\no\nprimeiro\ndo\nmundo\na\ntrocar\nbateria\nsozinho\nEm\n18\nde\njulho,\na\nempresa\n",
+              "published_at_hint": "2025-07-23T00:00:00+08:00"
+            },
+            {
+              "url": "http://spanish.people.com.cn/n3/2025/0718/c92121-20342124.html",
+              "title": "Una empresa china lanza un robot humanoide autónomo con tecnología de intercambio de baterías",
+              "snippet": "Una\nempresa\nchina\nlanza\nun\nrobot\nhumanoide\nautónomo\ncon\ntecnología\nde\nintercambio\nde\nbaterías\nFoto:\n",
+              "published_at_hint": "2025-07-18T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.notebookcheck.net/Tesla-Optimus-autonomy-challenged-by-Walker-S2-robot-that-swaps-its-own-battery-in-3-minutes.1066113.0.html",
+              "title": "Tesla Optimus autonomy challenged by Walker S2 robot that swaps its own battery in 3 minutes - Notebookcheck News",
+              "snippet": "While\nElon\nMusk\nis\nconvinced\nthat\nthe\nOptimus\nrobot\nwill\nbe\na\nmultitrillion\nbusiness\nfor\nTesla\nat\nso",
+              "published_at_hint": "2025-07-23T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.notebookcheck-cn.com/Walker-S2-3.1066574.0.html",
+              "title": "特斯拉 \"擎天柱 \"的自主性受到 Walker S2 机器人的挑战,后者能在 3 分钟内更换自己的电池 - Notebookcheck-cn.com News",
+              "snippet": "虽然埃隆-马斯克深信,擎天柱机器人终将为特斯拉带来数十亿美元的业务,但它的竞争对手却日益强大。\n优必选机器人公司(UBtech\nRobotics)新推出的\nWalker\n工业仿人机器人\nS2\n版就是一",
+              "published_at_hint": "2025-07-24T00:00:00+08:00"
+            },
+            {
+              "url": "https://news.zol.com.cn/1015/10155319.html",
+              "title": "优必选发布Walker S2人形机器人,首创热插拔换电系统_百诺 Cool Walker S20_业界资讯-中关村在线",
+              "snippet": "近日,国内机器人企业优必选发布了其最新一代工业人形机器人Walker\nS2,并首次推出全球首创的热插拔自主换电系统。这一系统可在无需人工干预或关机的情况下,实现机器人3分钟内快速自主更换电池,从而保障",
+              "published_at_hint": "2025-07-18T01:21:24+08:00"
+            },
+            {
+              "url": "https://www.toutiao.com/article/7537150323002147380/",
+              "title": "UBTECH Unveils Five Humanoid Robots at World Robot Conference, Secures Record Commercial Contract - 今日头条",
+              "snippet": "TMTPOST\n--\nUBTECH\nRobotics\nInc.,\nthe\nfirst\npublicly\nlisted\nhumanoid\nrobot\nmaker,\ndrew\nheavy\nattentio",
+              "published_at_hint": "2025-08-11T10:32:00+08:00"
+            },
+            {
+              "url": "https://c.m.163.com/news/a/K6M4A8S905118O92.html?spss=newsapp",
+              "title": "UBTECH Unveils Five Humanoid Robots at World Robot Conference, Secures Recor...",
+              "snippet": "AsianFin\n--\nUBTECH\nRobotics\nInc.,\nthe\nfirst\npublicly\nlisted\nhumanoid\nrobot\nmaker,\ndrew\nheavy\nattenti",
+              "published_at_hint": "2025-08-11T10:39:00+08:00"
+            },
+            {
+              "url": "https://suzhou.11467.com/info/42338775.htm",
+              "title": "优必选工业人形机器人Walker S2实现自主换电,可7×24小时",
+              "snippet": "优必选工业人形机器人\nWalker\nS2:自主换电突破续航限制,7×24\n小时不间断作业在工业自动化向柔性化、智能化升级的浪潮中,续航能力一直是制约人形机器人持续作业的关键瓶颈。优必选工业人形机器人\n",
+              "published_at_hint": "2025-08-11T16:04:00+08:00"
+            },
+            {
+              "url": "https://next.ithome.com/archiver/868/869.htm",
+              "title": "优必选 Walker S2 人形机器人实现全球首次自主换电,喜提 7*24 小时打工能力",
+              "snippet": "清源\n发表于\n2025/7/17\n16:57:46\n优必选\nWalker\nS2\n人形机器人实现全球首次自主换电,喜提\n7*24\n小时打工能力\nIT之家\n7\n月\n17\n日消息,“人形机器人第一股”优必选",
+              "published_at_hint": "2025-07-17T16:57:46+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "ok",
+          "elapsed_ms": 130.55099999837694,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "http://news.xwh.cn/yule/2026/0420/3848.html",
+            "https://www.chinairn.com/scfx/20260703/160643885.shtml",
+            "https://industry.cfi.cn/p20260710000319.html",
+            "https://www.chinairn.com/news/20260623/150101292.shtml",
+            "https://www.cfi.net.cn/p20260715000462.html",
+            "https://stock.cfi.cn/p20260703000586.html",
+            "http://bgimg.ce.cn/cysc/tech/gd2012/202601/t20260107_2685970.shtml",
+            "http://finance.china.com.cn/industry/20260624/6313280.shtml",
+            "https://dzrb.dzng.com/general/0/NEWS3496813NDTOKGESYDEQL",
+            "https://www.digitalchina.gov.cn/2026/xwzx/szkx/202606/t20260610_5332387.htm"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "http://news.xwh.cn/yule/2026/0420/3848.html",
+              "title": "2026年成“商业化元年”,中国人形机器人预计产量将显著增长-新文化网",
+              "snippet": "2026年,业界普遍将其视为人形机器人行业的“规模化量产与商业化落地元年”。最新的研究报告表明,全球人形机器人产业预计将在2026年下半年迎来商业化的关键转折点。在此背景下,中国企业正以迅猛的步伐明确",
+              "published_at_hint": "2026-04-20T11:42:00+08:00"
+            },
+            {
+              "url": "https://www.chinairn.com/scfx/20260703/160643885.shtml",
+              "title": "人形机器人商业化进度产业链解析(2026年)_中研普华_中研网",
+              "snippet": "2026年被行业公认为人形机器人规模化商业化元年。行业彻底告别此前原型机迭代、场景演示、概念炒作的萌芽阶段,正式迈入“小批量交付、多场景落地、成本快速下探、产业链全面成熟”的实质性商业化周期。相较于2",
+              "published_at_hint": "2026-07-03T00:00:00+08:00"
+            },
+            {
+              "url": "https://industry.cfi.cn/p20260710000319.html",
+              "title": "人形机器人2026规模商用黄金期开启- CFi.CN 中财网",
+              "snippet": "人形机器人2026规模商用黄金期开启\n时间:2026年07月10日\n11:15:24\n中财网\n数据显示,2026年将成为全球具身智能与人形机器人产业的关键转折之年。行业历经技术验证和样机迭代后,正从实",
+              "published_at_hint": "2026-07-10T11:15:24+08:00"
+            },
+            {
+              "url": "https://www.chinairn.com/news/20260623/150101292.shtml",
+              "title": "2026年中国人形机器人行业深度全景调研及投资价值分析_中研普华_中研网",
+              "snippet": "2026年成为国人形机器人规模化量产元年,政策扶持、技术突破与产业落地多维共振,行业告别技术试点阶段,正式开启商业化提速周期,中长期千亿市场增长空间持续打开。\n前言2026年成为国人形机器人规模化量产",
+              "published_at_hint": "2026-06-23T00:00:00+08:00"
+            },
+            {
+              "url": "https://www.cfi.net.cn/p20260715000462.html",
+              "title": "人形机器人催化密集落地 规模化放量机会凸显- CFi.CN 中财网",
+              "snippet": "人形机器人催化密集落地\n规模化放量机会凸显\n时间:2026年07月15日\n14:40:35\n中财网\n本周人形机器人产业催化事件密集落地。2026世界机器人大会将于8月举行,预计集中展示人形机器人及具身",
+              "published_at_hint": "2026-07-15T14:40:35+08:00"
+            },
+            {
+              "url": "https://stock.cfi.cn/p20260703000586.html",
+              "title": "人形机器人量产提速 2026商业化迎拐点- CFi.CN 中财网",
+              "snippet": "人形机器人量产提速\n2026商业化迎拐点\n时间:2026年07月03日\n15:35:27\n中财网\n中财网讯:数据显示,2025年全球人形机器人已进入万台级交付规模,国产厂商率先实现批量交付。调研显示,",
+              "published_at_hint": "2026-07-03T15:35:27+08:00"
+            },
+            {
+              "url": "http://bgimg.ce.cn/cysc/tech/gd2012/202601/t20260107_2685970.shtml",
+              "title": "2026人形机器人产业展望:10万级量产将至 商业化元年开启_中国经济网--国家经济门户",
+              "snippet": "2026人形机器人产业展望:10万级量产将至\n商业化元年开启●\n任明杰\n郑萃颖\n周欣怡预计2026年,头部的人形机器人公司整体产销规模将达到1000台以上,会有越来越多的人形机器人应用于制造业场景。我",
+              "published_at_hint": "2026-01-07T07:31:23+08:00"
+            },
+            {
+              "url": "http://finance.china.com.cn/industry/20260624/6313280.shtml",
+              "title": "人形机器人?商业化应用提速_财经_中国网",
+              "snippet": "近期人形机器人产业相关利好频出,市场热度不断提高。中信建投证券6月23日发布研报称,人形机器人的落地应用是市场关注的重点,2026年有望成为人形机器人垂类应用大年,随着机器人泛化水平提高,预计在工业、",
+              "published_at_hint": "2026-06-24T00:00:00+08:00"
+            },
+            {
+              "url": "https://dzrb.dzng.com/general/0/NEWS3496813NDTOKGESYDEQL",
+              "title": "人形机器人商业化应用提速_大众新闻_大众新媒体大平台",
+              "snippet": "本报记者\n李万晨曦近期人形机器人产业相关利好频出,市场热度不断提高。中信建投证券6月23日发布研报称,人形机器人的落地应用是市场关注的重点,2026年有望成为人形机器人垂类应用大年,随着机器人泛化水平",
+              "published_at_hint": "2026-06-29T16:07:10+08:00"
+            },
+            {
+              "url": "https://www.digitalchina.gov.cn/2026/xwzx/szkx/202606/t20260610_5332387.htm",
+              "title": "人形机器人产业规模化应用加速落地_数字快讯_数字中国建设峰会",
+              "snippet": "记者6月9日获悉,近日工业和信息化部、国务院国资委联合印发通知,正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确,到2026年底,人形机器人等重点产品在一批代表性场景中率先完成应用验",
+              "published_at_hint": "2026-06-10T09:43:00+08:00"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "brave",
+      "health": "unavailable",
+      "query_count": 12,
+      "successful_query_count": 0,
+      "error_query_count": 1,
+      "skipped_query_count": 11,
+      "mean_recall_at_k": 0.0,
+      "mean_reciprocal_rank": 0.0,
+      "mean_elapsed_ms": null,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "error",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "skipped",
+          "error": "brave request failed with HTTP 402",
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_urls_at_k": [],
+          "matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "exa",
+      "health": "available",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.5,
+      "mean_reciprocal_rank": 0.34375,
+      "mean_elapsed_ms": 618.2758833335052,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "ok",
+          "elapsed_ms": 867.4391999993531,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_48fe01d562644aedb7ea3f4256df8190.html",
+            "https://www.ncsti.gov.cn/zcfg/zcwj/202311/P020231103482413965397.pdf",
+            "https://www.ncsti.gov.cn/zcfg/zcwj/202311/t20231103_140346.html",
+            "https://www.xinhuanet.com/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+            "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2023/art_50316f76a9b1454b898c7bb2a5846b79.html",
+            "https://policy.mofcom.gov.cn/claw/policyInfo.shtml?id=5743",
+            "https://www.cnr.cn/tech/ycbd/20231102/t20231102_526472724.shtml",
+            "https://www.news.cn/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+            "https://tech.chinadaily.com.cn/a/202311/03/WS65449100a310d5acd876d255.html",
+            "http://www.news.cn/2023-11/03/c_1129955246.htm"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_48fe01d562644aedb7ea3f4256df8190.html",
+              "title": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知",
+              "snippet": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n发文机关：工业和信息化部\n\n标 题：工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n发文字号：工信部科〔2023〕193号\n\n成文日期：2023-10-20\n\n发布日期：2023-11-02\n\n发布机构：科技司\n\n分 类：高技术管理\n\n# 工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n发布时间：2023-11-02 16:36 来源：科技司\n\n工信部科〔2023〕193号\n\n各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化主管部门，有关行业协会、企事业单位：\n\n现将《人形机器人创新发展指导意见》印发给你们，请结合实际，认真贯彻落实。\n\n工业和信息化部\n\n2023年10月20日",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ncsti.gov.cn/zcfg/zcwj/202311/P020231103482413965397.pdf",
+              "title": "人形机器人创新发展指导意见",
+              "snippet": "### 人形机器人创新发展指导意见\n\n人形机器人集成人工智能、高端制造、新材料等先进技 术，有望成为继计算机、智能手机、新能源汽车后的颠覆性 产品，将深刻变革人类生产生活方式，重塑全球产业发展格 局。当前，人形机器人技术加速演进，已成为科技竞争的新 高地、未来产业的新赛道、经济发展的新引擎，发展潜力大、 应用前景广。为推动人形机器人产业高质量发展，培育形成 新质生产力，高水平赋能新型工业化，有力支撑现代化产业 体系建设，制定本指导意见。 一、总体思路 （一）指导思想 以习近平新时代中国特色社会主义思想为指导，深入贯 彻落实党的二十大精神，完整、准确、全面贯彻新发展理念， 加快构建新发展格局，统筹发展和安全，以大模型等人工智 能技术突破为引领，在机器人已有成熟技术基础上，坚持应 用牵引、整机带动、软硬协同、生态培育的路径，采取技术 分级、产品分代、任务分期的方式，发挥制造业门类齐全、 应用场景丰富、市场规模庞大以及新型举国体制优势，加快 推动我国人形机器人产业创新发展，为建设制造强国、网络 强国和数字中国提供支撑。\n\n（二）发展目标 \n到 2025 年，人形机器人创新体系初步建立，“大脑",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ncsti.gov.cn/zcfg/zcwj/202311/t20231103_140346.html",
+              "title": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知",
+              "snippet": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n请选择主题皮肤\n\n科技蓝\n\n点击预览\n\n繁荣红\n\n点击预览\n\n丰收金\n\n点击预览\n\n生命绿\n\n点击预览\n\n提示\n\n尊敬的用户，您好！\n\n欢迎访问国际科技创新中心网络服务平台。为了保障您的账户安全并提供更加便捷的服务，平台已启用北京市统一身份认证平台进行登录验证。\n\n请使用您的北京市统一身份认证账号和密码登录本平台，如果您在登录过程中遇到任何问题，请及时与我们联系，联系电话：010-64850580，13581953095。\n\n感谢您的理解与支持！\n\n个人登录\n\n法人登录\n\n# 工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n信息来源：工业和信息化部网站 字体： 大 中 小\n\n打印\n\n分享到微信朋友圈 ×\n\n用微信“扫一扫”，点击右上角分享按钮，即可将网页分享给您的微信好友或朋友圈。\n\n信息来源：工业和信息化部网站\n\n## 工信部科〔2023〕193号\n\n工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n工信部科〔2023〕193号\n\n各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化主管",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.xinhuanet.com/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+              "title": "工业和信息化部印发《人形机器人创新发展指导意见》-新华网",
+              "snippet": "工业和信息化部印发《人形机器人创新发展指导意见》-新华网\n\n新华网> > 正文\n\n2023 11/03 08:12:14\n\n来源：科技日报\n\n# 工业和信息化部印发《人形机器人创新发展指导意见》\n\n字体： 小 中 大\n\n# 工业和信息化部印发《人形机器人创新发展指导意见》\n\n2023-11-03 08:12:14 来源：科技日报\n\n科技日报北京11月2日电 （记者崔爽）人形机器人集成人工智能、高端制造、新材料等先进技术，是科技竞争新高地、未来产业新赛道，有望成为颠覆性产品。记者2日从工业和信息化部获悉，为推动人形机器人产业高质量发展，工业和信息化部近日印发《人形机器人创新发展指导意见》（以下简称《指导意见》）。\n\n《指导意见》提出，到2025年，人形机器人创新体系初步建立，“大脑、小脑、肢体”等一批关键技术取得突破，确保核心部组件安全有效供给。整机产品达到国际先进水平，并实现批量生产，在特种、制造、民生服务等场景得到示范应用，探索形成有效的治理机制和手段。培育2—3家有全球影响力的生态型企业和一批专精特新中小企业，打造2—3个产业发展集聚区，孕育开拓一批新业务、新模式、新业态。\n\n到2",
+              "published_at_hint": "2023-11-03T00:00:00.000Z"
+            },
+            {
+              "url": "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2023/art_50316f76a9b1454b898c7bb2a5846b79.html",
+              "title": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知",
+              "snippet": "工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n发文机关：工业和信息化部\n\n标 题：工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n发文字号：工信部科〔2023〕193号\n\n成文日期：2023-10-20\n\n发布日期：2023-11-02\n\n发布机构：科技司\n\n分 类：高技术管理\n\n# 工业和信息化部关于印发《人形机器人创新发展指导意见》的通知\n\n发布时间：2023-11-02 16:36 来源：科技司\n\n工信部科〔2023〕193号\n\n各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化主管部门，有关行业协会、企事业单位:\n\n现将《人形机器人创新发展指导意见》印发给你们，请结合实际，认真贯彻落实。\n\n工业和信息化部\n\n2023年10月20日",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://policy.mofcom.gov.cn/claw/policyInfo.shtml?id=5743",
+              "title": "《人形机器人创新发展指导意见》解读 - 全球法规网",
+              "snippet": "全球法规网-中国商务法规\n\n中国商务法规\n\n## 《人形机器人创新发展指导意见》解读\n\n文章来源： 工业和信息化部网站 2023-11-08 10:10\n\n近日，工业和信息化部印发《人形机器人创新发展指导意见》（下文简称《指导意见》），为更好地理解和执行《指导意见》，现就相关内容进行解读：\n\n一、《指导意见》出台的背景是什么？\n\n党中央、国务院高度重视未来产业发展。习近平总书记深刻指出，要“以科技创新推动产业创新，积极培育新能源、新材料、先进制造、电子信息等战略性新兴产业，积极培育未来产业，加快形成新质生产力，增强发展新动能”。人形机器人集成人工智能、高端制造、新材料等先进技术，有望成为继计算机、智能手机、新能源汽车后的颠覆性产品，发展潜力大、应用前景广，是未来产业的新赛道。我国人形机器人产业前期已有一定基础，但在关键基础部件、操作系统、整机产品、领军企业和产业生态等方面仍存在短板弱项，需要加强政策引导，集聚资源推动关键技术创新，培育形成新质生产力。为推动人形机器人产业高质量发展，高水平赋能新型工业化，有力支撑现代化产业体系建设，工业和信息化部印发《指导意见》。\n\n二、《指导意见》的工",
+              "published_at_hint": "2023-11-08T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.cnr.cn/tech/ycbd/20231102/t20231102_526472724.shtml",
+              "title": "工信部：到2025年，人形机器人创新体系初步建立_央广网",
+              "snippet": "工信部：到2025年，人形机器人创新体系初步建立_央广网\n\n央广网北京11月2日消息 据工信部网站11月2日消息，工业和信息化部发布关于印发《人形机器人创新发展指导意见》（以下简称《指导意见》）的通知。《指导意见》提出，开发基于人工智能大模型的人形机器人“大脑”，增强环境感知、行为控制、人机交互能力，推动云端和边缘端智能协同部署。\n\n《指导意见》提出，到2025年，人形机器人创新体系初步建立，“大脑、小脑、肢体”等一批关键技术取得突破，确保核心部组件安全有效供给。整机产品达到国际先进水平，并实现批量生产，在特种、制造、民生服务等场景得到示范应用，探索形成有效的治理机制和手段。培育2-3家有全球影响力的生态型企业和一批专精特新中小企业，打造2-3个产业发展集聚区，孕育开拓一批新业务、新模式、新业态。到2027年，人形机器人技术创新能力显著提升，形成安全可靠的产业链供应链体系，构建具有国际竞争力的产业生态，综合实力达到世界先进水平。\n\n《指导意见》明确，构建完善人形机器人制造业技术创新体系，凝练关键技术、物料、企业、制造装备、质量、标准、关键软件等清单，精准推进“补短锻长”。支持龙头企业牵",
+              "published_at_hint": "2023-11-02T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.news.cn/tech/20231103/f76096318e964b13a8c31011de8cda2a/c.html",
+              "title": "工业和信息化部印发《人形机器人创新发展指导意见》",
+              "snippet": "工业和信息化部印发《人形机器人创新发展指导意见》-新华网\n\n新华网> > 正文\n\n2023 11/03 08:12:14\n\n来源：科技日报\n\n# 工业和信息化部印发《人形机器人创新发展指导意见》\n\n字体： 小 中 大\n\n分享到：\n\n# 工业和信息化部印发《人形机器人创新发展指导意见》\n\n2023-11-03 08:12:14 来源：科技日报\n\n科技日报北京11月2日电 （记者崔爽）人形机器人集成人工智能、高端制造、新材料等先进技术，是科技竞争新高地、未来产业新赛道，有望成为颠覆性产品。记者2日从工业和信息化部获悉，为推动人形机器人产业高质量发展，工业和信息化部近日印发《人形机器人创新发展指导意见》（以下简称《指导意见》）。\n\n《指导意见》提出，到2025年，人形机器人创新体系初步建立，“大脑、小脑、肢体”等一批关键技术取得突破，确保核心部组件安全有效供给。整机产品达到国际先进水平，并实现批量生产，在特种、制造、民生服务等场景得到示范应用，探索形成有效的治理机制和手段。培育2—3家有全球影响力的生态型企业和一批专精特新中小企业，打造2—3个产业发展集聚区，孕育开拓一批新业务、新模式、新业",
+              "published_at_hint": "2023-11-03T00:00:00.000Z"
+            },
+            {
+              "url": "https://tech.chinadaily.com.cn/a/202311/03/WS65449100a310d5acd876d255.html",
+              "title": "《人形机器人创新发展指导意见》出台：2027年达到世界先进水平 - 中国日报网",
+              "snippet": "《人形机器人创新发展指导意见》出台：2027年达到世界先进水平 - 中国日报网 -- -- --\n\n# 《人形机器人创新发展指导意见》出台：2027年达到世界先进水平\n\n## （记者赵竹青）工信部近日印发《人形机器人创新发展指导意见》（以下简称《指导意见》），计划到2025年，初步建立人形机器人创新体系；2027年，综合实力达到世界先进水平，成为重要的经济增长新引擎。\n\n- 地方\n- 观天下\n- 原创\n- 双语 --\n- 专栏\n- 视频\n- 生活\n- C财经\n- 资讯\n- 时政\n- 中文网首页\n- China Daily Homepage\n\n--\n\n--\n\n登录\n\n注册\n\n中国日报网>>头条中国日报网 >> 父级栏目 最后栏目 --\n\n移动新媒体\n\n站内搜索\n\n- 站内搜索\n\n- 地方\n- 观天下\n- 原创\n- 漫画\n- 双语 --\n- 专栏\n- 视频\n- 生活\n- C财经\n- 资讯\n- 时政\n- 中文网首页\n- China Daily Homepage\n\n中国日报网>>头条父级栏目 最后栏目 --\n\n# 《人形机器人创新发展指导意见》出台：2027年达到世界先进水平\n\n来源：人民网 ",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://www.news.cn/2023-11/03/c_1129955246.htm",
+              "title": "我国力争到2025年初步建立人形机器人创新体系-新华网",
+              "snippet": "我国力争到2025年初步建立人形机器人创新体系-新华网\n\n新华网正文\n\n2023 11/ 03 09:08:49\n\n来源：新华网\n\n# 我国力争到2025年初步建立人形机器人创新体系\n\n字体： 小 中 大\n\n分享到：\n\n# 我国力争到2025年初步建立人形机器人创新体系\n\n2023-11-03 09:08:49 来源： 新华网\n\n新华社北京11月3日电（记者张辛欣）工业和信息化部印发《人形机器人创新发展指导意见》，提出到2025年，我国人形机器人创新体系初步建立，一批关键技术取得突破，确保核心部组件安全有效供给。\n\n这是记者3日从工业和信息化部获悉的。\n\n人形机器人集成人工智能、高端制造、新材料等先进技术，发展潜力大、应用前景广，是未来产业的新赛道。我国人形机器人产业前期已有一定基础，要加强政策引导，集聚资源推动关键技术创新，培育形成新质生产力。\n\n意见按照谋划三年、展望五年的时间安排做了战略部署。到2025年，人形机器人创新体系初步建立，培育2至3家有全球影响力的生态型企业和一批专精特新中小企业。到2027年，人形机器人技术创新能力显著提升，形成安全可靠的产业链供应链体系，产业加速实",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "ok",
+          "elapsed_ms": 368.6232000000018,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html",
+            "https://www.ncsti.gov.cn/kjdt/tzgg/202606/P020260609555628410157.pdf",
+            "https://www.ncsti.gov.cn/kjdt/kjrd/202606/t20260610_249331.html",
+            "https://www.gov.cn/lianbo/202606/content_7071714.htm",
+            "http://paper.people.com.cn/rmrb/pc/content/202606/10/content_30162284.html",
+            "https://www.miit-eidc.org.cn/art/2026/6/4/art_1730_12454.html",
+            "https://news.qq.com/rain/a/20260617A02I1N00",
+            "https://sheitc.sh.gov.cn/gg/20260616/92f5e1838e7a4d028e2c1a0e9a65ecea.html",
+            "https://www.ssia.org.cn/page74?article_id=2726",
+            "https://m.thepaper.cn/newsDetail_forward_33372067"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html",
+              "title": "两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n发文机关：工业和信息化部办公厅 国务院国资委办公厅\n\n标 题：​工业和信息化部办公厅 国务院国资委办公厅关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n发文字号：工信厅联科函〔2026〕256号\n\n成文日期：2026-06-03\n\n发布日期：2026-06-08\n\n发布机构：科技司\n\n分 类：高新技术发展及产业化\n\n# 两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n发布时间：2026-06-08 16:52 来源：科技司\n\n工业和信息化部办公厅 国务院国资委办公厅关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n工信厅联科函〔2026〕256号\n\n北京、天津、上海、江苏、浙江、山东、湖北、湖南、广东、四川工业和信息化主管部门，各有关中央企业：\n\n为深入贯彻党中央、国务院决策部署，落实人形机器人、具身智能产业创新发展有关指导意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ncsti.gov.cn/kjdt/tzgg/202606/P020260609555628410157.pdf",
+              "title": "为深入贯彻党中央、国务院决策部署，落实人形机器人、具身智能产业创新发展有关指导意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、国务院国资委联合开展2026年度人形机器人与具身智能实景实训专项行动。有关事项通知如下：",
+              "snippet": "### 附件\n\n## 人形机器人与具身智能实景实训工作计划表（模板）\n\n序号\n\n报送 单位 用户 单位 场景 名称 行业/ 方向\n\n场景描述与关键技术要求\n\n场景 类型\n\n应用部署产品 类型\n\n创新应用联合体 成员\n\n2026 年 11 月部署应用目标\n\n整机应 用目标 部署 总数\n\n可规模推广 的其他标志 性技术产品\n\n样例\n\nXX 工 业和 信息 化厅 /XX 中央 企业\n\nXX 市 /XX 企业\n\nXX 工厂 电池 测试 —— 线柔 性插 接 电子 信息 制造 业\n\n电池包生产下线前的最终功能测 试环节，需人工插拔带有数百伏高 压的测试插头。工人面临高压打火 风险，作业效率与质量也易受人为 因素影响。因“多品种、小批量、 高柔性”特点，自动化改造难度大。 可依托人形机器人柔性操作能力， 实现测试插接环节的无人化作业。 技术指标：能够识别多种型号电池 接口、线缆和插头等对象以及接口 状态，识别准确率不低于 98%。插 接接头位置精度≤±0.5mm，姿态 角度精度≤±0.5°，单次插拔节 拍≤15 秒，适应产线节拍要求， 插拔作业成功率不低于 99%。\n\n工业\n\n 人形机器人： 足",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ncsti.gov.cn/kjdt/kjrd/202606/t20260610_249331.html",
+              "title": "2026年度人形机器人与具身智能实景实训专项行动启动",
+              "snippet": "2026年度人形机器人与具身智能实景实训专项行动启动\n\n科技动态\n\n三城一区\n\n中关村示范区\n\n政策法规\n\n科创服务\n\n互动交流\n\n科技动态\n\n三城一区\n\n中关村示范区\n\n- 东城园\n- 西城园\n- 朝阳园\n- 海淀园\n- 丰台园\n- 石景山园\n- 门头沟园\n- 房山园\n- 通州园\n- 顺义园\n- 昌平园\n- 大兴亦庄园\n- 怀柔园\n- 平谷园\n- 密云园\n- 延庆园\n\n政策法规\n\n科创服务\n\n互动交流\n\n请选择主题皮肤\n\n科技蓝\n\n点击预览\n\n繁荣红\n\n点击预览\n\n丰收金\n\n点击预览\n\n生命绿\n\n点击预览\n\n提示\n\n尊敬的用户，您好！\n\n欢迎访问国际科技创新中心网络服务平台。为了保障您的账户安全并提供更加便捷的服务，平台已启用北京市统一身份认证平台进行登录验证。\n\n请使用您的北京市统一身份认证账号和密码登录本平台，如果您在登录过程中遇到任何问题，请及时与我们联系，联系电话：010-64850580，13581953095。\n\n感谢您的理解与支持！\n\n个人登录\n\n法人登录\n\n# 2026年度人形机器人与具身智能实景实训专项行动启动\n\n信息来源：科技日报 字体： 大 中 小\n\n打印\n\n分",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.gov.cn/lianbo/202606/content_7071714.htm",
+              "title": "人形机器人与具身智能实景实训专项行动启动__中国政府网",
+              "snippet": "人形机器人与具身智能实景实训专项行动启动__中国政府网\n\nhttps://www.gov.cn/\n\n# 人形机器人与具身智能实景实训专项行动启动\n\n2026-06-10 09:10 来源： 人民日报\n\n字号：默认 大 超大 | 打印 |\n\n工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动，提出到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n专项行动聚焦工业、服务、特种等领域重点场景，部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能、加强实景应用验证与常态部署、强化关键要素保障、凝练成熟经验等六项重点任务，加速构建“实景实训—数据沉淀—产品迭代—规模部署”闭环，支撑人形机器人与具身智能产业高质量发展。\n\n其中，将重点面向生产制造、检测分析、维修维护、仓储物流、餐饮零售、医疗康养、安全生产、应急救援、防灾减灾等重点场景，依托国家人工智能创新应用先导区，推动构建高水平实训空间、高泛化具身智能模",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://paper.people.com.cn/rmrb/pc/content/202606/10/content_30162284.html",
+              "title": "人形机器人与具身智能实景实训专项行动启动 - 人民日报",
+              "snippet": "人形机器人与具身智能实景实训专项行动启动\n\n日报\n\n周报\n\n杂志\n\n第07版：经济\n\n本版新闻\n\n| 日 | 一 | 二 | 三 | 四 | 五 | 六 |\n| --- | --- | --- | --- | --- | --- | --- |\n\n| 关闭 |\n| --- |\n\n本报北京6月9日电 （记者刘温馨）工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动，提出到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n专项行动聚焦工业、服务、特种等领域重点场景，部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能、加强实景应用验证与常态部署、强化关键要素保障、凝练成熟经验等六项重点任务，加速构建“实景实训—数据沉淀—产品迭代—规模部署”闭环，支撑人形机器人与具身智能产业高质量发展。\n\n其中，将重点面向生产制造、检测分析、维修维护、仓储物流、餐饮零售、医疗康养、安全生产、应急救援、防灾减灾等重点场景",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.miit-eidc.org.cn/art/2026/6/4/art_1730_12454.html",
+              "title": "工业和信息化部装备工业发展中心 政策文件 两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "工业和信息化部装备工业发展中心 政策文件 两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n12新闻动态/col/col1558/index.html政策文件/col/col1730/index.html\n\n| >新闻动态 | >政策文件 |\n| --- | --- |\n\n两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n来源：科技司\n\n来源： 科技司\n\n工业和信息化部办公厅 国务院国资委办公厅关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n工信厅联科函〔2026〕256号\n\n北京、天津、上海、江苏、浙江、山东、湖北、湖南、广东、四川工业和信息化主管部门，各有关中央企业：\n\n为深入贯彻党中央、国务院决策部署，落实人形机器人、具身智能产业创新发展有关指导意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、国务院国资委联合开展2026年度人形机器人与具身智能实景实训专项行动。有关事项通知如下：\n\n一、总体思路及目标\n\n坚持应用牵引，面向工业、特种、服",
+              "published_at_hint": "2026-06-04T00:00:00.000Z"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20260617A02I1N00",
+              "title": "两部门部署专项行动 推动具身智能走向“实景作业”_腾讯新闻",
+              "snippet": "两部门部署专项行动 推动具身智能走向“实景作业”_腾讯新闻\n\n# 两部门部署专项行动 推动具身智能走向“实景作业”\n\n问AI · 2026年具身智能规模部署将如何重塑行业生态？\n\n记者从工业和信息化部获悉，近日，工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动，聚焦工业、服务、特种等领域重点场景，部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能、加强实景应用验证与常态部署、强化关键要素保障、凝练成熟经验等六项重点任务，加速构建“实景实训—数据沉淀—产品迭代—规模部署”闭环，支撑人形机器人与具身智能产业高质量发展。\n\n通知明确，行动重点面向生产制造、检测分析、维修维护、仓储物流、餐饮零售、医疗康养、安全生产、应急救援、防灾减灾等重点场景，依托国家人工智能创新应用先导区，推动构建高水平实训空间、高泛化具身智能模型、高质量实景数据集、高性能整机产品。到2026年底，人形机器人等具身智能重点产品在一批代表性场景的应用验证和常态部署，开启人形机器人与具身智能“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动",
+              "published_at_hint": "2026-06-17T08:59:14.000Z"
+            },
+            {
+              "url": "https://sheitc.sh.gov.cn/gg/20260616/92f5e1838e7a4d028e2c1a0e9a65ecea.html",
+              "title": "上海市经济和信息化委员会关于开展2026年度人形机器人与具身智能实景实训专项行动申报材料征集工作的通知",
+              "snippet": "信息公开受理/公众监督\n\n| 信息公开受理 |\n| --- |\n| 受理部门 | 上海市经济和信息化委员会 |\n| 受理地点 | 上海市世博村路300号5号楼 |\n| 受理时间 | 周一至周五 上午9:00-11:00 |\n| 下午2:00-5:00 |\n| 咨询电话 | 23112670 Fax:60801950 |\n\n| 公众监督 |\n| --- |\n| 受理部门 | 上海市经济和信息化委员会 |\n| 受理地点 | 上海市世博村路300号5号楼 |\n| 受理时间 | 周一至周五 上午9:00-11:00 |\n| 下午2:00-5:00 |\n| 咨询电话 | 23112670 Fax:60801950 |\n\n## 政务公开GOVERNMENT INFORMATION\n\n栏目导航\n\n上海市经济和信息化委员会关于开展2026年度人形机器人与具身智能实景实训专项行动申报材料征集工作的通知\n\n来源：发布日期：2026-06-16\n\n字号： 小 中 大\n\n有关单位：\n\n为落实工业和信息化部办公厅、国务院国资委办公厅《关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知》（工信厅联",
+              "published_at_hint": "2026-06-16T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.ssia.org.cn/page74?article_id=2726",
+              "title": "两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知",
+              "snippet": "两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n产品\n\n文章\n\n名称描述内容\n\n两部门关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n来源: | 作者:秘书处 | 发布时间: 2026-06-10 | 280 次浏览 | 🔊 点击朗读正文 ❚❚ ▶ | 分享到:\n\n工业和信息化部办公厅 国务院国资委办公厅关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知\n\n工信厅联科函〔2026〕256号\n\n北京、天津、上海、江苏、浙江、山东、湖北、湖南、广东、四川工业和信息化主管部门，各有关中央企业：\n\n为深入贯彻党中央、国务院决策部署，落实人形机器人、具身智能产业创新发展有关指导意见和行动方案要求，推动人形机器人与具身智能产品在真实生产生活环境中常态化部署应用，加速实现规模化发展，工业和信息化部、国务院国资委联合开展2026年度人形机器人与具身智能实景实训专项行动。有关事项通知如下：\n\n一、总体思路及目标\n\n坚持应用牵引，面向工业、特种、服务等领域重点场景，一体推进实景实训空间建设、创新应用联合体培育、作业技能攻关、应用部署验证等",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://m.thepaper.cn/newsDetail_forward_33372067",
+              "title": "【惠企政策通】四问＋一图，读懂2026年度人形机器人与具身智能实景实训专项行动",
+              "snippet": "【惠企政策通】四问＋一图，读懂2026年度人形机器人与具身智能实景实训专项行动\n\n# 【惠企政策通】四问＋一图，读懂2026年度人形机器人与具身智能实景实训专项行动\n\n2026-06-12 19:04\n\n上海\n\n近日，工业和信息化部、国务院国资委联合印发《关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知》（以下简称《行动通知》）。为更好理解和落实《行动通知》，现就有关内容解读如下。\n\n一、实施2026年度人形机器人与具身智能实景实训专项行动的政策背景是什么？\n\n党中央、国务院高度重视人形机器人与具身智能产业创新发展，工业和信息化部立足职责、多措并举，印发《人形机器人创新发展指导意见》，明确提出加快技术突破、场景验证与规模化应用。当前我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，模型算法、本体性能、场景适配、真机数据积累等仍存在短板。\n\n实景实训是破解上述瓶颈的关键抓手。通过集约化建设、标准化管理、资源共享的实训空间，可有效避免场景重复建设和资源浪费，推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "ok",
+          "elapsed_ms": 440.9672000001592,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=3A6C801B598CC083E06397BE0A0A3E7A",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=529F38B8F2CDDB2AE06397BE0A0A9174",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=529F2216CC2CD483E06397BE0A0A4F73",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=3BD7197C4E67A3E7E06397BE0A0A94C7",
+            "https://ndls.cnis.ac.cn/standard/detail/acd56fa5a7db45ac4bc6643dba4c49ea",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD6397395E06397BE0A0AE96A",
+            "https://www.ndls.org.cn/standard/detail/cfa85b807738f28e8f7aeaf1a465e351",
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+            "https://www.ttbz.org.cn/upload/file/20260311/6390881899311919087423292.pdf",
+            "https://www.itshenji.com/article/340"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=3A6C801B598CC083E06397BE0A0A3E7A",
+              "title": "国家标准项目 - 全国标准信息公共服务平台",
+              "snippet": "国家标准项目 - 全国标准信息公共服务平台\n\n国家标准项目《人形机器人安全要求 第1部分：通用安全》由 TC591（全国机器人标准化技术委员会）归口 ，主管部门为中国机械工业联合会。\n\n主要起草单位 北京机械工业自动化研究所有限公司 、重庆凯瑞机器人技术有限公司 、深圳市优必选科技股份有限公司 、清能德创（上海）科技有限公司 、北京人形机器人创新中心有限公司 、五八智能科技有限公司 、上海人形机器人创新中心有限公司 。\n\n## 目录\n\n## 基础信息\n\n20261658-T-604 制修订 制定 项目周期 12个月 2026-03-31 公示开始日期 2026-01-19 公示截止日期 2026-02-18 标准类别 安全 国际标准分类号 25 机械制造25.040 工业自动化系统25.040.30 工业机器人、机械手 \" >25.040.30\n\n| 25 机械制造 |\n| --- |\n| 25.040 工业自动化系统 |\n| 25.040.30 工业机器人、机械手 |\n\n## 起草单位\n\n## 涉及的产品清单\n\n无\n\n## 范围和主要技术内容\n\n范围： 本标准规定了人形机器人本体通用",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=529F38B8F2CDDB2AE06397BE0A0A9174",
+              "title": "国家标准计划 - 全国标准信息公共服务平台",
+              "snippet": "国家标准计划 - 全国标准信息公共服务平台\n\n国家标准计划《人形机器人可靠性试验方法 第1部分：总则》由 TC591（全国机器人标准化技术委员会）归口， TC591SC5（全国机器人标准化技术委员会人形机器人分会）执行 ，主管部门为中国机械工业联合会。\n\n主要起草单位 北京机械工业自动化研究所有限公司 、重庆凯瑞机器人技术有限公司 、河北工业大学 、广州橙行智动汽车科技有限公司 。\n\n## 目录\n\n## 项目进度\n\n1. 起草\n2. 征求意见\n3. 终止\n4. 审查\n5. 批准\n6. 发布\n\n当前标准计划\n\n20262896-T-604 正在起草\n\n人形机器人可靠性试验方法 第1部分：总则\n\n## 基础信息\n\n计划号 20262896-T-604 制修订 制定 项目周期 15个月 下达日期 2026-05-22 标准类别 基础 国际标准分类号 25 机械制造25.040 工业自动化系统 \" >25.040\n\n| 25 机械制造 |\n| --- |\n| 25.040 工业自动化系统 |\n\n## 起草单位\n\n## 相近标准(计划)\n\n###### 版权所有 侵权必究\n\n- 主管：国家市场监",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=529F2216CC2CD483E06397BE0A0A4F73",
+              "title": "国家标准计划 - 全国标准信息公共服务平台",
+              "snippet": "国家标准计划 - 全国标准信息公共服务平台\n\n国家标准计划《人形机器人安全要求 第4部分：公共服务领域》由 TC591（全国机器人标准化技术委员会）归口， TC591SC5（全国机器人标准化技术委员会人形机器人分会）执行 ，主管部门为中国机械工业联合会。\n\n主要起草单位 上海人工智能研究院有限公司 、北京机械工业自动化研究所有限公司 、上海智元新创技术有限公司 、人形机器人（上海）有限公司 、国家地方共建具身智能机器人创新中心 、上海卓益得机器人有限公司 、杭州宇树科技股份有限公司 、深圳市优必选科技有限公司 、北京星动纪元科技有限公司 、北京银河通用机器人有限公司 。\n\n## 目录\n\n## 项目进度\n\n1. 起草\n2. 征求意见\n3. 终止\n4. 审查\n5. 批准\n6. 发布\n\n当前标准计划\n\n20262891-T-604 正在起草\n\n人形机器人安全要求 第4部分：公共服务领域\n\n## 基础信息\n\n计划号 20262891-T-604 制修订 制定 项目周期 15个月 下达日期 2026-05-22 标准类别 安全 国际标准分类号 25 机械制造25.040 工业自动化系统25.04",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=3BD7197C4E67A3E7E06397BE0A0A94C7",
+              "title": "国家标准计划 - 全国标准信息公共服务平台",
+              "snippet": "国家标准计划 - 全国标准信息公共服务平台\n\n国家标准计划《人形机器人数据集 第1部分：总则》由 TC591（全国机器人标准化技术委员会）归口， TC591SC5（全国机器人标准化技术委员会人形机器人分会）执行 ，主管部门为中国机械工业联合会。\n\n主要起草单位 北京机械工业自动化研究所有限公司 、清华大学 、深圳市人工智能与机器人研究院 、北京银河通用机器人有限公司 、上海人工智能研究院 、国家地方共建人形机器人创新中心 、国家地方共建具身智能机器人创新中心 、杭州宇树科技有限公司等 。\n\n## 目录\n\n## 项目进度\n\n1. 起草\n2. 征求意见\n3. 终止\n4. 审查\n5. 批准\n6. 发布\n\n当前标准计划\n\n20253226-T-604 正在起草\n\n人形机器人数据集 第1部分：总则\n\n## 基础信息\n\n计划号 20253226-T-604 制修订 制定 项目周期 18个月 下达日期 2025-08-06 标准类别 基础 国际标准分类号 35.240.99\n\n| 35 信息技术、办公机械 |\n| --- |\n| 35.240 信息技术应用 |\n| 35.240.99 信息技术在其他",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://ndls.cnis.ac.cn/standard/detail/acd56fa5a7db45ac4bc6643dba4c49ea",
+              "title": "20262891-T-604-人形机器人安全要求 第4部分：公共服务领域-国家标准馆·国家数字标准馆",
+              "snippet": "20262891-T-604-人形机器人安全要求 第4部分：公共服务领域-国家标准馆·国家数字标准馆\n\n登 录 / 注 册\n\n正在起草 20262891-T-604\n\n到馆提醒\n\n收藏跟踪\n\n分享链接\n\n购买正版\n\n选择购买版本 本服务由中国标准服务网提供\n\n更多\n\n前往中国标准服务网获取更多购买信息 支持批量购买纸质版标准\n\n人形机器人安全要求 第4部分：公共服务领域 Safety requirements for humanoid robots—Part 4: public service applications\n\n下达日期： 2026-05-22\n\n分类信息\n\nICS分类： 25.040.30工业自动化系统 - 工业机器人、机械手\n\n关联关系\n\n研制信息\n\n相似标准/计划/法规\n\n创建收藏夹\n\n新建收藏夹\n\n标题：\n\n0/20\n\n描述（选填）：\n\n0/200\n\n取消 确认\n\n关于我们\n\n文献服务\n\n知识服务\n\n标准数字化\n\n地址：北京市海淀区知春路4号\n\n邮箱：service@cnis.ac.cn\n\n访问量： 自2024年10月至今总访问量\n\n出版物经营许可证：新出发京批字第直",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD6397395E06397BE0A0AE96A",
+              "title": "国家标准计划 - 全国标准信息公共服务平台",
+              "snippet": "国家标准计划 - 全国标准信息公共服务平台\n\n国家标准计划《人形机器人安全要求 第2部分：工业领域》由 TC591（全国机器人标准化技术委员会）归口， TC591SC5（全国机器人标准化技术委员会人形机器人分会）执行 ，主管部门为中国机械工业联合会。\n\n主要起草单位 深圳市优必选科技股份有限公司 、北京机械工业自动化研究所有限公司 、中山大学 、华南理工大学 、中国科学院深圳先进技术研究院 、深圳大学 、广东省科学院认证有限公司 、海信集团控股股份有限公司 、北京人形机器人创新中心有限公司 、科大讯飞股份有限公司 、北京优必选智能机器人有限公司等 。\n\n## 目录\n\n## 项目进度\n\n1. 起草\n2. 征求意见\n3. 终止\n4. 审查\n5. 批准\n6. 发布\n\n当前标准计划\n\n20261657-T-604 正在起草\n\n人形机器人安全要求 第2部分：工业领域\n\n## 基础信息\n\n计划号 20261657-T-604 制修订 制定 项目周期 12个月 下达日期 2026-03-31 标准类别 安全 国际标准分类号 25 机械制造25.040 工业自动化系统25.040.30 工业机器人、机",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ndls.org.cn/standard/detail/cfa85b807738f28e8f7aeaf1a465e351",
+              "title": "T/CAMETA 001067-2025-人形机器人人机交互与安全技术规范-国家标准馆·国家数字标准馆",
+              "snippet": "T/CAMETA 001067-2025-人形机器人人机交互与安全技术规范-国家标准馆·国家数字标准馆\n\n登 录 / 注 册\n\n珍贵馆藏国家标准行业标准地方标准团体标准国际（区域）标准国外国家标准国际性专业标准技术法规\n\n国内快讯国际快讯标准速递馆藏上新\n\n国标呈缴自愿呈缴藏品征集\n\n文献服务知识服务服务站点专题服务\n\n国家标准馆国家数字标准馆发展大事记\n\n现行 T/CAMETA 001067-2025\n\n到馆提醒\n\n收藏跟踪\n\n分享链接\n\n购买正版\n\n选择购买版本 本服务由中国标准服务网提供\n\n纸质版\n\n中文(简体)/纸质版/约1个工作日发快递/无授权单位水印\n\n¥ 38\n\n更多\n\n前往中国标准服务网获取更多购买信息 支持批量购买纸质版标准\n\n人形机器人人机交互与安全技术规范\n\n发布日期： 2025-05-08\n\n实施日期： 2025-08-08\n\n范围:本文件界定了人形机器人在人机交互与安全技术的术语和定义，规定了人形机器人在人机交互与安全技术的基本要求、力觉与触觉交互系统、视觉交互系统、自然语音交互技术要求，描述了触觉互交与安全的试验方法，适用于在工业、服务、医疗等领域应用的人形",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A",
+              "title": "国家标准计划 - 全国标准信息公共服务平台",
+              "snippet": "国家标准计划 - 全国标准信息公共服务平台\n\n国家标准计划《人形机器人安全要求 第1部分：通用安全》由 TC591（全国机器人标准化技术委员会）归口， TC591SC5（全国机器人标准化技术委员会人形机器人分会）执行 ，主管部门为中国机械工业联合会。\n\n主要起草单位 北京机械工业自动化研究所有限公司 、重庆凯瑞机器人技术有限公司 、深圳市优必选科技股份有限公司 、清能德创（上海）科技有限公司 、北京人形机器人创新中心有限公司 、五八智能科技有限公司 、上海人形机器人创新中心有限公司 。\n\n## 目录\n\n## 项目进度\n\n1. 起草\n2. 征求意见\n3. 终止\n4. 审查\n5. 批准\n6. 发布\n\n当前标准计划\n\n20261658-T-604 正在起草\n\n人形机器人安全要求 第1部分：通用安全\n\n## 基础信息\n\n计划号 20261658-T-604 制修订 制定 项目周期 12个月 下达日期 2026-03-31 标准类别 安全 国际标准分类号 25 机械制造25.040 工业自动化系统25.040.30 工业机器人、机械手 \" >25.040.30\n\n| 25 机械制造 |\n| --",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.ttbz.org.cn/upload/file/20260311/6390881899311919087423292.pdf",
+              "title": "团体标准",
+              "snippet": "ICS 25.040 \nCCS L 70 \n\n## T/CAEE 团 体 标 准\n\nT/CAEE XXX—2026\n\n### 人型机器人互操作性与安全通用准则\n\n#### General guidelines for interoperability and safety of humanoid robots\n\n（征求意见稿）\n\n2026 - XX - XX 发布 2026 - XX- XX 实施 中国电子装备技术开发协会 发 布\n\n##### 目 次\n\n前 言 ... III \n1 范围 ... 1 \n2 规范性引用文件 ... 1 \n3 术语和定义 ... 1 \n4 技术要求 ... 2 \n5 试验方法 ... 4 \n6 检验规则 ... 6 \n附 录 A （资料性） 人型机器人典型应用场景与互操作性要求对应关系 ... 8 \n附 录 B （规范性） 人型机器人安全功能测试程序 ... 10 \n\n前 言 本文件按照GB/T 1.1—2020《标准化工作导则 第1部分：标准化文件的结构和起草规则》的规定起\n\n草。\n\n请注意本文件的某些内容可能涉及专利。本文件的发布机构不承担识别专利的",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.itshenji.com/article/340",
+              "title": "解读《人形机器人与具身智能标准体系(2026版)》—IT审计网",
+              "snippet": "解读《人形机器人与具身智能标准体系(2026版)》—IT审计网\n\n首页>资讯>行业资讯> 详情\n\n解读《人形机器人与具身智能标准体系(2026版)》\n\n2026-03-03\n\n《人形机器人与具身智能标准体系 (2026 版)》于 2026 年 2 月 28 日在北京正式发布，由工信部人形机器人与具身智能标准化技术委员会牵头，联合 120 余家产学研单位编制完成，是我国首个覆盖人形机器人全产业链、全生命周期的国家级标准顶层设计，标志着国内人形机器人与具身智能产业从 “野蛮生长、各自为战” 正式迈入规范化、规模化发展的新阶段。\n\n一、出台背景与核心定位\n\n（一）出台背景\n\n产业痛点倒逼：截至 2025 年底，国内人形机器人相关企业超 140 家，产品型号达 330 余款，但行业长期存在技术路线分散、部件接口不兼容、测试标准无统一标尺、概念定义混乱等问题，导致产业链协同成本高、商业化落地受阻，亟需统一规范。\n\n国家战略衔接：严格对接《人形机器人创新发展指导意见》《“十四五” 机器人产业发展规划》，锚定新质生产力培育与未来产业布局，将人形机器人作为下一代智能终端核心载体，推动产业从 “实验室原",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.125,
+          "matched_source_ids": [
+            "S004"
+          ],
+          "exact_matched_source_ids": [
+            "S004"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://std.samr.gov.cn/gb/search/gbDetailed?id=4E645DFFD63A7395E06397BE0A0AE96A"
+          ]
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "ok",
+          "elapsed_ms": 832.8451000015775,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797179114676293.pdf",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+            "https://stockn.xueqiu.com/09880/20260331095340.pdf",
+            "https://newsfile.moomoo.com/public/NN-PersistNoticeAttachment/7781/20260331/12084595-0.PDF",
+            "https://www.moomoo.com/news/post/67705325/ubtech-robotics-09880-2025-annual-report-total-revenue-reached-2",
+            "https://robottoday.com/article/ubtech-robotics-fy-2025-results-humanoid-revenue-surges-2-200-loss-narrows-sharply",
+            "https://www.moomoo.com/news/notice/306926434/ubtech-robotics-annual-report-2025",
+            "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+            "https://www.humanoidsdaily.com/news/ubtech-s-2025-financials-humanoids-leap-to-center-stage-as-losses-narrow",
+            "https://news.futunn.com/en/post/70906041/ubtech-robotics-full-size-humanoid-robot-revenue-surged-2200-in"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797179114676293.pdf",
+              "title": "Annual Report 2025 UBTECH ROBOTICS CORP LTD",
+              "snippet": "(A joint stock company incorporated in the People's Republic of China with limited liability) Stock Code: 9880（於中華人民共和國註冊成立的股份有限公司）\n\n### 股份代號： 9880 年度報告\n\n2 \n0 \n2 \n5 \n\n年度報告\n\n#### CONTENTS\n\nAuditor’s Report 176\n\nCorporate Information 2\n\nConsolidated and Company Balance Sheet as at December 31, 2025 182\n\nChairman’s Statement 4\n\nConsolidated Income Statement for the year 2025 184\n\nFinancial Summary 24\n\nConsolidated and Company Cash Flow Statement for the year 2025 186\n\nManagement Discussion and Anal",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD 深圳市優必選科技股份 ...",
+              "snippet": "Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong Kong Limited take no responsibility for the contents of this announcement, make no representation as to its accuracy or completeness and expressly disclaim any liability whatsoever for any loss howsoever arising from or in reliance upon the whole or any part of the contents of this announcement.\n\nUBTECH ROBOTICS CORP LTD (A joint stock company incorporated in the People’s Republic of China with limited liability)\n\n(Stock Cod",
+              "published_at_hint": "2026-03-31T00:00:00.000Z"
+            },
+            {
+              "url": "https://stockn.xueqiu.com/09880/20260331095340.pdf",
+              "title": "UBTECH ROBOTICS CORP LTD",
+              "snippet": "香港交易及結算所有限公司及香港聯合交易所有限公司對本公告的內 容 概 不 負 責，對 其 準 確 性 或 完 整 性 亦 不 發 表 任 何 聲 明，並 明 確 表 示，概 不對因本公告全部或任何部分內容而產生或因依賴該等內容而引致的 任 何 損 失 承 擔 任 何 責 任。\n\n## UBTECH ROBOTICS CORP LTD （於中華人民共和國註冊成立之股份有限公司） （股份代號：9880）\n\n深 圳 市 優 必 選 科 技 股 份 有 限 公 司 截 至2025年12月31日止年度之 年度業績公告\n\n深 圳 市 優 必 選 科 技 股 份 有 限 公 司（「本公司」）董 事（「董 事」）會（「董事會」）欣 然 宣 布 本 公 司 及 其 附 屬 公 司（統 稱 為「本集團」或「我 們」或「優必選」）截 至 2025年12月31日 止 年 度（「報告期間」）之 綜 合 年 度 業 績，連 同 截 至2024年12 月31日 止 年 度 之 比 較 數 字。\n\n財務概要\n\n我們的收入由截至2024年12月31日止年度的人民幣1,305.4百萬元增加 53.3%至截至2025年12",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://newsfile.moomoo.com/public/NN-PersistNoticeAttachment/7781/20260331/12084595-0.PDF",
+              "title": "UBTECH ROBOTICS CORP LTD",
+              "snippet": "Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong Kong Limited take no responsibility for the contents of this announcement, make no representation as to its accuracy or completeness and expressly disclaim any liability whatsoever for any loss howsoever arising from or in reliance upon the whole or any part of the contents of this announcement.\n\nUBTECH ROBOTICS CORP LTD (A joint stock company incorporated in the People’s Republic of China with limited liability)\n\n(Stock Cod",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.moomoo.com/news/post/67705325/ubtech-robotics-09880-2025-annual-report-total-revenue-reached-2",
+              "title": "Ubtech Robotics (09880) 2025 Annual Report: Total revenue reached 2.001 billion, up 53.3% year-on-year; revenue from full-size embodied intelligence humanoid robots surged 2203.7%.",
+              "snippet": "Ubtech Robotics (09880) 2025 Annual Report: Total revenue reached 2.001 billion, up 53.3% year-on-year; revenue from full-size embodied intelligence humanoid robots surged 2203.7%.\n\nトップに戻る\n\n# Ubtech Robotics (09880) 2025 Annual Report: Total revenue reached 2.001 billion, up 53.3% year-on-year; revenue from full-size embodied intelligence humanoid robots surged 2203.7%.\n\nZhitong Finance· Mar 31 20:42\n\nUBTECH ROBOTICS -3.03%\n\n优必选(09880)发布2025年度业绩报告。\n\n智通财经APP获悉，3月31日，“人形机器人第一股”优必选(09880)发布2025年度业绩",
+              "published_at_hint": "2026-03-31T12:42:06.000Z"
+            },
+            {
+              "url": "https://robottoday.com/article/ubtech-robotics-fy-2025-results-humanoid-revenue-surges-2-200-loss-narrows-sharply",
+              "title": "UBTECH Robotics FY2025 Results: Humanoid Revenue Surges 2,200%, Loss Narrows Sharply - RobotToday",
+              "snippet": "UBTECH Robotics FY2025 Results: Humanoid Revenue Surges 2,200%, Loss Narrows Sharply - RobotToday\n\nSearch\n\nSubscribe\n\nHumanoids Market and Business News\n\n# UBTECH Robotics FY2025 Results: Humanoid Revenue Surges 2,200%, Loss Narrows Sharply\n\nUBTECH Robotics (9880.HK) reported FY2025 revenue of RMB 2.0 billion (+53.3%) with humanoid robot sales surging 2,203.7% to RMB 820.6M. Net loss narrowed to RMB 789.8M. Full results breakdown.\n\nhttps://robottoday.com/author/robot-today-reporter RobotToday Re",
+              "published_at_hint": "2026-04-01T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.moomoo.com/news/notice/306926434/ubtech-robotics-annual-report-2025",
+              "title": "優必選：2025年度報告 - moomoo",
+              "snippet": "優必選：2025年度報告 - moomoo\n\nトップに戻る\n\n# UBTECH ROBOTICS: Annual Report 2025\n\nHKEX · Apr 14 23:31\n\n## Summary by Moomoo AI\n\n優必選科技公佈截至2025年12月31日止年度業績。總收入為20.01億元人民幣，同比增長53.3%；毛利為7.54億元人民幣，同比增長101.6%；毛利率為37.7%，較2024年的28.7%提升9個百分點；淨虧損為7.90億元人民幣，較2024年的11.60億元人民幣收窄31.9%；每股虧損為1.55元人民幣。全尺寸具身智能人形機器人收入為8.21億元人民幣，佔總收入41.1%，同比暴增2,203.7%，成為最大收入來源，共售出1,079台；非具身智能人形機器人收入為4,800萬元人民幣，同比增長15.3%；其他智能機器人收入為6.29億元人民幣，同比下降16.9%；其他智能硬件收入為4....展開全部\n\n優必選科技公佈截至2025年12月31日止年度業績。總收入為20.01億元人民幣，同比增長53.3%；毛利為7.54億元人民幣，同比增長101.6%；",
+              "published_at_hint": "2026-04-14T14:31:42.000Z"
+            },
+            {
+              "url": "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+              "title": "UBTECH 2025 \"Report Card\": Revenue from Full-Size ...",
+              "snippet": "UBTECH 2025 \"Report Card\": Revenue from Full-Size Humanoid Robots Grows Over 22-Fold | Gasgoo\n\nRobotics\n\n# UBTECH 2025 \"Report Card\": Revenue from Full-Size Humanoid Robots Grows Over 22-Fold\n\nEdited by Aya From Gasgoo|April 3 , 2026 10:59 BJT\n\nSHARE\n\nScan for mobile\n\nGasgoo Munich- UBTECH has turned in a substantial report card for 2025: annual revenue reached 2.01 billion yuan, up 53.3% year-on-year; gross margin climbed to 37.7%, a significant 9-percentage-point increase from 28.7% in 2024; a",
+              "published_at_hint": "2026-04-03T10:59:36.000Z"
+            },
+            {
+              "url": "https://www.humanoidsdaily.com/news/ubtech-s-2025-financials-humanoids-leap-to-center-stage-as-losses-narrow",
+              "title": "UBTECH’s 2025 Financials: Humanoids Leap to Center Stage as Losses Narrow | Humanoids Daily",
+              "snippet": "UBTECH’s 2025 Financials: Humanoids Leap to Center Stage as Losses Narrow | Humanoids Daily\n\nThe 2025 fiscal year will likely be remembered as the moment the \"utility gap\" in robotics began to close for UBTECH Robotics. According to the company’s annual results announcement released on March 31, 2026, the Shenzhen-based firm has successfully transitioned from a diversified robotics manufacturer into a humanoid-first powerhouse.\n\nFor the first time, full-size embodied intelligent humanoid robots ",
+              "published_at_hint": "2026-03-31T18:05:26.000Z"
+            },
+            {
+              "url": "https://news.futunn.com/en/post/70906041/ubtech-robotics-full-size-humanoid-robot-revenue-surged-2200-in",
+              "title": "Ubtech Robotics' full-size humanoid robot revenue surged 2200% in 2025, with losses narrowing by 32%.",
+              "snippet": "Ubtech Robotics' full-size humanoid robot revenue surged 2200% in 2025, with losses narrowing by 32%.\n\n# Ubtech Robotics' full-size humanoid robot revenue surged 2200% in 2025, with losses narrowing by 32%.\n\nwallstreetcn· Apr 1 01:32\n\nUBTECH ROBOTICS -5.62%\n\nApril 1,$UBTECH ROBOTICS (09880.HK)$ The stock surged over 11% post-earnings, trading at HKD 94.85 as of press time.\n\nFinancial Performance\n\nTotal revenue in 2025 reached RMB 2.001 billion, representing a year-on-year increase of 53.3%.\n\nGro",
+              "published_at_hint": "2026-04-01T00:00:00.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "ok",
+          "elapsed_ms": 364.6240000016405,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://shop.unitree.com/products/unitree-g1",
+            "https://www.unitree.com/g1",
+            "https://prosmt.ai/wp-content/uploads/2025/10/G1-EN-2025.4.2.pdf",
+            "https://unitree-robot.com/mobile/g1/",
+            "https://www.k-robotic.com/blogs/product-support/unitree-g1-buyer-guide",
+            "https://blog.robozaps.com/b/unitree-g1-review",
+            "https://www.grabarobot.com/blog/unitree-g1-price-guide-2026/",
+            "https://robostore.com/blogs/news/unitree-g1-edu-ultimate-technical-specifications",
+            "https://unitree.ae/product/unitree-g1-basic/",
+            "https://www.robotshop.com/products/unitree-g1-humanoid-robot-us"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://shop.unitree.com/products/unitree-g1",
+              "title": "Unitree G1 – UnitreeRobotics",
+              "snippet": "Unitree G1 – UnitreeRobotics\n\nUnitree Official Website\n\nHelp & FAQs\n\nNetherlands (USD $)\n\n- Afghanistan (USD $)\n- Åland Islands (USD $)\n- Albania (USD $)\n- Algeria (USD $)\n- Andorra (USD $)\n- Angola (USD $)\n- Anguilla (USD $)\n- Antigua & Barbuda (USD $)\n- Argentina (USD $)\n- Armenia (USD $)\n- Aruba (USD $)\n- Ascension Island (USD $)\n- Australia (USD $)\n- Austria (USD $)\n- Azerbaijan (USD $)\n- Bahamas (USD $)\n- Bahrain (USD $)\n- Bangladesh (USD $)\n- Barbados (USD $)\n- Belarus (USD $)\n- Belgium (U",
+              "published_at_hint": "2024-06-05T08:15:51.000Z"
+            },
+            {
+              "url": "https://www.unitree.com/g1",
+              "title": "Humanoid robot G1_Humanoid Robot ...",
+              "snippet": "Humanoid robot G1_Humanoid Robot Functions_Humanoid Robot Price | Unitree Robotics\n\nUnitree G1\n\nHumanoid agent AI avatar\n\nPrice from $13.5K\n\nVideo\n\nContinuous OTA Software Upgrade and Update\n\n### Flexibility beyond ordinary people\n\nExtra large joint movement angle space, 23~43 joint motors\n\n### Imitation & reinforcement learning driven\n\nRobotics technology accelerated by AI is upgrading and evolving every day\n\n### Force control dexterous hand, manipulation of all things\n\nCombined with force-posi",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://prosmt.ai/wp-content/uploads/2025/10/G1-EN-2025.4.2.pdf",
+              "title": "HUMANOID AGENT AI AVATAR",
+              "snippet": "#### HUMANOID AGENT AI AVATAR\n\nwww.unitree.com\n\n## G1\n\nFLEXIBILITY BEYOND ORDINARY PEOPLE\n\nExtra large joint movement angle space, 23~43 joint motors.\n\nIMITATION & REINFORCEMENT LEARNING DRIVEN\n\nRobotics technology accelerated by AI is upgrading and evolving every day.\n\nFORCE CONTROL DEXTEROUS HAND, MANIPULATION OF ALL THINGS\n\nCombined with force-position hybrid control, it is sensitive and reliable, and can simulate human hands to \nachieve precise operation of objects. \n*Three-fingered dexterou",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://unitree-robot.com/mobile/g1/",
+              "title": "Humanoid robot G1_Humanoid Robot Functions_Humanoid Robot Price | Unitree Robotics",
+              "snippet": "Humanoid robot G1_Humanoid Robot Functions_Humanoid Robot Price | Unitree Robotics\n\nUnitree G1\n\nHumanoid agent AI avatar\n\nPrice from $13.5K\n\nWatch Video →\n\nFlexibility beyond ordinary people\n\nExtra large joint movement angle space, 23~43 joint motors\n\nImitation & reinforcement learning driven\n\nRobotics technology accelerated by AI is upgrading and evolving every day\n\nForce control dexterous hand, manipulation of all things\n\nCombined with force-position hybrid control, it is sensitive and reliabl",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.k-robotic.com/blogs/product-support/unitree-g1-buyer-guide",
+              "title": "Unitree G1 Buyer’s Guide\n – K-robotics Shop",
+              "snippet": "Unitree G1 Buyer’s Guide – K-robotics Shop Unitree G1 Buyer’s Guide\n\nOfficial Unitree Distributor Free Shipping 5-7 days\n\nU.S. based robotic products sales: sales@k-robotic.com\n\nFor Universities & Schools: We support PO purchases and provide W-9 forms.\n\n# Unitree G1 Humanoid Robot Buyer’s Guide — Basic Specs + EDU Upgrade Path (U1–U7)\n\nThis guide uses the spec/difference sheets you provided (G1 Basic specs + G1 EDU differences). It helps you choose between G1 Basic and G1 EDU (U1–U7).\n\nNo extra ",
+              "published_at_hint": "2026-01-15T06:02:02.000Z"
+            },
+            {
+              "url": "https://blog.robozaps.com/b/unitree-g1-review",
+              "title": "Unitree G1 Price 2026: From $13,500, EDU Cost & Full Specs",
+              "snippet": "Unitree G1 Price 2026: From $13,500, EDU Cost & Full Specs | RoboZaps Blog\n\nOn this page\n\n## How much is the Unitree G1, and can you buy one?\n\nYes, anyone can buy a Unitree G1, and the base model now starts at $13,500 on Unitree's official store, down from its $16,000 launch price (the $16,000 figure you still see quoted almost everywhere is out of date). There is one big catch: the $13,500 base is a demo and showcase unit with no software development kit, so you cannot actually program it. If y",
+              "published_at_hint": "2026-03-10T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.grabarobot.com/blog/unitree-g1-price-guide-2026/",
+              "title": "Unitree G1 Price Guide 2026 | GrabaRobot",
+              "snippet": "Unitree G1 Price Guide 2026 | GrabaRobot\n\nGet Free Quotes\n\nGuideJuly 14, 2026\n\n# Unitree G1 Price Guide 2026\n\nWhat the Unitree G1 humanoid actually costs in 2026 — the $16K base, the EDU tiers from $43.9K, what each configuration adds, and which one to buy.\n\nTable of Contents\n\nThe Unitree G1 did something no humanoid had done before: it put a full-size, walking, developer-programmable humanoid under $20,000. That headline number is real, but it's also the source of most confusion — the $16,000 y",
+              "published_at_hint": "2026-07-14T01:07:05.000Z"
+            },
+            {
+              "url": "https://robostore.com/blogs/news/unitree-g1-edu-ultimate-technical-specifications",
+              "title": "Unitree G1 EDU Ultimate Technical Specifications – RoboStore",
+              "snippet": "Unitree G1 EDU Ultimate Technical Specifications – RoboStore\n\n- March 17, 2025\n\n# Unitree G1 EDU Ultimate Technical Specifications\n\n- March 17, 2025\n\n## Dimensions and Build:\n\nThe Unitree G1 measures approximately\n\n- 1.32 m tall,\n- 0.45 m wide,\n- 0.20 m thick when standing (1320×450×200 mm).\n\nImpressively, it folds down to about 0.69 m tall for transport. Constructed with high-strength materials and industrial-grade crossed roller bearings at its joints, the G1’s build prioritizes precision and ",
+              "published_at_hint": "2025-03-11T00:00:00.000Z"
+            },
+            {
+              "url": "https://unitree.ae/product/unitree-g1-basic/",
+              "title": "Unitree G1 Basic",
+              "snippet": "Unitree G1 Basic - Unitree Robotics Middle East in Dubai, UAE, Saudi Arabia, Qatar, Kuwait, Oman & Bahrain[Skip to content](#content)\n[![](https://unitree.ae/wp-content/uploads/2025/02/Unitree-Robotics-Logo.svg)](https://unitree.ae)\n[Get Started](#)\n[![](https://unitree.ae/wp-content/uploads/2025/02/Unitree-Robotics-Logo.svg)](https://unitree.ae)\n[Home](https://unitree.ae/)\n/\n[Products](https://unitree.ae/robots/)\n/\nUnitree G1 Basic\n* [Information](#information)\n* [Videos](#videos)\n* [Order](#re",
+              "published_at_hint": "2025-02-22T17:58:11.000Z"
+            },
+            {
+              "url": "https://www.robotshop.com/products/unitree-g1-humanoid-robot-us",
+              "title": "Unitree G1 Humanoid Robot",
+              "snippet": "Unitree G1 Humanoid Robot - RobotShop[Skip to content](#main)\n[![EmptyDrop]()](https://www.robotshop.com/)\nClose\nEn\nEnglish\n* English\n* Español\nLogin / Signup\n[**](https://www.robotshop.com/account/login)[My account](https://www.robotshop.com/account/login)\n## Login to my account\nEnter your e-mail and password:\nEmail\nPassword\nLogin\nNew customer?Create your account\nLost password?[Recover password](https://www.robotshop.com/account#recover-password)\n## Recover password\nEnter your email:\nEmail\nReco",
+              "published_at_hint": "2025-04-10T18:29:49.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "S009"
+          ],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [
+            "S009"
+          ],
+          "matched_urls": [
+            "https://www.unitree.com/g1"
+          ]
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "ok",
+          "elapsed_ms": 582.5296000002709,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://stcn.com/article/detail/3530086.html",
+            "https://www.agibot.com.cn/article/188/detail/101.html",
+            "https://www.robot-china.com/news/202512/09/94658.html",
+            "https://paper.cnstock.com/html/2025-12/09/content_2155626.htm",
+            "https://www.robot-china.com/news/202512/10/94666.html",
+            "https://news.qq.com/rain/a/20251209A06N5X00",
+            "https://www.163.com/dy/article/KGB6ODGK055040N3.html",
+            "https://finance.sina.com.cn/stock/t/2025-12-09/doc-inhaeunf1482317.shtml",
+            "https://www.stcn.com/article/detail/3530746.html",
+            "https://udn.com/news/story/7333/9193007"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://stcn.com/article/detail/3530086.html",
+              "title": "智元第5000台通用具身机器人量产下线 灵犀X2交付黄晓明工作室",
+              "snippet": "智元第5000台通用具身机器人量产下线 灵犀X2交付黄晓明工作室\n\n新闻\n\n要闻金融评论产经创投滚动\n\n视频\n\n投资\n\n数据\n\n信披+\n\n地方\n\n服务\n\n人民鉴真投关服务投教服务其他服务\n\n公众号\n\n智元第5000台通用具身机器人量产下线 灵犀X2交付黄晓明工作室\n\n来源：证券时报网作者：聂英好2025-12-08 17:41\n\n字号\n\n超大\n\n大\n\n标准\n\n小\n\n点赞\n\n分享\n\n12月8日下午，在位于上海的智元（AGIBOT）量产工厂内，智元联合创始人、总裁兼CTO彭志辉宣布：第5000台通用具身机器人灵犀X2正式量产下线。现场同步公布智元三大产品系列累计出货数据：远征A1/A2下线1742台，灵犀X1/X2下线1846台，精灵G1/G2下线1412台。这一里程碑标志着具身机器人已从技术验证阶段全面迈入规模商用时代。\n\n据了解，本次是智元首次面向公众开放远征、灵犀、精灵三大生产基地，通过直播全景呈现机器人出厂的全过程。\n\n“从早期小批量试产的产线磨合，到基于技术、供应链与市场三重考量的规模量产，智元已实现了全链路能力的跃升。” 彭志辉现场分享了量产进阶之路。他表示，目前智元已完成机器",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.agibot.com.cn/article/188/detail/101.html",
+              "title": "智元第5000台通用具身机器人量产下线，灵犀X2交付黄晓明工作室-智元创新（上海）科技股份有限公司",
+              "snippet": "智元第5000台通用具身机器人量产下线，灵犀X2交付黄晓明工作室-智元创新（上海）科技股份有限公司\n\n大模型\n\n全栈技术\n\n#### 智元远征\n\n远征A3\n\n远征A2旗舰版\n\n远征A2青春版\n\nVR遥操作套装\n\n#### 智元灵犀\n\n灵犀X2\n\n灵犀X1\n\n#### 智元精灵\n\n精灵G2\n\n精灵G1 Max\n\n精灵G1\n\n#### 数据采集与训练\n\nGenie Studio具身智能开发平台\n\n数据服务\n\n#### 智元酷拓\n\nD1 Pro/Edu\n\nD1 Ultra\n\nD1 Max\n\nD1 MaxPro\n\n#### OmniHand\n\nOmniHand Pro\n\nOmniHand\n\n#### 智元绝尘\n\n智元绝尘C5\n\n#### 智元甄选\n\n#### 产品资料与下载\n\n产品资料\n\n产品手册\n\n产品软件包\n\nAPP下载\n\n产业生态\n\n智元AIMA开放平台\n\n平台\n\n灵心平台LinkSoul\n\n灵创平台LinkCraft\n\n精灵平台Genie Studio\n\n灵渠Link-U OS\n\n赛事\n\n具身智能服务机器人大赛\n\n生态\n\n元苼计划\n\n开源\n\n关于我们\n\n#### 关于智元\n\n以智能机器",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.robot-china.com/news/202512/09/94658.html",
+              "title": "智元第5000台通用具身机器人量产下线，灵犀X2交付黄晓明工作室_中国机器人网",
+              "snippet": "智元第5000台通用具身机器人量产下线，灵犀X2交付黄晓明工作室_中国机器人网\n\n- 资讯\n- 应用\n- 产品\n- 求购\n- 厂商\n- 展会\n- 专题\n- 下载\n\n日期：2025-12-09 来源：网络 作者：angle评论：0\n\n标签：\n\n这台具有纪念意义的第5000台机器人，由彭志辉亲手交付给知名演员黄晓明的工作室。\n\n三大基地首公开 技术产能双突破标定行业新标杆\n\n活动现场，智元首次面向公众开放远征、灵犀、精灵三大生产基地，通过直播全景呈现机器人出厂的全过程。\n\n“从早期小批量试产的产线磨合，到基于技术、供应链与市场三重考量的规模量产，智元已实现了全链路能力的跃升。” 彭志辉现场分享了量产进阶之路。他表示，目前智元已完成机器人本体、三大智能技术的快速迭代，灵创&灵心&精灵平台及灵渠OS等技术生态也已臻完善；并持续构建了稳定的核心零部件、传感器等供应链，为规模化生产筑牢根基；另外，其解决方案也从单一场景进一步拓展到多元场景，推动了智元的商业化版图持续扩张。\n\n“5000 台是里程碑，更是新征程的起点。” 彭志辉强调，这一成果不仅验证了智元自身的规模化交付能力，为后续万台、十万台级产",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://paper.cnstock.com/html/2025-12/09/content_2155626.htm",
+              "title": "从“0”到“5000” 智元通用具身机器人迈入量产新阶段|上海证券报",
+              "snippet": "从“0”到“5000” 智元通用具身机器人迈入量产新阶段|上海证券报\n\n主管主办|证监会法定信息披露平台\n\n### 15版 公司\n\n### 医保商保“双目录”发布 多家创新药企产品榜上有名\n\n### 中证投服中心发函质询 股东大会反对率超四成 ST长园董事、高管薪酬认定议案被否决\n\n### 从“0”到“5000” 智元通用具身机器人迈入量产新阶段\n\n---\n\n## 上海证券报网络版郑重声明\n\n经上海证券报社授权，中国证券网独家全权代理《上海证券报》信息登载业务。本页内容未经书面授权许可，不得转载、复制或在非中国证券网所属服务器建立镜像。欲咨询授权事宜请与中国证券网联系 (021-38967792) 。\n\n### 2025年\n\n## 12月9日\n\n查看其他日期\n\n### 返回首页\n\n### 版面导航\n\n### 稿件搜索\n\n# 从“0”到“5000” 智元通用具身机器人迈入量产新阶段\n\n2025-12-09 来源：上海证券报\n\n◎记者 孙小程\n\n12月8日，在位于上海奉贤的工厂内，上百台人形机器人站姿笔挺，银黑与纯黑的机身交错排列，像是一支整装列队的钢铁军团。\n\n当天，智元机器人联合创始人",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.robot-china.com/news/202512/10/94666.html",
+              "title": "智元第5000台通用具身机器人量产下线，具身机器人从技术验证全面迈入规模商用时代_中国机器人网",
+              "snippet": "智元第5000台通用具身机器人量产下线，具身机器人从技术验证全面迈入规模商用时代_中国机器人网\n\n- 手机版\n- 二维码\n- 购物车(0)\n\n- 资讯\n- 应用\n- 产品\n- 求购\n- 厂商\n- 展会\n- 专题\n- 下载\n\n热搜：机器人 irobot工业机器人机器人产业联盟佳士科技机器人展览发那科机械手 ABB码垛机器人\n\n首页>资讯>行业资讯\n\n日期：2025-12-10 来源：浦东发布评论：0\n\n标签：机器人产业发展\n\n一边站立着的人形机器人已经做完测试，正准备出厂去各个场景服务当“打工人”；另一边一大批机器人正在接受测试，被工程师按上“灵魂”大脑可实现与用户对谈等功能。在被誉为人形机器人商用元年的最后一个月，浦东具身智能代表企业——智元，在12月8日迎来里程碑进展：在智元（AGIBOT）量产工厂内，第5000台通用具身机器人——灵犀X2正式量产下线。\n\n实现全链路能力跃升\n\n带动行业成本进入下降通道\n\ninkMacSystemFont, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20251209A06N5X00",
+              "title": "智元5000台机器人量产落地，中国具身智能迈入规模商用新纪元_腾讯新闻",
+              "snippet": "智元5000台机器人量产落地，中国具身智能迈入规模商用新纪元_腾讯新闻\n\n# 智元5000台机器人量产落地，中国具身智能迈入规模商用新纪元\n\n问AI · 智元如何实现产能从千台到五千台的跃升？\n\n2025年1月，智元机器人第1000台通用具身机器人正式量产下线，刷新行业纪录。\n\n然而，不到一年的时间，智元又将这一记录刷新至5000台，这标志着智元机器人在全球率先实现了人形机器人的规模化量产和商业化落地。\n\n智元凭借领先的产品技术与生态体系，在全球同业多处于技术验证阶段时，已经完成“一体三智”全栈技术架构、三大生产基地的快速落地，不仅实现了从千台到五千台的产能跃升，还成为全球目前唯一规模化量产具身智能企业，并且是业内目前唯一实现全产品系列、全场景布局的机器人企业。\n\n在近日一场发布会上，智元联合创始人、总裁兼CTO彭志辉表示：“5000 台通用具身机器人的下线，意味着规模化制造体系得到初步验证，让智元能更自信地规划明年1万台、未来10万台的产能蓝图，如今智元的工厂已经升级为具备海量出货和批量交付潜力的现代化制造基地。”\n\n5000台里程碑落地 复盘智元发展路径\n\n12月8日，上海智元量产",
+              "published_at_hint": "2025-12-09T17:29:12.000Z"
+            },
+            {
+              "url": "https://www.163.com/dy/article/KGB6ODGK055040N3.html",
+              "title": "智元第5000台通用具身机器人量产下线，具身机器人从技术验证全面迈入规模商用时代|智能机器人|世界机器人大会_网易订阅",
+              "snippet": "智元第5000台通用具身机器人量产下线，具身机器人从技术验证全面迈入规模商用时代|智能机器人|世界机器人大会_网易订阅\n\n快速导航\n\n### 新闻\n\n### 体育\n\n### 娱乐\n\n### 财经\n\n### 汽车\n\n### 科技\n\n### 时尚\n\n### 手机 / 数码\n\n### 房产 / 家居\n\n### 教育\n\n安全退出\n\n邮箱\n\n# 智元第5000台通用具身机器人量产下线，具身机器人从技术验证全面迈入规模商用时代\n\n2025-12-09 11:27:07 来源:上观新闻上海举报\n\n0\n\n分享至\n\n用微信扫码二维码\n\n分享至好友和朋友圈\n\n一边站立着的人形机器人已经做完测试，正准备出厂去各个场景服务当“打工人”；另一边一大批机器人正在接受测试，被工程师按上“灵魂”大脑可实现与用户对谈等功能。在被誉为人形机器人商用元年的最后一个月，浦东具身智能代表企业——智元，在12月8日迎来里程碑进展：在智元（agibot）量产工厂内，第5000台通用具身机器人——灵犀x2正式量产下线。\n\n实现全链路能力跃升\n\n带动行业成本进入下降通道\n\n当天，智元联合创始人、总裁兼cto彭志辉公布了智元三大产品系列",
+              "published_at_hint": "2025-12-09T03:27:07.000Z"
+            },
+            {
+              "url": "https://finance.sina.com.cn/stock/t/2025-12-09/doc-inhaeunf1482317.shtml",
+              "title": "国内人形机器人进入新阶段！智元机器人实现5000台量产规模",
+              "snippet": "国内人形机器人进入新阶段！智元机器人实现5000台量产规模，预计明年将至万台_新浪财经_新浪网 \n\n- 新浪首页\n- 新闻\n- 体育\n- 财经\n- 娱乐\n- 科技\n- 博客\n- 图片\n- 专栏\n- 更多\n- \n\n- 汽车教育时尚女性星座健康\n- 房产历史视频收藏育儿读书\n- 佛学游戏旅游邮箱导航\n\n \n\n移动客户端\n\n- 新浪微博\n- 新浪新闻\n- 新浪财经\n- 新浪体育\n- 新浪众测\n- 新浪博客\n- 新浪视频\n- 新浪游戏\n- 天气通\n\n \n\n我的收藏\n\n \n\n注册\n\n登录\n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n证券> 正文\n\n行情 股吧 新闻 外汇 新三板\n\n \n\n# 国内人形机器人进入新阶段！智元机器人实现5000台量产规模，预计明年将至万台\n\n \n\n国内人形机器人进入新阶段！智元机器人实现5000台量产规模，预计明年将至万台\n\n市场资讯\n\n新浪财经APP缩小字体放大字体收藏微博微信分享\n\n腾讯QQ QQ空间\n\n \n\n \n\n \n\n \n\n炒股就看金麒麟分析师研报，权威，专业，及时，全面，助您挖掘潜力主题机会！\n\n（来源：红星新闻）\n\n红星资本局12月9日消息 国内人形",
+              "published_at_hint": "2025-12-09T07:52:04.000Z"
+            },
+            {
+              "url": "https://www.stcn.com/article/detail/3530746.html",
+              "title": "从“0”到“5000” 智元通用具身机器人迈入量产新阶段",
+              "snippet": "从“0”到“5000” 智元通用具身机器人迈入量产新阶段\n\n公众号\n\n从“0”到“5000” 智元通用具身机器人迈入量产新阶段\n\n来源：上海证券报作者： 孙小程2025-12-09 07:40\n\n字号\n\n超大\n\n大\n\n标准\n\n小\n\n点赞\n\n分享\n\n12月8日，在位于上海奉贤的工厂内，上百台人形机器人站姿笔挺，银黑与纯黑的机身交错排列，像是一支整装列队的钢铁军团。\n\n12月8日，在位于上海奉贤的工厂内，上百台人形机器人站姿笔挺，银黑与纯黑的机身交错排列，像是一支整装列队的钢铁军团。\n\n当天，智元机器人联合创始人、总裁兼CTO彭志辉宣布，第5000台通用具身机器人——灵犀X2正式量产下线。现场同步公布了智元三大产品系列累计量产数据：远征A1/A2下线1742台，灵犀X1/X2下线1846台，精灵G1/G2下线1412台。\n\n“5000台是里程碑，更是新征程的起点。” 彭志辉表示，智元已从早期小批量试产的产线磨合，到基于技术、供应链与市场三重考量的规模量产。这一成果不仅验证了智元自身的规模化交付能力，为后续万台、十万台级产能规划奠定基础，更向全行业证实了通用具身机器人规模化量产的可行性。\n\n",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://udn.com/news/story/7333/9193007",
+              "title": "智元通用具身機器人量產 第5千台機器人下線 | 陸港經貿 | 兩岸 | 聯合新聞網",
+              "snippet": "智元通用具身機器人量產 第5千台機器人下線 | 陸港經貿 | 兩岸 | 聯合新聞網\n\n快訊\n\n## 巴威颱風來襲！車主不必出門加油 下周國內油價不調漲 15:14\n\n## 中部唯一營業！台中漢神洲際百貨搶颱風財 美食街湧現排隊潮 15:00\n\n## 獨立53周年蒙陰影！巴哈馬小飛機墜毀數人亡 航空公司一天2事故遭停飛 14:53\n\n# 智元通用具身機器人量產 第5千台機器人下線\n\n2025-12-10 04:38 聯合報／ 大陸中心／綜合報導 上海\n\n中國人形機器人正步在入產品化、商業化的「加速跑」。12月8日，智元創新（上海）科技有限公司（簡稱：智元機器人）第5000台通用具身機器人在量產工廠下線。\n\n根據中新社報導，作為上海首家人形機器人量產企業，智元機器人出貨量從2025年初的1000台躍升至5000台。智元機器人聯合創始人彭志輝表示，這意味著中國國產通用具身機器人突破規模化生產瓶頸，邁入規模商用時代。\n\n此前，全球通用具身機器人領域長期受困於技術壁壘、成本高企等問題，規模化量產難度極大。在彭志輝看來，智元機器人能夠量產源於技術、生態與供應鏈的三重成熟。\n\n「這一成果不僅驗證了智",
+              "published_at_hint": "2025-12-09T20:38:29.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "ok",
+          "elapsed_ms": 576.7592999982298,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+            "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+            "https://www.lpinformationdata.com/reports/1812376/embodied-intelligent-general-robot",
+            "https://www.linkedin.com/posts/agibot_agibot-humanoidno1-humanoidrobots-activity-7415196525217394688-uM7f",
+            "https://www.prnewswire.com/news-releases/omdia-ranks-agibot-no1-worldwide-in-humanoid-robot-shipments-in-2025-302656788.html",
+            "https://www.trendforce.com/research/download/RP260331QB",
+            "https://www.researchandmarkets.com/reports/5896153/humanoid-robot-market-report",
+            "https://www.therobotreport.com/wp-content/uploads/2026/01/TheRobotReport2026_outlook.pdf",
+            "https://omdia.tech.informa.com/om136632/robotics-hardware-market-analysis--2025",
+            "https://www.rockingrobots.com/omdia-agibot-leads-in-worldwide-humanoid-robot-shipments-and-market-share/"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://omdia.tech.informa.com/om143809/omdia-market-radar-generalpurpose-embodied-intelligent-robots-2026",
+              "title": "Omdia Market Radar: General-purpose Embodied Intelligent ...",
+              "snippet": "Omdia Market Radar: General-purpose Embodied Intelligent Robots, 2026 Omdia\n\n#### Become a client\n\nIf you’re interested in becoming an Omdia client and gaining access to world-class technology research, or just want more information on our products, share your details below and our team will be in touch.\n\n1. Omdia\n2. Subscription Services\n3. Research\n\nOM143809\n\n### Email Article\n\nAll set! This article has been sent to my@email.address.\n\nAll fields are required. For multiple recipients, separate ",
+              "published_at_hint": "2026-01-08T00:00:00.000Z"
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om129264/technology-analysis-humanoid-robots-and-embodied-intelligence",
+              "title": "Technology Analysis: Humanoid Robots and Embodied ...",
+              "snippet": "Technology Analysis: Humanoid Robots and Embodied Intelligence Omdia\n\n#### Become a client\n\nIf you’re interested in becoming an Omdia client and gaining access to world-class technology research, or just want more information on our products, share your details below and our team will be in touch.\n\n1. Omdia\n2. Subscription Services\n3. Research\n\nOM129264\n\n### Email Article\n\nAll set! This article has been sent to my@email.address.\n\nAll fields are required. For multiple recipients, separate email a",
+              "published_at_hint": "2025-05-21T14:50:59.000Z"
+            },
+            {
+              "url": "https://www.lpinformationdata.com/reports/1812376/embodied-intelligent-general-robot",
+              "title": "Global Embodied Intelligent General Robot Market Growth 2026-2032 - LP Information",
+              "snippet": "Global Embodied Intelligent General Robot Market Growth 2026-2032 - LP Information\n\ninfo@lpinformationdata.com\n\n+852-58080956(HK)\n\nChinese\n\nJapanese\n\nLogin\n\nMarket Reports\n\nCustom Research\n\nPress Releases\n\nAbout Us\n\nContact Us\n\n语言\n\nLogin\n\nMenu\n\nGlobal Embodied Intelligent General Robot Market Growth 2026-2032\n\nProduct Code: 1812376\n\nIndustry: Machinery & Equipment\n\nPublished: Jan 08,2026\n\nPages: 108\n\nDelivery Time: 2-3 business days\n\nGlobal Embodied Intelligent General Robot Market Growth 2026-2",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.linkedin.com/posts/agibot_agibot-humanoidno1-humanoidrobots-activity-7415196525217394688-uM7f",
+              "title": "#agibot #humanoidno1 #humanoidrobots #robotics ...",
+              "snippet": "# 🥇Omdia Report: AGIBOT Ranks First Globally in Humanoid Robot Shipments | AGIBOT · LinkedIn · 2026-01-09\n\n**AGIBOT**: AGIBOT has 100-150 employees (+430% YoY). Headquartered in Shanghai, China, operates in 16 countries (including United States, United Arab Emirates, Germany, Australia, and United Kingdom). Has CNY620M in total funding, with 8 prior funding rounds.\n\n---\n\n🥇Omdia Report: AGIBOT Ranks First Globally in Humanoid Robot Shipments\nOmdia, a global authority in technology market resear",
+              "published_at_hint": "2026-01-09T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.prnewswire.com/news-releases/omdia-ranks-agibot-no1-worldwide-in-humanoid-robot-shipments-in-2025-302656788.html",
+              "title": "Omdia Ranks AGIBOT No.1 Worldwide in Humanoid Robot Shipments in 2025",
+              "snippet": "Omdia Ranks AGIBOT No.1 Worldwide in Humanoid Robot Shipments in 2025 Accessibility Statement Skip Navigation\n\nSHANGHAI, Jan. 8, 2026 /PRNewswire/ -- AGIBOT, a leading robotics company specializing in embodied intelligence, was ranked No.1 globally in both humanoid robot shipment volume and market share in 2025, according to General-Purpose Embodied Intelligent Robot 2026, the latest report released by Omdia. The report shows that AGIBOT shipped more than 5,100 humanoid robots during the year, c",
+              "published_at_hint": "2026-01-08T19:35:00.000Z"
+            },
+            {
+              "url": "https://www.trendforce.com/research/download/RP260331QB",
+              "title": "Humanoid Robot In-Depth Research Report - 1H26",
+              "snippet": "Humanoid Robot In-Depth Research Report - 1H26 | TrendForce\n\n# Research Reports\n\nUSD\n\n### 12,000\n\n---\n\n# Humanoid Robot In-Depth Research Report - 1H26\n\nLast Modified\n\n2026-03-31\n\nUpdate Frequency\n\nBiannual\n\nFormat\n\nPDF\n\n---\n\n---\n\nThis report reviews the humanoid robot industry through the first half of 2026, focusing on three key areas: new complete product launches, technological R&D, and strategic deployment. Regarding key components and technologies, it specifically examines the trends and c",
+              "published_at_hint": "2026-03-31T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.researchandmarkets.com/reports/5896153/humanoid-robot-market-report",
+              "title": "Humanoid Robot Market Report 2026",
+              "snippet": "Humanoid Robot Market Report 2026 - Research and Markets\n\nPrice From:\n\n€4023EUR$4,490USD£3,471GBP\n\nView Pricing\n\n- Home /\n- Telecommunications and Computing /\n- Computing and Technology /\n- Robotics\n\nThe humanoid robot market size has grown exponentially in recent years. It will grow from $5.44 billion in 2025 to $8.32 billion in 2026 at a compound annual growth rate (CAGR) of 52.9%. The growth in the historic period can be attributed to research investments in robotics, early adoption in educat",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.therobotreport.com/wp-content/uploads/2026/01/TheRobotReport2026_outlook.pdf",
+              "title": "2026 - state of the robotics industry report",
+              "snippet": "2026 \nSTATE OF THE \nROBOTICS INDUSTRY \nREPORT \n\n2 \nTop Stories of 2025 ... 3 \nRobotics Experts Offer More Predictions \nfor 2026 ... 7 \n5 Predictions from an Investor for 2026 ... 12 \nAI and Reshoring to Boost Robotics \nAdoption in 2026, Predicts Deloitte ... 15 \nA3 Leads Discussion on Reshoring \nand a National Robotics Strategy ... 19 \nSurgical Robotics Advances Are \nCrystallizing, Says Asensus ... 23 \nAI Progress to Continue Shaping \nRobots in 2026 ... 27 \nVanderlade Identifies Warehouse \nAutom",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://omdia.tech.informa.com/om136632/robotics-hardware-market-analysis--2025",
+              "title": "Robotics Hardware Market Analysis – 2025 Omdia",
+              "snippet": "Robotics Hardware Market Analysis – 2025 Omdia\n\n#### Become a client\n\nIf you’re interested in becoming an Omdia client and gaining access to world-class technology research, or just want more information on our products, share your details below and our team will be in touch.\n\n1. Omdia\n2. Subscription Services\n3. Research\n\nOM136632\n\n### Email Article\n\nAll set! This article has been sent to my@email.address.\n\nAll fields are required. For multiple recipients, separate email addresses with a semico",
+              "published_at_hint": "2025-08-07T21:24:51.000Z"
+            },
+            {
+              "url": "https://www.rockingrobots.com/omdia-agibot-leads-in-worldwide-humanoid-robot-shipments-and-market-share/",
+              "title": "Omdia: AGIBOT Leads in Worldwide Humanoid Robot Shipments and Market Share - Rockingrobots",
+              "snippet": "Omdia: AGIBOT Leads in Worldwide Humanoid Robot Shipments and Market Share - Rockingrobots\n\nHome Bots & Business Omdia: AGIBOT Leads in Worldwide Humanoid Robot Shipments and Market Share\n\nBots & Business International\n\n# Omdia: AGIBOT Leads in Worldwide Humanoid Robot Shipments and Market Share\n\n9 januari 2026\n\n9 januari 2026\n\n660\n\nAGIBOT ranked first worldwide in humanoid robot shipment volume and market share in 2025, according to General-Purpose Embodied Intelligent Robot 2026, a report publ",
+              "published_at_hint": "2026-01-09T07:29:06.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "ok",
+          "elapsed_ms": 362.80819999956293,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace",
+            "https://www.scmp.com/tech/big-tech/article/3340142/china-dominates-global-humanoid-robot-market-over-80-installations",
+            "https://roboticsandautomationnews.com/2026/01/30/global-humanoid-robot-installations-reach-16000-units-as-commercial-deployments-accelerate/98422/",
+            "https://www.electronicsforyou.biz/eb-specials/industry-report/humanoid-robot-installations-surge-to-16000-units-in-2025/",
+            "https://kr-asia.com/pulses/159362",
+            "https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/",
+            "https://counterpointresearch.com/en/reports/Humanoid-Robots-Market-Insights-2025",
+            "https://www.linkedin.com/posts/counterpoint-technology-market-research_robotics-activity-7417426214618820610-dAfa",
+            "https://www.mk.co.kr/en/business/11935823",
+            "https://longbridge.com/en/news/272810368"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace",
+              "title": "Global Humanoid Robot Installations Reach 16000 Units in ...",
+              "snippet": "Global Humanoid Robot Installations Reach 16,000 Units in 2025 as Mass Production Picks Up Pace\n\nInsight\n\n# Global Humanoid Robot Installations Reach 16,000 Units in 2025 as Mass Production Picks Up Pace\n\n0\n\nJanuary 13, 2026\n\n# Author\n\nTeam Counterpoint\n\nCounterpoint research is a young and fast growing research firm covering analysis of the tech industry. Coverage areas are connected devices, digital consumer goods, software & applications and other adjacent topics. We provide syndicated resear",
+              "published_at_hint": "2026-01-14T04:05:59.000Z"
+            },
+            {
+              "url": "https://www.scmp.com/tech/big-tech/article/3340142/china-dominates-global-humanoid-robot-market-over-80-installations",
+              "title": "China dominates global humanoid robot market with over ...",
+              "snippet": "China dominates global humanoid robot market with over 80% of installations | South China Morning Post\n\nAdvertisement\n\n# China dominates global humanoid robot market with over 80% of installations\n\n### AgiBot and Unitree help China capture bulk of global deployments in 2025 as market heads for sixfold growth by 2027, report says\n\n2-MIN READ2-MIN\n\n3\n\nListen\n\nIris Deng in Shenzhen\n\nPublished: 5:00pm, 16 Jan 2026\n\nChina accounted for more than four out of five humanoid robot installations globally ",
+              "published_at_hint": "2026-01-16T09:00:10.000Z"
+            },
+            {
+              "url": "https://roboticsandautomationnews.com/2026/01/30/global-humanoid-robot-installations-reach-16000-units-as-commercial-deployments-accelerate/98422/",
+              "title": "Global humanoid robot installations reach 16000 units as ...",
+              "snippet": "Global humanoid robot installations reach 16,000 units as commercial use accelerates\n\n- Skip to primary navigation\n- Skip to main content\n- Skip to primary sidebar\n- Skip to secondary sidebar\n\nThe global humanoid robot market moved closer to large-scale commercialization in 2025, with installations reaching an estimated 16,000 units worldwide, according to new data from Counterpoint Research.\n\nChina accounted for more than 80 percent of all humanoid robot installations during the year, underlini",
+              "published_at_hint": "2026-01-30T13:16:37.000Z"
+            },
+            {
+              "url": "https://www.electronicsforyou.biz/eb-specials/industry-report/humanoid-robot-installations-surge-to-16000-units-in-2025/",
+              "title": "Humanoid Robot Installations Surge To 16000 Units In 2025",
+              "snippet": "Humanoid Robot Installations Surge To 16,000 Units In 2025\n\nKey Sectors\n\nExclusives\n\nSearch\n\nElectronicsforu.bizAll About Electronics Industry\n\nElectronicsforu.bizAll About Electronics Industry\n\nElectronicsb2b.comAll About Electronics Industry\n\nKey Sectors\n\nExclusives\n\nSearch\n\nElectronicsforu.bizAll About Electronics Industry\n\nKey Sectors\n\nExclusives\n\nSearch\n\n# Humanoid Robot Installations Surge To 16,000 Units In 2025\n\nBy Shubha Mitra\n\nShare\n\nHumanoid robot (representational image)\n\nJanuary 19,",
+              "published_at_hint": "2026-01-19T07:05:10.000Z"
+            },
+            {
+              "url": "https://kr-asia.com/pulses/159362",
+              "title": "China leads humanoid robot boom",
+              "snippet": "China leads humanoid robot boom\n\nJan\n\n19\n\n# China leads humanoid robot boom\n\njust now\n\nGlobal humanoid robot installations reached 16,000 units in 2025, with China accounting for over 80%. Shanghai-based Agibot led global OEMs with a 31% share, followed by Unitree, UBTech, Leju, and Tesla. Cumulative installations are projected to surpass 100,000 units by 2027, driven by demand from logistics, manufacturing, and automotive sectors.\n\nShare\n\n---\n\n### Hong Kong courts GBA-ASEAN connector role as tr",
+              "published_at_hint": "2026-06-30T02:00:04.000Z"
+            },
+            {
+              "url": "https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/",
+              "title": "Rise of the Machines: 2025 'genesis' year for humanoid ...",
+              "snippet": "Rise of the Machines: 2025 ‘genesis’ year for humanoid robot production with 16,000 installed\n\n#### Business Maverick\n\nHumanoid robot numbers look set to swell, with Counterpoint projecting that cumulative installations will reach over 100,000 units by 2027. The dawn of the humanoid robot age is here.\n\n15 Jan 2026\n\nAdd Daily Maverick on Google Follow Daily Maverick on Google News\n\nAccording to Counterpoint Research, global humanoid robot installations reached 16,000 units in 2025, with China uns",
+              "published_at_hint": "2026-01-15T14:43:14.000Z"
+            },
+            {
+              "url": "https://counterpointresearch.com/en/reports/Humanoid-Robots-Market-Insights-2025",
+              "title": "Humanoid Robots Market Insights 2025",
+              "snippet": "Humanoid Robots Market Insights 2025\n\nReport\n\n# Humanoid Robots Market Insights 2025\n\n0\n\nDecember 24, 2025\n\nCategory\n\nIndustry\n\nEmerging technologies\n\nService\n\nRobotics, Humanoid Robotics\n\nReport Type\n\nReport\n\nTime Period\n\nOther\n\n# Author\n\nShaochen Wang\n\nShaochen Wang is a Research Analyst at Counterpoint Research, based in Beijing, China. At Counterpoint, he closely monitors the automotive and intelligent robotics industries, with a particular focus on pivotal technologies—including Autonomous ",
+              "published_at_hint": "2025-12-24T14:33:19.000Z"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/counterpoint-technology-market-research_robotics-activity-7417426214618820610-dAfa",
+              "title": "Robotics Shifts from R&D to Rollout, China Dominates",
+              "snippet": "# Robotics is quickly moving from R&D to rollout. | Counterpoint Research · LinkedIn · 2026-01-15\n\n**Counterpoint Research**: Counterpoint is a global technology market research firm in the TMT industry. Our detailed analysis of report helps you to make better business decisions. Counterpoint Research has 100-150 employees (+10% YoY) and has annual revenue in the $1M-$10M range. Headquartered in Hong Kong, Hong Kong, operates in 14 countries (including India, United States, South Korea, China, a",
+              "published_at_hint": "2026-01-15T00:00:00.000Z"
+            },
+            {
+              "url": "https://www.mk.co.kr/en/business/11935823",
+              "title": "Humanoids break out of the lab to dominate CES, with China seizing the early lead - MK",
+              "snippet": "Humanoids break out of the lab to dominate CES, with China seizing the early lead - MK\n\ngo to news\n\n# detail\n\n* It has been translated using AI\n\n## Humanoids break out of the lab to dominate CES, with China seizing the early lead\n\n사진 확대\n\n[Yonhap News]\n\nThe global Humanoid robot market entered a full-fledged commercialization phase in 2025.\n\nAccording to market research firm Counterpoint Research on the 17th, the number of Humanoid robot installations worldwide last year was estimated at around 1",
+              "published_at_hint": "2026-01-17T05:24:05.000Z"
+            },
+            {
+              "url": "https://longbridge.com/en/news/272810368",
+              "title": "China dominates global humanoid robot market with over 80% of installations",
+              "snippet": "# China dominates global humanoid robot market with over 80% of installations\n\nChina accounted for more than four out of five humanoid robot installations globally in 2025, driven by domestic start-ups AgiBot and Unitree Robotics, as mass production and commercialisation accelerated, according to a report by Counterpoint Research.\\nA total of 16,000 humanoid robots were installed globally in 2025, mainly for data collection and research, as well as in the logistics, manufacturing, and automotive",
+              "published_at_hint": "2026-01-16T09:05:51.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S014"
+          ],
+          "exact_matched_source_ids": [
+            "S014"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://counterpointresearch.com/en/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace"
+          ]
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "ok",
+          "elapsed_ms": 365.30839999977616,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://github.com/terminators2025/RealMirror",
+            "https://arxiv.org/abs/2509.14687",
+            "https://huggingface.co/datasets/zte-terminators/realmirror-datasets",
+            "https://arxiv.org/html/2509.14687v1",
+            "https://huggingface.co/zte-terminators/realmirror-model-ckpt",
+            "https://huggingface.co/papers/2509.14687",
+            "https://www.sourcepulse.org/projects/21820490",
+            "https://ui.adsabs.harvard.edu/abs/2025arXiv250914687T/abstract",
+            "https://scirate.com/arxiv/2509.14687",
+            "https://papers.cool/arxiv/2509.14687"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://github.com/terminators2025/RealMirror",
+              "title": "terminators2025/RealMirror",
+              "snippet": "# Repository: terminators2025/RealMirror\n\nRealMirror, a comprehensive, open-source embodied AI VLA platform.\n\n- Stars: 793\n- Forks: 50\n- Watchers: 24\n- Open issues: 5\n- Primary language: JavaScript\n- Languages: JavaScript (73.8%), Python (24.3%), Shell (1.3%), Dockerfile (0.4%), CSS (0.1%), HTML\n- License: Apache License 2.0 (Apache-2.0)\n- Default branch: main\n- Homepage: https://terminators2025.github.io/RealMirror.github.io/\n- Created: 2025-09-26T07:35:40Z\n- Last push: 2026-05-18T07:31:55Z\n- C",
+              "published_at_hint": "2025-09-26T07:35:40.000Z"
+            },
+            {
+              "url": "https://arxiv.org/abs/2509.14687",
+              "title": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI",
+              "snippet": "# RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\nArXiv.org, 2025. Preprint. 0 citations.\n\n## Abstract\n\nThe emerging field of Vision-Language-Action (VLA) for humanoid robots faces several fundamental challenges, including the high cost of data acquisition, the lack of a standardized benchmark, and the significant gap between simulation and the real world. To overcome these obstacles, we propose RealMirror, a comprehensive, open-source embodied AI VLA pl",
+              "published_at_hint": "2025-09-18T00:00:00.000Z"
+            },
+            {
+              "url": "https://huggingface.co/datasets/zte-terminators/realmirror-datasets",
+              "title": "zte-terminators/realmirror-datasets · Datasets at Hugging Face",
+              "snippet": "zte-terminators/realmirror-datasets · Datasets at Hugging Face\n\n# Statement\n\nThis dataset contains complete train data for the RealMirror benchmark.\n\n# Citation\n\nIf you find this work helpful in your research, please consider giving this repo a star ⭐ and citing our paper:\n\n```\n@article{tai2025realmirror,\n  title={RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI},\n  author={Tai, Cong and Zheng, Zhaoyu and Long, Haixu and Wu, Hansheng and Xiang, Haodong and",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://arxiv.org/html/2509.14687v1",
+              "title": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI",
+              "snippet": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\n# RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\nCong Tai †, Zhaoyu Zheng †, Haixu Long †, Hansheng Wu, Haodong Xiang, Zhengbin Long, Jun Xiong, Rong Shi, Shizhuang Zhang, Gang Qiu, He Wang, Ruifeng Li, Jun Huang, Bin Chang, Shuai Feng, Tao Shen † Equal contribution * Corresponding author. Emails: shen.tao5@zte.com.cnCong Tai, Zhaoyu Zheng, Haixu Long, Hansheng Wu,",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://huggingface.co/zte-terminators/realmirror-model-ckpt",
+              "title": "zte-terminators/realmirror-model-ckpt · Hugging Face",
+              "snippet": "zte-terminators/realmirror-model-ckpt · Hugging Face\n\n# Introduction\n\nIn this repository, we have publicly released five officially adapted scenarios from realmirror, each containing three model weights. The scenarios include:\n\n```\nTask1_Kitchen_Cleanup  \nTask2_Cup_to_Cup_Transfer  \nTask3_Assembly_Line_Sorting  \nTask4_Can_Stacking  \nTask5_Air_Fryer_Manipulation  \n\n```\n\nEach scenario includes the following models:\n\n```\nACT  \nDiffusion  \nSmolVLA  \n\n```\n\nFor more information, please refer to our Gi",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://huggingface.co/papers/2509.14687",
+              "title": "Paper page - RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform\n  for Embodied AI",
+              "snippet": "Paper page - RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\narxiv:2509.14687\n\nCopy markdown\n\n# RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\nPublished on Sep 18, 2025\n\nAuthors:\n\n## Abstract\n\nRealMirror is an open-source platform for Vision-Language-Action research on humanoid robots, featuring efficient data collection, a standardized benchmark, and zero-shot Sim2Real transfer using generative models and 3D Ga",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.sourcepulse.org/projects/21820490",
+              "title": "RealMirror by terminators2025 - SourcePulse",
+              "snippet": "RealMirror by terminators2025 - SourcePulse\n\nHome Browse all repos\n\n/\n\nDiscover and explore top open-source AI tools and projects—updated daily.\n\nHome Browse all repos\n\n# RealMirror by terminators2025\n\nEmbodied AI VLA platform for humanoid robots\n\nCreated 8 months ago\n\n799 stars\n\nTop 43.6% on SourcePulse\n\nProject Summary\n\nSummary\n\nRealMirror is an open-source embodied AI Vision-Language-Action (VLA) platform addressing critical challenges in humanoid robotics, including high data acquisition cos",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://ui.adsabs.harvard.edu/abs/2025arXiv250914687T/abstract",
+              "title": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI - ADS",
+              "snippet": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI - ADS\n\nNow on home page\n\n## ADS\n\n## RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\n;\n\nThe emerging field of Vision-Language-Action (VLA) for humanoid robots faces several fundamental challenges, including the high cost of data acquisition, the lack of a standardized benchmark, and the significant gap between simulation and t",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://scirate.com/arxiv/2509.14687",
+              "title": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI",
+              "snippet": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\n# RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI\n\nScitedScite!\n\n@misc{2509.14687, author = {Cong Tai and Zhaoyu Zheng and Haixu Long and Hansheng Wu and Haodong Xiang and Zhengbin Long and Jun Xiong and Rong Shi and Shizhuang Zhang and Gang Qiu and He Wang and Ruifeng Li and Jun Huang and Bin Chang and Shuai Feng and Tao Shen}, title = {{R}eal{M}irror: {A} {C}ompreh",
+              "published_at_hint": "2025-09-19T06:29:26.000Z"
+            },
+            {
+              "url": "https://papers.cool/arxiv/2509.14687",
+              "title": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI | Cool Papers - Immersive Paper Discovery",
+              "snippet": "RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI | Cool Papers - Immersive Paper Discovery\n\n# 2509.14687\n\nTotal: 1\n\n## #1RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI [PDF4] [Copy] [Kimi2] [REL]\n\nAuthors:\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\nThe emerging field of Vision-Language-Action (VLA) for humanoid robots faces several fundamental challenges, including the high cost of data acquisition, the lack of ",
+              "published_at_hint": "2025-09-18T12:01:53.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "matched_source_ids": [
+            "S019"
+          ],
+          "exact_matched_source_ids": [
+            "S019"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://arxiv.org/abs/2509.14687"
+          ]
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "ok",
+          "elapsed_ms": 684.5745000027819,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+            "https://arxiv.org/abs/2503.20020",
+            "https://blog.google/products-and-platforms/products/gemini/how-we-built-gemini-robotics/",
+            "https://www.wired.com/story/googles-gemini-robotics-ai-model-that-reaches-into-the-physical-world/",
+            "https://deepmind.google/models/gemini-robotics/",
+            "https://www.youtube.com/watch?v=4MvGnmmP3c0",
+            "https://en.wikipedia.org/wiki/Gemini_Robotics",
+            "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+            "https://arxiv.org/html/2503.20020v1",
+            "https://www.researchgate.net/publication/390213194_Gemini_Robotics_Bringing_AI_into_the_Physical_World"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+              "title": "Gemini Robotics brings AI into the physical world",
+              "snippet": "Introducing Gemini Robotics and Gemini Robotics-ER, AI models designed for robots to understand, act and react to the physical world. — Google DeepMind\n\nMarch 12, 2025 Models\n\n# Gemini Robotics brings AI into the physical world\n\nCarolina Parada\n\nShare\n\nIntroducing Gemini Robotics, our Gemini 2.0-based model designed for robotics\n\nAt Google DeepMind, we've been making progress in how our Gemini models solve complex problems through multimodal reasoning across text, images, audio and video. So far",
+              "published_at_hint": "2025-03-12T00:00:00.000Z"
+            },
+            {
+              "url": "https://arxiv.org/abs/2503.20020",
+              "title": "Gemini Robotics: Bringing AI into the Physical World",
+              "snippet": "# Gemini Robotics: Bringing AI into the Physical World\n\nArXiv.org, 2025. Preprint. 5 citations.\n\n## Abstract\n\nRecent advancements in large multimodal models have led to the emergence of remarkable generalist capabilities in digital domains, yet their translation to physical agents such as robots remains a significant challenge. This report introduces a new family of AI models purposefully designed for robotics and built upon the foundation of Gemini 2.0. We present Gemini Robotics, an advanced V",
+              "published_at_hint": "2025-03-25T00:00:00.000Z"
+            },
+            {
+              "url": "https://blog.google/products-and-platforms/products/gemini/how-we-built-gemini-robotics/",
+              "title": "How Google built its Gemini robotics models",
+              "snippet": "How Google built its Gemini robotics models\n\n# How we built the new family of Gemini Robotics models\n\nApr 01, 2025\n\nShare\n\nCopy link\n\nPowered by Gemini Robotics models, robots can learn complex actions like preparing salads, playing games like Tic-Tac-Toe and even folding an origami fox.\n\nJoel Meares\n\nContributor, The Keyword\n\nRead AI-generated summary\n\n## General summary\n\nGoogle DeepMind has released a new family of Gemini Robotics models designed to power robots. These models are trained on a ",
+              "published_at_hint": "2025-04-01T21:00:00.000Z"
+            },
+            {
+              "url": "https://www.wired.com/story/googles-gemini-robotics-ai-model-that-reaches-into-the-physical-world/",
+              "title": "Google’s Gemini Robotics AI Model Reaches Into the Physical World | WIRED",
+              "snippet": "Google’s Gemini Robotics AI Model Reaches Into the Physical World | WIRED\n\nSkip to main content\n\nSave this story\n\nSave this story\n\nIn sci-fi tales, artificial intelligence often powers all sorts of clever, capable, and occasionally homicidal robots. A revealing limitation of today’s best AI is that, for now, it remains squarely trapped inside the chat window.\n\nGemini Robotics - Spatial Reasoning.Courtesy of Google\n\n## Comments\n\nBack to top\n\n## You Might Also Like\n\nIn your inbox: Maxwell Zeff's d",
+              "published_at_hint": "2025-03-12T15:00:00.000Z"
+            },
+            {
+              "url": "https://deepmind.google/models/gemini-robotics/",
+              "title": "Gemini Robotics",
+              "snippet": "Gemini Robotics — Google DeepMind\n\n# Gemini Robotics\n\nPowering an era of physical agents to transform how robots actively understand their environments\n\nJoin waitlist for early access\n\nTry Gemini Robotics-ER 1.6\n\nYour browser does not support the video tag.\n\n## Gemini Robotics-ER 1.6\n\nOur advanced embodied reasoning model—designed to help robots reason about the physical world with unprecedented precision, plan complex tasks, and make logical decisions.\n\nLearn more\n\nTry in Google AI Studio\n\n## G",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=4MvGnmmP3c0",
+              "title": "Gemini Robotics: Bringing AI to the physical world",
+              "snippet": "# Gemini Robotics: Bringing AI to the physical world\n\n- Channel: Google DeepMind\n- Length: 03:00\n- Views: 284.6K\n- Likes: 7.8K\n- Published: 2025-03-12T08:01:18-07:00\n- Category: Science & Technology\n- Language: en-US\n\n## Description\n\nOur Gemini Robotics model brings Gemini 2.0 to the physical world. It's our most advanced vision language action model, enabling robots that are interactive, dexterous, and general. Learn more about how we're enabling the next generation of robotic AI agents at deep",
+              "published_at_hint": "2025-03-12T15:01:18.000Z"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Gemini_Robotics",
+              "title": "Gemini Robotics",
+              "snippet": "Gemini Robotics\n\nGemini Robotics is an advanced vision–language–action model developed by Google DeepMind in partnership with Apptronik. It is based on the Gemini 2.0 large language model. It is tailored for robotics applications and can understand new situations. There is a related version called Gemini Robotics–ER, which stands for embodied reasoning. The two models were launched on March 12, 2025.\n\nOn June 24, 2025, Google DeepMind released Gemini Robotics On-Device, a variant designed and op",
+              "published_at_hint": "2026-05-19T00:00:00.000Z"
+            },
+            {
+              "url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+              "title": "Gemini Robotics 1.5 brings AI agents into the physical world",
+              "snippet": "Gemini Robotics 1.5 brings AI agents into the physical world — Google DeepMind\n\nSeptember 25, 2025 Models\n\n# Gemini Robotics 1.5 brings AI agents into the physical world\n\nCarolina Parada\n\nShare\n\nWe’re powering an era of physical agents — enabling robots to perceive, plan, think, use tools and act to better solve complex, multi-step tasks.\n\nEarlier this year, we made incredible progress bringing Gemini's multimodal understanding into the physical world, starting with the Gemini Robotics family of",
+              "published_at_hint": "2025-09-25T00:00:00.000Z"
+            },
+            {
+              "url": "https://arxiv.org/html/2503.20020v1",
+              "title": "Gemini Robotics: Bringing AI into the Physical World",
+              "snippet": "Gemini Robotics: Bringing AI into the Physical World\n\n\\reportnumber\n\n# Gemini Robotics: Bringing AI into the Physical World\n\nGemini Robotics Team Google DeepMind111See Contributions and Acknowledgments section for full author list. Please send correspondence to gemini-robotics-report@google.com.\n\n###### Abstract\n\nRecent advancements in large multimodal models have led to the emergence of remarkable generalist capabilities in digital domains, yet their translation to physical agents such as robot",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.researchgate.net/publication/390213194_Gemini_Robotics_Bringing_AI_into_the_Physical_World",
+              "title": "Gemini Robotics: Bringing AI into the Physical World",
+              "snippet": "PreprintPDF Available\n\n# Gemini Robotics: Bringing AI into the Physical World\n\n- March 2025\n\nDOI: 10.48550/arXiv.2503.20020\n\n- License\n- CC BY 4.0\n\nAuthors:\n\nGemini Robotics Team\n\nGemini Robotics Team\n\n- This person is not on ResearchGate, or hasn't claimed this research yet.\n\nSaminda Abeyruwan\n\n- University of Miami\n\nJoshua Ainslie\n\nJoshua Ainslie\n\n- This person is not on ResearchGate, or hasn't claimed this research yet.\n\nJean-Baptiste Alayrac\n\nJean-Baptiste Alayrac\n\n- This person is not on Re",
+              "published_at_hint": "2025-03-25T00:00:00.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S020"
+          ],
+          "exact_matched_source_ids": [
+            "S020"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+          ]
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "ok",
+          "elapsed_ms": 1152.0788999987417,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+            "https://www.youtube.com/watch?v=mHP1WGlw5Wk",
+            "https://www.cnet.com/tech/computing/watch-this-humanoid-robot-swap-its-own-battery-for-247-operation/",
+            "https://interestingengineering.com/innovation/china-ubtech-unveils-nonstop-robot",
+            "https://news.futunn.com/en/post/59266708/ubtech-09880-hk-humanoid-robot-walker-s2-is-the-first",
+            "https://www.asiasatellite.co/mwdownloads/download/link/id/489",
+            "https://www.foxnews.com/tech/humanoid-robot-swaps-its-own-battery-work-24-7",
+            "https://www.humanoidhub.ai/robots/ubtech-walker-s2",
+            "https://futurism.com/the-byte/video-robot-changing-its-own-battery",
+            "https://stellarisrobot.com/product/walker-s2/"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+              "title": "UBTECH Walker S2 Humanoid Robot | Autonomous ...",
+              "snippet": "UBTECH Walker S2 Humanoid Robot | Autonomous Battery Swapping for Mass Production Delivery\n\n### How we use cookies\n\nOur site uses Cookies and other similar technologies to distinguish you from other users of our site and provide you with a great experience and allowing us to improve our website.Please see our Cookie Policy for more information. Only necessary cookies are accepted\n\nRejectAccept\n\n# UBTECH New Generationof Industrial Humanoid Robot\n\nThe World's First Humanoid RobotCapable of Autono",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=mHP1WGlw5Wk",
+              "title": "Walker S2 - The World's First Humanoid Robot Capable of ...",
+              "snippet": "# Walker S2 - The World's First Humanoid Robot Capable of Autonomous Battery Swapping\n\n- Channel: UBTECH Robotics\n- Length: 01:05\n- Views: 573.1K\n- Likes: 3.0K\n- Published: 2025-07-17T02:18:38-07:00\n- Category: Education\n- Language: en\n\n## Description\n\nImagine a humanoid robot that walks as you do... and never stops working. \n\nThe World's First Humanoid Robot Capable of Autonomous Battery Swapping. \nMeet UBTECH New Generation of Industrial Humanoid Robot \nWalker S2 : \n→ Anthropomorphic Bipedal L",
+              "published_at_hint": "2025-07-17T09:18:38.000Z"
+            },
+            {
+              "url": "https://www.cnet.com/tech/computing/watch-this-humanoid-robot-swap-its-own-battery-for-247-operation/",
+              "title": "Watch This Humanoid Robot Swap Its Own Battery",
+              "snippet": "Watch This Humanoid Robot Swap Its Own Battery - CNET\n\nX\n\n# Watch This Humanoid Robot Swap Its Own Battery\n\nUbtech Robotics' new Walker S2 humanoid robot changes its own battery in a demo video designed to showcase how autonomous battery swapping could let robots work 24/7 without interruption.\n\nJesse Orrall Senior Video Producer\n\nJesse Orrall (he/him/his) is a Senior Video Producer for CNET. He covers future tech, sustainability and the social impact of technology. He is co-host of CNET's \"What",
+              "published_at_hint": "2025-07-27T12:00:18.000Z"
+            },
+            {
+              "url": "https://interestingengineering.com/innovation/china-ubtech-unveils-nonstop-robot",
+              "title": "China firm unveils self-charging robot built for 24/7 factory ...",
+              "snippet": "China firm unveils self-charging robot built for 24/7 factory labor\n\nSkip to content\n\n| Future of defense\n\nEnabling autonomous battery swaps, Walker S2 delivers 24/7 continuous operation in dynamic industrial environments. UBTech Robotics/YouTube\n\nIn a leap for robotics, China’s UBTech has unveiled the Walker S2, the world’s first humanoid robot capable of fully autonomous battery swapping.\n\nDesigned for non-stop industrial operations, the Walker S2 can replace its own power pack in just three m",
+              "published_at_hint": "2025-07-18T11:38:56.000Z"
+            },
+            {
+              "url": "https://news.futunn.com/en/post/59266708/ubtech-09880-hk-humanoid-robot-walker-s2-is-the-first",
+              "title": "UBTECH (09880.HK) humanoid robot Walker S2 is the first to achieve autonomous battery swapping.",
+              "snippet": "UBTECH (09880.HK) humanoid robot Walker S2 is the first to achieve autonomous battery swapping.\n\n# UBTECH (09880.HK) humanoid robot Walker S2 is the first to achieve autonomous battery swapping.\n\nAASTOCKS· Jul 17, 2025 14:42\n\nUBTECH ROBOTICS +2.14%\n\nUBTECH (09880.HK) announced that its next-generation industrial humanoid robot Walker S2 is equipped with the world's first plug-and-play autonomous Battery replacement system for humanoid robots, allowing it to change batteries autonomously without ",
+              "published_at_hint": "2025-07-17T06:42:25.000Z"
+            },
+            {
+              "url": "https://www.asiasatellite.co/mwdownloads/download/link/id/489",
+              "title": "Walker S2 Product Manual",
+              "snippet": "## Walker S2 Product Manual\n\n##### CONTENTS\n\n1. Disclaimer ... 3 \n2. Safety Instructions ... 4 \n2.1 Personnel Safety ... 4 \n2.2 Equipment Safety ... 4 \n2.3 Environmental Safety ... 5 \n3. Product Overview ... 5 \n3.1 Product Introduction ... 5 \n3.2 Introduction to Key Components ... 6 \n3.3 Specification Parameters ... 6 \n4. Instructions for Use ... 7 \n4.1 Environmental Requirements for Use ... 7 \n4.2 Unboxing operation ... 8 \n4.3 Power on, power off, and emergency stop operations ... 11 \n4.4 Remot",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.foxnews.com/tech/humanoid-robot-swaps-its-own-battery-work-24-7",
+              "title": "Humanoid robot swaps its own battery to work 24/7",
+              "snippet": "The Walker S2 humanoid robot swaps its own battery for 24/7 operation | Fox News\n\n### Recommended Videos\n\n### Recommended Articles\n\nLeft Arrow\n\n#### FBI helps take down AI phishing ring\n\nhttps://www.foxnews.com/tech/fbi-helps-take-ai-phishing-ring\n\n#### Thief uses Waymo as a getaway car\n\nhttps://www.foxnews.com/tech/thief-uses-waymo-getaway-car\n\n#### The Father's Day gift that protects your dad from scammers\n\nhttps://www.foxnews.com/tech/fathers-day-gift-protects-dad-scammers\n\n#### New wheeled r",
+              "published_at_hint": "2025-07-27T19:00:08.000Z"
+            },
+            {
+              "url": "https://www.humanoidhub.ai/robots/ubtech-walker-s2",
+              "title": "Walker S2 by UBTECH Robotics — Specs, Price, Reviews | | HumanoidHub",
+              "snippet": "Walker S2 by UBTECH Robotics — Specs, Price, Reviews | | HumanoidHub\n\nExplore\n\nUBTECH Robotics\n\nWalker S2\n\nZoom\n\n1 / 5\n\nUBTECH Walker S2 humanoid robot standing next to an autonomous battery swap station.\n\nSource: ubtrobot.com- checked May 24, 2026\n\n# Walker S2\n\nUBTECH Robotics\n\nUBTECH Walker S2 is a new-generation industrial humanoid robot with autonomous battery swapping for 24/7 operation in manufacturing and material-handling workflows.\n\nManufacturing industrial automation warehouse logistic",
+              "published_at_hint": "2026-04-12T02:54:57.000Z"
+            },
+            {
+              "url": "https://futurism.com/the-byte/video-robot-changing-its-own-battery",
+              "title": "Wild Video Shows Robot Changing Its Own Battery",
+              "snippet": "Wild Video Shows Robot Changing Its Own Battery\n\nWe have updated our Privacy Policy. Please review to learn more. By continuing to use our services, you agree to these updates.\n\n×\n\nImage: UBTECH\n\n## Sign up to see the future, today\n\nCan’t-miss innovations from the bleeding edge of science and tech\n\nSign Up Thank you!\n\n## Self Swap\n\nAs we continue on our path towards a potential future filled with tireless humanoid robots staffing factory floors, companies are looking to solve a major pain point ",
+              "published_at_hint": "2025-07-22T23:10:13.000Z"
+            },
+            {
+              "url": "https://stellarisrobot.com/product/walker-s2/",
+              "title": "Walker S2 – Stellaris Robotics",
+              "snippet": "Walker S2 – Stellaris Robotics\n\n# Walker S2\n\nRoll over image to zoom in\n\nClick to open expanded view\n\nStatus:In stock\n\nCOMING SOON\n\n- Description\n\n## Walker S2\n\n## The World's First Humanoid Robot Capable of Autonomous Battery Swapping\n\n## Product Introduction\n\nWalker S2 is the world’s first industrial humanoid robot capable of autonomous battery swapping, enabling continuous, uninterrupted operation and representing a paradigm shift in productive capacity. This full-size industrial humanoid rob",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "matched_source_ids": [
+            "S023"
+          ],
+          "exact_matched_source_ids": [
+            "S023"
+          ],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": [
+            "https://www.ubtrobot.com/en/humanoid/products/walker-s2"
+          ]
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "ok",
+          "elapsed_ms": 820.7529999999679,
+          "returned_count": 10,
+          "returned_urls_at_k": [
+            "https://www.news.cn/tech/20260610/6db66d9c8c034c3c85434a17e3b348a1/c.html",
+            "http://jjckb.xinhuanet.com/20260610/ad295b58ef7b4565b9be7abda8389303/c.html",
+            "https://economy.gmw.cn/2026-06/10/content_38820616.htm",
+            "https://www.news.cn/tech/20260625/0b5bc2eed6f0463db3fb1112b022bcb8/c.html",
+            "https://36kr.com/p/3846712950934022",
+            "https://finance.sina.com.cn/tech/roll/2026-06-10/doc-iniawpmw6048991.shtml",
+            "https://m.cnfin.com/hg-lb//zixun/20260718/4442432_1.html",
+            "https://economy.gmw.cn/2026-07/08/content_38873734.htm",
+            "https://www.szzg.gov.cn/2026/xwzx/szkx/202606/t20260610_5332387.htm",
+            "http://www.caheb.gov.cn/system/2026/06/10/030386246.shtml"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.news.cn/tech/20260610/6db66d9c8c034c3c85434a17e3b348a1/c.html",
+              "title": "两部门启动实景实训行动 人形机器人产业规模化应用加速落地-新华网",
+              "snippet": "两部门启动实景实训行动 人形机器人产业规模化应用加速落地-新华网\n\n新华网> > 正文\n\n2026 06/10 09:04:58\n\n来源：经济参考报\n\n# 两部门启动实景实训行动 人形机器人产业规模化应用加速落地\n\n字体： 小 中 大\n\n分享到：\n\n# 两部门启动实景实训行动 人形机器人产业规模化应用加速落地\n\n2026-06-10 09:04:58 来源：经济参考报\n\n记者6月9日获悉，近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n工业和信息化部科技司相关负责人表示，当前，我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，但模型算法、本体性能、场景适配、真机数据积累等仍存在短板。实景实训可推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环境中的快速迭代优化，是推动",
+              "published_at_hint": "2026-06-10T00:00:00.000Z"
+            },
+            {
+              "url": "http://jjckb.xinhuanet.com/20260610/ad295b58ef7b4565b9be7abda8389303/c.html",
+              "title": "人形机器人产业规模化应用加速落地-经济参考网 _ 新华社《经济参考报》官方网站",
+              "snippet": "人形机器人产业规模化应用加速落地-经济参考网 _ 新华社《经济参考报》官方网站\n\n新华通讯社主管\n\n## 首页 >> 正文\n\n两部门启动实景实训行动\n\n人形机器人产业规模化应用加速落地\n\n2026-06-10 记者 郭倩 来源：经济参考报\n\n【大 中 小】\n\n记者6月9日获悉，近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n工业和信息化部科技司相关负责人表示，当前，我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，但模型算法、本体性能、场景适配、真机数据积累等仍存在短板。实景实训可推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环境中的快速迭代优化，是推动人形机器人从“能用”向“好用”跨越的重要手段。\n\n通知部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能",
+              "published_at_hint": "2026-06-10T00:00:00.000Z"
+            },
+            {
+              "url": "https://economy.gmw.cn/2026-06/10/content_38820616.htm",
+              "title": "人形机器人产业规模化应用加速落地\n_光明网",
+              "snippet": "人形机器人产业规模化应用加速落地 _光明网\n\n点击右上角微信好友\n\n朋友圈\n\n请使用浏览器分享功能进行分享\n\n# 全部导航\n\n正在阅读：人形机器人产业规模化应用加速落地\n\n首页>经济频道>经济要闻> 正文\n\n# 人形机器人产业规模化应用加速落地\n\n来源：经济参考报 2026-06-10 09:29\n\n两部门启动实景实训行动\n\n人形机器人产业规模化应用加速落地\n\n记者6月9日获悉，近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n工业和信息化部科技司相关负责人表示，当前，我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，但模型算法、本体性能、场景适配、真机数据积累等仍存在短板。实景实训可推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环境中的快速迭代优化，是推动人形机器人",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.news.cn/tech/20260625/0b5bc2eed6f0463db3fb1112b022bcb8/c.html",
+              "title": "人形机器人加速开启作业模式-新华网",
+              "snippet": "人形机器人加速开启作业模式-新华网\n\n新华网> > 正文\n\n2026 06/25 08:49:02\n\n来源：经济日报\n\n# 人形机器人加速开启作业模式\n\n字体： 小 中 大\n\n# 人形机器人加速开启作业模式\n\n2026-06-25 08:49:02 来源：经济日报\n\n在中关村（海淀）具身智能创新产业园展厅，机器人向来访者介绍园区情况。新华社记者王婧嫱摄\n\n近日，工业和信息化部、国务院国资委联合印发《关于联合开展2026年度人形机器人与具身智能实景实训专项行动的通知》（以下简称《行动通知》），提出到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”。\n\n专家认为，《行动通知》通过真实场景训练持续优化具身智能模型算法，积累高质量真机数据，实现产品在真实环境中的快速迭代优化，推动人形机器人从能用到好用。\n\n转向常态化作业关键阶段\n\n去年春晚，一支机器人秧歌队惊艳全场。今年春晚，机器人表演动作难度与协同精度再次升级，展示了国产人形机器人的突破性进展。我国人形机器人发展速度有目共睹，2025年，国内整机企业数量超140家，发布人形机器人产品超330款",
+              "published_at_hint": "2026-06-25T00:00:00.000Z"
+            },
+            {
+              "url": "https://36kr.com/p/3846712950934022",
+              "title": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动-36氪",
+              "snippet": "工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动-36氪\n\nhttps://36kr.com/usercenter/basicinfo账号设置我的关注我的收藏申请的报道退出登录\n\n登录\n\n搜索\n\n36氪Auto\n\n数字时氪\n\n未来消费\n\n智能涌现\n\n职场bonus\n\n36碳\n\n后浪研究所\n\n暗涌Waves\n\n硬氪\n\n氪睿研究院\n\n媒体品牌\n\n企服点评\n\n36Kr研究院\n\n企业服务\n\n核心服务\n\n城市之窗\n\n政府服务\n\n创投发布\n\nLP源计划\n\nVClub\n\nVClub投资机构库\n\n投资机构职位推介\n\n投资人认证\n\n投资人服务\n\n寻求报道\n\n创投氪堂\n\n企业入驻\n\n创业者服务\n\n创投平台\n\n快讯\n\n资讯\n\n- 推荐\n- 财经\n- AI\n- 自助报道\n- 安徽\n\n- 最新\n- 创投\n- 汽车\n- 科技\n- 专精特新\n\n直播\n\n视频\n\n专题\n\n活动\n\n搜索\n\n寻求报道\n\n我要入驻\n\n城市合作\n\n# 工信部、国资委启动2026年度人形机器人与具身智能实景实训专项行动\n\n36氪浙江·2026年06月10日 09:59\n\n两部委启动2026人形机器人与具身智能实景实训专项行动\n\n",
+              "published_at_hint": "2026-07-08T00:34:57.000Z"
+            },
+            {
+              "url": "https://finance.sina.com.cn/tech/roll/2026-06-10/doc-iniawpmw6048991.shtml",
+              "title": "人形机器人产业规模化应用加速落地_新浪科技_新浪网",
+              "snippet": "人形机器人产业规模化应用加速落地_新浪科技_新浪网\n\n移动客户端\n\n登录\n\n新浪科技> 滚动新闻 > 正文\n\n# 人形机器人产业规模化应用加速落地\n\n人形机器人产业规模化应用加速落地\n\n近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n工业和信息化部科技司相关负责人表示，当前，我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，但模型算法、本体性能、场景适配、真机数据积累等仍存在短板。实景实训可推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环境中的快速迭代优化，是推动人形机器人从“能用”向“好用”跨越的重要手段。\n\n通知部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能、加强实景应用验证与常态部署、强化关键要素保障、凝练成熟经验等6项重点任务。其中提出，围绕工",
+              "published_at_hint": "2026-06-10T01:17:55.000Z"
+            },
+            {
+              "url": "https://m.cnfin.com/hg-lb//zixun/20260718/4442432_1.html",
+              "title": "今年我国人形机器人产量有望超过10万台 产业加速进入规模化落地新阶段 - 中国金融信息网",
+              "snippet": "# 今年我国人形机器人产量有望超过10万台 产业加速进入规模化落地新阶段 - 中国金融信息网\n\nAuthor: 李雁争\nPublished: 2026-07-18T02:05:00+00:00\nSource: m.cnfin.com (m.cnfin.com)\nLanguage: zh\n\n## Story\n\n今年我国人形机器人产量有望超过10万台 产业加速进入规模化落地新阶段 - 中国金融信息网\n\n[![](https://m.cnfin.com/static/image/logo.png)](https://m.cnfin.com/)资讯\n\n### 今年我国人形机器人产量有望超过10万台 产业加速进入规模化落地新阶段\n\n上海证券报 2026-07-18 10:05\n\n新华财经上海7月18日电（记者李雁争） 工业和信息化部人形 [机器人](https://www.cnfin.com/quote/stockdetail/index.html?code=300024.SZ&codeName=%E6%9C%BA%E5%99%A8%E4%BA%BA&type=5&crumb=%E8%82%A1",
+              "published_at_hint": "2026-07-18T02:05:00.000Z"
+            },
+            {
+              "url": "https://economy.gmw.cn/2026-07/08/content_38873734.htm",
+              "title": "今年我国人形机器人整机产量有望突破十万台\n_光明网",
+              "snippet": "今年我国人形机器人整机产量有望突破十万台 _光明网\n\n点击右上角微信好友\n\n朋友圈\n\n请使用浏览器分享功能进行分享\n\n# 全部导航\n\n正在阅读：今年我国人形机器人整机产量有望突破十万台\n\n首页>经济频道>经济要闻> 正文\n\n# 今年我国人形机器人整机产量有望突破十万台\n\n来源：新华每日电讯 2026-07-08 09:55\n\n新华社上海7月7日电（记者龚雯 周圆）7日，工业和信息化部科技司副司长甘小斌在2026世界人工智能大会暨人工智能全球治理高级别会议新闻发布会上表示，我国大模型、智能体等加速迭代，今年人形机器人全年整机产量有望突破10万台。\n\n当前，人工智能这个“关键变量”，正成为经济高质量发展的“强劲增量”。甘小斌介绍，目前，我国规上工业企业人工智能应用普及率已超30%，工业和信息化部正会同各方深入实施“模数共振”“人形机器人与具身智能实景实训”等专项行动，挖掘高价值应用场景。\n\n良好生态是人工智能发展必不可少的“阳光雨露”。从标准看，产业界已研制近200项关键标准；从开源看，AtomGit开源社区注册用户超1100万；从投融资看，国家人工智能产业投资基金加快运营，带动社会资本加",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.szzg.gov.cn/2026/xwzx/szkx/202606/t20260610_5332387.htm",
+              "title": "人形机器人产业规模化应用加速落地_数字快讯_数字中国建设峰会",
+              "snippet": "人形机器人产业规模化应用加速落地_数字快讯_数字中国建设峰会\n\n新闻中心\n\n峰会动态\n\n数字中国\n\nEN\n\n搜索您想找的\n\n两部门启动实景实训行动\n\n人形机器人产业规模化应用加速落地\n\n发布时间：2026-06-10 09:43 文章来源：经济参考报\n\n记者6月9日获悉，近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n工业和信息化部科技司相关负责人表示，当前，我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，但模型算法、本体性能、场景适配、真机数据积累等仍存在短板。实景实训可推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环境中的快速迭代优化，是推动人形机器人从“能用”向“好用”跨越的重要手段。\n\n通知部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能、加强",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://www.caheb.gov.cn/system/2026/06/10/030386246.shtml",
+              "title": "相关部门_河北网信网",
+              "snippet": "相关部门_河北网信网\n\n您当前的位置 ：河北网信网>>相关部门\n\n两部门启动实景实训行动 人形机器人产业规模化应用加速落地\n\n记者6月9日获悉，近日工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动。通知明确，到2026年底，人形机器人等重点产品在一批代表性场景中率先完成应用验证和常态部署，开启“作业模式”；凝练形成百个以上高价值应用场景，进一步丰富具身智能应用谱系，带动形成万台级规模落地能力。\n\n工业和信息化部科技司相关负责人表示，当前，我国人形机器人与具身智能正处于从实验室走向真实场景、从演示验证转向常态化作业的关键阶段，但模型算法、本体性能、场景适配、真机数据积累等仍存在短板。实景实训可推动场景、数据、算力与技术成果高效复用，大幅降低企业试错成本，实现产品在真实环境中的快速迭代优化，是推动人形机器人从“能用”向“好用”跨越的重要手段。\n\n通知部署打造实景实训空间、组建创新应用联合体、攻关实用化作业技能、加强实景应用验证与常态部署、强化关键要素保障、凝练成熟经验等6项重点任务。其中提出，围绕工业、服务、特种领域，选取一批真实场景单元。",
+              "published_at_hint": "2026-06-10T00:00:00.000Z"
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    },
+    {
+      "provider": "searxng",
+      "health": "available",
+      "query_count": 12,
+      "successful_query_count": 12,
+      "error_query_count": 0,
+      "skipped_query_count": 0,
+      "mean_recall_at_k": 0.0,
+      "mean_reciprocal_rank": 0.0,
+      "mean_elapsed_ms": 579.1759583335079,
+      "queries": [
+        {
+          "query_id": "G01-Q01",
+          "status": "ok",
+          "elapsed_ms": 827.4289000000863,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://robot.zwinsoft.com/index.php/%E5%B7%A5%E4%BF%A1%E9%83%A8%E5%8D%B0%E5%8F%91%E3%80%8A%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%88%9B%E6%96%B0%E5%8F%91%E5%B1%95%E6%8C%87%E5%AF%BC%E6%84%8F%E8%A7%81%E3%80%8B/",
+            "https://xueqiu.com/1272322852/265502894",
+            "https://www.china-pa.org/hydt/903.html",
+            "https://xueqiu.com/9057196330/316459262",
+            "https://www.hktop100rc.org/zh-cn/research/professor/1000234/65b9ddbe53243c6a24b0a8da",
+            "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003058_c.pdf",
+            "https://www.piinm.com/uploads/20250520/aa658c198e5638014a79879b0dbd0a36.pdf",
+            "https://www.shcqhb.com/news/gongsixinwen/2882.html",
+            "https://www.openatom.org/journalism/detail/uz80AaQygUMG",
+            "https://www.xtjcxh.org/856.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://robot.zwinsoft.com/index.php/%E5%B7%A5%E4%BF%A1%E9%83%A8%E5%8D%B0%E5%8F%91%E3%80%8A%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%88%9B%E6%96%B0%E5%8F%91%E5%B1%95%E6%8C%87%E5%AF%BC%E6%84%8F%E8%A7%81%E3%80%8B/",
+              "title": "工信部印发《人形机器人创新发展指导意见》 - 智易时代",
+              "snippet": "到2025年，人形机器人创新体系初步建立，“大脑、小脑、肢体”等一批关键技术取得突破，确保核心部组件安全有效供给。整机产品达到国际先进水平，并实现批量生产，在特种、制造、 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://xueqiu.com/1272322852/265502894",
+              "title": "11月2日，工信部印发《人形机器人创新发展指导意见》提出 - 雪球",
+              "snippet": "2023年11月2日 ... 到2027年，人形机器人技术创新能力显著提升，形成安全可靠的产业链供应链体系，构建具有国际竞争力的产业生态，综合实力达到世界先进水平。 $ ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.china-pa.org/hydt/903.html",
+              "title": "具身智能产业成为热点，亟需抓住产业机遇。",
+              "snippet": "2024年9月4日 ... 2023年10月，工信部发布了《人形机器人创新发展指导意见》，提出到2025年，我国人形机器人创新体系初步形成，整机产品达到国际先进水平，并实现批量生产。",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://xueqiu.com/9057196330/316459262",
+              "title": "人形机器人全产业链细分龙头梳理 - 雪球",
+              "snippet": "2024年12月11日 ... 该意见提出，到2025 年，人形机器人创新体系初步建立，关键技术取得突破，整机产品达到国际先进水平并实现批量生产；到2027 年，人形机器人技术创新能力显著提升 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.hktop100rc.org/zh-cn/research/professor/1000234/65b9ddbe53243c6a24b0a8da",
+              "title": "国产人形机器人全维度对比，2024元年已至 - 港股100强研究中心",
+              "snippet": "2023年11月，工信部出台针对人形机器人产业的政策《人形机器人创新发展指导意见》，指出人形机器人有望成为继计算机、智能手机、新能源汽车后的颠覆性产品，发展潜力大、应用 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003058_c.pdf",
+              "title": "SHENZHEN ZHAOWEI MACHINERY & ELECTRONICS CO., LTD ...",
+              "snippet": "2026年3月30日 ... 《人形机器人创新发展指导意见》，明确提出到2025 年确保核心部件安全 ... 2027 年12 月31 日。本公司之子公司苏州兆威创业投资有限公司、苏州市 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.piinm.com/uploads/20250520/aa658c198e5638014a79879b0dbd0a36.pdf",
+              "title": "2024年人形机器人核心场景发展洞察研究报告",
+              "snippet": "... 工信部、各省人民政府官网、亿欧智库. 政策驱动：中央及地方政策推动人形机器人产业落地发展，强调规模化应用. 2023年11月工信部印发《人形机器人创新发展指导意见》明.",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.shcqhb.com/news/gongsixinwen/2882.html",
+              "title": "技术突破与成本优势并进中国人形机器人腱绳材料企业崛起[图] - 南宫28",
+              "snippet": "2025年5月28日 ... 2023年至2024年的产业化探索阶段，2023年10月，工信部发布《人形机器人创新发展指导意见》，提出到2025年突破“大脑、小脑、肢体”等关键技术，推动核心部件国产 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.openatom.org/journalism/detail/uz80AaQygUMG",
+              "title": "政策观察| 重磅！开源及人工智能政策概览（8-10月）",
+              "snippet": "开源作为科技革命的核心助推器，正通过开放共享优势助力新质生产力发展，成为信息技术发展和产业生态构建的核心支柱。从基础软件到人工智能，开源已深度渗透我国数字经济全 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.xtjcxh.org/856.html",
+              "title": "《苏州工业园区具身智能机器人产业发展行动计划（2025-2027年 ...",
+              "snippet": "2025年2月27日 ... 为贯彻落实工信部《“机器人+”应用行动实施方案》《人形机器人创新发展指导意见》和《江苏省机器人产业创新发展行动方案》等政策，抢抓发展机遇， ...",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q02",
+          "status": "ok",
+          "elapsed_ms": 868.8978999998653,
+          "returned_count": 20,
+          "returned_urls_at_k": [
+            "https://www.hkong.hk/2026/0525/63204.shtml",
+            "https://stock.pingan.com.hk/home/upload/report/report_c_2202.pdf",
+            "https://xueqiu.com/S/SZ300188/hots?page=4",
+            "http://robot2.net/index.php?a=index&aid=1919&c=View&m=home",
+            "http://zlyexpo.com/article/lists/category/76.html",
+            "http://ba500.org/col.jsp?id=135",
+            "https://xueqiu.com/S/SZ300024",
+            "https://www.kanjiqiren.com/tags-5_3.html",
+            "https://www.jn-iaie.com/",
+            "http://www.cnfood.com/news/list-553.html"
+          ],
+          "returned_candidates_at_k": [
+            {
+              "url": "https://www.hkong.hk/2026/0525/63204.shtml",
+              "title": "人形机器人全生命周期管理服务平台工作推进会在京召开",
+              "snippet": "2026年5月24日 ... 谢少锋在讲话中指出，要深刻认识党中央、国务院发展人形机器人与具身智能的重要意义，充分认识产业发展现状与问题，明确全生命周期管理的必要性与紧迫性。要 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://stock.pingan.com.hk/home/upload/report/report_c_2202.pdf",
+              "title": "平安证券(香港)研究2026 年6 月9 日每日晨报",
+              "snippet": "2026年6月9日 ... 2026 年度人形机器人与具身智能实景实训专项行动，本次行动坚持应用牵引方向，面向工 ... 训练优化具身智能模型算法，. 积累高质量真机训练数据，提升 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://xueqiu.com/S/SZ300188/hots?page=4",
+              "title": "国投智能(SZ300188)_国投智能怎么样- 热门讨论 - 雪球",
+              "snippet": "走的确实垃圾。 今天本来有个专项行动，跟保安机器人很贴合。 两部门联合开展2026年度人形机器人与具身智能实景实训专项行动 网页 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://robot2.net/index.php?a=index&aid=1919&c=View&m=home",
+              "title": "今年我国人形机器人整机产量，有望突破10万台",
+              "snippet": "2026年7月8日 ... 甘小斌介绍，目前，我国规上工业企业人工智能应用普及率已超30%，工业和信息化部正会同各方深入实施“模数共振”“人形机器人与具身智能实景实训”等专项行动， ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://zlyexpo.com/article/lists/category/76.html",
+              "title": "行业新闻 - 2027上海国际具身机器人展览会",
+              "snippet": "抢占具身智能发展先机把握全球技术演进态势 · 2026具身智能家用机器人进入真实场景验证期，第一梯队标准正在重写 · 全球首个！ · 松延动力行业首款开源鸿蒙消费级人形机器人亮相 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://ba500.org/col.jsp?id=135",
+              "title": "会议通知 - 深圳市宝安区五类百强企业联合会",
+              "snippet": "... 2026年度人形机器人与具身智能实景实训专项行动. 2026-06-09. 近日，工业和信息化部、国务院国资委联合印发通知，正式启动2026年度人形机器人与具身智能实景实训专项行动 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://xueqiu.com/S/SZ300024",
+              "title": "机器人(SZ300024)股票股价_股价行情_讨论 - 雪球",
+              "snippet": "2026年6月10日，工信部和国务院国资委联手甩出一记重磅——“人形机器人与具身智能实景实训专项行动”正式启动。 这不是普通的政策文件。它释放了一个清晰的信号：具身智能 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.kanjiqiren.com/tags-5_3.html",
+              "title": "人形机器人第3页- 看机器人网",
+              "snippet": "2026年被视为人形机器人从技术验证迈向规模化商用的关键拐点。工信部、国资委联合发布的人形机器人实景实训专项行动，明确提出了2026年底实现万台级设备部署的硬性 ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "https://www.jn-iaie.com/",
+              "title": "第29届中国国际工业自动化及动力传动（济南）展览会",
+              "snippet": "近日，工业和信息化部、国务院国资委正式启动2026年度人形机器人与具身智能实景实训专项行动，提出到2026年底凝练形成百个以上高价值应用场景，进一步丰富具... EXHIBITORS' ...",
+              "published_at_hint": null
+            },
+            {
+              "url": "http://www.cnfood.com/news/list-553.html",
+              "title": "权威发布_资讯 - 中国食品网",
+              "snippet": "2026-07-03工业和信息化部办公厅农业农村部办公厅关于开展农业领域机器人 ... 专项整治行动工作方案》的通知; 2026-05-13陕西省市场监督管理局关于11批次食品不 ...",
+              "published_at_hint": null
+            }
+          ],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q03",
+          "status": "ok",
+          "elapsed_ms": 408.764700001484,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q04",
+          "status": "ok",
+          "elapsed_ms": 1196.733700002369,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q05",
+          "status": "ok",
+          "elapsed_ms": 235.46969999733847,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q06",
+          "status": "ok",
+          "elapsed_ms": 752.0349000005808,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q07",
+          "status": "ok",
+          "elapsed_ms": 971.4257999985421,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q08",
+          "status": "ok",
+          "elapsed_ms": 237.45310000231257,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q09",
+          "status": "ok",
+          "elapsed_ms": 342.76060000047437,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q10",
+          "status": "ok",
+          "elapsed_ms": 438.86729999940144,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q11",
+          "status": "ok",
+          "elapsed_ms": 226.45429999829503,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        },
+        {
+          "query_id": "G01-Q12",
+          "status": "ok",
+          "elapsed_ms": 443.82060000134516,
+          "returned_count": 0,
+          "returned_urls_at_k": [],
+          "returned_candidates_at_k": [],
+          "k": 10,
+          "gold_count": 1,
+          "hit_count": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "matched_source_ids": [],
+          "exact_matched_source_ids": [],
+          "equivalent_matched_source_ids": [],
+          "matched_urls": []
+        }
+      ]
+    }
+  ]
+}

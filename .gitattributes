@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+
+# These two frozen reports were hashed with CRLF before the repository adopted LF.
+evals/pilots/results/cursor-teams-privacy-v0.1.json text eol=crlf
+evals/pilots/results/cursor-teams-privacy-reviewed-claims.json text eol=crlf

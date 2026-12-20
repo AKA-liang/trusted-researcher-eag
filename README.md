@@ -1,23 +1,32 @@
 # Trusted Researcher EAG
 
-Trusted Researcher 的证据获取网关（Evidence Acquisition Gateway）。项目面向可追溯、可质疑、可持续更新的研究工作流，负责公开资料采集、来源质量评估、主张提取与重校验、反方证据发现，以及研究过程治理。
+Trusted Researcher 的可审计研究平台（Evidence Acquisition Gateway）。项目把自然语言问题转成可确认的研究范围和计划，获取并保存可回放证据，持续检查覆盖缺口，再交付带 Claim–Evidence 链、任务知识库、数据版本和分析记录的验证报告。
 
 ## 核心能力
 
-- 通过可替换的数据提供方获取静态网页、动态页面与文档内容
-- 规范化、去重并保存证据及来源元数据
-- 评估来源质量，识别来源关系与证据冲突
+- 将问题拆解为研究维度、支持证据、反方证据、限制和变化历史查询
+- 通过可替换的数据提供方获取静态/动态网页、文档、图像、压缩包、邮件和音视频
+- 解析 PDF、现代/旧版 Office、ZIP/TAR/7z/RAR、EML/MBOX/MSG，并按来源语言选择 OCR
+- 支持 GitHub、Hacker News、社交平台及财经、天气、体育、本地信息等专用连接器
+- 支持 SSE、SZSE、BSE、HKEX、SEC、KRX、DART/OpenDART 等官方披露路径
+- 规范化、去重并保存不可变原始工件、证据块、定位器及来源元数据
+- 评估来源质量，识别来源关系、跨语言重复与证据冲突
 - 自动生成、重锚定和复核可追溯的研究主张
-- 规划并执行反方证据搜索，显式暴露证据缺口
-- 记录模型用量、成本和研究过程中的治理信息
+- 通过动态停止门禁显式暴露覆盖缺口，避免把搜索摘要或未读取链接当作证据
+- 维护任务级版本化数据集、自适应分析计划、运行账本和可重建知识 Wiki
+- 记录模型用量、成本、追加式审计事件和研究过程中的治理信息
+- 通过 FastAPI 提供任务、报告、证据、更新、数据、分析和 Wiki 接口
+- 提供“信号棱镜”Web 任务中心；既可零网络演示，也可连接真实快照和 SSE
 
 ## 技术栈
 
 - Python 3.12+
+- FastAPI、Uvicorn
 - PostgreSQL
 - MinIO
 - SearXNG
 - Docker Compose
+- React、Vite、GSAP
 
 ## 本地开发
 
@@ -30,9 +39,37 @@ Copy-Item .env.example .env
 安装开发依赖并运行测试：
 
 ```powershell
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,pdf,archives,legacy]"
 python -m pytest
 ```
+
+音视频转写、浏览器采集和完整文档处理属于可选能力，可按需安装
+`media`、`browser`、`documents` 等 extras。`Dockerfile` 已定义完整内容处理栈，
+包括 ffmpeg、LibreOffice、libarchive 和多语言 Tesseract 模型。
+
+运行研究控制器或关闭报告：
+
+```powershell
+eag-research-intake --question "一个未经扩写的真实问题" --as-of 2026-07-22
+eag-research-run --question "一个未经扩写的真实问题" --as-of 2026-07-22
+# 用户编辑并确认 intake 输出的 scope_card 后：
+eag-research-run --scope-card research-scope-card.json
+eag-research-run --help
+eag-report-close --help
+```
+
+`eag-research-intake` 会先生成并按任务保存可审阅的范围卡：主体默认解释、候选标识、时间范围、研究重点、待核验假设、条件事件和阻断歧义。候选官网域名不会因模型推断而直接升级为已验证官方来源。`eag-research-run --question` 使用同一入口；只有范围卡不存在重大未决歧义时才继续采集，否则任务进入审阅状态并返回需要确认的原因。用户修改阻断字段后可用 `--scope-card` 提交确认版；控制器会重新校验未决主体和歧义，确认版范围卡与 ResearchSpec 一起进入正式任务。入口模型或规划模型连续失败时，系统保留失败输出并使用明确标记的确定性模板降级，不会把模板伪装成模型规划成功。原有 `--spec` 路径继续支持人工或回归测试冻结的 ResearchSpec。
+
+启动本地 API：
+
+```powershell
+eag-api
+```
+
+默认监听 `127.0.0.1:8000`；可通过 `TR_API_HOST` 和 `TR_API_PORT` 调整。API
+支持创建/切换任务，读取快照和 SSE，并按任务读取报告、证据、审计更新、版本化数据集、
+自适应分析和知识 Wiki。接口契约见
+[`frontend/API_CONTRACT.md`](frontend/API_CONTRACT.md)。
 
 启动本地基础设施：
 
@@ -40,12 +77,36 @@ python -m pytest
 docker compose up -d
 ```
 
-更完整的产品定义、架构计划和验证记录位于 [`docs/`](docs/)；评估配置与历史结果位于 [`evals/`](evals/)。
+构建 Web 界面：
+
+```powershell
+Set-Location frontend
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+Web 界面默认使用零网络演示数据。配置 `VITE_RESEARCH_API_BASE_URL` 后可列出、
+创建和切换真实任务；选定任务后读取快照、订阅 SSE，并展示报告、证据、更新、
+数据工作区和分析账本。前端说明见 [`frontend/README.md`](frontend/README.md)。
+
+更完整的产品定义、架构计划和验证记录位于 [`docs/`](docs/)；评估配置与可提交的
+精选结果位于 [`evals/`](evals/)。重点实现说明：
+
+- [`docs/TASK_DATABASE_AND_ADAPTIVE_ANALYSIS_2026-07-23.md`](docs/TASK_DATABASE_AND_ADAPTIVE_ANALYSIS_2026-07-23.md)
+- [`docs/CONTENT_FORMATS_AND_TASK_WIKI_2026-07-23.md`](docs/CONTENT_FORMATS_AND_TASK_WIKI_2026-07-23.md)
+- [`docs/OPENDART_AND_AUTHORIZED_SESSIONS_2026-07-23.md`](docs/OPENDART_AND_AUTHORIZED_SESSIONS_2026-07-23.md)
+- [`docs/REPORT_PARALLELISM_AND_MULTI_EXCHANGE_2026-07-23.md`](docs/REPORT_PARALLELISM_AND_MULTI_EXCHANGE_2026-07-23.md)
 
 ## 项目状态
 
-当前处于早期研发与验证阶段，接口和数据结构可能继续演进。
+当前版本候选为 `0.2.0`，尚未正式发布。接口与数据结构可能继续演进；
+远端站点可用性、授权会话和可选解析依赖均按显式能力边界处理，不会被推断为成功。
+版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 许可
 
-闭源项目。未经授权，不得复制、分发或用于其他项目。
+本仓库公开可读，保留所有权利。使用、复制和分发须取得授权，详见 [许可说明](LICENSE.md)。
+
+## 开发环境补充
+
+后端完整测试需要 Python 3.12、项目的 dev/pdf/archives/legacy 依赖以及 Poppler 的 pdftoppm 命令。运行 docs/golden 中的报告导出脚本前，请将 REPORT_SCRIPTS_DIR 设为本地 build-report 脚本目录，内含 build_portable_artifact.mjs 和 deliver_portable_artifact.mjs。

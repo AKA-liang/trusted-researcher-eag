@@ -5,10 +5,11 @@ import httpx
 from trusted_researcher.acquisition.bakeoff import (
     BakeoffManifest,
     run_bakeoff,
+    retrieval_url_identity,
     score_urls,
 )
 from trusted_researcher.acquisition.contracts import CandidateSource, SearchPage
-from trusted_researcher.acquisition.providers.base import SearchProvider
+from trusted_researcher.acquisition.providers.base import ProviderError, SearchProvider
 
 
 class FakeProvider(SearchProvider):
@@ -40,6 +41,18 @@ class FlakyProvider(FakeProvider):
         return await super().search(query)
 
 
+class UnavailableProvider(FakeProvider):
+    name = "unavailable"
+
+    def __init__(self):
+        super().__init__(client=None)
+        self.calls = 0
+
+    async def search(self, query):
+        self.calls += 1
+        raise ProviderError("subscription unavailable", status_code=402)
+
+
 def manifest() -> BakeoffManifest:
     return BakeoffManifest.model_validate(
         {
@@ -62,6 +75,12 @@ def test_score_urls_normalizes_identity() -> None:
     assert score["reciprocal_rank"] == 0.5
 
 
+def test_retrieval_identity_treats_http_and_www_as_provisional_aliases() -> None:
+    assert retrieval_url_identity("http://www.example.com/path/") == retrieval_url_identity(
+        "https://example.com/path"
+    )
+
+
 def test_run_bakeoff() -> None:
     provider = FakeProvider(client=None)
     result = asyncio.run(run_bakeoff(manifest(), {"fake": provider}))
@@ -75,3 +94,18 @@ def test_transient_transport_errors_are_retried() -> None:
     result = asyncio.run(run_bakeoff(manifest(), {"flaky": provider}))
     assert provider.calls == 3
     assert result["providers"][0]["successful_query_count"] == 1
+
+
+def test_terminal_account_failure_opens_circuit_for_remaining_queries() -> None:
+    value = manifest().model_dump(mode="json")
+    value["queries"].append(
+        {"id": "Q2", "text": "find gold again", "gold_source_ids": ["S1"]}
+    )
+    provider = UnavailableProvider()
+    result = asyncio.run(
+        run_bakeoff(BakeoffManifest.model_validate(value), {"unavailable": provider})
+    )["providers"][0]
+    assert provider.calls == 1
+    assert result["health"] == "unavailable"
+    assert result["error_query_count"] == 1
+    assert result["skipped_query_count"] == 1

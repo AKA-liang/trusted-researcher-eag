@@ -10,11 +10,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from statistics import fmean
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .contracts import SearchQuery, SourceIntent
+from ..environment import load_env_file
 from .providers import ProviderError, configured_providers, provider_configuration
 from .providers.base import SearchProvider
 from .urls import normalize_url
@@ -39,6 +41,9 @@ class QueryCase(BaseModel):
     country: str | None = None
     source_intent: SourceIntent = SourceIntent.GENERAL
     count: int = Field(default=10, ge=1, le=50)
+    freshness: str | None = None
+    include_domains: list[str] = Field(default_factory=list)
+    exclude_domains: list[str] = Field(default_factory=list)
 
 
 class BakeoffManifest(BaseModel):
@@ -81,6 +86,18 @@ def _gold_source_urls(manifest: BakeoffManifest, query: QueryCase) -> dict[str, 
     }
 
 
+def retrieval_url_identity(url: str) -> str:
+    """Provisional discovery identity; acquisition must still verify redirects/canonical."""
+
+    normalized = normalize_url(url)
+    parts = urlsplit(normalized)
+    host = (parts.hostname or "").lower().removeprefix("www.")
+    port = parts.port
+    authority = f"{host}:{port}" if port and port not in {80, 443} else host
+    path = parts.path.rstrip("/") or "/"
+    return urlunsplit(("https", authority, path, parts.query, ""))
+
+
 def score_urls(returned_urls: list[str], gold_urls: set[str], k: int) -> dict[str, Any]:
     return score_sources(returned_urls, {url: {url} for url in gold_urls}, k)
 
@@ -96,20 +113,46 @@ def score_sources(
             returned.append(normalize_url(url))
         except ValueError:
             continue
-    matched_source_ids = sorted(
+    returned_set = set(returned)
+    returned_identities = {url: retrieval_url_identity(url) for url in returned}
+    exact_matched_source_ids = sorted(
+        source_id for source_id, aliases in gold_source_urls.items() if returned_set & aliases
+    )
+    equivalent_matched_source_ids = sorted(
         source_id
         for source_id, aliases in gold_source_urls.items()
-        if set(returned) & aliases
+        if source_id not in exact_matched_source_ids
+        and set(returned_identities.values())
+        & {retrieval_url_identity(alias) for alias in aliases}
     )
-    all_gold_urls = set().union(*gold_source_urls.values()) if gold_source_urls else set()
+    matched_source_ids = sorted(
+        set(exact_matched_source_ids) | set(equivalent_matched_source_ids)
+    )
+    all_gold_identities = {
+        retrieval_url_identity(url)
+        for aliases in gold_source_urls.values()
+        for url in aliases
+    }
+    matched_urls = sorted(
+        url for url, identity in returned_identities.items() if identity in all_gold_identities
+    )
     return {
         "k": k,
         "gold_count": len(gold_source_urls),
         "hit_count": len(matched_source_ids),
         "recall": len(matched_source_ids) / len(gold_source_urls) if gold_source_urls else 0.0,
-        "reciprocal_rank": next((1 / (index + 1) for index, url in enumerate(returned) if url in all_gold_urls), 0.0),
+        "reciprocal_rank": next(
+            (
+                1 / (index + 1)
+                for index, url in enumerate(returned)
+                if returned_identities[url] in all_gold_identities
+            ),
+            0.0,
+        ),
         "matched_source_ids": matched_source_ids,
-        "matched_urls": sorted(set(returned) & all_gold_urls),
+        "exact_matched_source_ids": exact_matched_source_ids,
+        "equivalent_matched_source_ids": equivalent_matched_source_ids,
+        "matched_urls": matched_urls,
     }
 
 
@@ -120,7 +163,35 @@ async def run_provider(
     k: int = 10,
 ) -> dict[str, Any]:
     query_results: list[dict[str, Any]] = []
+    terminal_error: ProviderError | None = None
+
+    def provider_error_fields(error: ProviderError | httpx.HTTPError) -> dict[str, Any]:
+        if not isinstance(error, ProviderError):
+            return {"error": str(error), "error_code": "transport_error"}
+        return {
+            "error": str(error),
+            "error_code": error.code,
+            "error_diagnostics": error.diagnostics,
+        }
+
     for case in manifest.queries:
+        if terminal_error is not None:
+            query_results.append(
+                {
+                    "query_id": case.id,
+                    "status": "skipped",
+                    **provider_error_fields(terminal_error),
+                    "k": k,
+                    "gold_count": len(_gold_source_urls(manifest, case)),
+                    "hit_count": 0,
+                    "recall": 0.0,
+                    "reciprocal_rank": 0.0,
+                    "returned_urls_at_k": [],
+                    "matched_source_ids": [],
+                    "matched_urls": [],
+                }
+            )
+            continue
         query = SearchQuery(
             id=case.id,
             text=case.text,
@@ -128,6 +199,9 @@ async def run_provider(
             country=case.country,
             source_intent=case.source_intent,
             count=max(case.count, k),
+            freshness=case.freshness,
+            include_domains=case.include_domains,
+            exclude_domains=case.exclude_domains,
         )
         try:
             page = None
@@ -160,6 +234,15 @@ async def run_provider(
                     "elapsed_ms": page.elapsed_ms,
                     "returned_count": len(page.candidates),
                     "returned_urls_at_k": [item.url for item in page.candidates[:k]],
+                    "returned_candidates_at_k": [
+                        {
+                            "url": item.url,
+                            "title": item.title,
+                            "snippet": item.snippet,
+                            "published_at_hint": item.published_at_hint,
+                        }
+                        for item in page.candidates[:k]
+                    ],
                     **scores,
                 }
             )
@@ -168,22 +251,33 @@ async def run_provider(
                 {
                     "query_id": case.id,
                     "status": "error",
-                    "error": str(error),
+                    **provider_error_fields(error),
                     "k": k,
                     "gold_count": len(_gold_source_urls(manifest, case)),
                     "hit_count": 0,
                     "recall": 0.0,
                     "reciprocal_rank": 0.0,
                     "returned_urls_at_k": [],
+                    "returned_candidates_at_k": [],
                     "matched_source_ids": [],
                     "matched_urls": [],
                 }
             )
+            if isinstance(error, ProviderError) and (
+                error.status_code in {401, 402, 403}
+                or error.code in {"authentication_failed", "invalid_token", "usage_limit_exceeded"}
+            ):
+                terminal_error = error
     successful = [result for result in query_results if result["status"] == "ok"]
+    errored = [result for result in query_results if result["status"] == "error"]
+    skipped = [result for result in query_results if result["status"] == "skipped"]
     return {
         "provider": provider.name,
+        "health": "unavailable" if terminal_error else ("degraded" if errored else "available"),
         "query_count": len(query_results),
         "successful_query_count": len(successful),
+        "error_query_count": len(errored),
+        "skipped_query_count": len(skipped),
         "mean_recall_at_k": fmean(result["recall"] for result in successful) if successful else 0.0,
         "mean_reciprocal_rank": fmean(result["reciprocal_rank"] for result in successful) if successful else 0.0,
         "mean_elapsed_ms": fmean(result["elapsed_ms"] for result in successful) if successful else None,
@@ -259,6 +353,7 @@ async def _async_main(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
+    load_env_file(Path(".env"))
     return asyncio.run(_async_main(_parser().parse_args()))
 
 

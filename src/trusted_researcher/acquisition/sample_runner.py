@@ -13,6 +13,8 @@ from uuid import UUID, uuid5
 import httpx
 from publicsuffix2 import get_sld
 
+from ..environment import load_env_file
+from ..task_store import TaskStore
 from .browser_fetcher import SafeBrowserFetcher
 from .contracts import RenderMode
 from .evaluation import (
@@ -26,7 +28,7 @@ from .html_blocks import parse_html_blocks, replay_html_locator
 from .http_fetcher import FetchFailure, SafeHTTPFetcher
 from .network import create_pinned_async_client
 from .router import ContentFetcherRouter
-from .security import URLSecurityError, validate_url_syntax
+from .security import ResilientHostResolver, URLSecurityError, validate_url_syntax
 from .text_blocks import parse_text_blocks, replay_text_locator
 
 
@@ -46,11 +48,32 @@ def _parse_and_replay(
         blocks = parse_html_blocks(body, source_id=source_url, artifact_id=artifact_id)
         replayed = sum(replay_html_locator(body, block.locator).matched for block in blocks)
     elif content_type.startswith("text/"):
-        blocks = parse_text_blocks(body, source_id=source_url, artifact_id=artifact_id)
+        blocks = parse_text_blocks(
+            body,
+            source_id=source_url,
+            artifact_id=artifact_id,
+            content_type=content_type,
+        )
         replayed = sum(replay_text_locator(body, block.locator).matched for block in blocks)
     else:
         return 0, 0, 0
     return len(blocks), len(blocks), replayed
+
+
+def _attempt_detail(attempt) -> dict[str, Any]:
+    return {
+        "render_mode": attempt.render_mode.value,
+        "fetcher": attempt.fetcher,
+        "status_code": attempt.page.status_code,
+        "source_url": attempt.page.final_url,
+        "content_type": attempt.page.content_type,
+        "sha256": attempt.page.sha256,
+        "evidence_usable": attempt.assessment.evidence_usable,
+        "assessment_reason": attempt.assessment.reason,
+        "block_count": attempt.assessment.block_count,
+        "normalized_character_count": attempt.assessment.normalized_character_count,
+        "metadata": getattr(attempt.page, "metadata", {}),
+    }
 
 
 async def _run_web_sample(
@@ -59,13 +82,15 @@ async def _run_web_sample(
     *,
     browser_channel: str | None,
     force_browser: bool,
+    resolver: ResilientHostResolver,
 ) -> tuple[AcquisitionSampleOutcome, dict[str, Any]]:
     allowed_domains = {_allowed_domain(sample.target)}
-    static = SafeHTTPFetcher(client, allowed_domains=allowed_domains)
+    static = SafeHTTPFetcher(client, allowed_domains=allowed_domains, resolver=resolver)
     browser = SafeBrowserFetcher(
         allowed_domains=allowed_domains,
         robots_fetcher=static,
         browser_channel=browser_channel,
+        resolver=resolver,
     )
     router = ContentFetcherRouter(static, browser)
     try:
@@ -93,24 +118,21 @@ async def _run_web_sample(
             "block_count": block_count,
             "locator_replay_passed": replay_passed,
             "locator_replay_total": replay_total,
-            "attempts": [
-                {
-                    "render_mode": attempt.render_mode.value,
-                    "fetcher": attempt.fetcher,
-                    "status_code": attempt.page.status_code,
-                    "evidence_usable": attempt.assessment.evidence_usable,
-                    "assessment_reason": attempt.assessment.reason,
-                    "block_count": attempt.assessment.block_count,
-                    "metadata": getattr(attempt.page, "metadata", {}),
-                }
-                for attempt in acquisition.attempts
-            ],
+            "attempts": [_attempt_detail(attempt) for attempt in acquisition.attempts],
         }
         return outcome, detail
     except (FetchFailure, httpx.HTTPError, URLSecurityError) as error:
         code = getattr(error, "code", type(error).__name__)
         outcome = AcquisitionSampleOutcome(sample_id=sample.id, result="failed", error_code=code)
-        return outcome, {"sample_id": sample.id, "target": sample.target, "result": "failed", "error_code": code, "error": str(error)}
+        return outcome, {
+            "sample_id": sample.id,
+            "target": sample.target,
+            "result": "failed",
+            "error_code": code,
+            "error": str(error),
+            "attempts": [_attempt_detail(attempt) for attempt in getattr(error, "attempts", ())],
+            "attempt_errors": list(getattr(error, "attempt_errors", ())),
+        }
 
 
 def _run_local_sample(sample: PageSample, root: Path) -> tuple[AcquisitionSampleOutcome, dict[str, Any]]:
@@ -161,7 +183,11 @@ async def run_samples(
     outcomes: list[AcquisitionSampleOutcome] = []
     details: list[dict[str, Any]] = []
     timeout = httpx.Timeout(30, connect=10)
-    async with create_pinned_async_client(timeout=timeout) as client:
+    resolver = ResilientHostResolver()
+    connection_trace: list[dict[str, Any]] = []
+    async with create_pinned_async_client(
+        timeout=timeout, resolver=resolver, connection_trace=connection_trace
+    ) as client:
         for sample in selected:
             if sample.kind == "rejected_url":
                 try:
@@ -192,6 +218,7 @@ async def run_samples(
                     client,
                     browser_channel=browser_channel,
                     force_browser=force_browser,
+                    resolver=resolver,
                 )
                 outcomes.append(outcome)
                 details.append(detail)
@@ -211,6 +238,10 @@ async def run_samples(
         **score,
         "browser_channel": browser_channel or "bundled-chromium",
         "force_browser": force_browser,
+        "network_trace": {
+            "resolver_events": resolver.events,
+            "connection_attempts": connection_trace,
+        },
         "details": details,
     }
 
@@ -222,11 +253,16 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--browser-channel", help="Playwright browser channel, for example chrome")
     parser.add_argument("--force-browser", action="store_true", help="skip static acquisition for browser smoke tests")
     parser.add_argument("--output", type=Path)
+    storage = parser.add_mutually_exclusive_group()
+    storage.add_argument("--task-id", type=UUID, help="store the result under an existing task")
+    storage.add_argument("--create-task-title", help="create a public acquisition-validation task and store the result")
+    parser.add_argument("--actor-id", default="acquisition-eval", help="task event actor for persisted results")
     return parser
 
 
 def main() -> int:
     args = _parser().parse_args()
+    load_env_file(Path(".env"))
     sample_ids = {item.strip() for item in args.sample_ids.split(",") if item.strip()} if args.sample_ids else None
     result = asyncio.run(
         run_samples(
@@ -236,18 +272,62 @@ def main() -> int:
             force_browser=args.force_browser,
         )
     )
-    if args.output:
-        write_score(args.output, result)
-    print(
-        json.dumps(
-            {
-                "outcomes": result["outcome_count"],
-                "evaluated_gates": result["evaluated_gate_count"],
-                "all_evaluated_gates_passed": result["all_evaluated_gates_passed"],
-            },
-            ensure_ascii=False,
+    storage_receipt: dict[str, str] | None = None
+    if args.task_id or args.create_task_title:
+        with TaskStore() as store:
+            task_id = args.task_id
+            if task_id is None:
+                task_id = store.create_task(
+                    title=args.create_task_title,
+                    task_type="acquisition_validation",
+                    sensitivity="public",
+                    created_by=args.actor_id,
+                    policy={"source_scope": "public", "raw_visible_to_task_members": True},
+                )
+            artifact_id, object_key, digest = store.save_json(
+                task_id=task_id,
+                artifact_kind="acquisition_evaluation",
+                filename=f"{result['manifest_id']}-result.json",
+                value=result,
+                sensitivity="public",
+                access_policy={"audience": "task_members", "raw_visible": True},
+            )
+            store.append_event(
+                task_id,
+                "acquisition.evaluation.persisted",
+                args.actor_id,
+                {
+                    "artifact_id": str(artifact_id),
+                    "manifest_id": result["manifest_id"],
+                    "run_status": result["run_status"],
+                    "sha256": digest,
+                },
+            )
+            storage_receipt = {
+                "task_id": str(task_id),
+                "artifact_id": str(artifact_id),
+                "object_key": object_key,
+                "sha256": digest,
+            }
+    printable_result = {**result, "task_storage": storage_receipt} if storage_receipt else result
+    if args.output == Path("-"):
+        print(json.dumps(printable_result, ensure_ascii=False, indent=2))
+    else:
+        if args.output:
+            write_score(args.output, result)
+        print(
+            json.dumps(
+                {
+                    "outcomes": result["outcome_count"],
+                    "evaluated_gates": result["evaluated_gate_count"],
+                    "run_status": result["run_status"],
+                    "all_required_gates_passed": result["all_required_gates_passed"],
+                    "unexpected_failures": result["unexpected_failure_count"],
+                    "task_storage": storage_receipt,
+                },
+                ensure_ascii=False,
+            )
         )
-    )
     return 0
 
 

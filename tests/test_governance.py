@@ -3,10 +3,14 @@ import pytest
 from trusted_researcher.governance import (
     AccessPurpose,
     ContentAccessRequest,
+    EgressRequest,
+    EgressTrust,
     ModelAccessRequest,
     ModelDeployment,
+    OutboundDataClass,
     Sensitivity,
     decide_content_access,
+    decide_egress,
     decide_model_access,
 )
 
@@ -95,14 +99,15 @@ def test_sensitive_raw_analysis_requires_privileged_task_member() -> None:
             raw_requested=True,
         )
     )
-    assert not decision.allowed
-    assert decision.reason_code == "raw_analysis_not_authorized"
+    assert decision.allowed
+    assert decision.use_projection
+    assert decision.reason_code == "member_projection_required"
 
 
 @pytest.mark.parametrize(
-    "purpose", [AccessPurpose.DISPLAY, AccessPurpose.EXPORT, AccessPurpose.LOG]
+    "purpose", [AccessPurpose.DISPLAY, AccessPurpose.EXPORT]
 )
-def test_sensitive_ordinary_outputs_require_projection(purpose: AccessPurpose) -> None:
+def test_authorized_user_can_view_and_export_their_raw_content(purpose: AccessPurpose) -> None:
     decision = decide_content_access(
         ContentAccessRequest(
             sensitivity=Sensitivity.CONFIDENTIAL,
@@ -113,5 +118,64 @@ def test_sensitive_ordinary_outputs_require_projection(purpose: AccessPurpose) -
         )
     )
     assert decision.allowed
+    assert not decision.use_projection
+    assert decision.raw_allowed
+
+
+def test_ordinary_logs_still_require_projection() -> None:
+    decision = decide_content_access(
+        ContentAccessRequest(
+            sensitivity=Sensitivity.CONFIDENTIAL,
+            purpose=AccessPurpose.LOG,
+            member_role="owner",
+            can_view_raw=True,
+        )
+    )
+    assert decision.allowed
     assert decision.use_projection
-    assert not decision.raw_allowed
+
+
+def test_public_research_can_be_sent_to_external_provider() -> None:
+    decision = decide_egress(
+        EgressRequest(
+            destination="search-provider",
+            trust=EgressTrust.PUBLIC_EXTERNAL,
+            data_classes={OutboundDataClass.PUBLIC_SOURCE},
+        )
+    )
+    assert decision.allowed
+
+
+def test_credentials_must_never_enter_content_payload() -> None:
+    decision = decide_egress(
+        EgressRequest(
+            destination="model-provider",
+            trust=EgressTrust.APPROVED_PROCESSOR,
+            data_classes={OutboundDataClass.PUBLIC_SOURCE, OutboundDataClass.CREDENTIAL},
+            user_authorized=True,
+        )
+    )
+    assert not decision.allowed
+    assert decision.reason_code == "credential_in_content_payload"
+
+
+def test_private_user_content_requires_authorization_and_minimization_for_public_external() -> None:
+    denied = decide_egress(
+        EgressRequest(
+            destination="search-provider",
+            trust=EgressTrust.PUBLIC_EXTERNAL,
+            data_classes={OutboundDataClass.USER_CONTENT},
+            user_authorized=True,
+        )
+    )
+    allowed = decide_egress(
+        EgressRequest(
+            destination="search-provider",
+            trust=EgressTrust.PUBLIC_EXTERNAL,
+            data_classes={OutboundDataClass.USER_CONTENT},
+            user_authorized=True,
+            data_minimized=True,
+        )
+    )
+    assert not denied.allowed
+    assert allowed.allowed

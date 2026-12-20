@@ -1,0 +1,118 @@
+{
+  "version": "golden-information-coverage-v0.1",
+  "benchmarks": [
+    {
+      "id": "G01",
+      "registry": "docs/golden/G01/source_registry.json",
+      "dimensions": {
+        "policy_and_regulation": [
+          "government_policy",
+          "government_action_plan",
+          "government_standardization"
+        ],
+        "standards": [
+          "national_standard_plan",
+          "standards_committee_registry"
+        ],
+        "financials_orders_and_contracts": [
+          "audited_annual_report",
+          "interim_report",
+          "company_contract_announcement"
+        ],
+        "products_and_production": [
+          "vendor_product_page",
+          "vendor_store",
+          "vendor_production_milestone"
+        ],
+        "independent_market_context": [
+          "industry_research",
+          "industry_association_analysis"
+        ],
+        "customer_and_operational_evidence": [
+          "government_portal_media_republication",
+          "local_government_platform_report",
+          "local_government_company_announcement",
+          "customer_plan_announcement",
+          "customer_demonstration",
+          "authoritative_media_republication"
+        ],
+        "technical_primary_research": [
+          "research_preprint",
+          "primary_technical_release"
+        ]
+      }
+    },
+    {
+      "id": "G06",
+      "registry": "docs/golden/G06/source_registry.json",
+      "dimensions": {
+        "pricing_billing_and_quotas": [
+          "official_pricing_and_feature_matrix",
+          "official_billing_documentation",
+          "official_quota_documentation"
+        ],
+        "product_surfaces_and_enterprise_controls": [
+          "official_product_documentation",
+          "official_product_and_migration_documentation"
+        ],
+        "privacy_security_and_retention": [
+          "official_model_hosting_and_privacy_documentation",
+          "official_security_overview",
+          "official_data_use_policy_overview",
+          "official_data_use_and_retention_documentation",
+          "official_security_and_privacy_documentation"
+        ],
+        "dated_changes_and_migrations": [
+          "official_dated_pricing_announcement",
+          "official_dated_product_announcement",
+          "official_product_and_migration_documentation"
+        ],
+        "independent_productivity_research": [
+          "independent_randomized_controlled_trial",
+          "independent_methodology_update",
+          "independent_meta_analysis_preprint"
+        ],
+        "community_and_user_reports": [
+          "selected_user_report",
+          "selected_user_report_with_counterexample"
+        ]
+      }
+    },
+    {
+      "id": "G08",
+      "registry": "docs/golden/G08/source_registry.json",
+      "dimensions": {
+        "financial_filings_and_periods": [
+          "formal_results_announcement",
+          "formal_annual_results_announcement",
+          "reviewed_quarterly_results_announcement",
+          "audited_annual_report",
+          "official_document_index"
+        ],
+        "policy_and_external_drivers": [
+          "government_policy"
+        ],
+        "independent_market_and_volume_price": [
+          "market_tracker",
+          "market_tracker_analysis"
+        ],
+        "operational_delivery_cross_checks": [
+          "industry_association_monthly_data"
+        ]
+      }
+    }
+  ],
+  "end_to_end_gates": {
+    "known_source_discovery_recall_at_20": 0.85,
+    "policy_allowed_fetch_success_rate": 0.9,
+    "fetched_document_parse_success_rate": 0.9,
+    "evidence_locator_replay_rate": 0.99,
+    "required_dimension_coverage_rate": 1.0,
+    "unreported_failure_count": 0
+  },
+  "notes": [
+    "Golden sources are known-item retrieval references, not a representative sample of the whole web.",
+    "Provider discovery, source fetch, document parse, and evidence replay are scored separately.",
+    "Robots, paywall, authentication, and unavailable-source failures remain explicit outcomes and are never deleted from the denominator without a policy reason."
+  ]
+}

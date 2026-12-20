@@ -55,6 +55,29 @@ services:
         mc mb --ignore-existing "local/$${MINIO_BUCKET}"
         mc version enable "local/$${MINIO_BUCKET}"
 
+  postgres-migrate:
+    image: postgres:17-alpine
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-trusted-local-only}
+    volumes:
+      - ./infra/postgres/init/009_task_data_workspace.sql:/migrations/009_task_data_workspace.sql:ro
+      - ./infra/postgres/init/010_research_task_statuses.sql:/migrations/010_research_task_statuses.sql:ro
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        psql \
+          --host=postgres \
+          --username="${POSTGRES_USER:-trusted_researcher}" \
+          --dbname="${POSTGRES_DB:-trusted_researcher}" \
+          --set=ON_ERROR_STOP=1 \
+          --file=/migrations/009_task_data_workspace.sql \
+          --file=/migrations/010_research_task_statuses.sql
+
   valkey:
     image: valkey/valkey:9-alpine
     restart: unless-stopped
@@ -92,21 +115,52 @@ services:
     profiles: ["tools"]
     build:
       context: .
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
     environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-trusted_researcher}
+      POSTGRES_USER: ${POSTGRES_USER:-trusted_researcher}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trusted-local-only}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-trusted_researcher}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-trusted-local-only}
+      MINIO_BUCKET: ${MINIO_BUCKET:-research-artifacts}
       BOCHA_API_KEY: ${BOCHA_API_KEY:-}
       BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:-}
       EXA_API_KEY: ${EXA_API_KEY:-}
+      X_BEARER_TOKEN: ${X_BEARER_TOKEN:-}
+      MASTODON_BASE_URL: ${MASTODON_BASE_URL:-https://mastodon.social}
+      MASTODON_ACCESS_TOKEN: ${MASTODON_ACCESS_TOKEN:-}
+      GOOGLE_CLOUD_VISION_API_KEY: ${GOOGLE_CLOUD_VISION_API_KEY:-}
+      OPENDART_API_KEY: ${OPENDART_API_KEY:-}
+      THESPORTSDB_API_KEY: ${THESPORTSDB_API_KEY:-123}
+      SEC_USER_AGENT: ${SEC_USER_AGENT:-TrustedResearcher local-dev research@example.invalid}
+      NOMINATIM_USER_AGENT: ${NOMINATIM_USER_AGENT:-trusted-researcher-local-dev/0.2}
       SEARXNG_BASE_URL: http://searxng:8080
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-pro}
+      TR_WHISPER_MODEL: ${TR_WHISPER_MODEL:-small}
+      TR_WHISPER_DEVICE: ${TR_WHISPER_DEVICE:-cpu}
+      TR_WHISPER_COMPUTE_TYPE: ${TR_WHISPER_COMPUTE_TYPE:-int8}
+      TR_WHISPER_MODEL_DIR: /models/whisper
       PYTHONPATH: /app/src
     volumes:
       - ./src:/app/src:ro
       - ./evals:/app/evals
+      - whisper-models:/models/whisper
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+      - /home/app/.cache:size=128m,uid=10001,gid=10001,mode=0700
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-migrate:
+        condition: service_completed_successfully
       minio-init:
         condition: service_completed_successfully
       searxng:
@@ -114,6 +168,7 @@ services:
 
   eag-browser:
     profiles: ["browser"]
+    image: trusted-researcher-eag-browser:local
     build:
       context: .
       dockerfile: Dockerfile.browser
@@ -121,9 +176,7 @@ services:
     read_only: true
     shm_size: "1gb"
     security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      - seccomp=./seccomp_profile.json
     environment:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
@@ -135,18 +188,32 @@ services:
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-trusted-local-only}
       MINIO_BUCKET: ${MINIO_BUCKET:-research-artifacts}
       EXA_API_KEY: ${EXA_API_KEY:-}
+      X_BEARER_TOKEN: ${X_BEARER_TOKEN:-}
+      MASTODON_BASE_URL: ${MASTODON_BASE_URL:-https://mastodon.social}
+      MASTODON_ACCESS_TOKEN: ${MASTODON_ACCESS_TOKEN:-}
+      GOOGLE_CLOUD_VISION_API_KEY: ${GOOGLE_CLOUD_VISION_API_KEY:-}
+      OPENDART_API_KEY: ${OPENDART_API_KEY:-}
+      TR_BROWSER_SESSION_DIR: /browser-sessions
+      THESPORTSDB_API_KEY: ${THESPORTSDB_API_KEY:-123}
+      SEC_USER_AGENT: ${SEC_USER_AGENT:-TrustedResearcher local-dev research@example.invalid}
+      NOMINATIM_USER_AGENT: ${NOMINATIM_USER_AGENT:-trusted-researcher-local-dev/0.2}
       SEARXNG_BASE_URL: http://searxng:8080
       PYTHONPATH: /app/src
       TR_BROWSER_EXECUTABLE: /usr/bin/chromium
     volumes:
       - ./src:/app/src:ro
       - ./evals:/app/evals
+      - ./browser-sessions:/browser-sessions:ro
     tmpfs:
       - /tmp:size=512m,mode=1777
       - /home/app/.cache:size=128m,uid=10001,gid=10001,mode=0700
+      - /home/app/.config:size=128m,uid=10001,gid=10001,mode=0700
+      - /home/app/.local:size=64m,uid=10001,gid=10001,mode=0700
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-migrate:
+        condition: service_completed_successfully
       minio-init:
         condition: service_completed_successfully
       searxng:
@@ -157,3 +224,4 @@ volumes:
   minio-data:
   valkey-data:
   searxng-cache:
+  whisper-models:

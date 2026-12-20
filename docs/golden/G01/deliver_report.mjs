@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
-import {
-  buildPortableArtifact,
-  readPackagedReaderRuntime,
-} from "file:///C:/Users/Administrator/.codex/plugins/cache/openai-curated-remote/data-analytics/0.2.8-13ceeea1f599/skills/build-report/scripts/build_portable_artifact.mjs";
-import {
-  deliverPortableArtifact,
-} from "file:///C:/Users/Administrator/.codex/plugins/cache/openai-curated-remote/data-analytics/0.2.8-13ceeea1f599/skills/build-report/scripts/deliver_portable_artifact.mjs";
+const scripts = process.env.REPORT_SCRIPTS_DIR;
+if (!scripts) throw new Error("Set REPORT_SCRIPTS_DIR to the build-report scripts directory.");
+const { buildPortableArtifact, readPackagedReaderRuntime } = await import(
+  pathToFileURL(resolve(scripts, "build_portable_artifact.mjs")).href
+);
+const { deliverPortableArtifact } = await import(
+  pathToFileURL(resolve(scripts, "deliver_portable_artifact.mjs")).href
+);
 
 const inputPath = resolve(process.argv[2] ?? "artifact.json");
 const outputPath = resolve(process.argv[3] ?? "report.html");

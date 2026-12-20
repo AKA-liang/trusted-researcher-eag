@@ -1,0 +1,366 @@
+{
+  "version": "golden-information-coverage-v0.1",
+  "status": "passed",
+  "all_source_types_classified": true,
+  "all_required_dimensions_present_in_goldens": true,
+  "end_to_end_gates": {
+    "known_source_discovery_recall_at_20": 0.85,
+    "policy_allowed_fetch_success_rate": 0.9,
+    "fetched_document_parse_success_rate": 0.9,
+    "evidence_locator_replay_rate": 0.99,
+    "required_dimension_coverage_rate": 1.0,
+    "unreported_failure_count": 0
+  },
+  "benchmarks": [
+    {
+      "benchmark": "G01",
+      "registry": "docs/golden/G01/source_registry.json",
+      "source_count": 24,
+      "unique_url_count": 24,
+      "source_type_counts": {
+        "audited_annual_report": 1,
+        "authoritative_media_republication": 1,
+        "company_contract_announcement": 1,
+        "customer_demonstration": 1,
+        "customer_plan_announcement": 1,
+        "government_action_plan": 1,
+        "government_policy": 1,
+        "government_portal_media_republication": 1,
+        "government_standardization": 1,
+        "industry_association_analysis": 1,
+        "industry_research": 2,
+        "interim_report": 1,
+        "local_government_company_announcement": 1,
+        "local_government_platform_report": 1,
+        "national_standard_plan": 1,
+        "primary_technical_release": 1,
+        "research_preprint": 1,
+        "standards_committee_registry": 1,
+        "vendor_product_page": 2,
+        "vendor_production_milestone": 2,
+        "vendor_store": 1
+      },
+      "dimensions": [
+        {
+          "name": "policy_and_regulation",
+          "source_count": 3,
+          "source_ids": [
+            "S001",
+            "S002",
+            "S003"
+          ],
+          "source_types": [
+            "government_action_plan",
+            "government_policy",
+            "government_standardization"
+          ],
+          "present": true
+        },
+        {
+          "name": "standards",
+          "source_count": 2,
+          "source_ids": [
+            "S004",
+            "S005"
+          ],
+          "source_types": [
+            "national_standard_plan",
+            "standards_committee_registry"
+          ],
+          "present": true
+        },
+        {
+          "name": "financials_orders_and_contracts",
+          "source_count": 3,
+          "source_ids": [
+            "S006",
+            "S007",
+            "S008"
+          ],
+          "source_types": [
+            "audited_annual_report",
+            "company_contract_announcement",
+            "interim_report"
+          ],
+          "present": true
+        },
+        {
+          "name": "products_and_production",
+          "source_count": 5,
+          "source_ids": [
+            "S009",
+            "S010",
+            "S011",
+            "S012",
+            "S023"
+          ],
+          "source_types": [
+            "vendor_product_page",
+            "vendor_production_milestone",
+            "vendor_store"
+          ],
+          "present": true
+        },
+        {
+          "name": "independent_market_context",
+          "source_count": 3,
+          "source_ids": [
+            "S013",
+            "S014",
+            "S015"
+          ],
+          "source_types": [
+            "industry_association_analysis",
+            "industry_research"
+          ],
+          "present": true
+        },
+        {
+          "name": "customer_and_operational_evidence",
+          "source_count": 6,
+          "source_ids": [
+            "S016",
+            "S017",
+            "S018",
+            "S021",
+            "S022",
+            "S024"
+          ],
+          "source_types": [
+            "authoritative_media_republication",
+            "customer_demonstration",
+            "customer_plan_announcement",
+            "government_portal_media_republication",
+            "local_government_company_announcement",
+            "local_government_platform_report"
+          ],
+          "present": true
+        },
+        {
+          "name": "technical_primary_research",
+          "source_count": 2,
+          "source_ids": [
+            "S019",
+            "S020"
+          ],
+          "source_types": [
+            "primary_technical_release",
+            "research_preprint"
+          ],
+          "present": true
+        }
+      ],
+      "dimension_coverage_rate": 1.0,
+      "unclassified_source_types": []
+    },
+    {
+      "benchmark": "G06",
+      "registry": "docs/golden/G06/source_registry.json",
+      "source_count": 21,
+      "unique_url_count": 21,
+      "source_type_counts": {
+        "independent_meta_analysis_preprint": 1,
+        "independent_methodology_update": 1,
+        "independent_randomized_controlled_trial": 1,
+        "official_billing_documentation": 1,
+        "official_data_use_and_retention_documentation": 1,
+        "official_data_use_policy_overview": 1,
+        "official_dated_pricing_announcement": 1,
+        "official_dated_product_announcement": 1,
+        "official_model_hosting_and_privacy_documentation": 1,
+        "official_pricing_and_feature_matrix": 5,
+        "official_product_and_migration_documentation": 1,
+        "official_product_documentation": 1,
+        "official_quota_documentation": 1,
+        "official_security_and_privacy_documentation": 1,
+        "official_security_overview": 1,
+        "selected_user_report": 1,
+        "selected_user_report_with_counterexample": 1
+      },
+      "dimensions": [
+        {
+          "name": "pricing_billing_and_quotas",
+          "source_count": 7,
+          "source_ids": [
+            "S001",
+            "S002",
+            "S004",
+            "S008",
+            "S010",
+            "S013",
+            "S015"
+          ],
+          "source_types": [
+            "official_billing_documentation",
+            "official_pricing_and_feature_matrix",
+            "official_quota_documentation"
+          ],
+          "present": true
+        },
+        {
+          "name": "product_surfaces_and_enterprise_controls",
+          "source_count": 2,
+          "source_ids": [
+            "S011",
+            "S014"
+          ],
+          "source_types": [
+            "official_product_and_migration_documentation",
+            "official_product_documentation"
+          ],
+          "present": true
+        },
+        {
+          "name": "privacy_security_and_retention",
+          "source_count": 5,
+          "source_ids": [
+            "S003",
+            "S006",
+            "S007",
+            "S012",
+            "S016"
+          ],
+          "source_types": [
+            "official_data_use_and_retention_documentation",
+            "official_data_use_policy_overview",
+            "official_model_hosting_and_privacy_documentation",
+            "official_security_and_privacy_documentation",
+            "official_security_overview"
+          ],
+          "present": true
+        },
+        {
+          "name": "dated_changes_and_migrations",
+          "source_count": 3,
+          "source_ids": [
+            "S005",
+            "S009",
+            "S014"
+          ],
+          "source_types": [
+            "official_dated_pricing_announcement",
+            "official_dated_product_announcement",
+            "official_product_and_migration_documentation"
+          ],
+          "present": true
+        },
+        {
+          "name": "independent_productivity_research",
+          "source_count": 3,
+          "source_ids": [
+            "S017",
+            "S018",
+            "S019"
+          ],
+          "source_types": [
+            "independent_meta_analysis_preprint",
+            "independent_methodology_update",
+            "independent_randomized_controlled_trial"
+          ],
+          "present": true
+        },
+        {
+          "name": "community_and_user_reports",
+          "source_count": 2,
+          "source_ids": [
+            "S020",
+            "S021"
+          ],
+          "source_types": [
+            "selected_user_report",
+            "selected_user_report_with_counterexample"
+          ],
+          "present": true
+        }
+      ],
+      "dimension_coverage_rate": 1.0,
+      "unclassified_source_types": []
+    },
+    {
+      "benchmark": "G08",
+      "registry": "docs/golden/G08/source_registry.json",
+      "source_count": 15,
+      "unique_url_count": 15,
+      "source_type_counts": {
+        "audited_annual_report": 1,
+        "formal_annual_results_announcement": 1,
+        "formal_results_announcement": 2,
+        "government_policy": 2,
+        "industry_association_monthly_data": 3,
+        "market_tracker": 1,
+        "market_tracker_analysis": 3,
+        "official_document_index": 1,
+        "reviewed_quarterly_results_announcement": 1
+      },
+      "dimensions": [
+        {
+          "name": "financial_filings_and_periods",
+          "source_count": 6,
+          "source_ids": [
+            "S001",
+            "S002",
+            "S003",
+            "S004",
+            "S005",
+            "S006"
+          ],
+          "source_types": [
+            "audited_annual_report",
+            "formal_annual_results_announcement",
+            "formal_results_announcement",
+            "official_document_index",
+            "reviewed_quarterly_results_announcement"
+          ],
+          "present": true
+        },
+        {
+          "name": "policy_and_external_drivers",
+          "source_count": 2,
+          "source_ids": [
+            "S007",
+            "S008"
+          ],
+          "source_types": [
+            "government_policy"
+          ],
+          "present": true
+        },
+        {
+          "name": "independent_market_and_volume_price",
+          "source_count": 4,
+          "source_ids": [
+            "S009",
+            "S010",
+            "S011",
+            "S015"
+          ],
+          "source_types": [
+            "market_tracker",
+            "market_tracker_analysis"
+          ],
+          "present": true
+        },
+        {
+          "name": "operational_delivery_cross_checks",
+          "source_count": 3,
+          "source_ids": [
+            "S012",
+            "S013",
+            "S014"
+          ],
+          "source_types": [
+            "industry_association_monthly_data"
+          ],
+          "present": true
+        }
+      ],
+      "dimension_coverage_rate": 1.0,
+      "unclassified_source_types": []
+    }
+  ],
+  "notes": [
+    "Golden sources are known-item retrieval references, not a representative sample of the whole web.",
+    "Provider discovery, source fetch, document parse, and evidence replay are scored separately.",
+    "Robots, paywall, authentication, and unavailable-source failures remain explicit outcomes and are never deleted from the denominator without a policy reason."
+  ]
+}

@@ -40,6 +40,18 @@ ACADEMIC_DOMAINS = {
     "springer.com",
 }
 PRESS_RELEASE_DOMAINS = {"businesswire.com", "globenewswire.com", "prnewswire.com"}
+KNOWN_INDEPENDENT_MEDIA_DOMAINS = {
+    "36kr.com",
+    "ajudaily.com",
+    "apnews.com",
+    "bloomberg.com",
+    "caixin.com",
+    "cnbc.com",
+    "ft.com",
+    "reuters.com",
+    "wsj.com",
+    "yahoo.com",
+}
 POLICY_PATH_TERMS = (
     "/privacy",
     "/security",
@@ -181,14 +193,20 @@ def classify_source(
         confidence = 0.97
         needs_review = False
         reasons.append("community_or_self_publishing_platform")
-    elif domain_matches(domain, policy.independent_media_domains):
+    elif domain in KNOWN_INDEPENDENT_MEDIA_DOMAINS or domain_matches(
+        domain, policy.independent_media_domains
+    ):
         source_type = SourceType.INDEPENDENT_JOURNALISM
         independence = Independence.INDEPENDENT
         relationship = PublisherRelationship.MEDIA
         conflict = ConflictRisk.LOW
         confidence = 0.95
         needs_review = False
-        reasons.append("publisher_domain_is_configured_independent_media")
+        reasons.append(
+            "publisher_domain_is_known_independent_media"
+            if domain in KNOWN_INDEPENDENT_MEDIA_DOMAINS
+            else "publisher_domain_is_configured_independent_media"
+        )
     else:
         seo_signals = sum(term in title for term in SEO_TITLE_TERMS) + sum(term in path for term in SEO_PATH_TERMS)
         if seo_signals >= 2:

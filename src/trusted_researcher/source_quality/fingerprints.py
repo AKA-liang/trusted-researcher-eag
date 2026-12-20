@@ -12,7 +12,26 @@ from typing import Iterable
 from pydantic import BaseModel, ConfigDict, Field
 
 
-_TOKEN = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]")
+_WORD = re.compile(r"[^\W_]+", re.UNICODE)
+_CJK_CHARACTER = re.compile(r"[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]")
+
+
+def _tokens(text: str) -> list[str]:
+    """Tokenize every Unicode writing system without assuming Latin or Chinese.
+
+    CJK characters are kept individually so small edits remain visible to
+    shingles. Other scripts use Unicode word runs. This is lexical near-
+    duplicate detection; translated duplicates remain a separate semantic task.
+    """
+
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    values: list[str] = []
+    for word in _WORD.findall(normalized):
+        if _CJK_CHARACTER.search(word):
+            values.extend(character for character in word if _CJK_CHARACTER.fullmatch(character))
+        else:
+            values.append(word)
+    return values
 
 
 class ContentFingerprint(BaseModel):
@@ -49,12 +68,11 @@ class PairSimilarity:
 
 
 def normalize_content_text(text: str) -> str:
-    normalized = unicodedata.normalize("NFKC", text).lower()
-    return " ".join(_TOKEN.findall(normalized))
+    return " ".join(_tokens(text))
 
 
 def _shingles(text: str, width: int = 3) -> set[str]:
-    tokens = _TOKEN.findall(unicodedata.normalize("NFKC", text).lower())
+    tokens = _tokens(text)
     if not tokens:
         return {"<empty>"}
     if len(tokens) < width:

@@ -1,0 +1,28 @@
+{
+  "evaluated_at": "2026-07-20",
+  "environment": "docker",
+  "endpoint": "https://api.search.brave.com/res/v1/web/search",
+  "request_contract": {
+    "method": "GET",
+    "authentication_header": "X-Subscription-Token",
+    "credential_recorded": false
+  },
+  "result": {
+    "status": "error",
+    "status_code": 402,
+    "error_code": "usage_limit_exceeded",
+    "diagnostics": {
+      "provider_code": "USAGE_LIMIT_EXCEEDED",
+      "plan": "Search",
+      "current_spend": 5.0,
+      "usage_limit": 5.0,
+      "usage_limit_type": "monthly"
+    }
+  },
+  "controls": {
+    "missing_token_status": 422,
+    "invalid_token_status": 422,
+    "invalid_token_code": "SUBSCRIPTION_TOKEN_INVALID"
+  },
+  "conclusion": "The configured key is accepted, but the subscription monthly usage limit is exhausted. A VPN cannot resolve this HTTP 402."
+}

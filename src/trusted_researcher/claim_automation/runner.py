@@ -53,7 +53,12 @@ def normalize_model_payload(value: dict[str, Any]) -> tuple[dict[str, Any], list
 
     normalized = deepcopy(value)
     repairs: list[str] = []
-    confidence_aliases = {"high": 0.9, "medium": 0.6, "low": 0.3}
+    confidence_aliases = {
+        "high": 0.9,
+        "medium": 0.6,
+        "moderate": 0.6,
+        "low": 0.3,
+    }
     relation_aliases = {
         "direct": "supports",
         "support": "supports",
@@ -62,19 +67,166 @@ def normalize_model_payload(value: dict[str, Any]) -> tuple[dict[str, Any], list
         "qualification": "qualifies",
         "contradictory": "refutes",
         "contradiction": "refutes",
+        "contradict": "refutes",
+        "contradicts": "refutes",
+        "counterevidence": "refutes",
+        "opposes": "refutes",
+        "change_history": "context",
+        "limitation": "qualifies",
     }
     for index, claim in enumerate(normalized.get("claims", [])):
-        if isinstance(claim.get("qualifiers"), str):
+        if not isinstance(claim, dict):
+            continue
+        if claim.get("status") in {"draft", "revised"}:
+            prior_status = claim["status"]
+            claim["status"] = "proposed"
+            repairs.append(f"claims.{index}.status:{prior_status}_to_proposed")
+        temporal_scope = claim.get("temporal_scope")
+        if isinstance(temporal_scope, dict):
+            start = temporal_scope.get("start") or temporal_scope.get("from")
+            end = temporal_scope.get("end") or temporal_scope.get("to")
+            if start and end:
+                claim["temporal_scope"] = f"{start} to {end}"
+            elif start or end:
+                claim["temporal_scope"] = str(start or end)
+            else:
+                claim["temporal_scope"] = json.dumps(
+                    temporal_scope, ensure_ascii=False, sort_keys=True
+                )
+            repairs.append(f"claims.{index}.temporal_scope:object_to_string")
+        if "qualifiers" in claim and (
+            claim.get("qualifiers") is None or claim.get("qualifiers") == {}
+        ):
+            source_kind = "null" if claim.get("qualifiers") is None else "empty_object"
+            claim["qualifiers"] = []
+            repairs.append(f"claims.{index}.qualifiers:{source_kind}_to_empty_list")
+        elif isinstance(claim.get("qualifiers"), str):
             claim["qualifiers"] = [claim["qualifiers"]]
             repairs.append(f"claims.{index}.qualifiers:string_to_list")
-        if claim.get("materiality") in {"stated", "important", "key"}:
+        materiality = claim.get("materiality")
+        if "materiality" in claim and materiality is None:
+            claim.pop("materiality")
+            repairs.append(f"claims.{index}.materiality:null_to_default_material")
+        elif materiality in {
+            "stated",
+            "important",
+            "key",
+            "high",
+            "medium",
+            "policy",
+            "requirement",
+            "高",
+            "中",
+            "重要",
+            "关键",
+        }:
             claim["materiality"] = "material"
-            repairs.append(f"claims.{index}.materiality:alias_to_material")
+            repairs.append(f"claims.{index}.materiality:{materiality}_alias_to_material")
+        elif materiality in {"low", "低"}:
+            claim["materiality"] = "non_material"
+            repairs.append(f"claims.{index}.materiality:low_alias_to_non_material")
+        if isinstance(materiality, str) and materiality not in {
+            "material",
+            "non_material",
+        }:
+            lowered_materiality = materiality.casefold().strip()
+            if any(
+                marker in lowered_materiality
+                for marker in (
+                    "non-material",
+                    "non material",
+                    "immaterial",
+                    "minor",
+                    "incidental",
+                    "非重大",
+                    "不重要",
+                    "次要",
+                )
+            ):
+                claim["materiality"] = "non_material"
+                repairs.append(
+                    f"claims.{index}.materiality:descriptive_alias_to_non_material"
+                )
+            elif any(
+                marker in lowered_materiality
+                for marker in (
+                    "key",
+                    "material",
+                    "important",
+                    "major",
+                    "significant",
+                    "critical",
+                    "重要",
+                    "关键",
+                    "重大",
+                    "核心",
+                )
+            ):
+                claim["materiality"] = "material"
+                repairs.append(
+                    f"claims.{index}.materiality:descriptive_alias_to_material"
+                )
         confidence = claim.get("model_confidence")
+        if isinstance(confidence, dict) and isinstance(confidence.get("level"), str):
+            label = confidence["level"].lower()
+            if label in confidence_aliases:
+                claim["model_confidence"] = confidence_aliases[label]
+                repairs.append(
+                    f"claims.{index}.model_confidence.level:label_to_number"
+                )
+                confidence = claim["model_confidence"]
         if isinstance(confidence, str) and confidence.lower() in confidence_aliases:
             claim["model_confidence"] = confidence_aliases[confidence.lower()]
             repairs.append(f"claims.{index}.model_confidence:label_to_number")
-        for evidence_index, evidence in enumerate(claim.get("evidence", [])):
+        evidence_values = claim.get("evidence", [])
+        if isinstance(evidence_values, (str, dict)):
+            evidence_values = [evidence_values]
+            claim["evidence"] = evidence_values
+            repairs.append(f"claims.{index}.evidence:single_value_to_list")
+        for evidence_index, raw_evidence in enumerate(evidence_values):
+            if isinstance(raw_evidence, str):
+                evidence = {"exact_quote": raw_evidence, "relation": "supports"}
+                evidence_values[evidence_index] = evidence
+                repairs.append(
+                    f"claims.{index}.evidence.{evidence_index}:quote_string_to_reference"
+                )
+            elif isinstance(raw_evidence, dict):
+                evidence = raw_evidence
+            else:
+                continue
+            quote_alias = next(
+                (
+                    key
+                    for key in ("text", "block_text", "excerpt")
+                    if "exact_quote" not in evidence and isinstance(evidence.get(key), str)
+                ),
+                None,
+            )
+            if quote_alias:
+                evidence["exact_quote"] = evidence.pop(quote_alias)
+                repairs.append(
+                    f"claims.{index}.evidence.{evidence_index}.{quote_alias}:alias_to_exact_quote"
+                )
+            if "source_url" in evidence:
+                evidence.pop("source_url")
+                repairs.append(
+                    f"claims.{index}.evidence.{evidence_index}.source_url:prompt_metadata_removed"
+                )
+            if "external_id" in evidence and evidence.get("block_id"):
+                evidence.pop("external_id")
+                repairs.append(
+                    f"claims.{index}.evidence.{evidence_index}.external_id:metadata_removed"
+                )
+            relationship = evidence.pop("relationship", None)
+            if "relation" not in evidence and isinstance(relationship, str):
+                evidence["relation"] = relationship
+                repairs.append(
+                    f"claims.{index}.evidence.{evidence_index}.relationship:alias_to_relation"
+                )
+            elif relationship is not None:
+                repairs.append(
+                    f"claims.{index}.evidence.{evidence_index}.relationship:duplicate_removed"
+                )
             relation = evidence.get("relation")
             if isinstance(relation, str) and relation.lower() in relation_aliases:
                 evidence["relation"] = relation_aliases[relation.lower()]
@@ -85,6 +237,14 @@ def normalize_model_payload(value: dict[str, Any]) -> tuple[dict[str, Any], list
         if isinstance(normalized.get(field), str):
             normalized[field] = [normalized[field]]
             repairs.append(f"{field}:string_to_list")
+        elif isinstance(normalized.get(field), dict):
+            normalized[field] = [
+                f"{key}: {json.dumps(item, ensure_ascii=False, sort_keys=True)}"
+                if not isinstance(item, str)
+                else f"{key}: {item}"
+                for key, item in normalized[field].items()
+            ]
+            repairs.append(f"{field}:object_to_keyed_string_list")
     return normalized, repairs
 
 
@@ -269,7 +429,8 @@ def run_claim_generation(
                         "selected_block_count": len(blocks),
                         "input_sha256": input_digest,
                         "response_format": "json_object",
-                        "temperature": 0,
+                        "thinking_enabled": getattr(provider, "thinking_enabled", False),
+                        "reasoning_effort": getattr(provider, "reasoning_effort", None),
                         "pricing_snapshot": spec.pricing.model_dump(mode="json"),
                     },
                 )

@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "id": "pdf-documents-v0.1",
+  "frozen_at": "2026-07-20",
+  "sample_count": 3,
+  "samples": [
+    {
+      "id": "G01-S013-PDF",
+      "cohort": "G01",
+      "kind": "pdf",
+      "target": "https://www.agibot.com.cn/public/uploads/file/Omdia%20Market%20Radar%20-%20General-purpose%20Embodied%20Intelligent%20Robot%20-%202026.pdf",
+      "inspect_pages": [1, 7, 11],
+      "expected_text": ["AGIBOT", "13,318"],
+      "expected_ocr": false
+    },
+    {
+      "id": "G08-S001-PDF",
+      "cohort": "G08",
+      "kind": "pdf",
+      "target": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2025/08/19/5-36-23/25Q2%20AC_ENG.pdf",
+      "inspect_pages": [1, 7, 20],
+      "expected_text": ["Xiaomi", "Revenue"],
+      "expected_ocr": false
+    },
+    {
+      "id": "OCR-NARA-JFK-RECORD",
+      "cohort": "OCR",
+      "kind": "pdf",
+      "target": "https://www.archives.gov/files/research/jfk/releases/2025/0318/104-10003-10041.pdf",
+      "inspect_pages": [1],
+      "expected_text": [],
+      "expected_ocr": true
+    }
+  ]
+}
