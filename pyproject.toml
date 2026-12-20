@@ -62,6 +62,7 @@ eag-api = "trusted_researcher.api.app:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"

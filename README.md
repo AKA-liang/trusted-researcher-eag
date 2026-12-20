@@ -80,6 +80,33 @@ eag-api
 docker compose up -d
 ```
 
+### 如何复现提交检查
+
+[工作流](.github/workflows/ci.yml) 对拉取请求及 `main`、`agent/**`、`codex/**` 分支的推送运行三个独立任务。同一分支再次提交会取消旧任务，核对时请先匹配提交号。只需本地测试依赖，无需提供真实检索账号或提交研究任务。
+
+| 任务 | 运行位置与检查内容 | 失败时从哪里开始 |
+| --- | --- | --- |
+| backend | 根目录，Python 3.12，安装开发、PDF、归档与旧格式依赖后运行 pytest | 先确认 Poppler 的 `pdftoppm` 能在当前终端执行。若报告临时目录拒绝访问，给本轮测试指定一个尚不存在的目录 |
+| frontend | `frontend/`，Node.js 22、pnpm 11.9.0，严格按锁文件安装后执行构建 | 核对 Node.js 版本和当前工作目录。锁文件不一致时检查依赖声明和 `frontend/pnpm-lock.yaml` 是否一起更新 |
+| compose | 根目录，`docker compose config --quiet` | 先检查变量插值和服务定义。该命令只校验配置，不启动容器，也不验证服务连通性 |
+
+在已激活的独立环境里可按下列顺序复测。临时路径每次重新生成，避免 pytest 清理其他任务的文件。
+
+```powershell
+python -m pip install -e ".[dev,pdf,archives,legacy]"
+pdftoppm -v
+python -m pytest -ra --basetemp="$(Join-Path $env:TEMP ('eag-' + [guid]::NewGuid()))"
+Push-Location frontend
+try {
+    pnpm install --frozen-lockfile && pnpm build
+} finally {
+    Pop-Location
+}
+docker compose config --quiet
+```
+
+后端为每个异步测试夹具使用独立的函数级事件循环。出现跨循环错误时，先检查异步资源是否在不同用例间复用。三个任务都成功后，仍需按实际研究场景单独核对来源、引用和报告质量。
+
 ### 启动前端演示
 
 在仓库根目录另开终端。构建成功后运行开发服务器，打开终端输出的本机地址。
