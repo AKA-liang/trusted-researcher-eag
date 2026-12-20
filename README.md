@@ -106,3 +106,7 @@ Web 界面默认使用零网络演示数据。配置 `VITE_RESEARCH_API_BASE_URL
 ## 许可
 
 本仓库公开可读，保留所有权利。使用、复制和分发须取得授权，详见 [许可说明](LICENSE.md)。
+
+## 开发环境补充
+
+后端完整测试需要 Python 3.12、项目的 dev/pdf/archives/legacy 依赖以及 Poppler 的 pdftoppm 命令。运行 docs/golden 中的报告导出脚本前，请将 REPORT_SCRIPTS_DIR 设为本地 build-report 脚本目录，内含 build_portable_artifact.mjs 和 deliver_portable_artifact.mjs。
