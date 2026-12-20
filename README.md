@@ -30,13 +30,17 @@ Trusted Researcher 的可审计研究平台（Evidence Acquisition Gateway）。
 
 ## 本地开发
 
-创建本地环境文件并按需填写服务密码和数据提供方密钥：
+后端使用 Python 3.12。前端按 [CI 配置](.github/workflows/ci.yml) 使用 Node.js 22 和 pnpm 11.9.0。以下 PowerShell 命令从仓库根目录执行。只看演示界面可以直接跳到前端步骤。
+
+先创建独立环境，已有 `.env` 时保留原配置。按需填写服务密码和数据提供方密钥。
 
 ```powershell
-Copy-Item .env.example .env
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-安装开发依赖并运行测试：
+完整文档测试需要 Poppler。确认 `pdftoppm -v` 能运行后再执行以下命令。
 
 ```powershell
 python -m pip install -e ".[dev,pdf,archives,legacy]"
@@ -47,11 +51,10 @@ python -m pytest
 `media`、`browser`、`documents` 等 extras。`Dockerfile` 已定义完整内容处理栈，
 包括 ffmpeg、LibreOffice、libarchive 和多语言 Tesseract 模型。
 
-运行研究控制器或关闭报告：
+先运行 `eag-research-intake --help` 和 `eag-research-run --help` 检查命令是否就绪。实际研究可能调用外部服务。以下演示先审阅范围卡、再执行研究的流程。替换问题、截止日期和范围卡路径。
 
 ```powershell
 eag-research-intake --question "一个未经扩写的真实问题" --as-of 2026-07-22
-eag-research-run --question "一个未经扩写的真实问题" --as-of 2026-07-22
 # 用户编辑并确认 intake 输出的 scope_card 后：
 eag-research-run --scope-card research-scope-card.json
 eag-research-run --help
@@ -77,12 +80,15 @@ eag-api
 docker compose up -d
 ```
 
-构建 Web 界面：
+### 启动前端演示
+
+在仓库根目录另开终端。构建成功后运行开发服务器，打开终端输出的本机地址。
 
 ```powershell
 Set-Location frontend
 pnpm install --frozen-lockfile
 pnpm build
+pnpm dev
 ```
 
 Web 界面默认使用零网络演示数据。配置 `VITE_RESEARCH_API_BASE_URL` 后可列出、
